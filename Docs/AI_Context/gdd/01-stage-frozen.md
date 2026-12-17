@@ -47,4 +47,4 @@ Shaman stun aralığı, Glissando dolumu, Aurora kristalleri [OV §Open Question
 | Frozen düşmanları | YOK | `Scripts/Enemies/Frozen/` boş |
 | Frost Chanteuse | YOK | — |
 | Frostbite Bar / Blizzard | YOK (EnvironmentalEventType'ta Blizzard yok) | `SpawnSystemTypes.cs:29-36` |
-| Shaman Woman (eski GDD'de Forest'ta!) | YOK | bkz. `CONFLICTS.md` |
+| Shaman Woman | HENÜZ YOK | — |

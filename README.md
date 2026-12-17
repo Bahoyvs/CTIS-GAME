@@ -63,4 +63,4 @@ git clone https://github.com/Bahoyvs/CTIS-GAME.git
 | Roll | `Left Shift` |
 | Interact | `F` |
 
-**Design documentation:** the full GDD lives in [`Documentation/GDD/`](Documentation/GDD/) — core vision, gameplay loop, hero system architecture, item system, five biomes, boss encounters and the complete 25-hero roster.
+**Design documentation:** the full GDD lives in [`Documentation/CTIS-GDD/`](Documentation/CTIS-GDD/) — core vision, gameplay loop, hero system architecture, item system, stages, enemies, labels, skill tree and the hero roster.

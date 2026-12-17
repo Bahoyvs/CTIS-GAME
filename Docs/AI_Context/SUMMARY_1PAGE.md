@@ -22,13 +22,13 @@ Döngü: düşman öldür → Pixel Points topla → Vending Machine'de harca �
 - **Sahneler:** MainMenu → LobbyScene → GameScene. Biyomu GameScene'de `EnvironmentManager` seçer.
 
 ## Durum
-- 2 oynanabilir kahraman var (Bahadır, Gobluna), ikisi de eski GDD'ye göre yapılmış.
-- 26/27 Regular düşman hazır. Boss, Themed düşman, item, Label ve Skill Tree yok.
-- **Bir run Stage 1'i bitiremiyor:** Vending → boss → Stage tamamlama zinciri bağlanmamış.
+- 2 oynanabilir kahraman var (Bahadır, Gobluna); birkaç değerleri GDD'ye çekilecek. MVP hedefi 8 kahraman.
+- 26/27 Regular düşman hazır. Boss, Themed içerik, item, Label ve Skill Tree henüz implement edilmedi.
+- Stage 1'i kapatacak parça Wall Weaver + boss çatısı. Vending → boss → Stage tamamlama zinciri bunlarla bağlanacak.
 - Ayrıntı: [`GAP_MATRIX.md`](GAP_MATRIX.md).
 
 ## En önemli 10 kural
-1. **Kaynak önceliği:** `Documentation/CTIS-GDD/` güncel GDD'dir. `Project_C-Building_GDD_SOURCE.md` ve `Documentation/GDD/**` ESKİ. Kod tasarım kaynağı değildir [`GDD_INDEX.md`].
+1. **GDD esastır:** `Documentation/CTIS-GDD/` tek tasarım kaynağıdır. Kod farklıysa GDD'ye çevrilir. Eski GDD yok sayılır. GDD'deki TBD'ler, o kısım eklenirken doldurulur [`README.md` §Proje kuralları].
 2. **🔒 Sabitler:** kat düzeni, 1.55x yatay ölçek ve `FloorTransitionZone` sistemi değiştirilmez.
 3. **Terim:** GDD "Stage", kod "Section" der: aynı şey [`GLOSSARY.md`].
 4. **Roll:** 1 charge, 8 s CD (Commander 5 s). Block yalnız Barrier'da (sağ tık), 1.5 s CD, başarılı Block'ta yarıya iner [`00-overview.md:25,112`].
@@ -36,5 +36,5 @@ Döngü: düşman öldür → Pixel Points topla → Vending Machine'de harca �
 6. **Ölüm = Glitch Form:** düşmana görünmez, yalnız hareket eder. Sonraki Stage'de ya da PP ile revive edilince geri gelir [`01-stages.md`].
 7. **Boss dövüşü:** horde spawn'ı durur. Boss Reward tüm takıma, run sonuna kadar geçerlidir [`01-stages.md`].
 8. **Item:** karakter başına en fazla 3, tek kullanımlık, 1/2/3 tuşları. Glitched oyuncu item alamaz ve kullanamaz [`05-items.md`].
-9. **Final henüz karara bağlanmadı:** GDD ile kod/FMR Defender, tie-break ve kaybetme koşulunda çelişiyor. Karar olmadan Final'e dokunma [`CONFLICTS.md` C-01…C-04].
+9. **Final en son yapılır.** GDD'deki hâli esastır: Defender bombayı korur, eşitlikte en yüksek HP'li oyuncu Defender olur. Mevcut `Scripts/Finale/*` o zaman GDD'ye çevrilir [`CONFLICTS.md` C-01…C-04].
 10. **Uydurma yok:** belirsiz değer TBD/AÇIK_SORU kalır. Yeni bilgiyi kaynak etiketiyle bu klasöre işle [`README.md`].

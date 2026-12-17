@@ -42,5 +42,5 @@ Bahadır: Bodyguard limiti, Form 1 menzili, Infiltration süresi, Rootkit sürel
 ## Kod karşılığı
 | Kahraman | Durum | Yol |
 |---|---|---|
-| Bahadır | KISMİ/ÇELİŞKİLİ — tüm kit kodlu ama **eski GDD**'ye göre: Skill 2 maxCharges 2 (GDD 4), Feature CD 14 s + kanal 4 s (GDD: Commander Roll 5 s), Ult sadece spawn node hack (boss hack yok), Passive "yakında müttefik/Spyware dönüşü" hız darbesi | `Heroes/Commanders/Bahadir/*`, `Data/Heroes/Commanders/Bahadir/Abilities/*.asset` |
+| Bahadır | KISMİ/ÇELİŞKİLİ — tüm kit kodlu; GDD'ye çekilecek farklar: Skill 2 maxCharges 2 (GDD 4), Feature CD 14 s + kanal 4 s (GDD: Commander Roll 5 s), Ult sadece spawn node hack (boss hack yok), Passive "yakında müttefik/Spyware dönüşü" hız darbesi | `Heroes/Commanders/Bahadir/*`, `Data/Heroes/Commanders/Bahadir/Abilities/*.asset` |
 | OK, Barış, Scha, Anaporta, Locada | YOK | — |

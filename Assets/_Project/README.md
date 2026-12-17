@@ -35,5 +35,5 @@ scales.
 ## Where the design content lives
 
 All GDD content (hero kits, enemy stats, biome hazards, boss mechanics) is in
-`Documentation/GDD/` at the project root — not duplicated here. Scripts and data assets should
+`Documentation/CTIS-GDD/` at the project root — not duplicated here. Scripts and data assets should
 reference hero/enemy names consistently with those docs.

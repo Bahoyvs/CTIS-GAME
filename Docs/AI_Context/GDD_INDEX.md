@@ -33,8 +33,8 @@ _Üretim: 2026-12-17. Konum: repo içi `Documentation/CTIS-GDD/`. Tümü tek com
 |---|---|---|
 | `Documentation/CTIS-GDD/README.md` | 19 dosyanın içindekiler tablosu | Navigasyon |
 | `Documentation/CTIS-GDD/CTIS-GDD-Full.md` (2474 satır) | 19 dosyanın tek dosyada birleşimi ("in index order") | Türev — ayrıca analiz edilmedi. **VARSAYIM:** içerik birebir aynı (başlık + `<!-- Source: x.md -->` işaretleriyle birleştirilmiş; tam diff yapılmadı) |
-| `Documentation/Project_C-Building_GDD_SOURCE.md` (2026-07-06) | ESKİ monolitik GDD, 25 kahraman, "Section" terminolojisi | **Eski sürüm** |
-| `Documentation/GDD/**` (31 dosya, 2026-07-06) | ESKİ GDD'nin konu bazlı bölünmüşü (+ "Engineering note" satırları) | **Eski sürüm** |
+| `Documentation/Project_C-Building_GDD_SOURCE.md` (2026-07-06) | ESKİ monolitik GDD; 2026-12-17'de dalda silindi (git geçmişinde duruyor) | **Yok sayılır** |
+| `Documentation/GDD/**` (31 dosya, 2026-07-06) | ESKİ GDD'nin bölünmüş hâli; 2026-12-17'de dalda silindi | **Yok sayılır** |
 | `Documentation/Finale_Mimari_Review.md` (2026-07-15, TR) | Final bölüm mimari review + Kerem'in 7 kararı | Karar kaydı (kodla bağlantılı) |
 | `Assets/_Project/Docs/*.md` | GS-17, EnemyRoster, Lobby, SpawnSystem uygulama notları | Uygulama notu, GDD değil |
 
@@ -49,6 +49,8 @@ _Üretim: 2026-12-17. Konum: repo içi `Documentation/CTIS-GDD/`. Tümü tek com
 | GS-n ticket spesifikasyonları (GS-2, 5, 9, 16, 17…) | Kodda referans var; GS-17 dışındaki spec'ler repoda yok. |
 | Figma (roster kartları, diamond grid, Hero Type renkleri) | GDD referans veriyor (`03-hero-system.md`, `06-skill-tree.md`), erişim yok. |
 | "Bölüm 8" (Spirit yetenek içerikleri) | `Finale_Mimari_Review.md` §3,§4 referans veriyor, repoda yok. |
+
+> **Not (2026-12-17):** Bu dokümanlar gerekli değildir; yalnız kodda/eski dokümanlarda geçen referans izleridir. Tasarım kaynağı yalnızca güncel GDD'dir.
 
 ## 2. Hiyerarşi
 
@@ -69,10 +71,8 @@ Eski: Project_C-Building_GDD_SOURCE.md ≡ Documentation/GDD/** (Tem 2026)
 Yan: Finale_Mimari_Review.md (Final bölüm kararları, Tem 2026)
 ```
 
-## 3. Çelişki halinde öncelik sırası — ÖNERİ
-
-1. **ÖNERİ:** Aynı doküman içinde `00-overview.md` §Changelog'daki en yeni tarihli giriş kazanır (ör. Roll: 2026-10-23 "~25 s" girişi aynı gün "8 s / 5 s finalized" ile geçersiz).
-2. **ÖNERİ:** Alt sistem dosyası (ör. roster, stage) ile master sözlük çelişirse **alt sistem dosyası** kazanır; sözlük özet olarak güncellenmeli.
-3. **ÖNERİ:** Güncel GDD (`CTIS-GDD/`, Ekim 2026) > eski GDD (`GDD/`, `SOURCE.md`, Temmuz 2026). Eski GDD yalnızca güncelde olmayan içerik için (Echo, Eub, görsel stil, kamera) referans; yine de "eski" etiketiyle.
-4. **ÖNERİ — Final bölüm istisnası:** `Finale_Mimari_Review.md` §6 (Kerem kararları, 2026-07-15) daha eski ama daha **spesifik ve kodlanmış**; `01-stages.md` §Stage 4 daha yeni ama kendi notunda "rework ediliyor, açık soru" diyor. Kullanıcı karar verene kadar ikisi de AÇIK_SORU (bkz. `CONFLICTS.md` C-01).
-5. **ÖNERİ:** Kod, tasarım kaynağı değildir; kod ↔ GDD farkı GDD lehine "boşluk" sayılır (`GAP_MATRIX.md`).
+## 3. Çelişki halinde öncelik (Bahadır'ın kuralı, 2026-12-17)
+1. **Güncel GDD (`CTIS-GDD/`) her şeyden önce gelir.** Kod, README, `Finale_Mimari_Review.md` ve diğer kaynaklar GDD'ye uyarlanır.
+2. Eski GDD (`Project_C-Building_GDD_SOURCE.md`, `Documentation/GDD/**`) yok sayılır.
+3. GDD içinde: `00-overview.md` §Changelog'daki en yeni giriş kazanır. Alt sistem dosyası ile master sözlük çelişirse alt sistem dosyası kazanır (ÖNERİ).
+4. GDD'de TBD olan ya da henüz yazılmamış kısımlar (ör. tasarımı bitmeyen kahramanlar) eksiklik sayılmaz; eklenirken doldurulur.

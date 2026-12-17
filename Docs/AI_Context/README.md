@@ -4,7 +4,7 @@ Bu klasör, oturumlar arası kalıcı proje hafızasıdır. 2026-12-17'de yalnı
 
 ## Yeni oturumda önce bunu oku
 1. [`SUMMARY_1PAGE.md`](SUMMARY_1PAGE.md): oyun, mimari, durum ve 10 kural (2 dk).
-2. [`CONFLICTS.md`](CONFLICTS.md) §"En önemli 5": hangi konular karara bağlanmadı.
+2. Aşağıdaki **Proje kuralları**, sonra [`CONFLICTS.md`](CONFLICTS.md): kodun GDD'ye çevrilecek yerleri.
 3. Görevine göre:
    - Kod işi → `PROJECT_MAP.md` + `GAP_MATRIX.md`
    - Tasarım → ilgili `gdd/*.md`
@@ -20,24 +20,24 @@ Bu klasör, oturumlar arası kalıcı proje hafızasıdır. 2026-12-17'de yalnı
 | `PROJECT_MAP.md` | Klasör ağacı, Unity/paket/sahne bilgisi, modüller, ağ, bağımlılık diyagramı, içerik envanteri, teknik borç | Klasör yapısı, paket, sahne ya da modül değişince |
 | `GDD_INDEX.md` | 19 GDD listesi, eksik/fazla dokümanlar, hiyerarşi, çelişki öncelik sırası (ÖNERİ) | GDD eklenince, silinince ya da yeniden adlandırılınca |
 | `gdd/<ad>.md` (19 adet) | GDD başına amaç, anahtar kararlar, sayılar, bağımlılıklar, TBD'ler, kod karşılığı | Kaynak GDD'nin changelog'u değişince ya da ilgili kod yazılınca |
-| `GLOSSARY.md` | Terimler ve farklı kullanımları (GDD / eski GDD / kod) | Yeni terim ya da yeniden adlandırma olunca |
-| `CONFLICTS.md` | C-01…C-47: dokümanlar ve kod arası çelişkiler + önerilen çözüm | Bir çelişki çözülünce satıra "ÇÖZÜLDÜ + karar kaynağı" eklenir |
-| `GAP_MATRIX.md` | Özellik başına VAR/KISMİ/YOK/ÇELİŞKİLİ, kaynak, kod yolu, S/M/L, bağımlılık | Her özellik merge'ünden sonra |
+| `GLOSSARY.md` | Terimler ve kodda/README'de farklı kullanımları | Yeni terim ya da yeniden adlandırma olunca |
+| `CONFLICTS.md` | Kodun/README'nin GDD'den farklı olduğu yerler (GDD esas) + GDD'nin kendi içindeki küçük tutarsızlıklar | Kod GDD'ye çevrilince satır silinir |
+| `GAP_MATRIX.md` | GDD'ye göre implementasyon durumu: VAR / KISMİ / HENÜZ YOK / UYARLANACAK / GDD'DE TBD | Her özellik merge'ünden sonra |
 | `ROADMAP_SUGGESTION.md` | Önce gereken kararlar, bloker zinciri, vertical slice, faz sırası (tamamı ÖNERİ) | Planlama toplantısı sonrası |
 | `LEVEL_INPUTS.md` | Final/escape, Vending, ofis, spawn, boss arenası, biyom hazard yerleşimi, level AÇIK_SORULARI | Level ya da stage tasarımı değişince |
 | `README.md` | Bu dizin + QC kaydı | Dosya eklenince |
 
-## AÇIK_SORULAR (toplu)
-1. Final: Defender ölümlü mü, Spirit mi? Tie-break (en yüksek / en düşük HP)? Kaybetme koşulu? Escape koridoru mu, Bodrum→Çatı mı? [C-01…C-04]
-2. Echo ve Eub kalıcı olarak mı çıkarıldı? [C-12]
-3. Vending Machine bedeli (kodda 100 PP) ve Glitch revive bedeli [C-46; `01-stages.md` "cost TBD"].
-4. Themed Stage'in açıklanma zamanı: lobi mi, GameScene mi? [C-07]
-5. Void Hull A/B, 🔒 katlara nasıl eşlenir? [`LEVEL_INPUTS.md`]
-6. "Overwatch kamerası çatı kuralı"nın kaynağı nedir? Kodda yalnız eski Final tasarımının adı olarak geçiyor.
-7. "Sistemdeki Hayalet" dokümanı nerede? Repo, Drive ve Notion'da bulunamadı [`GDD_INDEX.md`].
-8. AP Royalty Points: azalan getiri eşiği [C-20].
-9. Eksik referans dokümanlar: Section Design Doc v2.0, "Uçtan Uca Game Loop Mimarisi", GS-n spec'leri [`GDD_INDEX.md`].
-10. Rol enum'u (Tank/DPS/…) GDD rollerine çevrilecek mi? [`GAP_MATRIX.md`]
+## Proje kuralları (Bahadır, 2026-12-17)
+1. **Güncel GDD (`Documentation/CTIS-GDD/`) esastır.** Kod ya da başka bir kaynak GDD'den farklıysa GDD'ye uyarlanır.
+2. **Eski GDD** (`Project_C-Building_GDD_SOURCE.md`, `Documentation/GDD/**`) ve GDD dışı kaynaklar tasarım kaynağı değildir; yok sayılır.
+3. GDD bilerek eksik ve değişmeye açık. TBD'ler, o kısım koda eklenirken doldurulur. Kodda olmayan şey "henüz implement edilmedi" demektir; sorun ya da çelişki sayılmaz.
+4. MVP'de 8 kahraman olacak. Tasarımı bitmemiş kahramanlar (ör. Echo, Eub) tamamlanınca GDD'ye eklenir.
+5. Final Stage en son yapılacak. Void, mekanik olarak en zor stage'lerden biri olduğu için son eklenenlerden olacak.
+6. Kodda enum ya da yapı değişikliği yapılmadan önce neyin neye değişeceği Bahadır'a sorulur.
+
+## Bekleyen
+- **Rol enum'u (C-48):** değişiklik planı Bahadır'ın onayında.
+- **Belli değil, bekliyor:** Vending ve revive bedeli, Themed Stage'in açıklanma anı, AP Royalty Points eşiği. Hepsi GDD'de TBD; ilgili kısım eklenirken karar verilecek.
 
 ## QC kaydı (Faz 5, 2026-12-17)
 12 olgusal iddia rastgele seçildi ve kaynağına karşı yeniden kontrol edildi. **11 doğru, 1 yanlış** çıktı; yanlış olan düzeltildi.

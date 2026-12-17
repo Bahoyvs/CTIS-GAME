@@ -14,11 +14,11 @@ CTIS-GAME/
 ├── .vscode/                          Editör ayarları
 ├── Documentation/                    Tasarım dokümanları (repo kökü; Unity import etmez)
 │   ├── CTIS-GDD/                     ★ GÜNCEL GDD: 19 dosya + README + CTIS-GDD-Full.md (2026-12-17)
-│   ├── GDD/                          ESKİ GDD (Tem 2026), SOURCE.md'nin konu bazlı bölünmüş hali, 25 kahraman
+│   ├── (GDD/ — eski GDD, 2026-12-17 silindi)
 │   │   ├── 05_Environments_And_Biomes/  5 biyom dosyası
 │   │   ├── 06_Boss_Encounters/          The_Family.md
 │   │   └── 07_Hero_Roster/{Barriers,Commanders,Gladiators,Guardians}/
-│   ├── Project_C-Building_GDD_SOURCE.md  ESKİ monolitik GDD (2026-07-06)
+│   ├── (Project_C-Building_GDD_SOURCE.md — eski GDD, 2026-12-17 silindi)
 │   └── Finale_Mimari_Review.md       Final bölüm mimari review'u + Kerem kararları (TR, 2026-07-15)
 ├── Packages/                         manifest.json (paketler, §2)
 ├── ProjectSettings/                  Unity proje ayarları (sürüm, build sahneleri, URP asset)

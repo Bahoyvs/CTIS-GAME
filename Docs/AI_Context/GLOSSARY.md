@@ -1,6 +1,6 @@
 # GLOSSARY — Oyun terimleri sözlüğü
 
-_Tek tanım + kaynak. Birincil kaynak güncel GDD sözlüğü `[OV §Glossary]` = `Documentation/CTIS-GDD/00-overview.md`. "Farklı kullanım" sütunu eski GDD (`Documentation/GDD/**`, `Project_C-Building_GDD_SOURCE.md` = `[OLD]`), Final review (`Documentation/Finale_Mimari_Review.md` = `[FMR]`), README veya kodla farkları gösterir. Tam kahraman-özel mekanik listesi için `[OV §Hero Mechanics]`._
+_Not (2026-12-17): eski GDD (`[OLD]`) sütunları yalnız tarihsel bilgi içindir ve geçersizdir; güncel GDD esastır. Tek tanım + kaynak. Birincil kaynak güncel GDD sözlüğü `[OV §Glossary]` = `Documentation/CTIS-GDD/00-overview.md`. "Farklı kullanım" sütunu eski GDD (`Documentation/GDD/**`, `Project_C-Building_GDD_SOURCE.md` = `[OLD]`), Final review (`Documentation/Finale_Mimari_Review.md` = `[FMR]`), README veya kodla farkları gösterir. Tam kahraman-özel mekanik listesi için `[OV §Hero Mechanics]`._
 
 ## Run yapısı
 | Terim | Tanım | Kaynak | Farklı kullanım |

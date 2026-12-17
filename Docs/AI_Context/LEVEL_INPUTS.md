@@ -16,10 +16,10 @@ _Bu dosya, GDD'de ve kodda level/sahne tasarımını kısıtlayan her maddeyi bi
 | Early Collapse | Defender ölürse koridordaki Runner'lar ölür; koridor "içeride" sayılacak bir hacim gerektirir | `01-stages.md §Phase 3 B` |
 | Sahne durumu | Finale bileşenleri GameScene'de **yok** | `PROJECT_MAP.md` |
 
-> Hangi modelin geçerli olduğu (koridor mu, Bodrum→Çatı katları mı) C-02…C-04 kararına bağlıdır. Karar gelmeden Final level'ı kurulmamalı (ÖNERİ).
+> GDD esastır: Final bir **escape koridoru**dur. Kod (Bodrum→Çatı) Final implement edilirken GDD'ye çevrilecek. Final en son yapılacağı için şimdilik level işi yok.
 
 ### "Overwatch kamerası çatı kuralı"
-Güncel GDD'de yok. Kodda yalnız yorumlarda, **yerine yenisi gelen eski Final tasarımı** olarak geçiyor [`Scripts/Finale/FinaleManager.cs:15`, `FinaleTypes.cs:5`]. Yerine gelen sistem `SpiritVisionController`. "Çatı kuralı"nın yazılı kaynağı bulunamadı → AÇIK_SORU.
+Güncel GDD'de yok, bu yüzden yok sayılır. Kodda yalnız eski Final tasarımının adı olarak geçiyor [`Scripts/Finale/FinaleManager.cs:15`].
 
 ## 3. Ekonomi ve etkileşim noktaları
 | Girdi | Değer | Kaynak |
@@ -68,10 +68,8 @@ Güncel GDD'de yok. Kodda yalnız yorumlarda, **yerine yenisi gelen eski Final t
 | Void | Vacuum Rupture | 90 s'de bir koridor/oda çöker; Emergency Rift Portal aynı Hull'da rastgele noktaya taşır → çökebilir oda setleri gerekir | `01-stage-void.md:23`, `00-overview.md:75` |
 | Void | Zero-G Air-Locks / Launchpad | Rift Portal'a sürtünmesiz kayış | `01-stage-void.md:34` |
 
-## 7. AÇIK_SORULAR (level)
-1. Escape koridoru mu, Bodrum→Çatı katları mı (C-04)? Koridor genişliği?
-2. Overwatch "çatı kuralı"nın kaynağı nedir? Hâlâ geçerli mi?
-3. Void Hull A/B ile 🔒 kat sistemi nasıl eşlenir: Hull = kat grubu mu, ayrı sahne mi?
-4. Stage'ler ayrı sahne mi, aynı GameScene'in biyom varyantları mı? Kod bugün tek GameScene + `EnvironmentManager` kullanıyor.
-5. Boss nerede doğar: Vending'in yanında mı, sabit bir arenada mı?
-6. Vending Machine sayısı ve dağılımı: 15 örnek bilinçli mi?
+## 7. Bekleyen (GDD'de TBD; ilgili kısım eklenirken karar verilecek)
+- Escape koridorunun genişliği ve engelleri (Final, en son).
+- Void Hull A/B'nin 🔒 katlarla eşlenmesi (Void, son eklenecek stage'lerden).
+- Boss'un doğduğu yer (Vending'in yanı mı, sabit arena mı?): Wall Weaver implement edilirken.
+- Vending Machine sayısı ve dağılımı (GameScene'de bugün 15 tane var).

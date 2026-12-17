@@ -1,47 +1,29 @@
 # ROADMAP_SUGGESTION — Yol haritası önerisi
 
-_**Bu dosyanın tamamı ÖNERİ'dir.** Bir karar değildir. `GAP_MATRIX.md` ve `CONFLICTS.md` üzerine kuruludur. İş büyüklükleri VARSAYIM'dır._
+_**Bu dosyanın tamamı ÖNERİ'dir, karar değildir.** Kurallar (`README.md` §Proje kuralları): GDD esastır; TBD'ler ilgili kısım eklenirken doldurulur; MVP'de 8 kahraman olacak; Final ve Void en son gelecek. İş büyüklükleri VARSAYIM'dır._
 
-## 0. Önce kararlar (kod yazmadan)
-Bu kararlar alınmadan ilgili iş başlarsa iki kez yapılır:
-1. **Final modeli (C-01…C-04):** Defender, bombayı koruyan ölümlü oyuncu mu (GDD), HP'siz Spirit mi (FMR + kod)? Tie-break, kaybetme koşulu ve escape geometrisi buna bağlı.
-2. **Vending bedeli ve revive bedeli (C-46):** Ekonomi dengesi ve Glitch Form bunlara bağlı.
-3. **Rol enum'u:** Tank/DPS/Controller/Support → Gladiator/Barrier/Commander/Guardian. Label ve Block buna bağlı.
-4. **Themed Stage'in açıklanma zamanı (C-07):** Lobi akışını etkiler.
-
-## 1. Bloker zinciri
+## 1. Stage 1 döngüsünü kapatmak
 ```
-Boss çatısı ──► Vending→boss bağlantısı ──► Boss ölümü→ServerCompleteCurrentSection
-     │                                              │
-     ▼                                              ▼
-Stun Safety/Stagger                     Stage 2–3 geçişi ──► ServerBeginFinale ──► Final sahnesi
+Boss çatısı + Wall Weaver ──► Vending→boss bağlantısı ──► Boss ölümü→ServerCompleteCurrentSection ──► Stage 2
 ```
-- **Bugün bir run Stage 1'den çıkamıyor.** `OnBossThresholdReached` olayını dinleyen yok, `ServerCompleteCurrentSection` ve `ServerBeginFinale` hiç çağrılmıyor [`PROJECT_MAP.md` §Teknik borç].
-- Bu yüzden ilk iş **boss çatısı + Wall Weaver**: hem bir içerik parçası, hem de tüm döngüyü açan anahtar.
+Vending eşik olayı (`OnBossThresholdReached`) ve `SectionManager.ServerCompleteCurrentSection` kodda hazır, ancak boss olmadığı için henüz kimse çağırmıyor. Wall Weaver eklenince Stage 1 baştan sona oynanabilir hâle gelir.
 
-## 2. Vertical slice minimumu
-Hedef: 4 oyuncu, Stage 1 (Regular) baştan sona: horde → PP → Vending → Wall Weaver → Stage tamamlandı ekranı.
+## 2. MVP minimumu (önerilen sıra)
+| # | İş | Büyüklük |
+|---|---|---|
+| 1 | Boss çatısı + Wall Weaver (+ Vending bağlantısı, boss sırasında horde'u durdurma). Wall Weaver sayıları GDD'de TBD, implement ederken doldurulur | L |
+| 2 | Kodu GDD'ye çevirmek: Roll CD (C-13), rol enum'u (C-48, onaydan sonra), Guardian teleport (C-18), Bahadır ve Gobluna değerleri (C-14, C-19) | S–M |
+| 3 | MVP'nin 8 kahramanı: Bahadır ve Gobluna var; Kerem ve AP'de Primary Attack hazır; geri kalanlar seçime bağlı. Seçimde Barrier varsa Block da gerekir | M/kahraman |
+| 4 | Glitch Form + revive (bedel TBD) | M |
+| 5 | Stun Safety / Stagger | M |
+| 6 | Pegasus | S |
+| 7 | README düzeltmesi (C-11, C-43, C-45) | S |
 
-| # | İş | Neden | Büyüklük |
-|---|---|---|---|
-| 1 | Boss çatısı + Wall Weaver + Vending bağlantısı + horde durdurma | Döngüyü kapatır | L |
-| 2 | Roll CD (8 s / 5 s) + Stun Safety | Global kurallar; ucuz, her kahramana dokunur | S + M |
-| 3 | 4 rolden birer oynanabilir kahraman: Bahadır (Commander) ✓, Gobluna (Guardian) ✓, Kerem veya AP (Gladiator, PA hazır), **bir Barrier** (Block ile) | GDD'nin rol fikrini test eder | M ×2 + Block M |
-| 4 | Bahadır/Gobluna'yı yeni GDD değerlerine çekmek (C-14, C-18, C-19) | Eski tasarımı test etmemek için | S |
-| 5 | Glitch Form + PP ile revive | Co-op ölüm döngüsü | M |
-| 6 | Pegasus | Regular havuzunu tamamlar | S |
-| 7 | README düzeltmesi (C-11, C-43, C-45) | Yeni gelen herkes yanlış başlıyor | S |
-
-Slice dışı: Item, Label, Skill Tree, Themed Stage'ler, Final.
-
-## 3. Sonraki fazlar (sıra önerisi)
-1. **Themed Stage #1 = Frozen.** Tek tasarlanmış boss'u olan Themed stage olarak The Frost Chanteuse ile birlikte gelir. Family'nin de boss'u tasarlı, ama 5 üyeli boss ve Room Lock/Looping Halls level maliyeti daha yüksek (VARSAYIM).
-2. **Meta katman:** önce Item'lar (ofisler zaten "her Stage'de" isteniyor), sonra Label, sonra Skill Tree (XP kaynağı tasarımı eksik).
-3. **Final:** 0. maddedeki karar sonrası mevcut `Scripts/Finale/*` sahneye bağlanır.
-4. **Kalan Themed Stage'ler:** Desert, Forest ve Void boss'ları önce tasarlanmalı.
-5. **Roster genişletme:** dalga başına rol başına bir kahraman.
+## 3. Sonra
+1. Themed Stage'ler, her biri kendi düşmanları, hazard'ları ve boss'uyla birlikte. Boss'u GDD'de yazılı olanlar: Family ve Frozen. Void son sıralarda.
+2. Meta: Item'lar, Label'lar, Skill Tree.
+3. Final: en son. `Scripts/Finale/*` GDD'ye çevrilir (C-01…C-04).
 
 ## 4. Riskler
-- Bahadır ve Gobluna eski GDD'ye göre denge testinden geçti (VARSAYIM). Yeni değerlere çekmek, mevcut test sonuçlarını geçersiz kılar.
-- Assembly-CSharp'ta Core ↔ Heroes ↔ Enemies döngüsel bağımlılığı var. Boss çatısı yeni bir döngü eklememeli: `Scripts/Bosses` yalnız Core'a bağlansın.
-- `FinaleManager.cs:18` yorumu tie-break'i "en yüksek HP" diye anlatıyor, `VotingManager` ise en düşük HP'yi uyguluyor: yorum eskimiş.
+- Core ↔ Heroes ↔ Enemies arasında döngüsel bağımlılık var (Assembly-CSharp). `Scripts/Bosses` yeni bir döngü eklememeli; yalnız Core'a bağlanmalı (ÖNERİ).
+- `FinaleManager.cs:18` yorumu tie-break'i "en yüksek HP" diye anlatıyor; GDD de böyle diyor, ama `VotingManager` en düşük HP'yi uyguluyor. Final'de düzeltilecek.
