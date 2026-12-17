@@ -3,15 +3,15 @@ using UnityEngine;
 namespace CBuilding.Data
 {
     /// <summary>
-    /// GDD class roles — drives HUD class color coding (GS-16):
-    /// Tank = Ironworks/Ug, DPS = Kerem/AP, Controller = Bahadır/Ok, Support = TL/Gobluna.
+    /// GDD Hero Types (03-hero-system.md) — drives HUD role color coding (GS-16).
+    /// Values match the old Tank/DPS/Controller/Support ints so serialized assets keep their role.
     /// </summary>
     public enum HeroRole : byte
     {
-        Tank = 0,
-        DPS = 1,
-        Controller = 2,
-        Support = 3
+        Barrier = 0,
+        Gladiator = 1,
+        Commander = 2,
+        Guardian = 3
     }
 
     /// <summary>
@@ -27,7 +27,7 @@ namespace CBuilding.Data
         public string HeroName = "Unnamed Hero";
         [TextArea] public string Description;
         [Tooltip("GDD class — drives HUD class color coding (GS-16).")]
-        public HeroRole Role = HeroRole.DPS;
+        public HeroRole Role = HeroRole.Gladiator;
 
         [Header("Presentation (Lobby & UI)")]
         [Tooltip("Portrait used in the lobby roster grid and top-bar slots.")]

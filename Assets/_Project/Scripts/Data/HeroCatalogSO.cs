@@ -38,22 +38,12 @@ namespace CBuilding.Data
                     yield return (i, Heroes[i]);
         }
 
-        /// <summary>
-        /// GDD tab labels → internal enum. Tabs read Assault/Support/Control/Defense while the
-        /// stat sheets keep DPS/Support/Controller/Tank — mapped here so neither side renames.
-        /// </summary>
-        public static string GetRoleDisplayName(HeroRole role) => role switch
-        {
-            HeroRole.DPS        => "Assault",
-            HeroRole.Support    => "Support",
-            HeroRole.Controller => "Control",
-            HeroRole.Tank       => "Defense",
-            _                   => role.ToString()
-        };
+        /// <summary>Lobby tab label: the GDD Hero Type name.</summary>
+        public static string GetRoleDisplayName(HeroRole role) => role.ToString();
 
         /// <summary>Tab order for the lobby bottom bar (left → right).</summary>
         public static readonly HeroRole[] TabOrder =
-            { HeroRole.DPS, HeroRole.Support, HeroRole.Controller, HeroRole.Tank };
+            { HeroRole.Gladiator, HeroRole.Guardian, HeroRole.Commander, HeroRole.Barrier };
 
 #if UNITY_EDITOR
         private void OnValidate()

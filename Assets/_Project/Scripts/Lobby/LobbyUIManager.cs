@@ -24,7 +24,7 @@ namespace CBuilding.Lobby
         [Header("Roster (Bottom Bar)")]
         [SerializeField] private HeroRosterButtonUI heroButtonPrefab;
         [SerializeField] private Transform rosterGridParent;      // has GridLayoutGroup
-        [Tooltip("Order must match HeroCatalogSO.TabOrder: Assault, Support, Control, Defense.")]
+        [Tooltip("Order must match HeroCatalogSO.TabOrder: Gladiator, Guardian, Commander, Barrier.")]
         [SerializeField] private Button[] roleTabButtons = new Button[4];
         [SerializeField] private Color tabActiveColor = Color.white;
         [SerializeField] private Color tabInactiveColor = new(1f, 1f, 1f, 0.45f);
@@ -53,7 +53,7 @@ namespace CBuilding.Lobby
             HookButtons();
 
             _lobby.OnLobbyChanged += Repaint;
-            SetActiveTab(HeroRole.DPS);
+            SetActiveTab(HeroRole.Gladiator);
             Repaint();
         }
 
