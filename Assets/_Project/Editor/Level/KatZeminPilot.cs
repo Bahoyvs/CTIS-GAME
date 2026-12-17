@@ -14,18 +14,14 @@ using Object = UnityEngine.Object;
 namespace CBuilding.EditorTools.Level
 {
     /// <summary>
-    /// Kat_Zemin pilot: audit, overlap checks, palette, chunk combine, lighting setup.
-    /// Never moves or deletes level geometry: originals only get their MeshRenderer switched off.
+    /// Kat_Zemin pilot: measurements, overlap checks, global lighting, navmesh and door checks.
+    /// Geometry/detail optimisation lives in <see cref="LevelFloorOptimizer"/> (reusable for every floor).
     /// Undo for the whole pilot: <see cref="Revert"/> (originals on, Optimize_Gorsel off).
     /// </summary>
     public static class KatZeminPilot
     {
         public const string FloorName = "Kat_Zemin";
         public const string OptimizeRootName = "Optimize_Gorsel";
-        private const string GeneratedDir = "Assets/_Project/Generated/Level/Kat_Zemin";
-        private const string PaletteDir = "Assets/_Project/Art/Materials/Level/Palette";
-        private const string ShaderName = "CTIS/LevelLowPoly";
-        private const float CellSize = 28f;
         private static readonly string[] WallGroups = { "Dis_Duvarlar", "Ic_Bolmeler" };
         private const string SlabGroup = "Zemin_Doseme";
         private static readonly string[] OtherFloors = { "Kat_Bodrum", "Kat_1", "Kat_2" };
@@ -273,146 +269,7 @@ namespace CBuilding.EditorTools.Level
             return o.x > eps && o.y > eps && o.z > eps;
         }
 
-        // ------------------------------------------------------------------ palette (phase 2)
-
-        public enum Slot { DisDuvar, IcBolme, IcBolmeWC, ZeminKoridor, ZeminOda, ZeminWC, ZeminMerdiven, KapiCerceve, Aksan, Isik_Saft }
-
-        // Desaturated, near-monochrome nightmare palette. Floors darker than walls; corridor/room/WC split by value.
-        private static readonly Dictionary<Slot, (Color col, float top, float foot, bool cut, bool floor)> PaletteDef = new()
-        {
-            { Slot.DisDuvar,      (Hex("6B6F72"), 1.55f, 0.40f, true,  false) },
-            { Slot.IcBolme,       (Hex("989A96"), 1.35f, 0.35f, true,  false) },
-            { Slot.IcBolmeWC,     (Hex("A3ADAE"), 1.30f, 0.35f, true,  false) },
-            { Slot.ZeminKoridor,  (Hex("45484A"), 1.00f, 0.00f, false, true) },
-            { Slot.ZeminOda,      (Hex("5D5B56"), 1.00f, 0.00f, false, true) },
-            { Slot.ZeminWC,       (Hex("6A7476"), 1.00f, 0.00f, false, true) },
-            { Slot.ZeminMerdiven, (Hex("38393B"), 1.00f, 0.00f, false, true) },
-            { Slot.KapiCerceve,   (Hex("4E2B2A"), 1.40f, 0.20f, false, false) },
-            { Slot.Aksan,         (Hex("8A3B32"), 1.30f, 0.20f, false, false) },
-        };
-
-        private static Color Hex(string h) => ColorUtility.TryParseHtmlString("#" + h, out Color c) ? c : Color.magenta;
-
-        public static Dictionary<Slot, Material> EnsurePalette()
-        {
-            Directory.CreateDirectory(PaletteDir);
-            Shader sh = Shader.Find(ShaderName) ?? throw new InvalidOperationException(ShaderName + " missing or failed to compile.");
-            var result = new Dictionary<Slot, Material>();
-            foreach (var kv in PaletteDef)
-            {
-                string path = $"{PaletteDir}/M_Lvl_{kv.Key}.mat";
-                var m = AssetDatabase.LoadAssetAtPath<Material>(path);
-                if (!m) { m = new Material(sh); AssetDatabase.CreateAsset(m, path); }
-                m.shader = sh;
-                m.SetColor("_BaseColor", kv.Value.col);
-                m.SetFloat("_TopLighten", kv.Value.top);
-                m.SetFloat("_BaseDarkAmount", kv.Value.foot);
-                m.SetFloat("_BaseDarkHeight", 0.45f);
-                m.SetFloat("_FloorY", Floor.position.y);
-                m.SetFloat("_Cutaway", kv.Value.cut ? 1f : 0f);
-                m.SetFloat("_CutMinHeight", 0.12f);
-                // floors pushed back in depth: anything coplanar lying on them (frames, mats) wins the depth test
-                m.SetFloat("_OffsetFactor", kv.Value.floor ? 1f : 0f);
-                m.SetFloat("_OffsetUnits", kv.Value.floor ? 1f : 0f);
-                m.enableInstancing = false;
-                EditorUtility.SetDirty(m);
-                result[kv.Key] = m;
-            }
-            AssetDatabase.SaveAssets();
-            return result;
-        }
-
-        public static Slot SlotForWall(Transform t, string group)
-        {
-            if (group == "Dis_Duvarlar") return Slot.DisDuvar;
-            return t.name.Contains("_WC_") && !t.name.Contains("UstOfis") ? Slot.IcBolmeWC : Slot.IcBolme;
-        }
-
-        public static Slot SlotForSlab(string n)
-        {
-            if (n.Contains("WC")) return Slot.ZeminWC;
-            if (n.Contains("Merdiven") || n.Contains("Merd0") || n.Contains("Sahanlik")) return Slot.ZeminMerdiven;
-            if (n.Contains("Kafeterya") || n.Contains("SaglikMerkezi") || n.Contains("DoguKanat")) return Slot.ZeminOda;
-            return Slot.ZeminKoridor;
-        }
-
-        // ------------------------------------------------------------------ combine (phase 4)
-
-        public static string BuildChunks()
-        {
-            Transform f = Floor;
-            var pal = EnsurePalette();
-            Directory.CreateDirectory(GeneratedDir);
-
-            Transform opt = f.Find(OptimizeRootName);
-            if (opt) Object.DestroyImmediate(opt.gameObject);
-            opt = new GameObject(OptimizeRootName).transform;
-            opt.SetParent(f, false);
-
-            // (cellKey, isFloor) -> material -> triangles
-            var buckets = new Dictionary<(Vector2Int cell, bool floor), Dictionary<Material, MeshBuilder>>();
-            var sources = new List<MeshRenderer>();
-
-            void Add(MeshRenderer r, Material m, bool isFloor)
-            {
-                var mf = r.GetComponent<MeshFilter>();
-                if (!mf || !mf.sharedMesh) return;
-                Vector3 lc = f.InverseTransformPoint(r.bounds.center);
-                var cell = new Vector2Int(Mathf.FloorToInt(lc.x / CellSize), Mathf.FloorToInt(-lc.z / CellSize));
-                var key = (cell, isFloor);
-                if (!buckets.TryGetValue(key, out var byMat)) buckets[key] = byMat = new Dictionary<Material, MeshBuilder>();
-                if (!byMat.TryGetValue(m, out var mb)) byMat[m] = mb = new MeshBuilder();
-                mb.Append(mf.sharedMesh, f.worldToLocalMatrix * r.localToWorldMatrix);
-                sources.Add(r);
-            }
-
-            foreach (string g in WallGroups)
-                foreach (MeshRenderer r in f.Find(g).GetComponentsInChildren<MeshRenderer>(true))
-                    if (r.enabled || r.GetComponent<Collider>()) Add(r, pal[SlotForWall(r.transform, g)], false);
-            foreach (MeshRenderer r in f.Find(SlabGroup).GetComponentsInChildren<MeshRenderer>(true))
-                Add(r, pal[SlotForSlab(r.name)], true);
-
-            // stale chunk meshes from a previous run
-            foreach (string guid in AssetDatabase.FindAssets("t:Mesh", new[] { GeneratedDir }))
-                AssetDatabase.DeleteAsset(AssetDatabase.GUIDToAssetPath(guid));
-
-            int chunkCount = 0, rendererCount = 0;
-            long tris = 0;
-            foreach (var group in buckets.GroupBy(b => b.Key.cell).OrderBy(g => g.Key.x).ThenBy(g => g.Key.y))
-            {
-                string chunkName = $"Chunk_{group.Key.x:D2}_{group.Key.y:D2}";
-                var chunk = new GameObject(chunkName).transform;
-                chunk.SetParent(opt, false);
-                chunkCount++;
-                foreach (var part in group)
-                {
-                    string partName = part.Key.floor ? "Doseme" : "Duvarlar";
-                    var mats = part.Value.Keys.ToArray();
-                    var mesh = MeshBuilder.Combine(part.Value.Values.ToArray(), $"{FloorName}_{chunkName}_{partName}");
-                    Unwrapping.GenerateSecondaryUVSet(mesh);
-                    mesh.UploadMeshData(false);
-                    AssetDatabase.CreateAsset(mesh, $"{GeneratedDir}/{chunkName}_{partName}.asset");
-                    tris += mesh.triangles.Length / 3;
-
-                    var go = new GameObject(partName);
-                    go.transform.SetParent(chunk, false);
-                    go.AddComponent<MeshFilter>().sharedMesh = mesh;
-                    var mr = go.AddComponent<MeshRenderer>();
-                    mr.sharedMaterials = mats;
-                    mr.shadowCastingMode = part.Key.floor ? ShadowCastingMode.Off : ShadowCastingMode.On;
-                    mr.receiveGI = ReceiveGI.Lightmaps;
-                    GameObjectUtility.SetStaticEditorFlags(go,
-                        StaticEditorFlags.ContributeGI | StaticEditorFlags.OccluderStatic |
-                        StaticEditorFlags.OccludeeStatic | StaticEditorFlags.ReflectionProbeStatic);
-                    rendererCount++;
-                }
-            }
-
-            foreach (var r in sources) r.enabled = false; // colliders untouched
-            AssetDatabase.SaveAssets();
-            EditorSceneManager.MarkSceneDirty(f.gameObject.scene);
-            return $"chunks={chunkCount} renderers={rendererCount} tris={tris:N0} sourcesDisabled={sources.Count}";
-        }
+        // ------------------------------------------------------------------ v2: original look, chunks via LevelFloorOptimizer
 
         /// <summary>Whole-pilot undo: originals back on, generated geometry off.</summary>
         [MenuItem("CTIS/Kat_Zemin Pilot/Gorseli Geri Al (orijinal duvar+doseme)")]
@@ -421,119 +278,7 @@ namespace CBuilding.EditorTools.Level
         [MenuItem("CTIS/Kat_Zemin Pilot/Cakisma Kontrolleri")]
         public static void ChecksMenu() => Debug.Log(RunChecks().ToString());
 
-        public static string Revert()
-        {
-            Transform f = Floor;
-            int n = 0;
-            foreach (string g in WallGroups.Append(SlabGroup))
-                foreach (MeshRenderer r in f.Find(g).GetComponentsInChildren<MeshRenderer>(true)) { r.enabled = true; n++; }
-            Transform opt = f.Find(OptimizeRootName);
-            if (opt) opt.gameObject.SetActive(false);
-            EditorSceneManager.MarkSceneDirty(f.gameObject.scene);
-            return $"re-enabled {n} renderers, {OptimizeRootName} off";
-        }
-
-        private sealed class MeshBuilder
-        {
-            public readonly List<Vector3> V = new();
-            public readonly List<Vector3> N = new();
-            public readonly List<Vector2> UV = new();
-            public readonly List<int> I = new();
-
-            public void Append(Mesh src, Matrix4x4 m)
-            {
-                Vector3[] v = src.vertices, n = src.normals;
-                Vector2[] uv = src.uv;
-                int[] tri = src.triangles;
-                Matrix4x4 nm = m.inverse.transpose;
-                var map = new Dictionary<int, int>();
-                for (int t = 0; t < tri.Length; t += 3)
-                {
-                    Vector3 fn = nm.MultiplyVector(n[tri[t]]).normalized;
-                    if (fn.y < -0.9f) continue; // bottom faces are never seen from the iso camera
-                    for (int k = 0; k < 3; k++)
-                    {
-                        int s = tri[t + k];
-                        if (!map.TryGetValue(s, out int d))
-                        {
-                            d = V.Count;
-                            map[s] = d;
-                            V.Add(m.MultiplyPoint3x4(v[s]));
-                            N.Add(nm.MultiplyVector(n[s]).normalized);
-                            UV.Add(uv.Length > s ? uv[s] : Vector2.zero);
-                        }
-                        I.Add(d);
-                    }
-                }
-            }
-
-            public static Mesh Combine(MeshBuilder[] parts, string name)
-            {
-                var mesh = new Mesh { name = name, indexFormat = UnityEngine.Rendering.IndexFormat.UInt32 };
-                var v = new List<Vector3>(); var n = new List<Vector3>(); var uv = new List<Vector2>();
-                var subs = new List<int[]>();
-                foreach (var p in parts)
-                {
-                    int baseV = v.Count;
-                    v.AddRange(p.V); n.AddRange(p.N); uv.AddRange(p.UV);
-                    subs.Add(p.I.Select(i => i + baseV).ToArray());
-                }
-                mesh.SetVertices(v);
-                mesh.SetNormals(n);
-                mesh.SetUVs(0, uv);
-                mesh.subMeshCount = subs.Count;
-                for (int i = 0; i < subs.Count; i++) mesh.SetTriangles(subs[i], i, false);
-                mesh.RecalculateBounds();
-                return mesh;
-            }
-        }
-
-        // ------------------------------------------------------------------ static flags / shadows (phase 4)
-
-        public static string ApplyDressingFlagsAndShadows()
-        {
-            Transform f = Floor;
-            Transform det = f.Find("Detaylandirma");
-            int statics = 0, skipped = 0, shadowOff = 0;
-            foreach (MeshRenderer r in det.GetComponentsInChildren<MeshRenderer>(true))
-            {
-                bool dynamic = r.GetComponentsInParent<Component>(true).Any(c =>
-                    c is NetworkObject || c is Animator || c is Rigidbody || c is Light ||
-                    (c is MonoBehaviour mb && mb.GetType().Namespace != null && mb.GetType().Namespace.StartsWith("CBuilding")));
-                if (dynamic) { skipped++; continue; }
-                GameObjectUtility.SetStaticEditorFlags(r.gameObject,
-                    StaticEditorFlags.OccludeeStatic | StaticEditorFlags.BatchingStatic | StaticEditorFlags.ReflectionProbeStatic);
-                r.receiveGI = ReceiveGI.LightProbes;
-                statics++;
-                Vector3 s = r.bounds.size;
-                if (r.shadowCastingMode != ShadowCastingMode.Off && (Mathf.Max(s.x, s.y, s.z) < 0.6f || s.y < 0.15f || r.bounds.min.y > 2.05f))
-                {
-                    r.shadowCastingMode = ShadowCastingMode.Off;
-                    shadowOff++;
-                }
-            }
-            // stair visuals: static, untouched materials (colour code)
-            foreach (MeshRenderer r in f.Find("Merdiven_Cekirdekleri").GetComponentsInChildren<MeshRenderer>(true))
-                GameObjectUtility.SetStaticEditorFlags(r.gameObject, StaticEditorFlags.ContributeGI | StaticEditorFlags.OccluderStatic | StaticEditorFlags.OccludeeStatic | StaticEditorFlags.ReflectionProbeStatic);
-            EditorSceneManager.MarkSceneDirty(f.gameObject.scene);
-            return $"dressing static={statics} skippedDynamic={skipped} shadowOff={shadowOff}";
-        }
-
-        public static string ApplyDoorFramePalette()
-        {
-            var pal = EnsurePalette();
-            Transform frames = Floor.Find("Detaylandirma/Kapi_Ve_Pencereler/Bordo_Kapi_Kasalari");
-            int n = 0;
-            foreach (MeshRenderer r in frames.GetComponentsInChildren<MeshRenderer>(true))
-            {
-                // only the frame itself (jambs + lintel); leaves, handles, vents and signs keep their materials
-                if (!r.name.StartsWith("Sove_") && !r.name.StartsWith("Ust_Lento")) continue;
-                r.sharedMaterials = Enumerable.Repeat(pal[Slot.KapiCerceve], r.sharedMaterials.Length).ToArray();
-                n++;
-            }
-            EditorSceneManager.MarkSceneDirty(frames.gameObject.scene);
-            return $"door frames recoloured={n}";
-        }
+        public static string Revert() => LevelFloorOptimizer.Revert(Floor);
 
         public static string ApplyCameraAndShadowBudget(float far, float shadowDistance, int cascades)
         {
@@ -570,138 +315,87 @@ namespace CBuilding.EditorTools.Level
             return StaticOcclusionCulling.GenerateInBackground() ? "occlusion bake started" : "occlusion bake failed to start";
         }
 
-        // ------------------------------------------------------------------ lighting & atmosphere (phase 5)
+        // ------------------------------------------------------------------ lighting & atmosphere (v2)
 
         private const string RenderingDir = "Assets/_Project/Art/Rendering/Level";
 
-        /// <summary>One soft mixed sun, all floor point lights baked, GPU lightmapper settings. Call BakeLighting() after.</summary>
-        public static string SetupLights()
+        /// <summary>
+        /// One realtime soft sun + trilight ambient, nothing baked, no fog, near-neutral grade.
+        /// Scene-wide: RenderSettings and the Global Volume are shared by every floor in GameScene.
+        /// </summary>
+        public static string SetupGlobalLighting()
         {
             Transform f = Floor;
-            int baked = 0;
-            foreach (Light l in f.GetComponentsInChildren<Light>(true))
+            var sb = new StringBuilder();
+
+            // 1. floor point lights parked, not deleted
+            Transform det = f.Find("Detaylandirma");
+            Transform park = det.Find("_DevreDisi_Isiklar") ?? new GameObject("_DevreDisi_Isiklar").transform;
+            park.SetParent(det, false);
+            int parked = 0;
+            foreach (Light l in f.GetComponentsInChildren<Light>(true).Where(l => l.type != LightType.Directional && !l.transform.IsChildOf(park)).ToList())
             {
-                if (l.type == LightType.Directional) continue;
-                l.lightmapBakeType = LightmapBakeType.Baked;
-                l.shadows = LightShadows.Soft; // baked shadows cost nothing at runtime
-                l.shapeRadius = 0.15f;
-                baked++;
+                var go = l.gameObject;
+                go.transform.SetParent(park, true);
+                parked++;
             }
-            int suns = 0;
+            park.gameObject.SetActive(false);
+            Transform shafts = f.Find(OptimizeRootName + "/Isik_Huzmeleri");
+            if (shafts) shafts.gameObject.SetActive(false);
+            Transform probes = f.Find(OptimizeRootName + "/LightProbes");
+            if (probes) Object.DestroyImmediate(probes.gameObject);
+            sb.Append($"parkedLights={parked} (+{park.GetComponentsInChildren<Light>(true).Length - parked} already) shafts=off probes=removed | ");
+
+            // 2. no baked data
+            Lightmapping.Clear();
+            Lightmapping.ClearLightingDataAsset();
+            var ls = Lightmapping.lightingSettings;
+            if (ls) { ls.bakedGI = false; ls.realtimeGI = false; EditorUtility.SetDirty(ls); }
+
+            // 3. one sun
             foreach (Light l in Object.FindObjectsByType<Light>(FindObjectsInactive.Include, FindObjectsSortMode.None).Where(l => l.type == LightType.Directional))
             {
-                l.lightmapBakeType = LightmapBakeType.Mixed;
+                l.lightmapBakeType = LightmapBakeType.Realtime;
+                l.useColorTemperature = false;
+                l.color = Hex("F5F7FA");
+                l.intensity = 1.1f;
                 l.shadows = LightShadows.Soft;
-                suns++;
+                l.shadowStrength = 0.5f;
+                EditorUtility.SetDirty(l);
+                sb.Append($"sun={l.name} ");
             }
 
-            Directory.CreateDirectory(RenderingDir);
-            string lsPath = RenderingDir + "/GameScene_Lighting.lighting";
-            var ls = AssetDatabase.LoadAssetAtPath<LightingSettings>(lsPath);
-            if (!ls) { ls = new LightingSettings { name = "GameScene_Lighting" }; AssetDatabase.CreateAsset(ls, lsPath); }
-            ls.bakedGI = true;
-            ls.realtimeGI = false;
-            ls.lightmapper = LightingSettings.Lightmapper.ProgressiveGPU;
-            ls.mixedBakeMode = MixedLightingMode.IndirectOnly;
-            ls.lightmapResolution = 4f;   // texels per metre: low start, raise once the look is approved
-            ls.lightmapPadding = 2;
-            ls.lightmapMaxSize = 2048;
-            ls.maxBounces = 2;
-            ls.directSampleCount = 16;
-            ls.indirectSampleCount = 128;
-            ls.environmentSampleCount = 64;
-            ls.ao = true;
-            ls.aoMaxDistance = 1f;
-            ls.directionalityMode = LightmapsMode.NonDirectional;
-            ls.lightmapCompression = LightmapCompression.NormalQuality;
-            EditorUtility.SetDirty(ls);
-            Lightmapping.lightingSettings = ls;
-            AssetDatabase.SaveAssets();
-            EditorSceneManager.MarkSceneDirty(f.gameObject.scene);
-            return $"pointLightsBaked={baked} sunMixed={suns} lightingSettings={lsPath}";
-        }
+            // 4. ambient + fog
+            RenderSettings.ambientMode = AmbientMode.Trilight;
+            RenderSettings.ambientSkyColor = Hex("C8D4DC");
+            RenderSettings.ambientEquatorColor = Hex("A0ABB2");
+            RenderSettings.ambientGroundColor = Hex("6E757C");
+            RenderSettings.ambientIntensity = 1f;
+            RenderSettings.fog = false;
 
-        /// <summary>Light probes for sprites/dynamic objects: 2.5 m grid over the floor slabs, two heights, none inside walls.</summary>
-        public static string BuildLightProbes()
-        {
-            Transform f = Floor;
-            Transform opt = f.Find(OptimizeRootName);
-            Transform old = opt.Find("LightProbes");
-            if (old) Object.DestroyImmediate(old.gameObject);
-            var go = new GameObject("LightProbes");
-            go.transform.SetParent(opt, false);
-            var lpg = go.AddComponent<LightProbeGroup>();
-            Physics.SyncTransforms();
-            var slabs = f.Find(SlabGroup).GetComponentsInChildren<BoxCollider>(true);
-            var wallCols = WallGroups.SelectMany(g => f.Find(g).GetComponentsInChildren<BoxCollider>(true)).ToList();
-            var seen = new HashSet<Vector3Int>();
-            var pts = new List<Vector3>();
-            const float step = 2.5f;
-            foreach (var s in slabs)
-            {
-                Bounds b = s.bounds;
-                for (float x = b.min.x + step * 0.5f; x < b.max.x; x += step)
-                for (float z = b.min.z + step * 0.5f; z < b.max.z; z += step)
-                {
-                    var key = new Vector3Int(Mathf.RoundToInt(x / step), 0, Mathf.RoundToInt(z / step));
-                    if (!seen.Add(key)) continue;
-                    var p = new Vector3(x, b.max.y, z);
-                    if (wallCols.Any(w => w.bounds.SqrDistance(p + Vector3.up) < 0.04f)) continue;
-                    pts.Add(f.InverseTransformPoint(p + Vector3.up * 0.4f) - go.transform.localPosition);
-                    pts.Add(f.InverseTransformPoint(p + Vector3.up * 1.5f) - go.transform.localPosition);
-                }
-            }
-            lpg.probePositions = pts.ToArray();
-            EditorSceneManager.MarkSceneDirty(f.gameObject.scene);
-            return $"lightProbes={pts.Count}";
-        }
-
-        public static string SetupAtmosphere()
-        {
-            RenderSettings.fog = true;
-            RenderSettings.fogMode = FogMode.Linear;
-            RenderSettings.fogColor = new Color(0.10f, 0.115f, 0.13f);
-            RenderSettings.fogStartDistance = 22f; // iso camera sits ~20 m from the hero: fog only darkens the far screen edge
-            RenderSettings.fogEndDistance = 55f;
-
+            // 5. grade
             var vol = Object.FindObjectsByType<Volume>(FindObjectsInactive.Include, FindObjectsSortMode.None).FirstOrDefault(v => v.isGlobal);
-            string msg = "";
-            if (vol)
+            if (vol && vol.sharedProfile)
             {
-                Directory.CreateDirectory(RenderingDir);
-                string path = RenderingDir + "/GameScene_Atmosphere_Volume.asset";
-                var prof = AssetDatabase.LoadAssetAtPath<VolumeProfile>(path);
-                if (!prof)
-                {
-                    prof = vol.sharedProfile ? Object.Instantiate(vol.sharedProfile) : ScriptableObject.CreateInstance<VolumeProfile>();
-                    AssetDatabase.CreateAsset(prof, path);
-                    foreach (var c in prof.components.ToList())
-                    {
-                        // Instantiate shares component sub-assets by reference: give the copy its own
-                        var copy = Object.Instantiate(c);
-                        copy.name = c.name;
-                        prof.components[prof.components.IndexOf(c)] = copy;
-                        AssetDatabase.AddObjectToAsset(copy, prof);
-                    }
-                }
+                var prof = vol.sharedProfile;
                 T Get<T>() where T : VolumeComponent => prof.TryGet(out T t) ? t : (T)AddComp<T>(prof);
                 var bloom = Get<Bloom>();
-                bloom.active = true; bloom.threshold.Override(1.0f); bloom.intensity.Override(0.3f); bloom.scatter.Override(0.6f);
+                bloom.active = true; bloom.threshold.Override(1.0f); bloom.intensity.Override(0.12f); bloom.scatter.Override(0.5f);
                 var vig = Get<Vignette>();
-                vig.active = true; vig.intensity.Override(0.28f); vig.smoothness.Override(0.45f); vig.color.Override(Color.black);
+                vig.active = true; vig.intensity.Override(0.10f); vig.smoothness.Override(0.4f); vig.color.Override(Color.black);
                 var ca = Get<ColorAdjustments>();
-                ca.active = true; ca.saturation.Override(-25f); ca.contrast.Override(10f); ca.colorFilter.Override(new Color(0.93f, 0.97f, 1f));
+                ca.active = true; ca.saturation.Override(0f); ca.contrast.Override(3f); ca.colorFilter.Override(Color.white); ca.postExposure.Override(-1f); // trilight + sun alone is ~60% brighter than the old point-lit look: pull back to ONCE level
                 var tm = Get<Tonemapping>();
                 tm.active = true; tm.mode.Override(TonemappingMode.Neutral);
                 EditorUtility.SetDirty(prof);
                 AssetDatabase.SaveAssets();
-                vol.sharedProfile = prof;
-                EditorUtility.SetDirty(vol);
-                msg = $"volume={path}";
+                sb.Append($"volume={AssetDatabase.GetAssetPath(prof)}");
             }
-            EditorSceneManager.MarkSceneDirty(SceneManagerActive());
-            return $"fog linear 22-55 | {msg}";
+            EditorSceneManager.MarkSceneDirty(f.gameObject.scene);
+            return sb.ToString();
         }
+
+        private static Color Hex(string h) => ColorUtility.TryParseHtmlString("#" + h, out Color c) ? c : Color.magenta;
 
         private static VolumeComponent AddComp<T>(VolumeProfile prof) where T : VolumeComponent
         {
@@ -710,78 +404,6 @@ namespace CBuilding.EditorTools.Level
             AssetDatabase.AddObjectToAsset(c, prof);
             return c;
         }
-
-        private static UnityEngine.SceneManagement.Scene SceneManagerActive() => UnityEngine.SceneManagement.SceneManager.GetActiveScene();
-
-        /// <summary>Additive, collider-less fake light shafts at the exterior exit doors.</summary>
-        public static string BuildLightShafts()
-        {
-            Transform f = Floor;
-            Transform opt = f.Find(OptimizeRootName);
-            Transform old = opt.Find("Isik_Huzmeleri");
-            if (old) Object.DestroyImmediate(old.gameObject);
-            var root = new GameObject("Isik_Huzmeleri").transform;
-            root.SetParent(opt, false);
-
-            Directory.CreateDirectory(RenderingDir);
-            string matPath = RenderingDir + "/M_Lvl_IsikHuzmesi.mat";
-            var mat = AssetDatabase.LoadAssetAtPath<Material>(matPath);
-            if (!mat)
-            {
-                mat = new Material(Shader.Find("Universal Render Pipeline/Particles/Unlit"));
-                AssetDatabase.CreateAsset(mat, matPath);
-            }
-            mat.SetFloat("_Surface", 1f);
-            mat.SetFloat("_Blend", 2f); // additive
-            mat.SetFloat("_SrcBlend", (float)BlendMode.SrcAlpha);
-            mat.SetFloat("_DstBlend", (float)BlendMode.One);
-            mat.SetFloat("_ZWrite", 0f);
-            mat.SetFloat("_Cull", 0f);
-            mat.SetColor("_BaseColor", new Color(0.85f, 0.95f, 1f, 0.35f));
-            mat.EnableKeyword("_SURFACE_TYPE_TRANSPARENT");
-            mat.renderQueue = (int)RenderQueue.Transparent;
-            EditorUtility.SetDirty(mat);
-
-            string meshPath = GeneratedDir + "/Mesh_IsikHuzmesi.asset";
-            var mesh = AssetDatabase.LoadAssetAtPath<Mesh>(meshPath);
-            if (!mesh)
-            {
-                // unit shaft: top edge at the door head, fanning out onto the floor 3 m inside, fading as it goes
-                mesh = new Mesh { name = "Mesh_IsikHuzmesi" };
-                mesh.SetVertices(new[] { new Vector3(-0.5f, 2.1f, 0f), new Vector3(0.5f, 2.1f, 0f), new Vector3(-0.75f, 0.02f, 3f), new Vector3(0.75f, 0.02f, 3f) });
-                mesh.SetColors(new[] { new Color(1, 1, 1, 0.9f), new Color(1, 1, 1, 0.9f), new Color(1, 1, 1, 0f), new Color(1, 1, 1, 0f) });
-                mesh.SetUVs(0, new[] { new Vector2(0, 1), new Vector2(1, 1), new Vector2(0, 0), new Vector2(1, 0) });
-                mesh.SetTriangles(new[] { 0, 2, 1, 1, 2, 3 }, 0);
-                mesh.RecalculateNormals();
-                mesh.RecalculateBounds();
-                AssetDatabase.CreateAsset(mesh, meshPath);
-            }
-
-            int n = 0;
-            foreach (Transform door in f.Find("Detaylandirma/Kapi_Ve_Pencereler/Cikis_Kapilari_Ve_Exit"))
-            {
-                if (!door.name.StartsWith("CikisKapisi_")) continue;
-                var b = new Bounds(door.position, Vector3.zero);
-                foreach (var r in door.GetComponentsInChildren<Renderer>()) b.Encapsulate(r.bounds);
-                float width = Mathf.Max(b.size.x, b.size.z);
-                var go = new GameObject("Huzme_" + door.name);
-                go.transform.SetParent(root, true);
-                go.transform.SetPositionAndRotation(new Vector3(b.center.x, f.position.y, b.center.z), Quaternion.LookRotation(door.forward, Vector3.up));
-                go.transform.localScale = new Vector3(width, 1f, 1f);
-                go.AddComponent<MeshFilter>().sharedMesh = mesh;
-                var mr = go.AddComponent<MeshRenderer>();
-                mr.sharedMaterial = mat;
-                mr.shadowCastingMode = ShadowCastingMode.Off;
-                mr.receiveShadows = false;
-                mr.lightProbeUsage = LightProbeUsage.Off;
-                n++;
-            }
-            AssetDatabase.SaveAssets();
-            EditorSceneManager.MarkSceneDirty(f.gameObject.scene);
-            return $"lightShafts={n}";
-        }
-
-        public static string BakeLighting() => Lightmapping.BakeAsync() ? "lightmap bake started" : "lightmap bake failed to start";
 
         // ------------------------------------------------------------------ navmesh (phase 6)
 
