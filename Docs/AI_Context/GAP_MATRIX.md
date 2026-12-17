@@ -26,15 +26,15 @@
 | The Family, Frost Chanteuse | HENÜZ YOK | `01-stage-family.md`, `01-stage-frozen.md` | — | L ×2 | Themed Stage'ler eklenince |
 | Desert / Forest / Void boss'ları | GDD'DE TBD | ilgili stage dosyaları | — | — | Stage eklenirken |
 
-## 2. Kahramanlar (MVP: 8 kahraman)
+## 2. Kahramanlar
 | Özellik | Durum | Kaynak GDD | Kod yolu | İş | Bağımlılık |
 |---|---|---|---|---|---|
 | Kit çatısı: slotlar, CD/charge, Passive/Final Passive, Primary Attack | VAR | `03-hero-system.md` | `Core/Abilities/*`, `Heroes/Base/*` | — | — |
 | Bahadır | VAR, ama UYARLANACAK: Skill 2 4 charge, Ultimate boss hedefi | `03-4-roster-commander.md` | `Heroes/Commanders/Bahadir/` | S | Boss (Ultimate için) |
 | Gobluna | VAR, ama UYARLANACAK: Feature teleport, Ultimate %40 heal | `03-5-roster-guardian.md` | `Heroes/Guardians/Gobluna/` | S | — |
 | Kerem, AP | KISMİ: yalnız Primary Attack | `03-2-roster-gladiator.md` | `Heroes/Gladiators/{Kerem,AP}/` | M ×2 | — |
-| Diğer MVP kahramanları | HENÜZ YOK: hangi 8 kahramanın seçileceği bekleniyor | `03-2…03-5` | — | M/kahraman | — |
-| Rol modeli (4 GDD rolü) | UYARLANACAK (C-48) | `03-hero-system.md` | `Data/HeroStatsData.cs:9` | S | Onay |
+| Diğer MVP kahramanları | HENÜZ YOK: MVP kahraman seçimi bekleniyor | `03-2…03-5` | — | M/kahraman | — |
+| Rol modeli (4 GDD rolü) | VAR (C-48, 2026-12-17) | `03-hero-system.md` | `Data/HeroStatsData.cs:9` | S | Onay |
 | Roll: 8 s / 5 s CD | UYARLANACAK (C-13) | `00-overview.md:25` | `Heroes/Base/HeroController.cs:324` | S | — |
 | Barrier Block | HENÜZ YOK | `03-hero-system.md`, `00-overview.md:112` | — | M | MVP'de Barrier varsa |
 | Guardian teleport (Space) | UYARLANACAK (C-18) | `03-hero-system.md §Feature` | `GoblunaFeatureRuntime.cs` | S | — |

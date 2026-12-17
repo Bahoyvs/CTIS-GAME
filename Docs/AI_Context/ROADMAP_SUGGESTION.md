@@ -12,8 +12,8 @@ Vending eşik olayı (`OnBossThresholdReached`) ve `SectionManager.ServerComplet
 | # | İş | Büyüklük |
 |---|---|---|
 | 1 | Boss çatısı + Wall Weaver (+ Vending bağlantısı, boss sırasında horde'u durdurma). Wall Weaver sayıları GDD'de TBD, implement ederken doldurulur | L |
-| 2 | Kodu GDD'ye çevirmek: Roll CD (C-13), rol enum'u (C-48, onaydan sonra), Guardian teleport (C-18), Bahadır ve Gobluna değerleri (C-14, C-19) | S–M |
-| 3 | MVP'nin 8 kahramanı: Bahadır ve Gobluna var; Kerem ve AP'de Primary Attack hazır; geri kalanlar seçime bağlı. Seçimde Barrier varsa Block da gerekir | M/kahraman |
+| 2 | Kodu GDD'ye çevirmek: Roll CD (C-13), Guardian teleport (C-18), Bahadır ve Gobluna değerleri (C-14, C-19) | S–M |
+| 3 | MVP kahramanları (sayı kesin değil, muhtemelen 8): Bahadır ve Gobluna var; Kerem ve AP'de Primary Attack hazır; geri kalanlar seçime bağlı. Seçimde Barrier varsa Block da gerekir | M/kahraman |
 | 4 | Glitch Form + revive (bedel TBD) | M |
 | 5 | Stun Safety / Stagger | M |
 | 6 | Pegasus | S |

@@ -22,7 +22,7 @@ Döngü: düşman öldür → Pixel Points topla → Vending Machine'de harca �
 - **Sahneler:** MainMenu → LobbyScene → GameScene. Biyomu GameScene'de `EnvironmentManager` seçer.
 
 ## Durum
-- 2 oynanabilir kahraman var (Bahadır, Gobluna); birkaç değerleri GDD'ye çekilecek. MVP hedefi 8 kahraman.
+- 2 oynanabilir kahraman var (Bahadır, Gobluna); birkaç değerleri GDD'ye çekilecek. MVP kahraman sayısı henüz kesin değil (muhtemelen 8).
 - 26/27 Regular düşman hazır. Boss, Themed içerik, item, Label ve Skill Tree henüz implement edilmedi.
 - Stage 1'i kapatacak parça Wall Weaver + boss çatısı. Vending → boss → Stage tamamlama zinciri bunlarla bağlanacak.
 - Ayrıntı: [`GAP_MATRIX.md`](GAP_MATRIX.md).

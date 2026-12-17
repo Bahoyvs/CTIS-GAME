@@ -15,10 +15,10 @@ namespace CBuilding.UI
         public static readonly Color Shield = FromHex("#00F3FF"); // Neon Cyan/Turquoise
 
         // ---- Class coding (GDD roles) ----
-        public static readonly Color ClassTank       = FromHex("#FFB300"); // Neon Orange/Yellow
-        public static readonly Color ClassDPS        = FromHex("#FF003C"); // Vibrant Red
-        public static readonly Color ClassController = FromHex("#00FF9C"); // Cyber Green/Cyan
-        public static readonly Color ClassSupport    = FromHex("#A78BFA"); // Light Purple/Blue
+        public static readonly Color RoleBarrier   = FromHex("#FFB300"); // Neon Orange/Yellow
+        public static readonly Color RoleGladiator = FromHex("#FF003C"); // Vibrant Red
+        public static readonly Color RoleCommander = FromHex("#00FF9C"); // Cyber Green/Cyan
+        public static readonly Color RoleGuardian  = FromHex("#A78BFA"); // Light Purple/Blue
 
         // ---- Functional ----
         public static readonly Color CooldownMask  = new Color(0f, 0f, 0f, 0.60f); // #000000 @ 60%
@@ -31,10 +31,10 @@ namespace CBuilding.UI
 
         public static Color GetClassColor(HeroRole role) => role switch
         {
-            HeroRole.Tank       => ClassTank,
-            HeroRole.DPS        => ClassDPS,
-            HeroRole.Controller => ClassController,
-            HeroRole.Support    => ClassSupport,
+            HeroRole.Barrier   => RoleBarrier,
+            HeroRole.Gladiator => RoleGladiator,
+            HeroRole.Commander => RoleCommander,
+            HeroRole.Guardian  => RoleGuardian,
             _ => IconWhite
         };
 

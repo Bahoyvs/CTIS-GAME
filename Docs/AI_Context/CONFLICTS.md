@@ -28,12 +28,12 @@
 | C-34 🔴 | Item modeli | Aktif, tek kullanımlık efekt, 1/2/3 tuşları [`05-items.md`] | `ItemData`: pasif stat modifier listesi | Item'lar implement edilirken şema GDD'ye göre yeniden yazılır |
 | C-46 🟠 | Vending bedeli | GDD'de değer yok (TBD) | Kodda 100 PP (geçici); drop 5–15 PP | Değer belli olunca |
 | C-47 🟢 | Void Invoker'ın yeri | Regular düşman [`07-enemies.md`] | `Data/Enemies/Void/`, `Prefabs/Enemies/Void/` | Klasör taşınabilir |
-| C-48 🟠 | Rol modeli | Gladiator / Barrier / Commander / Guardian [`03-hero-system.md`] | `HeroRole` enum'u: Tank / DPS / Controller / Support (`Data/HeroStatsData.cs:9`) | Enum GDD'ye çevrilecek; plan onaya sunuldu |
+| C-48 🟠 | Rol modeli | Gladiator / Barrier / Commander / Guardian [`03-hero-system.md`] | `HeroRole` enum'u: Tank / DPS / Controller / Support (`Data/HeroStatsData.cs:9`) | Onaylandı (2026-12-17); enum Barrier/Gladiator/Commander/Guardian olarak değiştirildi (int değerleri korundu) |
 
 ## B. README ↔ gerçek
 | # | Konu | README | Gerçek | Ne yapılacak |
 |---|---|---|---|---|
-| C-11 🟢 | Kahraman sayısı | 25 | GDD'de belgelenmiş roster 29 [`00-overview.md:51`]. Tasarımı bitmeyen kahramanlar GDD'ye sonra eklenecek; MVP'de 8 kahraman var | README güncellenir |
+| C-11 🟢 | Kahraman sayısı | 25 | GDD'de belgelenmiş roster 29 [`00-overview.md:51`]. Tasarımı bitmeyen kahramanlar GDD'ye sonra eklenecek | README güncellenir |
 | C-43 🔴 | Ağ | Relay/Lobby | Direkt IP, port 7777 | README düzeltilir |
 | C-44 🟢 | Geliştirme durumu | GDD: "development not started" | ~17k satır kod, 2 oynanabilir kahraman | GDD metni güncellenebilir |
 | C-45 🟢 | GDD yolu | `Documentation/GDD/` | `Documentation/CTIS-GDD/` | README güncellenir |

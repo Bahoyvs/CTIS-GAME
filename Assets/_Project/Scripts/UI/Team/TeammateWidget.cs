@@ -50,7 +50,7 @@ namespace CBuilding.UI
 
             HeroRole role = ally.Stats != null && ally.Stats.BaseStats != null
                 ? ally.Stats.BaseStats.Role
-                : HeroRole.DPS;
+                : HeroRole.Gladiator;
             frame.color = UIPalette.GetClassColor(role);
             healthArc.color = UIPalette.Health;
             shieldArc.color = UIPalette.Shield;

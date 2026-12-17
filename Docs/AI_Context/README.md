@@ -31,12 +31,12 @@ Bu klasör, oturumlar arası kalıcı proje hafızasıdır. 2026-12-17'de yalnı
 1. **Güncel GDD (`Documentation/CTIS-GDD/`) esastır.** Kod ya da başka bir kaynak GDD'den farklıysa GDD'ye uyarlanır.
 2. **Eski GDD** (`Project_C-Building_GDD_SOURCE.md`, `Documentation/GDD/**`) ve GDD dışı kaynaklar tasarım kaynağı değildir; yok sayılır.
 3. GDD bilerek eksik ve değişmeye açık. TBD'ler, o kısım koda eklenirken doldurulur. Kodda olmayan şey "henüz implement edilmedi" demektir; sorun ya da çelişki sayılmaz.
-4. MVP'de 8 kahraman olacak. Tasarımı bitmemiş kahramanlar (ör. Echo, Eub) tamamlanınca GDD'ye eklenir.
+4. MVP kahraman sayısı kesin değil; 8 örnek olarak verildi (muhtemelen öyle olacak). Tasarımı bitmemiş kahramanlar (ör. Echo, Eub) tamamlanınca GDD'ye eklenir.
 5. Final Stage en son yapılacak. Void, mekanik olarak en zor stage'lerden biri olduğu için son eklenenlerden olacak.
 6. Kodda enum ya da yapı değişikliği yapılmadan önce neyin neye değişeceği Bahadır'a sorulur.
 
 ## Bekleyen
-- **Rol enum'u (C-48):** değişiklik planı Bahadır'ın onayında.
+- **Rol enum'u (C-48):** onaylandı ve uygulandı (2026-12-17).
 - **Belli değil, bekliyor:** Vending ve revive bedeli, Themed Stage'in açıklanma anı, AP Royalty Points eşiği. Hepsi GDD'de TBD; ilgili kısım eklenirken karar verilecek.
 
 ## QC kaydı (Faz 5, 2026-12-17)

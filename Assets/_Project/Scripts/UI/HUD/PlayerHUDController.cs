@@ -57,7 +57,7 @@ namespace CBuilding.UI
             // ---- Abilities (GS-9 owner-side cooldown mirror). ----
             HeroRole role = bound.Stats != null && bound.Stats.BaseStats != null
                 ? bound.Stats.BaseStats.Role
-                : HeroRole.DPS;
+                : HeroRole.Gladiator;
             abilityBar.Bind(bound.GetComponent<AbilityController>(), role);
         }
 
