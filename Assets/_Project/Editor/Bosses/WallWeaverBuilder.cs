@@ -84,6 +84,7 @@ namespace CBuilding.EditorTools.Bosses
             bulwarkGo.transform.localPosition = new Vector3(0f, 1.5f, 2.2f);
             var box = bulwarkGo.AddComponent<BoxCollider>();
             box.size = new Vector3(5f, 3f, 0.6f);
+            box.isTrigger = true; // hero projectiles query triggers; heroes must walk through it when lowered
             var bulwark = bulwarkGo.AddComponent<SiphonBulwark>();
             var bulwarkVisual = Primitive(PrimitiveType.Cube, "Visual", bulwarkGo.transform, Vector3.zero,
                                           new Vector3(5f, 3f, 0.4f), new Color(0.3f, 0.6f, 0.9f));
