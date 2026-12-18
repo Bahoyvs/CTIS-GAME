@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c45d6fc37e6470c498a98304f8bd8462, type: 3}
+  m_Name: HeroStats_Ironworks
+  m_EditorClassIdentifier: Assembly-CSharp::CBuilding.Data.HeroStatsData
+  HeroName: Ironworks
+  Description: Barrier - Melee - Techno, Royal (Engineer)
+  Role: 0
+  Icon: {fileID: 1514985620, guid: 48248f6c679cb074f8a8e283d515b061, type: 3}
+  LobbyAvatarPrefab: {fileID: 5919461068272317267, guid: 9e39c1a7eba7f4e4db59e4ac6c807efb, type: 3}
+  GameplayPrefab: {fileID: 5919461068272317267, guid: 9e39c1a7eba7f4e4db59e4ac6c807efb, type: 3}
+  MaxHealth: 1300
+  Armor: 0
+  MoveSpeed: 6
+  RollSpeed: 14
+  AttackDamage: 10
+  AttackCooldown: 0.9
+  AttackRange: 1.6
+  KnockbackForce: 0
