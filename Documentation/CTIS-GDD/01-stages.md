@@ -29,7 +29,10 @@ A run consists of **4 Stages** of escalating difficulty.
 ## Death Rules
 - A dead hero stays dead until the next Stage starts, unless revived.
 - **Glitch Form:** the dead hero becomes a corrupted, flickering pixel ghost — invisible to enemies, free to roam the map. Movement is its only action.
-- **Revive:** teammates can revive a Glitched hero by spending Pixel Points. Exact method and cost TBD.
+- **Revive:** teammates can revive a Glitched hero by holding Interact next to them for 3 s and spending Pixel Points (base cost TBD).
+  - Each revive doubles that hero's next revive cost; the cost resets at the start of each Stage.
+  - Revive is disabled during Stage Boss fights.
+- **Wipe:** if all heroes are dead (Glitched) at the same time, the run ends immediately (Game Over).
 
 ## Stage 4 — Final Stage
 

@@ -3,7 +3,7 @@
 ## Project Overview
 **Working title:** CTIS Game. Planned final title: **C.T.I.S.**, where "C" stands for Corruption / Corrupted (full expansion TBD).
 **Genre:** 4-player cooperative, isometric action rogue-lite / horde shooter.
-**Status:** Pre-production. Design documentation in progress; development not started.
+**Status:** Pre-production. Design documentation in progress; MVP implementation starting (see `08-mvp-scope.md`).
 
 CTIS Game is a fast-paced, 4-player cooperative isometric action rogue-lite and horde shooter set within a nightmarish, reality-warping reimagining of an academic campus. Players must unite to hold the line against relentless enemy swarms across shifting thematic dimensions — from claustrophobic haunted domestic halls to fractured zero-gravity orbital corridors.
 
@@ -22,6 +22,7 @@ Featuring a four-role hero roster, evolving Primary Attack skill-shots, draftabl
 - **Executes vs Bosses:** Stage Bosses are immune to all executes.
 - **% HP effects vs Bosses:** every effect that works on a percentage of HP (current or max) deals flat damage to Stage Bosses instead.
 - **Forced movement vs Bosses:** Stage Bosses are immune to pulls, drags and forced walking unless a skill states otherwise.
+- **Taunt vs Bosses:** Stage Bosses are immune to Taunt.
 - **Roll:** 1 charge, 8 s cooldown (5 s for Commanders).
 - **Block (Barrier):** Right Click instant parry, 1.5 s cooldown, halved on a successful Block.
 - **No friendly fire:** only specific skills can damage allies or the user.
@@ -46,7 +47,8 @@ Featuring a four-role hero roster, evolving Primary Attack skill-shots, draftabl
 | 04-labels.md | Labels — rules, tiers, hero→label map, 12 Origins, 10 Classes | Documented |
 | 05-items.md | Items — core rules, rarity & respawn, teacher items | In progress; many item effects TBD |
 | 06-skill-tree.md | Skill Tree — leveling, diamond tree with four Hero Type sides | Concept |
-| 07-enemies.md | Enemy manual (Regular Enemies) | Regular Enemies documented |
+| 07-enemies.md | Enemy manual (Regular Enemies, elites) | Regular Enemies documented |
+| 08-mvp-scope.md | MVP scope — first playable demo (Stage 1 + Wall Weaver) | Agreed; in production |
 
 Themed stage files follow the `01-stage-<name>.md` pattern. All five Themed Stages are documented. Roster files follow `03-<n>-roster-<type>.md`. The full current roster (29 heroes) is documented.
 
@@ -61,6 +63,7 @@ Definitions are added only once confirmed. "TBD" = term exists, definition not y
 - **Environmental Hazard** — A stage-specific map element that harms or affects players (e.g., Vine Webs, Toxic Ivy Walls).
 - **Spawn Zone** — An area where the horde spawns. Visible to players (targeted by Bahadır's Rootkit).
 - **Stage Boss** — The boss of Stages 1–3, summoned by spending Pixel Points at Vending Machines. The horde stops spawning during the fight.
+- **Elite** — A tougher enemy that many hero effects treat differently from normal enemies (e.g., Seize, executes, Bodyguards). Regular Enemy elites are listed in `07-enemies.md`.
 - **Stage Completion** — Pixel Points collected ÷ the Stage Boss summon cost. Used by CB's Faith Ally.
 - **Boss Reward** — Granted to the whole team on defeating a Stage Boss; lasts until the end of the run (e.g., The Monolith Shard).
 - **Final Stage** — Stage 4; ends at the Portal Core with the Defender sequence.
@@ -119,6 +122,8 @@ Definitions are added only once confirmed. "TBD" = term exists, definition not y
 - **Stealable / Non-Stealable** — Flag on each hero Ultimate: whether the Family boss's Youngest can steal it.
 - **Final Passive** — Activated when a hero sacrifices themselves; buffs/empowers surviving allies and can include actives. In development.
 - **Glitch Form / Glitched** — A dead hero's state: a corrupted, flickering pixel ghost, invisible to enemies, that can only move. Lasts until the next Stage or a revive.
+- **Revive** — Bringing a Glitched hero back: hold Interact next to them for 3 s and pay Pixel Points. Each revive doubles that hero's next revive cost (resets each Stage). Disabled during Stage Boss fights.
+- **Wipe** — All heroes Glitched at the same time; the run ends immediately (Game Over).
 
 ### Hero Mechanics
 - **Royalty Points** (AP) — Gained with each of AP's Primary Attacks (both hits of a Tempo double attack count); every 10 increase his attack speed, with diminishing returns past TBD. Persist across Stages. Extra shots and the Ultimate beam do not grant them.
@@ -196,7 +201,7 @@ Definitions are added only once confirmed. "TBD" = term exists, definition not y
 - **Micro-Stun** — A very short Stun (e.g., 0.25 s on Tectonic Slam).
 - **Crush** — A Stun that also applies a Slow when it ends. (Written "Crash/Crashed" in some source notes.)
 - **Smoldering** — While Smoldering, the next damage an enemy takes Stuns it and deals a little extra damage; Smoldering is then consumed (Drago). Duration TBD. Formerly "Corked".
-- **Taunt** — TBD (forces nearby enemies to target the taunting hero or unit; Ironworks' Ultimate, Horo's Skill 1, Kart's clone).
+- **Taunt** — TBD (forces nearby enemies to target the taunting hero or unit; Ironworks' Ultimate, Horo's Skill 1, Kart's clone). Stage Bosses are immune.
 - **Frozen / Ice Shell** — A Stun that lasts until enough damage breaks the player's Ice Shell. Enemy damage also counts but is reduced against the shell (Frozen stage).
 - **Slow** — TBD (movement speed reduction; percentage varies by source).
 - **Root** — TBD (used by Vine Webs, TL's Skill 1).
@@ -232,7 +237,7 @@ Definitions are added only once confirmed. "TBD" = term exists, definition not y
 - **Skill Tree — Quick Pick (proposal, revisit after the first playtest):** on level up, 3 reachable nodes are offered as cards and picked with a key; the full tree view stays available.
 - **Portals:** on hold. If they ship, the name may need to be distinguished from Rift Portals (Void), the Portal Core and Anaporta's portals.
 - **Guardian Feature:** teleport range and cooldown.
-- **Boss Stagger:** how much each Stun fills the bar, and the immunity duration.
+- **Boss Stagger:** how much each Stun fills the bar; immunity duration (MVP uses 6 s, to be confirmed in playtests).
 - **CB:** Primary Attack archetype; Faith Ally starting (reduced) stat values; Skill 1 damage threshold for recovering lost HP; Ultimate duration and drain values.
 - **TL:** circle radius; 7-hit healing duration; Seed of Retribution vine range and Stun duration; Ultimate duration and range.
 - **Kart:** Difficulty; suit effect durations; Poker Hand values; reload time; Skill 1 targeting area; Ultimate duration and card count per second.
@@ -268,14 +273,14 @@ Definitions are added only once confirmed. "TBD" = term exists, definition not y
 - **Label terms to confirm:** "traces" (Engineer) — likely lingering ground marks such as Barış's X Traces. Also still to define: armor / armor penetration (Swordsman), "most dangerous enemy" selection (Techno), "fight alone" (Ronin).
 - **Label placeholders:** Coven Queen HP (x), Fate range bonuses, Swordsman distance per stack, Etherborn circle range (x) and damage (y), Ronin values, Forsaken values and duration, Enchanter reset time.
 - **Bounce Orb (Kerem's idea, endorsed, awaiting confirmation):** each orb can bounce to a given ally or enemy only once.
-- **Stun Safety Rule values:** accumulated Stun threshold and window length (proposal: ~4 s within ~6 s).
+- **Stun Safety Rule values:** accumulated Stun threshold and window length (MVP uses 4 s within 6 s, to be confirmed in playtests).
 - **Primary Attack placeholders:** ranges and attack speeds for all 9 archetypes; Bounce Orb low-HP threshold; Rapid Needle mark duration.
 - **Gladiator placeholders:** Kerem — passive CDR (~0.2 s), Seize radius, skill charge recharge times, Ultimate Mode duration; Yeliz — Ultimate target cap; Bay — Feature Stage 2/3 upgrades; AP — Royalty Point diminishing-returns threshold; Mui — momentum dodge HP range (x–y%), heavy-attack threshold, Skill 2 invisibility cycle, Ultimate duration, Final Passive; Sta — Stage 3 star duration, black hole damage threshold.
 - **Future stat idea (Kerem):** a Luck stat that Cleave Sweep's Block chance could scale with.
 - **Final Stage & sacrifice rework:** How does the Final Passive relate to the Defender / Runners sequence — is the sacrificed hero the Defender, or is it a separate moment?
-- **Glitch Form abilities (Kerem's idea, undecided):** each of the 4 Hero Types gets one small ability while Glitched (e.g., Gladiator deals damage, Guardian heals). Revive method and Pixel Point cost TBD.
+- **Glitch Form abilities (Kerem's idea, undecided):** each of the 4 Hero Types gets one small ability while Glitched (e.g., Gladiator deals damage, Guardian heals). Revive base Pixel Point cost TBD.
 - **Attention system:** What is Attention, and is there an enemy awareness / stealth / fog-of-war system? (Referenced by Night Phase, Dart Hunter, Spore-Mine.)
-- **Multi-floor maps:** Falling Icicles target lower floors more. Do stages have multiple floors, and how do players move between them now that jumping is gone?
+- **Multi-floor maps:** the Regular Stage has 5 floors with team-wide stair transitions (see `01-stage-regular.md`). Still open for Themed Stages (Falling Icicles target lower floors more).
 - **Forest placeholders:** Vine Webs durability type (FP or HP), Matriarch movement speed threshold, Night Phase max duration, Sporevision accessibility solution (shorter duration or settings toggle).
 - **Void placeholders:** Gravity Turbulence duration.
 - **Family placeholders:** Rusty Oven HP, Family Echoes, Family Bond radius, and boss timers (Father wave interval/Slow duration, Mother snap interval/Isolation duration, retaliation snap cooldown, Middle-child pull interval, trap count, Youngest Toybox interval, Ultimate theft cooldown).
@@ -285,6 +290,12 @@ Definitions are added only once confirmed. "TBD" = term exists, definition not y
 - **Enemy placeholders:** Wyrmling breath duration/interval, Stalker-Stitch reveal radius and possible audio cue, Screamer shriek interval, Juggernaut Blender damage cap.
 
 ## Changelog
+- 2026-12-18 — MVP scope agreed (08-mvp-scope.md): Stage 1 + Wall Weaver, 3–4 players, Wave 1 heroes Kerem, Ironworks, Bahadır, Gobluna (Wave 2: AP, Ug, OK, TL), base Primary Attacks only, 3-player enemy scaling to 80%, MVP Stun Safety (4 s / 6 s) and Stagger (6 s) values.
+- 2026-12-18 — Death rules: revive by holding Interact 3 s + Pixel Points, cost doubles per revive of the same hero (resets each Stage), disabled during boss fights; wipe = immediate Game Over. Glossary: Revive, Wipe.
+- 2026-12-18 — Global Combat Rules: Stage Bosses are immune to Taunt.
+- 2026-12-18 — Wall Weaver vs player barriers: Seismic Expanse passes through them; Tectonic Slam and Focal Fire rocks can be Blocked by them; Demolition's dash breaks them, its shrapnel can be Blocked.
+- 2026-12-18 — Regular Stage map: 5 floors (Basement, Ground, Floor 1, Floor 2, Roof), team-wide floor transitions, Roof as the boss arena.
+- 2026-12-18 — Enemies: elites defined (Ground-Slammer, Big Bertha, Alarm-Bringer, Greedy, Contented, Juggernaut Blender). Glossary: Elite.
 - 2026-10-29 — New Mistral Label (Origin, ability TBD) for Wiro, Ug and Mui; Mui's Executioner (?) removed. Wiro: Difficulty 3.5; Wind Stacks renamed Gust (Gale at 120+), Wind Boingos renamed Boingos; Gust values (Primary +5, skills +10, beam +7 per attack, Boingos +10 per 15 s, cap 150, decay after 5 s); Gale bonus once per second per ally; Skill 1 cooldown on give and retrieve, 0.3 s hold, Boingos return if the carrier dies; beam doesn't pass walls; Ultimate max 6 s, 50% movement, cone Slows enemies and projectiles, Gust cap 200. Glossary: Gust / Gale, Boingo, Mistral.
 - 2026-10-29 — Documented new Guardian Wiro (03-5-roster-guardian.md); Labels TBD. Glossary: Wind Stacks, Wind Boingo (working names).
 - 2026-10-27 — Skill Tree structure: ~20 levels per run; start at the center, unlock adjacent nodes outward, stronger farther out; home-side first node unlocked; free cross-picking; Border Nodes; Capstones at the tips. Glossary: Border Node, Capstone.
