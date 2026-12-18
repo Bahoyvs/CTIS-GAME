@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CBuilding.Heroes.Gobluna.GoblunaFeatureDataSO
   abilityId: Ability_Gobluna_Feature
   displayName: Leap & Heal Aura
-  description: Leap to an ally and drop a persistent healing circle on arrival.
+  description: Teleport to an ally (Space) and drop a healing circle around them.
   icon: {fileID: 0}
   mode: 0
   cooldown: 12
@@ -22,6 +22,6 @@ MonoBehaviour:
   maxCharges: 1
   blockedBySilence: 1
   leapRange: 10
-  leapDuration: 0.35
+  leapDuration: 0.1
   selfRootEffect: {fileID: 11400000, guid: 60b10a5e000000000000000000000105, type: 2}
   healZoneAbility: {fileID: 11400000, guid: 60b10a5e000000000000000000000403, type: 2}

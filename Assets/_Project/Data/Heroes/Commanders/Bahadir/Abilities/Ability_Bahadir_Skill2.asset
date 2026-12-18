@@ -20,7 +20,7 @@ MonoBehaviour:
   mode: 3
   cooldown: 8
   channelDuration: 0
-  maxCharges: 2
+  maxCharges: 4
   blockedBySilence: 1
   markAbility: {fileID: 11400000, guid: 8a4d1c0e8a4d1c0e8a4d1c0e8a4d0016, type: 2}
   cooldownReductionEffect: {fileID: 11400000, guid: 8a4d1c0e8a4d1c0e8a4d1c0e8a4d0008, type: 2}

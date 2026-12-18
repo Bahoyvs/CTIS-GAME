@@ -1,6 +1,7 @@
 using System.Collections;
 using CBuilding.Abilities;
 using CBuilding.Core;
+using CBuilding.Data;
 using CBuilding.StatusEffects;
 using Unity.Netcode;
 using UnityEngine;
@@ -19,11 +20,11 @@ namespace CBuilding.Heroes.Gobluna
     ///      Effect_GoblunaUltMode: while active, Skill1's cooldown is overridden to 0.4s
     ///      (CooldownManager.SetCooldownOverride) and an AllyBounceProjectile blast is
     ///      emitted every blastInterval seconds. The Ultimate CAST itself is a plain
-    ///      ComposedAbilitySO (Self delivery + full Heal + ApplyStatus(UltMode)) — this
+    ///      ComposedAbilitySO (Self delivery + ApplyStatus(UltMode)); each blast heals her 40% max HP — this
     ///      class only reacts to the status, so the cast stays 100% data-driven.
-    ///   3. FEATURE leap motion — movement is owner-authoritative (ClientNetworkTransform),
+    ///   3. FEATURE teleport — movement is owner-authoritative (ClientNetworkTransform),
     ///      so the server-side GoblunaFeatureRuntime asks THIS class to RPC the owner into
-    ///      a short CharacterController dash toward the ally.
+    ///      an instant teleport next to the ally.
     ///
     /// PREFAB SETUP: Hero_Gobluna = HeroController + AbilityController + StatusEffectController
     /// + HeroStatController + ComposedBasicAttackBehaviour + GoblunaSkill2Controller + THIS.
@@ -54,6 +55,8 @@ namespace CBuilding.Heroes.Gobluna
         [Min(0.5f)] [SerializeField] private float blastInterval = 5f;
         [Tooltip("AllyBounceProjectile prefab (+ NetworkObject + NetworkTransform), registered in the Network Prefabs list.")]
         [SerializeField] private NetworkObject allyBounceProjectilePrefab;
+        [Tooltip("GDD 03-5: sending a blast heals Gobluna for 40% of her max HP.")]
+        [Range(0f, 1f)] [SerializeField] private float blastSelfHealRatio = 0.4f;
 
         private AbilityController _abilities;
         private StatusEffectController _status;
@@ -207,6 +210,9 @@ namespace CBuilding.Heroes.Gobluna
                 blast.ServerConfigure(gameObject, _ultModeEndTime - Time.time); // BEFORE Spawn
             }
             instance.Spawn(true);
+
+            float healed = _hero.ServerHeal(_hero.Stats.GetStat(StatType.MaxHealth) * blastSelfHealRatio);
+            if (healed > 0f) TeamEventBus.RaiseAllyHealedAlly(gameObject, gameObject, healed); // feeds the Skill2 bar like HealEffectSO
         }
 
         // ---------------------------------------------------------------- Feature leap (SERVER → OWNER)
@@ -214,37 +220,37 @@ namespace CBuilding.Heroes.Gobluna
         /// <summary>
         /// Server-only, called by GoblunaFeatureRuntime. Movement is owner-authoritative
         /// (ClientNetworkTransform), so the server cannot teleport her — it TELLS the owner
-        /// to dash. The runtime pairs this with a self-Root status of the same duration so
-        /// regular WASD input doesn't fight the leap.
+        /// to teleport. The runtime pairs this with a short self-Root status so
+        /// regular WASD input does not fight the teleport.
         /// </summary>
-        public void ServerBeginLeap(Vector3 destination, float duration)
+        public void ServerBeginLeap(Vector3 destination)
         {
             if (!IsServer) return;
-            LeapRpc(destination, duration);
+            LeapRpc(destination);
         }
 
         [Rpc(SendTo.Owner)]
-        private void LeapRpc(Vector3 destination, float duration)
+        private void LeapRpc(Vector3 destination)
         {
-            StartCoroutine(LeapRoutine(destination, duration));
+            TeleportTo(destination);
         }
 
-        private IEnumerator LeapRoutine(Vector3 destination, float duration)
+        private void TeleportTo(Vector3 destination)
         {
             var cc = GetComponent<CharacterController>();
-            if (cc == null || duration <= 0f) yield break;
+            if (cc == null) return;
 
+            // GDD 03-hero-system: Guardian Feature is a TELEPORT. Land 1 m short of the ally
+            // so the two CharacterController capsules don't overlap.
             Vector3 start = transform.position;
-            destination.y = start.y; // stay on the ground plane; gravity handles the rest
-            float elapsed = 0f;
+            destination.y = start.y;
+            Vector3 back = start - destination;
+            back.y = 0f;
+            if (back.sqrMagnitude > 0.01f) destination += back.normalized;
 
-            while (elapsed < duration)
-            {
-                elapsed += Time.deltaTime;
-                Vector3 target = Vector3.Lerp(start, destination, Mathf.Clamp01(elapsed / duration));
-                cc.Move(target - transform.position); // ClientNetworkTransform replicates
-                yield return null;
-            }
+            cc.enabled = false; // CharacterController overrides direct transform writes while enabled
+            transform.position = destination; // ClientNetworkTransform replicates
+            cc.enabled = true;
         }
     }
 }

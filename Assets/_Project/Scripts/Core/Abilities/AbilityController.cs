@@ -206,6 +206,8 @@ namespace CBuilding.Abilities
                 return;
             }
 
+            if (runtime.TryRecast()) return; // recast mechanics work during cooldown
+
             if (!_cooldowns.IsReady(slot))
             {
                 CombatLogManager.LogAbilityBlocked(casterName, data.displayName, "Cooldown Active");

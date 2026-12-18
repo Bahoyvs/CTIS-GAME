@@ -20,9 +20,11 @@ namespace CBuilding.Network
     {
         public const int MaxPlayers = 4;
 
-        /// <summary>Systems Design (2026-07-15, madde 3): 2-4 oyuncu. Lobby "Start" bunu kontrol eder;
-        /// Section 4 Runner sayısı N-1 formülüyle zaten dinamiktir.</summary>
-        public const int MinPlayers = 2;
+        /// <summary>GDD 08-mvp-scope: 3-4 oyuncu. Lobby "Start" <see cref="MinPlayersToStart"/>'ı kontrol eder.</summary>
+        public const int MinPlayers = 3;
+
+        /// <summary>Dev solo modu: Editor ve Development Build'de 1 oyuncu yeter; release build'de MinPlayers.</summary>
+        public static int MinPlayersToStart => Debug.isDebugBuild ? 1 : MinPlayers;
 
         public static NetworkGameManager Instance { get; private set; }
 
@@ -36,6 +38,15 @@ namespace CBuilding.Network
             InRun,
             RunComplete
         }
+
+        /// <summary>RunComplete'te anlamlı: true = Demo Complete (boss yenildi), false = Game Over (wipe).
+        /// _sessionState'ten ÖNCE tanımlı: NGO aynı tick'te alan sırasıyla uygular, istemci state değişiminde bayrak hazır olur.</summary>
+        private readonly NetworkVariable<bool> _runVictory = new(
+            false,
+            NetworkVariableReadPermission.Everyone,
+            NetworkVariableWritePermission.Server);
+
+        public bool RunVictory => _runVictory.Value;
 
         /// <summary>GS-1.3 canonical pattern: NetworkVariable, server-write / everyone-read.</summary>
         private readonly NetworkVariable<SessionState> _sessionState = new(
@@ -81,13 +92,21 @@ namespace CBuilding.Network
             if (IsServer)
             {
                 NetworkManager.OnConnectionEvent += HandleConnectionEvent;
+                Core.RunFlowEvents.BossDefeated += HandleBossDefeated;
+                Core.RunFlowEvents.TeamWiped += HandleTeamWiped;
 
                 // Register anyone already connected (host joins before spawn).
                 foreach (var clientId in NetworkManager.ConnectedClientsIds)
                 {
                     RegisterPlayer(clientId);
                 }
+
+                // Bu obje GameScene'de yaşar: spawn olması = lobiden run'a geçildi.
+                StartRun();
             }
+
+            // Sonuç ekranı + host kopunca ana menüye dönüş. Sahneye bağlı, sahneyle ölür.
+            new GameObject("RunResultsUI").AddComponent<CBuilding.UI.Results.RunResultsUI>();
         }
 
         public override void OnNetworkDespawn()
@@ -98,12 +117,17 @@ namespace CBuilding.Network
             {
                 NetworkManager.OnConnectionEvent -= HandleConnectionEvent;
             }
+            Core.RunFlowEvents.BossDefeated -= HandleBossDefeated;
+            Core.RunFlowEvents.TeamWiped -= HandleTeamWiped;
         }
 
         private void HandleStateChanged(SessionState previous, SessionState current)
         {
             OnSessionStateChanged?.Invoke(previous, current);
         }
+
+        private void HandleBossDefeated() => EndRun(true);   // Demo Complete
+        private void HandleTeamWiped() => EndRun(false);     // Game Over
 
         private void HandleConnectionEvent(NetworkManager nm, ConnectionEventData data)
         {
@@ -179,9 +203,13 @@ namespace CBuilding.Network
             _sessionState.Value = SessionState.InRun;
         }
 
-        public void CompleteRun()
+        public void CompleteRun() => EndRun(true);
+
+        /// <summary>Server-only: run'ı bitirir. victory=true → Demo Complete, false → Game Over.</summary>
+        public void EndRun(bool victory)
         {
-            if (!IsServer) return;
+            if (!IsServer || _sessionState.Value != SessionState.InRun) return;
+            _runVictory.Value = victory;
             _sessionState.Value = SessionState.RunComplete;
         }
 

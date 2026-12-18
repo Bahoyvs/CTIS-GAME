@@ -1,0 +1,35 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 73284fef4a0d4af2b05c2faefe1550da, type: 3}
+  m_Name: Ability_Ironworks_Ult
+  m_EditorClassIdentifier: Assembly-CSharp::CBuilding.Heroes.Ironworks.IronworksUltimateDataSO
+  abilityId: 
+  displayName: Overdrive Overlord
+  description: 
+  icon: {fileID: 0}
+  mode: 0
+  cooldown: 70
+  channelDuration: 0
+  maxCharges: 1
+  blockedBySilence: 1
+  duration: 8
+  moveSpeedMultiplier: 1.5
+  passiveShieldInterval: 3
+  absorbHealFraction: 0.25
+  disableSkillsDuringOverdrive: 0
+  tauntInterval: 3
+  tauntRadius: 7
+  tauntDuration: 3
+  miniBarrierPrefab: {fileID: 5257556184678313603, guid: 52c1c29f36ddb2044a41a7d29f3e5506, type: 3}
+  miniBarrierSpacing: 2
+  miniBarrierLifetime: 3
+  cheatDeathShieldFraction: 0.5

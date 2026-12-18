@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 18a28dc17962be44d92109323727a8f6, type: 3}
+  m_Name: CA_Ironworks_Beam
+  m_EditorClassIdentifier: Assembly-CSharp::CBuilding.Abilities.Delivery.ComposedAbilitySO
+  abilityId: 
+  displayName: Pylon Beam
+  description: 
+  icon: {fileID: 0}
+  mode: 0
+  cooldown: 5
+  channelDuration: 0
+  maxCharges: 1
+  blockedBySilence: 1
+  delivery: {fileID: 11400000, guid: b80a75c8359e7a44f95ce13af0af93ac, type: 2}
+  teamFilter: 0
+  effects:
+  - {fileID: 11400000, guid: 2227cb3d5f9ae984fbf371502ca935a7, type: 2}
+  - {fileID: 11400000, guid: 44c61342a7dbf554e9c189fa0ffcd0b3, type: 2}
