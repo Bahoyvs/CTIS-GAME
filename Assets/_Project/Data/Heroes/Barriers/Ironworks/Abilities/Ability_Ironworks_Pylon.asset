@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 28ab9b0ee8eb4d32815bb3786f30d1f5, type: 3}
+  m_Name: Ability_Ironworks_Pylon
+  m_EditorClassIdentifier: Assembly-CSharp::CBuilding.Heroes.Ironworks.IronworksDeployDataSO
+  abilityId: Ability_Ironworks_Pylon
+  displayName: Magnetic Pylon
+  description: 
+  icon: {fileID: 0}
+  mode: 0
+  cooldown: 16
+  channelDuration: 0
+  maxCharges: 1
+  blockedBySilence: 1
+  prefab: {fileID: 587886541987313164, guid: fc380d3f056f3f24e8d3c7eb577ff58f, type: 3}
+  castRange: 7
+  pickupRadius: 1.5
+  pickupRefundFraction: 0.5

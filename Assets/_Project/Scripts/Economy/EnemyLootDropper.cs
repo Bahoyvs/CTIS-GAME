@@ -1,4 +1,5 @@
 using CBuilding.Enemies;
+using CBuilding.Enemies.Spawning;
 using Unity.Netcode;
 using UnityEngine;
 
@@ -71,6 +72,8 @@ namespace CBuilding.Economy
 
             // int Random.Range max is EXCLUSIVE — the classic off-by-one, hence the +1.
             int remaining = Random.Range(minPoints, maxPoints + 1);
+            if (SpawnDirector.Instance != null) // floor risk/reward (Bodrum, Kat 2: x1.5)
+                remaining = Mathf.RoundToInt(remaining * SpawnDirector.Instance.PixelPointMultiplier);
             Vector3 origin = transform.position + Vector3.up * spawnHeight;
 
             while (remaining > 0)

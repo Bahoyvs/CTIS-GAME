@@ -178,8 +178,15 @@ namespace CBuilding.Lobby
             bool isHost = NetworkManager.Singleton.IsHost;
             bool hasHero = localFound && localState.SelectedHeroId != HeroCatalogSO.NoSelection;
             bool allReady = _lobby.AreAllPlayersReady();
+            int minPlayers = Network.NetworkGameManager.MinPlayersToStart;
 
-            if (isHost && allReady)
+            if (isHost && allReady && _lobby.PlayerCount < minPlayers)
+            {
+                readyStartLabel.text = "UNREADY";
+                readyStartButton.interactable = true;
+                SetHint($"Need at least {minPlayers} players ({_lobby.PlayerCount}/{minPlayers}).");
+            }
+            else if (isHost && allReady)
             {
                 readyStartLabel.text = "START GAME";
                 readyStartButton.interactable = true;

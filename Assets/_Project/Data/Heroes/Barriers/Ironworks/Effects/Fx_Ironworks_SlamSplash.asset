@@ -9,8 +9,9 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: dd4ea8c74a6958245a5268a6e4725ee6, type: 3}
-  m_Name: Fx_Gobluna_FullSelfHeal
-  m_EditorClassIdentifier: Assembly-CSharp::CBuilding.Abilities.Delivery.HealEffectSO
-  appliesTo: 2
-  healAmount: 99999
+  m_Script: {fileID: 11500000, guid: c7f3d0c34834f3546adfc52ecb0da0b2, type: 3}
+  m_Name: Fx_Ironworks_SlamSplash
+  m_EditorClassIdentifier: Assembly-CSharp::CBuilding.Abilities.Delivery.DamageEffectSO
+  appliesTo: 0
+  damage: 18
+  knockbackForce: 0

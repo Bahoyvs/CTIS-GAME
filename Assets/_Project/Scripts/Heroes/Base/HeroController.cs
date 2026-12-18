@@ -39,6 +39,10 @@ namespace CBuilding.Heroes
 
         [Header("Roll (GDD: Shift dash)")]
         [SerializeField] private float rollDuration = 0.25f;
+        [Tooltip("GDD 03-hero-system: 1 charge, 8 s cooldown.")]
+        [SerializeField] private float rollCooldown = 8f;
+        [Tooltip("GDD 03-hero-system: Commanders roll every 5 s.")]
+        [SerializeField] private float commanderRollCooldown = 5f;
 
         [Header("Skill 1 — Synergy AoE (Guardian heal demo, Module 3)")]
         [Tooltip("Networked AoE prefab (AreaOfEffectNetworked + NetworkObject), registered in Network Prefabs.")]
@@ -93,6 +97,7 @@ namespace CBuilding.Heroes
         private float _verticalVelocity;
         private float _rollTimeRemaining;
         private Vector3 _rollDirection;
+        private float _nextRollTime;
 
         // Cooldown gates: the local one is UX (don't spam RPCs); the SERVER one is law.
         private float _localNextAttackTime;
@@ -169,9 +174,11 @@ namespace CBuilding.Heroes
                 _input.Player.Attack.started += OnAttackStarted;
                 _input.Player.Attack.canceled += OnAttackCanceled;
                 _input.Player.Roll.performed += OnRollPerformed;
+                _input.Player.Jump.performed += OnGuardianFeaturePerformed; // Space
                 _input.Player.Skill1.performed += OnSkill1Performed;
                 _input.Player.Skill2.performed += OnSkill2Performed;
                 _input.Player.Ultimate.performed += OnUltimatePerformed;
+                _input.Player.Block.performed += OnBlockPerformed;
             }
         }
 
@@ -186,9 +193,11 @@ namespace CBuilding.Heroes
                 _input.Player.Attack.started -= OnAttackStarted;
                 _input.Player.Attack.canceled -= OnAttackCanceled;
                 _input.Player.Roll.performed -= OnRollPerformed;
+                _input.Player.Jump.performed -= OnGuardianFeaturePerformed;
                 _input.Player.Skill1.performed -= OnSkill1Performed;
                 _input.Player.Skill2.performed -= OnSkill2Performed;
                 _input.Player.Ultimate.performed -= OnUltimatePerformed;
+                _input.Player.Block.performed -= OnBlockPerformed;
                 _input.Player.Disable();
             }
         }
@@ -323,7 +332,9 @@ namespace CBuilding.Heroes
 
         public override void PerformRoll(Vector3 direction)
         {
-            if (_rollTimeRemaining > 0f) return;
+            if (_rollTimeRemaining > 0f || Time.time < _nextRollTime) return;
+            bool isCommander = Stats.BaseStats != null && Stats.BaseStats.Role == HeroRole.Commander;
+            _nextRollTime = Time.time + (isCommander ? commanderRollCooldown : rollCooldown);
             _rollDirection = direction.sqrMagnitude > 0.01f ? direction.normalized : AimDirection;
             _rollTimeRemaining = rollDuration;
             // Roll is owner-authoritative movement — local-only log, zero network traffic.
@@ -418,6 +429,14 @@ namespace CBuilding.Heroes
             PerformRoll(_moveInputWorld);
         }
 
+        // GDD 03-hero-system: Space is used only by Guardians — Feature = teleport to an ally.
+        private void OnGuardianFeaturePerformed(InputAction.CallbackContext ctx)
+        {
+            if (Stats.BaseStats == null || Stats.BaseStats.Role != HeroRole.Guardian) return;
+            if (_abilities != null && _abilities.HasSlotAssigned(AbilitySlot.Feature))
+                _abilities.TryActivate(AbilitySlot.Feature, AimPoint);
+        }
+
         private void OnSkill1Performed(InputAction.CallbackContext ctx)
         {
             // GS-9 path: if an AbilityDataSO is assigned to the Skill1 slot, the ability
@@ -451,6 +470,15 @@ namespace CBuilding.Heroes
         {
             if (_abilities != null && _abilities.HasSlotAssigned(AbilitySlot.Ultimate))
                 _abilities.TryActivate(AbilitySlot.Ultimate, AimPoint);
+        }
+
+        // GDD: only Barriers Block with Right Click. Block is their Feature slot
+        // (BarrierBlockDataSO), so cooldown/HUD ride the normal ability pipeline.
+        private void OnBlockPerformed(InputAction.CallbackContext ctx)
+        {
+            if (Stats.BaseStats == null || Stats.BaseStats.Role != HeroRole.Barrier) return;
+            if (_abilities != null && _abilities.HasSlotAssigned(AbilitySlot.Feature))
+                _abilities.TryActivate(AbilitySlot.Feature, AimPoint);
         }
 
         /// <summary>

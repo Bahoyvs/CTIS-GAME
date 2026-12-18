@@ -69,6 +69,10 @@ namespace CBuilding.Enemies.Spawning
         [Tooltip("Seconds between alive-list sweeps (catches despawns that skipped OnDied).")]
         [Min(1f)] [SerializeField] private float sweepInterval = 5f;
 
+        [Tooltip("Normal mode: seconds between active-floor checks (floor of the nearest " +
+                 "FloorSpawnNodeTag node to the first player).")]
+        [Min(0.1f)] [SerializeField] private float floorCheckInterval = 1f;
+
         // ---- Server-only state ----
         private SectionEncounterSO _encounter;
 
@@ -86,6 +90,8 @@ namespace CBuilding.Enemies.Spawning
         private float _nextSpawnTime;
         private float _nextSpecialTime;
         private float _nextSweepTime;
+        private float _nextFloorCheckTime;
+        private float _sectionStartTime;
 
         // Scratch buffers — zero per-tick allocation.
         private readonly List<EncounterEntry> _entryScratch = new();
@@ -95,6 +101,17 @@ namespace CBuilding.Enemies.Spawning
         /// <summary>Server-side debug/UI surface.</summary>
         public float UsedThreat => _usedThreat;
         public float Attention => _attention;
+        public int ActiveFloor => _activeFloor;
+
+        /// <summary>Current run phase, including the active floor's phase bonus.</summary>
+        public EnemyPhase CurrentPhase => _encounter == null ? EnemyPhase.Early
+            : _encounter.GetPhase(Time.time - _sectionStartTime, CurrentFloorModifier?.phaseBonus ?? 0);
+
+        /// <summary>PP drop multiplier of the active floor (1 on baseline floors).</summary>
+        public float PixelPointMultiplier => CurrentFloorModifier?.pixelPointMultiplier ?? 1f;
+
+        private FloorModifier CurrentFloorModifier =>
+            _encounter != null && _activeFloor >= 0 ? _encounter.GetFloorModifier(_activeFloor) : null;
 
         /// <summary>
         /// Runtime toggle (server). OFF = distance-band-only node picks: spawns may happen
@@ -155,8 +172,9 @@ namespace CBuilding.Enemies.Spawning
                 if (so != null && so.sectionIndex == section) { _encounter = so; break; }
             }
 
-            // Fresh section, fresh pacing.
+            // Fresh section, fresh pacing and phase clock.
             _attention = 0f;
+            _sectionStartTime = Time.time;
             _nextGuiltSpawnByClient.Clear();
             if (_encounter != null)
                 _nextSpawnTime = Time.time + Random.Range(_encounter.spawnInterval.x, _encounter.spawnInterval.y);
@@ -172,6 +190,12 @@ namespace CBuilding.Enemies.Spawning
             {
                 _nextSweepTime = Time.time + sweepInterval;
                 SweepDeadEntries();
+            }
+
+            if (_routingMode == SpawnDirectorMode.Normal && Time.time >= _nextFloorCheckTime)
+            {
+                _nextFloorCheckTime = Time.time + floorCheckInterval;
+                TrackActiveFloor();
             }
 
             // Attention accrues passively; night makes everything louder.
@@ -248,6 +272,7 @@ namespace CBuilding.Enemies.Spawning
             if (!IsServer) return;
             _encounter = encounter;
             _attention = 0f;
+            _sectionStartTime = Time.time;
             _nextGuiltSpawnByClient.Clear();
             if (_encounter != null)
                 _nextSpawnTime = Time.time + Random.Range(_encounter.spawnInterval.x, _encounter.spawnInterval.y);
@@ -261,6 +286,30 @@ namespace CBuilding.Enemies.Spawning
         {
             if (_activeFloor < 0) return true;
             return node.TryGetComponent(out FloorSpawnNodeTag tag) && tag.FloorIndex == _activeFloor;
+        }
+
+        /// <summary>
+        /// Normal mode: the team moves floor-to-floor together (FloorTransitionZone), so the
+        /// floor of the tagged node nearest to the first player is the active floor.
+        /// shortcut: assumes floors are far apart and each has tagged nodes; switch to an
+        /// explicit floor event if floors ever overlap or a floor has no nodes.
+        /// </summary>
+        private void TrackActiveFloor()
+        {
+            Vector3? playerPos = null;
+            foreach (NetworkClient client in NetworkManager.Singleton.ConnectedClientsList)
+                if (client.PlayerObject != null) { playerPos = client.PlayerObject.transform.position; break; }
+            if (playerPos == null) return;
+
+            int floor = -1;
+            float bestSqr = float.MaxValue;
+            foreach (SpawnNode node in SpawnNode.ActiveNodes)
+            {
+                if (!node.TryGetComponent(out FloorSpawnNodeTag tag)) continue;
+                float sqr = (node.transform.position - playerPos.Value).sqrMagnitude;
+                if (sqr < bestSqr) { bestSqr = sqr; floor = tag.FloorIndex; }
+            }
+            if (floor >= 0) SetActiveFloor(floor);
         }
 
         private void ServerDespawnAllRegistered()
@@ -319,14 +368,17 @@ namespace CBuilding.Enemies.Spawning
             if (pool == null || pool.Count == 0) return false;
             if (_threatByEnemy.Count >= _encounter.maxAliveEnemies) return false;
 
-            float budget = _encounter.threatCapacity - _usedThreat;
+            float capacity = _encounter.threatCapacity * (CurrentFloorModifier?.threatCapacityMultiplier ?? 1f);
+            float budget = capacity - _usedThreat;
             EnvironmentalEventType events = EnvironmentalEventManager.ActiveEvents;
+            EnemyPhase phase = CurrentPhase;
 
             // Affordable candidates with event-adjusted weights.
             _entryScratch.Clear();
             foreach (EncounterEntry entry in pool)
             {
                 if (entry.prefab == null || entry.threatCost > budget) continue;
+                if (entry.phase > phase) continue;
                 if (entry.maxAlive > 0 && GetAliveCount(entry.prefab) >= entry.maxAlive) continue;
                 if (_encounter.GetEffectiveWeight(entry, events) <= 0f) continue;
                 _entryScratch.Add(entry);

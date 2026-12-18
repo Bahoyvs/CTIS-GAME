@@ -16,61 +16,123 @@ MonoBehaviour:
   threatCapacity: 14
   maxAliveEnemies: 30
   spawnInterval: {x: 2, y: 5}
+  midPhaseStartSeconds: 240
+  latePhaseStartSeconds: 480
+  floorModifiers:
+  - floorIndex: 0
+    threatCapacityMultiplier: 1.25
+    phaseBonus: 1
+    pixelPointMultiplier: 1.5
+  - floorIndex: 3
+    threatCapacityMultiplier: 1.25
+    phaseBonus: 1
+    pixelPointMultiplier: 1.5
   regularPool:
   - prefab: {fileID: 250749210397876975, guid: ed6f981d510d2ee11159f0541bcb206d, type: 3}
     baseWeight: 5
     threatCost: 1
-    allowedNodeTypes: 9
+    allowedNodeTypes: 11
     maxAlive: 0
     prewarmCount: 10
+    phase: 0
   - prefab: {fileID: 250749210397876975, guid: 401c56eab3c470e1f462f6d4a9128efb, type: 3}
     baseWeight: 3
     threatCost: 1
-    allowedNodeTypes: 9
+    allowedNodeTypes: 11
     maxAlive: 0
     prewarmCount: 6
+    phase: 0
   - prefab: {fileID: 250749210397876975, guid: 94725615691100e86294225f60e12207, type: 3}
     baseWeight: 2
     threatCost: 2
     allowedNodeTypes: 1
     maxAlive: 0
     prewarmCount: 4
+    phase: 0
   - prefab: {fileID: 250749210397876975, guid: 94376b8ae26ec21e1f139d29daa76f46, type: 3}
     baseWeight: 2
     threatCost: 1.5
-    allowedNodeTypes: 9
+    allowedNodeTypes: 11
     maxAlive: 0
     prewarmCount: 4
+    phase: 1
   - prefab: {fileID: 250749210397876975, guid: 6b5a9dae497af8729024f3d90ee34350, type: 3}
     baseWeight: 2
     threatCost: 1.5
-    allowedNodeTypes: 9
+    allowedNodeTypes: 11
     maxAlive: 0
     prewarmCount: 4
+    phase: 0
   - prefab: {fileID: 250749210397876975, guid: 3d9ac157b7f7141cde1ff6a5a303138e, type: 3}
-    baseWeight: 1.5
+    baseWeight: 0
     threatCost: 1.5
-    allowedNodeTypes: 9
+    allowedNodeTypes: 11
     maxAlive: 0
     prewarmCount: 3
+    phase: 0
   - prefab: {fileID: 250749210397876975, guid: ee726eaddec2761f7d48908fbed90fff, type: 3}
     baseWeight: 1.5
     threatCost: 1.5
-    allowedNodeTypes: 9
+    allowedNodeTypes: 11
     maxAlive: 0
     prewarmCount: 3
+    phase: 1
   - prefab: {fileID: 250749210397876975, guid: a0e97c7d5752f5db7c470cbea3953501, type: 3}
-    baseWeight: 0.8
+    baseWeight: 0
     threatCost: 2
-    allowedNodeTypes: 9
+    allowedNodeTypes: 11
     maxAlive: 1
     prewarmCount: 2
+    phase: 0
   - prefab: {fileID: 250749210397876975, guid: e2e7da0e729b91b21f9a991c3558e3a4, type: 3}
     baseWeight: 0.8
     threatCost: 2
-    allowedNodeTypes: 9
+    allowedNodeTypes: 11
     maxAlive: 2
     prewarmCount: 2
+    phase: 0
+  - prefab: {fileID: 250749210397876975, guid: 04bcb4b55d2a7b99683c56efdcb71605, type: 3}
+    baseWeight: 2
+    threatCost: 1.5
+    allowedNodeTypes: 11
+    maxAlive: 0
+    prewarmCount: 4
+    phase: 1
+  - prefab: {fileID: 250749210397876975, guid: 026907094a037e9eee6c9491bb8754ec, type: 3}
+    baseWeight: 1.2
+    threatCost: 2
+    allowedNodeTypes: 11
+    maxAlive: 2
+    prewarmCount: 2
+    phase: 1
+  - prefab: {fileID: 250749210397876975, guid: 331daf204a47659f3d9b70f82b749447, type: 3}
+    baseWeight: 1
+    threatCost: 2
+    allowedNodeTypes: 11
+    maxAlive: 2
+    prewarmCount: 4
+    phase: 1
+  - prefab: {fileID: 250749210397876975, guid: 51f558ccc65795435a8c552fef65d2e2, type: 3}
+    baseWeight: 0.8
+    threatCost: 2
+    allowedNodeTypes: 11
+    maxAlive: 1
+    prewarmCount: 2
+    phase: 2
+  - prefab: {fileID: 250749210397876975, guid: f3bd03b8b4e9400e6e44f4254f117e9d, type: 3}
+    baseWeight: 0.8
+    threatCost: 2.5
+    allowedNodeTypes: 11
+    maxAlive: 2
+    prewarmCount: 2
+    phase: 2
+  - prefab: {fileID: 250749210397876975, guid: 2e5ac40ce58d8fca5ee7a3aced3301ce, type: 3}
+    baseWeight: 0.6
+    threatCost: 3
+    allowedNodeTypes: 11
+    maxAlive: 1
+    prewarmCount: 2
+    phase: 2
   specialPool: []
   specialAttentionThreshold: 100
   specialCooldown: 30
@@ -85,4 +147,5 @@ MonoBehaviour:
     allowedNodeTypes: 1
     maxAlive: 0
     prewarmCount: 8
+    phase: 0
   guiltSpawnInterval: 12

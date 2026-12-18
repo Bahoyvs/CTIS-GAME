@@ -24,6 +24,8 @@ namespace CBuilding.Heroes.Bahadir
         [Min(0f)] public float procCooldown = 4f;
 
         [Header("Final Passive — team-wide kill reaction")]
+        [Tooltip("GDD 08-mvp-scope: no Final Passive in the MVP. Leave off until the Final Passive rework lands.")]
+        public bool enableFinalPassive = false;
         [Tooltip("Fx_CooldownReduction — instant status.")]
         public EffectDataSO finalPassiveCooldownReduction;
         [Tooltip("Fx_SpeedBuff — data-driven moveSpeedMultiplier status.")]
@@ -46,6 +48,7 @@ namespace CBuilding.Heroes.Bahadir
             _passiveRuntime.Initialize(abilities);
             _passives.Register(_passiveRuntime);
 
+            if (!enableFinalPassive) return;
             _finalPassiveRuntime = new BahadirFinalPassiveRuntime(
                 finalPassiveCooldownReduction, finalPassiveSpeedBuff, finalPassiveDebounceSeconds);
             _finalPassiveRuntime.Initialize(abilities);
