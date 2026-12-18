@@ -178,3 +178,12 @@ MonoBehaviour:
   requiredPointsForBoss: 100
   maxDepositPerCall: 500
   resetOnSectionChange: 1
+  bossPrefab: {fileID: 2038431872715247645, guid: d4e351a87a92a2447972700032f6d285, type: 3}
+  bossSpawnPoint: {fileID: 0}
+  roofArrivalPoints: []
+  arrivalRingRadius: 7
+  roofFloorIndex: 4
+  interactRange: 3
+  fadeOutDuration: 0.6
+  blackHoldDuration: 0.5
+  fadeInDuration: 0.6
