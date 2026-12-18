@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: WallWeaver_EnemyData
   m_EditorClassIdentifier: Assembly-CSharp::CBuilding.Data.EnemyData
   EnemyName: Wall Weaver
+  Tier: 2
   MaxHealth: 4000
   MoveSpeed: 2.5
   AggroRange: 80

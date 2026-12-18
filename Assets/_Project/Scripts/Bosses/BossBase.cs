@@ -171,15 +171,23 @@ namespace CBuilding.Bosses
         protected static Vector3 Flat(Vector3 v) { v.y = 0f; return v; }
 
         /// <summary>Damage + optional status on one hero (server).</summary>
-        protected void HitHero(BaseHero hero, float damage, EffectDataSO effect, DamageFlags flags = DamageFlags.Ability)
+        /// <returns>False when the hit didn't land (dead, or a Barrier Block negated it: no Stun/knockback then).</returns>
+        protected bool HitHero(BaseHero hero, float damage, EffectDataSO effect, DamageFlags flags = DamageFlags.Ability)
         {
-            if (hero == null || !hero.IsAlive) return;
+            if (hero == null || !hero.IsAlive) return false;
+            // Block negates every non-DoT/Hazard hit inside BaseHero.TakeDamage; mirror that for the rider effects.
+            bool blocked = (flags & (DamageFlags.DoT | DamageFlags.Hazard)) == 0 && BarrierBlockDataSO.IsBlocking(hero.gameObject);
             if (damage > 0f)
                 hero.TakeDamage(new DamageInfo(damage, hero.transform.position,
                     Flat(hero.transform.position - transform.position), 0f, gameObject, flags));
-            if (effect != null && hero.IsAlive && hero.TryGetComponent(out StatusEffectController s))
+            if (blocked || !hero.IsAlive) return false;
+            if (effect != null && hero.TryGetComponent(out StatusEffectController s))
                 s.ApplyEffect(effect, gameObject);
+            return true;
         }
+
+        /// <summary>Stage Bosses are immune to Taunt (Global Combat Rules).</summary>
+        public override void ServerTaunt(BaseHero hero, float duration) { }
 
         /// <summary>Pushes a hero (owner-authoritative movement, so the owner applies it).</summary>
         protected void KnockbackHero(BaseHero hero, Vector3 direction, float distance, float duration = 0.25f)

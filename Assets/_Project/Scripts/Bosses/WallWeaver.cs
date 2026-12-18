@@ -5,6 +5,7 @@ using UnityEngine;
 using UnityEngine.AI;
 using CBuilding.Core;
 using CBuilding.Heroes;
+using CBuilding.Heroes.Ironworks;
 using CBuilding.StatusEffects;
 
 namespace CBuilding.Bosses
@@ -15,8 +16,8 @@ namespace CBuilding.Bosses
     /// NetworkTransform movement, the Bulwark NetworkVariable and BossBase.Fx shapes.
     /// Monolith walls are plain local GameObjects created on every peer from one ClientRpc
     /// (collider + carving NavMeshObstacle), so no extra network prefabs are needed.
-    /// Not yet wired (systems don't exist): hero Block vs Slam/rocks/shrapnel, and the dash
-    /// breaking player barriers (Hex Barrier, Sky Bastion).
+    /// Barrier Block works through BaseHero.TakeDamage (see BossBase.HitHero); the dash breaks
+    /// Ironworks' Hex Barrier.
     /// </summary>
     public class WallWeaver : BossBase
     {
@@ -312,8 +313,7 @@ namespace CBuilding.Bosses
                     float along = Vector3.Dot(d, fwd);
                     if (along < 0f || along > front || Mathf.Abs(Vector3.Dot(d, right)) > halfWidth) continue;
                     hit.Add(hero);
-                    HitHero(hero, ww.FocalDamage, ww.FocalStun);
-                    onHit(hero);
+                    if (HitHero(hero, ww.FocalDamage, ww.FocalStun)) onHit(hero); // a Blocked line frees no rocks
                 }
                 yield return null;
             }
@@ -454,14 +454,17 @@ namespace CBuilding.Bosses
                 float step = Mathf.Min(ww.DashSpeed * Time.deltaTime, dist - traveled);
                 transform.position += dir * step;
                 traveled += step;
+                // The dash breaks any player barrier in its path (copy: ServerBreak despawns → edits Active).
+                foreach (IronworksHexBarrier barrier in IronworksHexBarrier.Active.ToArray())
+                    if (barrier != null && barrier.Contains(transform.position)) barrier.ServerBreak();
                 foreach (BaseHero hero in LivingHeroes())
                 {
                     Vector3 d = Flat(hero.transform.position - transform.position);
                     if (hit.Contains(hero) || d.magnitude > ww.DashPathRadius) continue;
                     hit.Add(hero);
                     Vector3 side = d - dir * Vector3.Dot(d, dir);
-                    HitHero(hero, ww.DashPathDamage, null);
-                    KnockbackHero(hero, side.sqrMagnitude > 0.01f ? side : Vector3.Cross(Vector3.up, dir), ww.DashPathKnockback);
+                    if (HitHero(hero, ww.DashPathDamage, null))
+                        KnockbackHero(hero, side.sqrMagnitude > 0.01f ? side : Vector3.Cross(Vector3.up, dir), ww.DashPathKnockback);
                 }
                 yield return null;
             }
@@ -476,8 +479,8 @@ namespace CBuilding.Bosses
             {
                 Vector3 d = Flat(hero.transform.position - wallPos);
                 if (d.magnitude > r) continue;
-                HitHero(hero, ww.ShatterDamage, null);
-                KnockbackHero(hero, d.sqrMagnitude > 0.01f ? d : dir, ww.ShatterKnockback);
+                if (HitHero(hero, ww.ShatterDamage, null)) // shrapnel can be Blocked
+                    KnockbackHero(hero, d.sqrMagnitude > 0.01f ? d : dir, ww.ShatterKnockback);
             }
 
             Agent.enabled = true;
