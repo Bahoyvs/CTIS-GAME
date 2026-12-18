@@ -199,6 +199,8 @@ namespace CBuilding.Abilities
                 return;
             }
 
+            if (_hero != null && !_hero.IsAlive) return; // Glitch Form: movement only (GDD 08).
+
             // Gating (GS-5 integration).
             if (data.blockedBySilence && _status != null && !_status.CanUseAbilities)
             {
