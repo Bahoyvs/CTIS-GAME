@@ -5,6 +5,14 @@ using UnityEngine;
 
 namespace CBuilding.Enemies.Spawning
 {
+    /// <summary>Run phase (GDD MVP: Early 0–4 min, Mid 4–8 min, Late 8+ min).</summary>
+    public enum EnemyPhase
+    {
+        Early,
+        Mid,
+        Late,
+    }
+
     /// <summary>
     /// One weighted entry in a section's enemy pool. Everything the Director needs to
     /// decide "can I afford this enemy, where can it come from, how likely is it".
@@ -32,6 +40,29 @@ namespace CBuilding.Enemies.Spawning
         [Tooltip("Instances pre-instantiated into the network pool at section start. " +
                  "Size for the worst case (Fission chains!).")]
         [Min(0)] public int prewarmCount = 8;
+
+        [Tooltip("Earliest run phase this enemy may spawn in. It keeps spawning in later phases.")]
+        public EnemyPhase phase = EnemyPhase.Early;
+    }
+
+    /// <summary>
+    /// Per-floor risk/reward (GDD MVP: Basement and Floor 2 are harder and drop more PP).
+    /// Floors without an entry use the baseline (x1, no phase bonus).
+    /// </summary>
+    [Serializable]
+    public class FloorModifier
+    {
+        [Tooltip("0 = Bodrum, 1 = Zemin, 2 = Kat 1, 3 = Kat 2, 4 = Çatı.")]
+        [Range(0, 4)] public int floorIndex;
+
+        [Tooltip("Multiplies the section's Threat Capacity on this floor.")]
+        [Min(0.1f)] public float threatCapacityMultiplier = 1.25f;
+
+        [Tooltip("Phases added to the current run phase (1 = Mid enemies already in Early).")]
+        [Range(0, 2)] public int phaseBonus = 1;
+
+        [Tooltip("Multiplies Pixel Points dropped by enemies on this floor.")]
+        [Min(0f)] public float pixelPointMultiplier = 1.5f;
     }
 
     /// <summary>
@@ -72,6 +103,13 @@ namespace CBuilding.Enemies.Spawning
         [Header("Pacing")]
         [Tooltip("Seconds between spawn attempts when under capacity (random in range).")]
         public Vector2 spawnInterval = new(2f, 5f);
+
+        [Header("Run Phases (seconds since the section started)")]
+        [Min(0f)] public float midPhaseStartSeconds = 240f;
+        [Min(0f)] public float latePhaseStartSeconds = 480f;
+
+        [Header("Floor Risk/Reward")]
+        public List<FloorModifier> floorModifiers = new();
 
         [Header("Regular Pool — spawns anywhere, weighted")]
         public List<EncounterEntry> regularPool = new();
@@ -124,6 +162,21 @@ namespace CBuilding.Enemies.Spawning
                 weight *= mod.weightMultiplier;
             }
             return weight;
+        }
+
+        /// <summary>Run phase after <paramref name="elapsed"/> seconds, pushed later by <paramref name="bonus"/>.</summary>
+        public EnemyPhase GetPhase(float elapsed, int bonus)
+        {
+            int phase = elapsed >= latePhaseStartSeconds ? 2 : elapsed >= midPhaseStartSeconds ? 1 : 0;
+            return (EnemyPhase)Mathf.Min(phase + bonus, (int)EnemyPhase.Late);
+        }
+
+        /// <summary>Modifier for a floor, or null for baseline floors / no floor filter.</summary>
+        public FloorModifier GetFloorModifier(int floorIndex)
+        {
+            foreach (FloorModifier m in floorModifiers)
+                if (m != null && m.floorIndex == floorIndex) return m;
+            return null;
         }
 
         /// <summary>All entries (regular + special + guilt) — used by the pool prewarm.</summary>
