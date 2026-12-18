@@ -118,9 +118,23 @@ namespace CBuilding.Lobby
             {
                 var img = roleTabButtons[i].GetComponent<Image>();
                 if (img != null)
-                    img.color = HeroCatalogSO.TabOrder[i] == role ? tabActiveColor : tabInactiveColor;
+                {
+                    Color c = GetRoleTabColor(HeroCatalogSO.TabOrder[i]);
+                    c.a = HeroCatalogSO.TabOrder[i] == role ? 1f : tabInactiveColor.a;
+                    img.color = c;
+                }
             }
         }
+
+        // Gladiator = red, Commander = blue, Barrier = yellow, Guardian = green.
+        private static Color GetRoleTabColor(HeroRole role) => role switch
+        {
+            HeroRole.Gladiator => new Color(0.90f, 0.20f, 0.20f),
+            HeroRole.Commander => new Color(0.25f, 0.45f, 0.95f),
+            HeroRole.Barrier   => new Color(0.98f, 0.82f, 0.15f),
+            HeroRole.Guardian  => new Color(0.25f, 0.80f, 0.35f),
+            _ => Color.white
+        };
 
         // ---------------------------------------------------------------- Repaint
 
