@@ -137,7 +137,6 @@ GameObject:
   - component: {fileID: 3832384037415499595}
   - component: {fileID: 2841937650192837465}
   - component: {fileID: 5619384720165983471}
-  - component: {fileID: 7392081654738291056}
   - component: {fileID: 4183726059481937265}
   - component: {fileID: 2950894366414205341}
   - component: {fileID: 6194136327729326068}
@@ -421,19 +420,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b3266d345982529438bcf699037264a0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CBuilding.StatusEffects.StatusEffectController
-  ShowTopMostFoldoutHeaderGroup: 1
---- !u!114 &7392081654738291056
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5919461068272317267}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 60b10a5e000000000000000000000602, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::CBuilding.Heroes.Gobluna.GoblunaRollController
   ShowTopMostFoldoutHeaderGroup: 1
 --- !u!114 &4183726059481937265
 MonoBehaviour:

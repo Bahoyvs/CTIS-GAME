@@ -56,7 +56,6 @@ are the tuning valves if it sustains too hard.
 | `Fx_Gobluna_DartHeal` | Heal | ~12, appliesTo **Allies** (darts spawn in front of her — she can't dart-heal herself anyway) |
 | `Fx_Gobluna_ApplyGreenFire` | Apply Status | statusEffect = `Fx_GreenFire`, appliesTo **Enemies** |
 | `Fx_Gobluna_ZoneHeal` | Heal | ~8 per tick, appliesTo **AlliesAndSelf** |
-| `Fx_Gobluna_FullSelfHeal` | Heal | **99999** (clamped by ServerHeal), appliesTo AlliesAndSelf |
 | `Fx_Gobluna_ApplyUltMode` | Apply Status | statusEffect = `Effect_GoblunaUltMode`, appliesTo AlliesAndSelf |
 
 ## 5. Composed ability assets (`ComposedAbilitySO`)
@@ -65,7 +64,7 @@ are the tuning valves if it sustains too hard.
 |---|---|---|---|---|
 | `Ability_Gobluna_Skill1` | `Del_Gobluna_S1_Darts` | **EnemiesAndAllies** | DartDamage + DartHeal | mode Instant, **cooldown 1.0** |
 | `CA_Gobluna_S2_Cone` | `Del_Gobluna_S2_Cone` | Enemies | ApplyGreenFire (+ optional small Damage) | referenced by `Ability_Gobluna_Skill2`, never slotted directly |
-| `Ability_Gobluna_Ult` | `Del_Self` | AlliesAndSelf | FullSelfHeal + ApplyUltMode | mode Instant, cooldown 60+ |
+| `Ability_Gobluna_Ult` | `Del_Self` | AlliesAndSelf | ApplyUltMode (each blast heals her 40% max HP, `GoblunaHeroController.blastSelfHealRatio`) | mode Instant, cooldown 60+ |
 
 Bespoke `AbilityDataSO` assets: `Ability_Gobluna_Skill2` (`GoblunaSkill2DataSO`, coneAbility =
 `CA_Gobluna_S2_Cone`; OnValidate forces mode Instant / cooldown 0) and `Ability_Gobluna_Feature`
@@ -93,7 +92,7 @@ S2 cast (unlocked) → cone → ApplyStatusEffectSO.OnAnyStatusApplied(Fx_GreenF
 S2 cast (locked + bar full) → purge: bar = 0, stun + strip fire, unlock
 burning enemy dies / pool-clears → set shrinks → empty = unlock (bar KEPT)
 
-Ult cast → CA applies full heal + Effect_GoblunaUltMode to self
+Ult cast → CA applies Effect_GoblunaUltMode to self (each blast: +40% max HP self-heal)
     → OnEffectApplied → SetCooldownOverride(Skill1, 0.4) + blast loop (t=0, then every 5s)
     → OnEffectExpired (18s) → ClearCooldownOverride + stop loop
 ```
@@ -107,10 +106,9 @@ Ult cast → CA applies full heal + Effect_GoblunaUltMode to self
 5. `CooldownManager` — `SetCooldownOverride` / `ClearCooldownOverride` (precedent: `ReduceAllActive` shared API).
 6. `AbilityProjectile` — only HOSTILE hits consume pierce (ally heals in passing don't shorten a dart). Enemies-only abilities unaffected.
 
-## 9. Open item
+## 9. Feature input
 
-Feature input: like Bahadır (Roll-triggered Feature via `BahadirRollController`), Gobluna's
-Feature needs an input trigger decision — either a `GoblunaRollController : IRollBehaviour`
-that fires `TryActivate(AbilitySlot.Feature)` on roll, or a dedicated Feature action in the
-Input Actions asset. Everything server-side is ready; only the owner-side trigger is a
-design call.
+GDD Guardian Feature: **Space** teleports her to an ally (`HeroController.OnGuardianFeaturePerformed`,
+the `Jump` action, Guardians only). `GoblunaFeatureRuntime` picks the ally nearest the aim point
+within `leapRange`; the owner teleports 1 m short of the ally, and the heal circle drops after
+`leapDuration` (0.1 s).

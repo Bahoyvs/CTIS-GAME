@@ -45,7 +45,7 @@ namespace CBuilding.Heroes.Gobluna
                 status.ApplyEffect(data.selfRootEffect, Controller.gameObject);
             }
 
-            _gobluna.ServerBeginLeap(ally.transform.position, data.leapDuration);
+            _gobluna.ServerBeginLeap(ally.transform.position);
 
             if (_leapRoutine != null) Controller.StopCoroutine(_leapRoutine);
             _leapRoutine = Controller.StartCoroutine(DropZoneAfterFlight(ally, data));
