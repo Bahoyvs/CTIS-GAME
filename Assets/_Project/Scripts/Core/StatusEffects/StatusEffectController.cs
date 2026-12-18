@@ -1,6 +1,8 @@
 using System;
 using System.Collections.Generic;
 using CBuilding.Core;
+using CBuilding.Data;
+using CBuilding.Heroes;
 using Unity.Netcode;
 using UnityEngine;
 
@@ -20,6 +22,13 @@ namespace CBuilding.StatusEffects
     ///  - AbilityController (GS-9) reads CanUseAbilities.
     ///  - BossGroupController (GS-13.3) subscribes to OnControlFlagsChanged to freeze
     ///    boss cooldowns while stunned.
+    ///  - Boss Stagger (T2) uses the stun hook: OnStunApplied fills the bar,
+    ///    GrantStunImmunity(MvpTuningSO.BossStaggerImmunity) when it is full.
+    ///
+    /// Stun Safety Rule (heroes only, GDD Global Combat Rules): StunSafetyThreshold s of
+    /// Stun inside a rolling StunSafetyWindow s → break free + StunSafetyImmunity s of
+    /// Stun immunity. "Stun" = an effect with ControlFlags.Stun and without Freeze
+    /// (Frozen / Ice Shell is excepted by the GDD).
     /// </summary>
     [RequireComponent(typeof(DamageModifierPipeline))]
     public class StatusEffectController : NetworkBehaviour
@@ -85,6 +94,73 @@ namespace CBuilding.StatusEffects
         public event Action<EffectDataSO> OnEffectApplied;
         public event Action<EffectDataSO> OnEffectExpired;
 
+        // ---- Stun hook (Stun Safety Rule + Boss Stagger) ----
+
+        /// <summary>Server-only. Raised when a Stun effect is applied or re-applied (not when blocked by immunity). Args: effect, source.</summary>
+        public event Action<EffectDataSO, GameObject> OnStunApplied;
+
+        /// <summary>Server-only. True while new Stuns are ignored.</summary>
+        public bool IsStunImmune => Time.time < _stunImmuneUntil;
+
+        /// <summary>
+        /// Server-only. Ends every active Stun now and ignores new Stuns for <paramref name="seconds"/>
+        /// (extends, never shortens, an existing immunity). Used by the Stun Safety Rule and Boss Stagger.
+        /// </summary>
+        public void GrantStunImmunity(float seconds)
+        {
+            if (!IsServer) return;
+            _stunImmuneUntil = Mathf.Max(_stunImmuneUntil, Time.time + seconds);
+            bool removed = false;
+            for (int i = _active.Count - 1; i >= 0; i--)
+            {
+                if (!IsStun(_active[i].Data)) continue;
+                ExpireEffect(_active[i], rebuild: false);
+                removed = true;
+            }
+            if (removed) RebuildAggregatesAndSync();
+        }
+
+        private static bool IsStun(EffectDataSO data) =>
+            (data.controlFlags & ControlFlags.Stun) != 0 && (data.controlFlags & ControlFlags.Freeze) == 0;
+
+        private bool _stunSafetyEnabled;            // heroes only (bosses use Stagger instead)
+        private float _stunImmuneUntil;
+        private bool _hasStun;                      // cached by RebuildAggregatesAndSync
+        private float _stunStart = -1f;             // start of the ongoing Stun, -1 if none
+        private readonly List<Vector2> _stunSpans = new(); // finished Stuns (start, end) inside the window
+
+        private void Awake()
+        {
+            _stunSafetyEnabled = GetComponent<BaseHero>() != null;
+        }
+
+        private void TickStunSafety()
+        {
+            float now = Time.time;
+            if (_hasStun && _stunStart < 0f) _stunStart = now;
+            else if (!_hasStun && _stunStart >= 0f)
+            {
+                _stunSpans.Add(new Vector2(_stunStart, now));
+                _stunStart = -1f;
+            }
+
+            var tuning = MvpTuningSO.Current;
+            float from = now - tuning.StunSafetyWindow;
+            for (int i = _stunSpans.Count - 1; i >= 0; i--)
+            {
+                if (_stunSpans[i].y <= from) _stunSpans.RemoveAt(i);
+            }
+            if (!_hasStun) return;
+
+            float total = now - Mathf.Max(_stunStart, from);
+            foreach (var span in _stunSpans) total += span.y - Mathf.Max(span.x, from);
+            if (total < tuning.StunSafetyThreshold) return;
+
+            _stunSpans.Clear();
+            _stunStart = -1f;
+            GrantStunImmunity(tuning.StunSafetyImmunity);
+        }
+
         public override void OnNetworkSpawn()
         {
             _controlFlags.OnValueChanged += RaiseFlagsChanged;
@@ -113,6 +189,8 @@ namespace CBuilding.StatusEffects
                 return;
             }
             if (data == null) return;
+            bool isStun = IsStun(data);
+            if (isStun && IsStunImmune) return;
 
             var existing = FindActive(data);
             if (existing != null)
@@ -140,6 +218,7 @@ namespace CBuilding.StatusEffects
                         break;
                 }
                 RebuildAggregatesAndSync();
+                if (isStun) OnStunApplied?.Invoke(data, source);
                 return;
             }
 
@@ -157,6 +236,7 @@ namespace CBuilding.StatusEffects
             effect.Runtime.OnApply(context);
             OnEffectApplied?.Invoke(data);
             RebuildAggregatesAndSync();
+            if (isStun) OnStunApplied?.Invoke(data, source);
         }
 
         /// <summary>Server-only. Removes one effect by data reference (dispels, AllyRescue interactions).</summary>
@@ -214,7 +294,9 @@ namespace CBuilding.StatusEffects
 
         private void Update()
         {
-            if (!IsServer || _active.Count == 0) return;
+            if (!IsServer) return;
+            if (_stunSafetyEnabled) TickStunSafety();
+            if (_active.Count == 0) return;
 
             float dt = Time.deltaTime;
             bool dirty = false;
@@ -267,9 +349,11 @@ namespace CBuilding.StatusEffects
         {
             var flags = ControlFlags.None;
             float speed = 1f;
+            _hasStun = false;
 
             foreach (var effect in _active)
             {
+                _hasStun |= IsStun(effect.Data);
                 flags |= effect.Data.controlFlags;
                 speed *= effect.Data.moveSpeedMultiplier;
             }

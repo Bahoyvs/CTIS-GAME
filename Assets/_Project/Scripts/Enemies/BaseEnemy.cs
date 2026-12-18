@@ -62,6 +62,10 @@ namespace CBuilding.Enemies
         private readonly NetworkVariable<float> _netHealth = new(
             1f, NetworkVariableReadPermission.Everyone, NetworkVariableWritePermission.Server);
 
+        // Max HP after player-count scaling (MvpTuningSO), set once per life on the server.
+        private readonly NetworkVariable<float> _netMaxHealth = new(
+            1f, NetworkVariableReadPermission.Everyone, NetworkVariableWritePermission.Server);
+
         // Facing sector, mirroring the hero's approach: server computes, clients apply.
         private readonly NetworkVariable<byte> _netFacing = new(
             (byte)FacingDirection8.S,
@@ -88,7 +92,7 @@ namespace CBuilding.Enemies
         // GS-16: read-only surface for the world-space HP billboard (EnemyWorldUI).
         // The UI subscribes to NetHealth.OnValueChanged — never polls.
         public NetworkVariable<float> NetHealth => _netHealth;
-        public float MaxHealth => data != null ? data.MaxHealth : 1f;
+        public float MaxHealth => _netMaxHealth.Value;
 
         protected NavMeshAgent Agent { get; private set; }
         protected BaseHero CurrentTarget { get; private set; }
@@ -151,7 +155,8 @@ namespace CBuilding.Enemies
 
             ResetServerState(); // Pool-safe: full runtime reset EVERY life, not just the first.
 
-            _netHealth.Value = data.MaxHealth;
+            _netMaxHealth.Value = data.MaxHealth * MvpTuningSO.Current.EnemyHpMultiplier;
+            _netHealth.Value = _netMaxHealth.Value;
             Agent.speed = data.MoveSpeed;
             Agent.stoppingDistance = data.AttackRange * 0.9f;
 
