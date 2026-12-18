@@ -37,10 +37,19 @@ namespace CBuilding.Heroes
         private readonly NetworkVariable<float> _netSpeedMultiplier = new(
             1f, NetworkVariableReadPermission.Everyone, NetworkVariableWritePermission.Server);
 
+        // GDD Shield: temporary extra HP that absorbs damage before HP. Total replicated
+        // for HUD; the individual grants (each with its own expiry) stay server-side.
+        private readonly NetworkVariable<float> _netShield = new(
+            0f, NetworkVariableReadPermission.Everyone, NetworkVariableWritePermission.Server);
+        private readonly System.Collections.Generic.List<Vector2> _shieldGrants = new(); // x = amount, y = expiry time (∞ = no expiry)
+        private Coroutine _shieldExpiryRoutine;
+
         // ------------------------------------------------------------ Events (fire on ALL peers)
         public event Action<float, float> OnHealthChanged; // (current, max) — drives HP bars.
         public event Action<BaseHero> OnDied;
         public event Action<DamageInfo> OnDamaged;         // Server-only (DamageInfo isn't replicated).
+        public event Action<float> OnShieldChanged;        // All peers: current shield total.
+        public event Action<float> OnShieldAbsorbed;       // Server-only: damage the shield just ate (Ironworks passive).
 
         // GS-16: spawn registry so HUD panels (local HUD, teammate panel) can discover
         // heroes event-driven on every peer — no scene scans, no polling.
@@ -52,6 +61,7 @@ namespace CBuilding.Heroes
         public float CurrentHealth => _netHealth.Value;
         public float SpeedMultiplier => _netSpeedMultiplier.Value;
         public bool IsAlive => _netHealth.Value > 0f;
+        public float CurrentShield => _netShield.Value;
 
         /// <summary>"Player_2 (Kerem)" — used everywhere by CombatLogManager.</summary>
         public string DisplayName =>
@@ -71,6 +81,7 @@ namespace CBuilding.Heroes
             // OnValueChanged fires on every peer whenever the server writes — this replaces
             // the old direct event invocation and keeps remote HP bars in sync for free.
             _netHealth.OnValueChanged += HandleNetHealthChanged;
+            _netShield.OnValueChanged += HandleNetShieldChanged;
 
             if (IsServer)
             {
@@ -91,6 +102,7 @@ namespace CBuilding.Heroes
             OnHeroDespawned?.Invoke(this);
 
             _netHealth.OnValueChanged -= HandleNetHealthChanged;
+            _netShield.OnValueChanged -= HandleNetShieldChanged;
             if (IsServer && Stats != null) Stats.OnStatChanged -= HandleStatChanged;
         }
 
@@ -98,6 +110,8 @@ namespace CBuilding.Heroes
         {
             OnHealthChanged?.Invoke(current, Stats.GetStat(StatType.MaxHealth));
         }
+
+        private void HandleNetShieldChanged(float previous, float current) => OnShieldChanged?.Invoke(current);
 
         private void HandleStatChanged(StatType stat)
         {
@@ -117,6 +131,7 @@ namespace CBuilding.Heroes
             // Mark of Guilt, Sunburn...) before armor. Never special-case at call sites.
             float incoming = _damagePipeline != null ? _damagePipeline.Process(in info) : info.Amount;
             float mitigated = Mathf.Max(0f, incoming - Stats.GetStat(StatType.Armor));
+            mitigated = AbsorbWithShield(mitigated);
             _netHealth.Value = Mathf.Max(0f, _netHealth.Value - mitigated);
             OnDamaged?.Invoke(info);
 
@@ -128,6 +143,8 @@ namespace CBuilding.Heroes
         public virtual void Die()
         {
             if (!IsServer) return;
+            _shieldGrants.Clear();
+            SyncShield();
             CombatLogManager.LogAction(DisplayName, "was", "defeated", transform.position);
             DiedClientRpc();
         }
@@ -190,6 +207,60 @@ namespace CBuilding.Heroes
             float before = _netHealth.Value;
             _netHealth.Value = Mathf.Min(_netHealth.Value + amount, Stats.GetStat(StatType.MaxHealth));
             return _netHealth.Value - before;
+        }
+
+        /// <summary>
+        /// SERVER-ONLY. Grants a Shield. <paramref name="duration"/> &lt;= 0 = lasts until
+        /// broken. Grants stack (GDD: no shield cap for now).
+        /// </summary>
+        public void ServerAddShield(float amount, float duration = 0f)
+        {
+            if (!IsServer || !IsAlive || amount <= 0f) return;
+            _shieldGrants.Add(new Vector2(amount, duration > 0f ? Time.time + duration : float.PositiveInfinity));
+            SyncShield();
+            if (duration > 0f && _shieldExpiryRoutine == null)
+                _shieldExpiryRoutine = StartCoroutine(ShieldExpiryRoutine());
+        }
+
+        // Oldest grant is consumed first. Returns the damage left over for HP.
+        private float AbsorbWithShield(float damage)
+        {
+            if (_shieldGrants.Count == 0 || damage <= 0f) return damage;
+
+            float absorbed = 0f;
+            while (damage > 0f && _shieldGrants.Count > 0)
+            {
+                Vector2 g = _shieldGrants[0];
+                float take = Mathf.Min(g.x, damage);
+                damage -= take;
+                absorbed += take;
+                g.x -= take;
+                if (g.x <= 0f) _shieldGrants.RemoveAt(0); else _shieldGrants[0] = g;
+            }
+            SyncShield();
+            OnShieldAbsorbed?.Invoke(absorbed);
+            return damage;
+        }
+
+        private IEnumerator ShieldExpiryRoutine()
+        {
+            var wait = new WaitForSeconds(0.25f);
+            while (true)
+            {
+                yield return wait;
+                int removed = _shieldGrants.RemoveAll(g => g.y <= Time.time);
+                if (removed > 0) SyncShield();
+                bool anyTimed = _shieldGrants.Exists(g => !float.IsPositiveInfinity(g.y));
+                if (!anyTimed) break;
+            }
+            _shieldExpiryRoutine = null;
+        }
+
+        private void SyncShield()
+        {
+            float total = 0f;
+            for (int i = 0; i < _shieldGrants.Count; i++) total += _shieldGrants[i].x;
+            _netShield.Value = total;
         }
 
         public void ServerApplySpeedBuff(float multiplier, float duration)

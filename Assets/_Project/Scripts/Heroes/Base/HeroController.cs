@@ -172,6 +172,7 @@ namespace CBuilding.Heroes
                 _input.Player.Skill1.performed += OnSkill1Performed;
                 _input.Player.Skill2.performed += OnSkill2Performed;
                 _input.Player.Ultimate.performed += OnUltimatePerformed;
+                _input.Player.Block.performed += OnBlockPerformed;
             }
         }
 
@@ -189,6 +190,7 @@ namespace CBuilding.Heroes
                 _input.Player.Skill1.performed -= OnSkill1Performed;
                 _input.Player.Skill2.performed -= OnSkill2Performed;
                 _input.Player.Ultimate.performed -= OnUltimatePerformed;
+                _input.Player.Block.performed -= OnBlockPerformed;
                 _input.Player.Disable();
             }
         }
@@ -451,6 +453,15 @@ namespace CBuilding.Heroes
         {
             if (_abilities != null && _abilities.HasSlotAssigned(AbilitySlot.Ultimate))
                 _abilities.TryActivate(AbilitySlot.Ultimate, AimPoint);
+        }
+
+        // GDD: only Barriers Block with Right Click. Block is their Feature slot
+        // (BarrierBlockDataSO), so cooldown/HUD ride the normal ability pipeline.
+        private void OnBlockPerformed(InputAction.CallbackContext ctx)
+        {
+            if (Stats.BaseStats == null || Stats.BaseStats.Role != HeroRole.Barrier) return;
+            if (_abilities != null && _abilities.HasSlotAssigned(AbilitySlot.Feature))
+                _abilities.TryActivate(AbilitySlot.Feature, AimPoint);
         }
 
         /// <summary>

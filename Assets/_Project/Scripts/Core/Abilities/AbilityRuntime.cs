@@ -27,6 +27,13 @@ namespace CBuilding.Abilities
         /// <summary>Extra server-side gating beyond cooldown/silence (range, resource, state).</summary>
         public virtual bool CanActivate() => true;
 
+        /// <summary>
+        /// Server: a press that does something else instead of casting (Ironworks picks up
+        /// his deployment by recasting). Runs BEFORE the cooldown gate; return true to
+        /// consume the press.
+        /// </summary>
+        public virtual bool TryRecast() => false;
+
         /// <summary>Server: the ability fires (or toggles ON / channel starts).</summary>
         public abstract void Execute();
 

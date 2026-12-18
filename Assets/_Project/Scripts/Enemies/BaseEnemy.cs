@@ -99,6 +99,8 @@ namespace CBuilding.Enemies
         private float _nextRetargetTime;
         private float _nextAttackTime;
         private float _stunEndTime;
+        private BaseHero _tauntedBy;
+        private float _tauntEndTime;
         private float _spawnEntryEndTime;
         private Coroutine _flashRoutine;
         private GameObject _lastDamageInstigator; // GS-9: Bahadır Final Passive needs "who landed the kill".
@@ -188,6 +190,8 @@ namespace CBuilding.Enemies
             _nextRetargetTime = 0f;
             _nextAttackTime = 0f;
             _stunEndTime = 0f;
+            _tauntedBy = null;
+            _tauntEndTime = 0f;
 
             State = EnemyState.Idle; // Direct write: skip SetState's same-state guard vs Dead.
 
@@ -275,6 +279,13 @@ namespace CBuilding.Enemies
             {
                 _nextRetargetTime = Time.time + retargetInterval;
                 CurrentTarget = SelectTarget();
+            }
+
+            // Taunt overrides target selection while it lasts.
+            if (_tauntedBy != null)
+            {
+                if (Time.time < _tauntEndTime && _tauntedBy.IsAlive) CurrentTarget = _tauntedBy;
+                else _tauntedBy = null;
             }
 
             if (CurrentTarget == null)
@@ -366,6 +377,18 @@ namespace CBuilding.Enemies
             if (!IsServer || CurrentTarget != hero) return;
             CurrentTarget = null;
             SetState(EnemyState.Idle);
+        }
+
+        /// <summary>
+        /// Server-only. GDD Taunt: this enemy targets only <paramref name="hero"/> for
+        /// <paramref name="duration"/> seconds. Virtual so Stage Bosses can ignore it (GDD: immune).
+        /// </summary>
+        public virtual void ServerTaunt(BaseHero hero, float duration)
+        {
+            if (!IsServer || hero == null || !hero.IsAlive || !IsAlive) return;
+            _tauntedBy = hero;
+            _tauntEndTime = Mathf.Max(_tauntEndTime, Time.time + duration);
+            CurrentTarget = hero;
         }
 
         private void AddThreat(GameObject instigator, float amount)
