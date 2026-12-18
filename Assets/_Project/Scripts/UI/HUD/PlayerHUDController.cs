@@ -15,7 +15,7 @@ namespace CBuilding.UI
     {
         [Header("Top Left")]
         [SerializeField] private SegmentedHealthBar healthBar;
-        [SerializeField] private ShieldBar shieldBar; // wired, driven to 0 until a shield system lands
+        [SerializeField] private ShieldBar shieldBar;
         [SerializeField] private StatusEffectIconRow statusRow;
 
         [Header("Bottom Center")]
@@ -49,7 +49,8 @@ namespace CBuilding.UI
             healthBar.SetNormalized(SafeRatio(bound.CurrentHealth,
                 bound.Stats.GetStat(StatType.MaxHealth)), instant: true);
 
-            if (shieldBar != null) shieldBar.SetNormalized(0f); // no shield system yet
+            bound.OnShieldChanged += OnShieldChanged;
+            OnShieldChanged(bound.CurrentShield);
 
             // ---- Status effects (GS-5 synced summary). ----
             statusRow.Bind(bound.GetComponent<StatusEffectController>());
@@ -71,6 +72,7 @@ namespace CBuilding.UI
             if (bound == null) return;
 
             bound.OnHealthChanged -= OnHealthChanged;
+            bound.OnShieldChanged -= OnShieldChanged;
             statusRow.Unbind();
             abilityBar.Unbind();
             bound = null;
@@ -78,6 +80,13 @@ namespace CBuilding.UI
 
         private void OnHealthChanged(float current, float max) =>
             healthBar.SetNormalized(SafeRatio(current, max));
+
+        // Shown as a fraction of max HP (a shield can exceed it; the bar just clamps).
+        private void OnShieldChanged(float shield)
+        {
+            if (shieldBar != null)
+                shieldBar.SetNormalized(SafeRatio(shield, bound.Stats.GetStat(StatType.MaxHealth)));
+        }
 
         private static float SafeRatio(float value, float max) => max > 0f ? value / max : 0f;
     }
