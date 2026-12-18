@@ -55,7 +55,7 @@ namespace CBuilding.Enemies.Roster
             _ownShield.ServerAddShield(selfShield, shieldDuration);
 
             int shielded = 0;
-            foreach (RosterEnemy ally in FindObjectsByType<RosterEnemy>(FindObjectsSortMode.None))
+            foreach (RosterEnemy ally in FindObjectsByType<RosterEnemy>())
             {
                 if (ally == null || ally == _enemy || !ally.IsAlive || ally.IsSpawning) continue;
                 if ((ally.transform.position - transform.position).sqrMagnitude > radius * radius) continue;

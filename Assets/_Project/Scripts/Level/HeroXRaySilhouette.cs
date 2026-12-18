@@ -37,7 +37,7 @@ namespace CBuilding.Level
 
         private void Scan()
         {
-            foreach (var hero in FindObjectsByType<BaseHero>(FindObjectsSortMode.None))
+            foreach (var hero in FindObjectsByType<BaseHero>())
             foreach (var sr in hero.GetComponentsInChildren<SpriteRenderer>())
             {
                 if (sr.sharedMaterial == silhouetteMaterial || pairs.Exists(p => p.src == sr)) continue;

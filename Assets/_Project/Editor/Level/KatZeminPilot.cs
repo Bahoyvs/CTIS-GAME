@@ -287,7 +287,7 @@ namespace CBuilding.EditorTools.Level
             Undo.RecordObject(cam, "far clip");
             cam.farClipPlane = far;
             sb.Append($"MainCamera far={far} ");
-            foreach (var cc in Object.FindObjectsByType<Unity.Cinemachine.CinemachineCamera>(FindObjectsInactive.Include, FindObjectsSortMode.None))
+            foreach (var cc in Object.FindObjectsByType<Unity.Cinemachine.CinemachineCamera>(FindObjectsInactive.Include))
             {
                 var lens = cc.Lens;
                 lens.FarClipPlane = far;
@@ -353,7 +353,7 @@ namespace CBuilding.EditorTools.Level
             if (ls) { ls.bakedGI = false; ls.realtimeGI = false; EditorUtility.SetDirty(ls); }
 
             // 3. one sun
-            foreach (Light l in Object.FindObjectsByType<Light>(FindObjectsInactive.Include, FindObjectsSortMode.None).Where(l => l.type == LightType.Directional))
+            foreach (Light l in Object.FindObjectsByType<Light>(FindObjectsInactive.Include).Where(l => l.type == LightType.Directional))
             {
                 l.lightmapBakeType = LightmapBakeType.Realtime;
                 l.useColorTemperature = false;
@@ -374,7 +374,7 @@ namespace CBuilding.EditorTools.Level
             RenderSettings.fog = false;
 
             // 5. grade
-            var vol = Object.FindObjectsByType<Volume>(FindObjectsInactive.Include, FindObjectsSortMode.None).FirstOrDefault(v => v.isGlobal);
+            var vol = Object.FindObjectsByType<Volume>(FindObjectsInactive.Include).FirstOrDefault(v => v.isGlobal);
             if (vol && vol.sharedProfile)
             {
                 var prof = vol.sharedProfile;

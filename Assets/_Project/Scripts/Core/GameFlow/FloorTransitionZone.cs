@@ -248,7 +248,7 @@ namespace CBuilding.Core
         /// Client claim: "I'm inside the armed zone and pressed E". Server re-validates
         /// everything — sender must be a connected, ALIVE hero currently in the set.
         /// </summary>
-        [Rpc(SendTo.Server, RequireOwnership = false)]
+        [Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Everyone)]
         private void RequestTransitionRpc(RpcParams rpcParams = default)
         {
             if (_transitionRunning || _netConsumed.Value) return;

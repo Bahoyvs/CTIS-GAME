@@ -202,11 +202,12 @@ namespace CBuilding.Heroes
             }
         }
 
-        private void OnDestroy()
+        public override void OnDestroy()
         {
             // Generated input action classes hold native (unmanaged) resources — dispose or
             // they leak for the lifetime of the process, not just the scene.
             _input?.Dispose();
+            base.OnDestroy();
         }
 
         private void HandleFacingChanged(byte previous, byte current)

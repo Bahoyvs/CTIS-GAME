@@ -48,7 +48,7 @@ namespace CBuilding.Heroes.Bahadir
             bool isStealthed = (current & ControlFlags.Stealth) != 0;
             if (!isStealthed || wasStealthed) return; // only react to the OFF->ON edge
 
-            foreach (BaseEnemy enemy in FindObjectsByType<BaseEnemy>(FindObjectsSortMode.None))
+            foreach (BaseEnemy enemy in FindObjectsByType<BaseEnemy>())
             {
                 if (enemy != null) enemy.ForceDropTarget(_hero);
             }

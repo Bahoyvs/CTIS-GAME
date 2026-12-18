@@ -18,7 +18,7 @@ namespace CBuilding.Enemies
         {
             var result = new List<BaseEnemy>();
 
-            foreach (BaseEnemy enemy in Object.FindObjectsByType<BaseEnemy>(FindObjectsSortMode.None))
+            foreach (BaseEnemy enemy in Object.FindObjectsByType<BaseEnemy>())
             {
                 if (enemy == null || !enemy.IsAlive) continue;
                 if (!enemy.TryGetComponent<StatusEffectController>(out var status)) continue;

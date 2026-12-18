@@ -105,7 +105,6 @@ namespace CBuilding.EditorTools
                      {
                          typeof(CBuilding.Heroes.Gobluna.GoblunaHeroController),
                          typeof(CBuilding.Heroes.Gobluna.GoblunaSkill2Controller),
-                         typeof(CBuilding.Heroes.Gobluna.GoblunaRollController),
                          typeof(ComposedBasicAttackBehaviour),
                          typeof(BasicAttackComboTracker),
                      })
