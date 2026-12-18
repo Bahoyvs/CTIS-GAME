@@ -43,6 +43,7 @@ namespace CBuilding.EditorTools.Bosses
             var data = LoadOrCreate<EnemyData>(DataDir + "/WallWeaver_EnemyData.asset", d =>
             {
                 d.EnemyName = "Wall Weaver";
+                d.Tier = EnemyTier.Boss;
                 d.MaxHealth = 4000f;
                 d.MoveSpeed = 2.5f;
                 d.AggroRange = 80f;
