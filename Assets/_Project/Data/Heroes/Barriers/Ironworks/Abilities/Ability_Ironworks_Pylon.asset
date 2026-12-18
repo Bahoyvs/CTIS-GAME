@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 28ab9b0ee8eb4d32815bb3786f30d1f5, type: 3}
   m_Name: Ability_Ironworks_Pylon
   m_EditorClassIdentifier: Assembly-CSharp::CBuilding.Heroes.Ironworks.IronworksDeployDataSO
-  abilityId: 
+  abilityId: Ability_Ironworks_Pylon
   displayName: Magnetic Pylon
   description: 
   icon: {fileID: 0}
