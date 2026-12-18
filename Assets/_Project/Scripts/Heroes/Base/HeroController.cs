@@ -404,9 +404,10 @@ namespace CBuilding.Heroes
         private void RequestReviveServerRpc(NetworkObjectReference targetRef, int paid)
         {
             float maxRange = reviveRange + 1f; // slack: positions are owner-authoritative and arrive late
+            BaseHero target = null;
             bool ok = IsAlive && Bosses.BossBase.Active == null
                 && targetRef.TryGet(out NetworkObject targetObj)
-                && targetObj.TryGetComponent(out BaseHero target)
+                && targetObj.TryGetComponent(out target)
                 && target != this && !target.IsAlive && paid == target.NextReviveCost
                 && (target.transform.position - transform.position).sqrMagnitude <= maxRange * maxRange;
 
