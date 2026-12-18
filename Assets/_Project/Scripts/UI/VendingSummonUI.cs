@@ -1,6 +1,7 @@
 using CBuilding.Economy;
 using TMPro;
 using UnityEngine;
+using UnityEngine.InputSystem;
 using UnityEngine.UI;
 
 namespace CBuilding.UI
@@ -33,7 +34,7 @@ namespace CBuilding.UI
 
             var input = new InputSystem_Actions(); // only to read the binding label
             string label = input.Player.Interact.GetBindingDisplayString(
-                UnityEngine.InputSystem.InputBinding.MaskByGroup("Keyboard&Mouse"));
+                InputBinding.MaskByGroup("Keyboard&Mouse"));
             input.Dispose();
             if (!string.IsNullOrWhiteSpace(label)) _key = label.ToUpperInvariant();
         }
