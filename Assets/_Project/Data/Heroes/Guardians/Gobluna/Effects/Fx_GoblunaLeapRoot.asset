@@ -16,7 +16,7 @@ MonoBehaviour:
   displayName: Leaping
   icon: {fileID: 0}
   isDebuff: 0
-  duration: 0.35
+  duration: 0.1
   tickInterval: 0
   stackingPolicy: 0
   maxStacks: 1

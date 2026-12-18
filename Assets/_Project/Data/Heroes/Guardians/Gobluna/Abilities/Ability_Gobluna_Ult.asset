@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CBuilding.Abilities.Delivery.ComposedAbilitySO
   abilityId: Ability_Gobluna_Ult
   displayName: Bouncing Blessing
-  description: Full self-heal + 18s mode - ally-bouncing blasts, Skill1 CD 0.4s.
+  description: 18s mode - each blast heals her 40% max HP - ally-bouncing blasts, Skill1 CD 0.4s.
   icon: {fileID: 0}
   mode: 0
   cooldown: 60
@@ -24,5 +24,4 @@ MonoBehaviour:
   delivery: {fileID: 11400000, guid: 8a4d1c0e8a4d1c0e8a4d1c0e8a4d0017, type: 2}
   teamFilter: 2
   effects:
-  - {fileID: 11400000, guid: 60b10a5e000000000000000000000207, type: 2}
   - {fileID: 11400000, guid: 60b10a5e000000000000000000000208, type: 2}
