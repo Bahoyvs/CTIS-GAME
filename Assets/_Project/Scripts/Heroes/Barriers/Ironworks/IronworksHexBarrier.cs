@@ -124,7 +124,7 @@ namespace CBuilding.Heroes.Ironworks
             public float Modify(in DamageInfo info, float currentAmount)
             {
                 if (_barrier == null || !_barrier.IsSpawned) return currentAmount;
-                if ((info.Flags & (DamageFlags.Healing | DamageFlags.DoT)) != 0) return currentAmount;
+                if ((info.Flags & (DamageFlags.Healing | DamageFlags.DoT | DamageFlags.IgnoresBarriers)) != 0) return currentAmount;
                 if (info.Instigator != null && info.Instigator.GetComponent<BaseHero>() != null) return currentAmount;
 
                 // Projectiles report the shooter as instigator, so "outside" = where the attack came from.

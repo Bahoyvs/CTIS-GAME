@@ -183,7 +183,7 @@ namespace CBuilding.Bosses
                     Vector3 d = Flat(hero.transform.position - origin);
                     if (d.magnitude > front || Vector3.Dot(d, fwd) < 0f) continue;
                     hit.Add(hero);
-                    HitHero(hero, ww.SeismicDamage, ww.SeismicStun);
+                    HitHero(hero, ww.SeismicDamage, ww.SeismicStun, DamageFlags.Ability | DamageFlags.IgnoresBarriers);
                 }
                 yield return null;
             }
