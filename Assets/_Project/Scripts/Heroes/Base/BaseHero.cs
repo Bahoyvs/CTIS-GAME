@@ -113,9 +113,16 @@ namespace CBuilding.Heroes
             // exists if the server says so.
             if (!IsServer || !IsAlive) return;
 
+            // GDD Global Combat Rules: no friendly fire. Heroes (incl. self) never damage heroes.
+            // shortcut: blocks every hero-sourced hit; when a skill that may hurt allies/self lands (e.g. Catalyst), let it opt in.
+            bool fromHero = info.Instigator != null && info.Instigator.GetComponentInParent<BaseHero>() != null;
+            if (fromHero && !info.IsHealing) return;
+
             // GS-5.4: ALL incoming damage runs through the modifier chain (SpywareMark,
             // Mark of Guilt, Sunburn...) before armor. Never special-case at call sites.
             float incoming = _damagePipeline != null ? _damagePipeline.Process(in info) : info.Amount;
+            // MVP player-count scaling: damage from the enemy side (anything with a non-hero instigator) is reduced.
+            if (info.Instigator != null && !info.IsHealing) incoming *= MvpTuningSO.Current.EnemyDamageMultiplier;
             float mitigated = Mathf.Max(0f, incoming - Stats.GetStat(StatType.Armor));
             _netHealth.Value = Mathf.Max(0f, _netHealth.Value - mitigated);
             OnDamaged?.Invoke(info);
