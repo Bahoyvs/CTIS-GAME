@@ -39,7 +39,7 @@ namespace CBuilding.Core
                 return;
             }
 
-            _mainIsoCam = FindFirstObjectByType<CinemachineCamera>();
+            _mainIsoCam = FindAnyObjectByType<CinemachineCamera>();
             if (_mainIsoCam == null)
             {
                 Debug.LogError("[CameraModeController] Sahnede MainIsoCam (CinemachineCamera) bulunamadı.", this);

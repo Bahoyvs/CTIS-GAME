@@ -169,7 +169,7 @@ namespace CBuilding.Abilities
             RequestActivateRpc(slot, aimPoint);
         }
 
-        [Rpc(SendTo.Server, RequireOwnership = true)]
+        [Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Owner)]
         private void RequestActivateRpc(AbilitySlot slot, Vector3 aimPoint)
         {
             ServerTryActivate(slot, aimPoint);

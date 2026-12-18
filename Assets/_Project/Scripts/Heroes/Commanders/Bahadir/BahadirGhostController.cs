@@ -93,7 +93,7 @@ namespace CBuilding.Heroes.Bahadir
         /// <summary>Ignores collision against every enemy collider not already ignored.</summary>
         private void IgnoreCollisionWithAllEnemies()
         {
-            foreach (BaseEnemy enemy in FindObjectsByType<BaseEnemy>(FindObjectsSortMode.None))
+            foreach (BaseEnemy enemy in FindObjectsByType<BaseEnemy>())
             {
                 if (enemy == null) continue;
 

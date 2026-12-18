@@ -123,7 +123,7 @@ namespace CBuilding.Heroes
                 if (s.Host != null && s.Host.IsAlive) s.Position = s.Host.transform.position;
                 if (Time.time < s.NextJumpTime) continue;
 
-                enemies ??= FindObjectsByType<BaseEnemy>(FindObjectsSortMode.None);
+                enemies ??= FindObjectsByType<BaseEnemy>();
                 BaseEnemy target = FindJumpTarget(s, enemies);
                 s.NextJumpTime = Time.time + spiritInterval;
                 if (target == null) continue; // nothing in range: stay put, retry next interval
