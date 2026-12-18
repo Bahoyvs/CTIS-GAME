@@ -2,6 +2,9 @@ using UnityEngine;
 
 namespace CBuilding.Data
 {
+    /// <summary>GDD enemy rank: Stage Bosses ignore seize/forced movement, Elites are seized only briefly.</summary>
+    public enum EnemyTier : byte { Normal, Elite, Boss }
+
     /// <summary>
     /// Base stat sheet for an enemy archetype. One asset per enemy type
     /// (saved under Assets/_Project/Data/Enemies/).
@@ -11,6 +14,7 @@ namespace CBuilding.Data
     {
         [Header("Identity")]
         public string EnemyName = "Unnamed Enemy";
+        public EnemyTier Tier = EnemyTier.Normal;
 
         [Header("Vitals")]
         [Min(1f)] public float MaxHealth = 30f;
