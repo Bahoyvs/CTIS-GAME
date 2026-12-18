@@ -93,6 +93,7 @@ namespace CBuilding.Enemies
         // The UI subscribes to NetHealth.OnValueChanged — never polls.
         public NetworkVariable<float> NetHealth => _netHealth;
         public float MaxHealth => _netMaxHealth.Value;
+        public EnemyTier Tier => data != null ? data.Tier : EnemyTier.Normal;
 
         protected NavMeshAgent Agent { get; private set; }
         protected BaseHero CurrentTarget { get; private set; }

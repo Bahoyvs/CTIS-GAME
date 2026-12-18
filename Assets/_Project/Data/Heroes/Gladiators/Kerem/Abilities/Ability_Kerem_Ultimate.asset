@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4b3e7e00000000000000000000000005, type: 3}
+  m_Name: Ability_Kerem_Ultimate
+  m_EditorClassIdentifier: Assembly-CSharp::CBuilding.Heroes.KeremUltimateDataSO
+  abilityId: Ability_Kerem_Ultimate
+  displayName: Singularity
+  description: Leap into Ultimate Mode; fill the bar and press again for a massive explosion.
+  icon: {fileID: 0}
+  mode: 0
+  cooldown: 0
+  channelDuration: 0
+  maxCharges: 1
+  blockedBySilence: 1
+  ultimateCooldown: 60
+  leapRange: 9
+  leapDuration: 0.45
+  leapRootEffect: {fileID: 11400000, guid: 4b3e7e00000000000000000000000105, type: 2}
+  originBurnAbility: {fileID: 11400000, guid: 4b3e7e00000000000000000000000135, type: 2}
+  trailBurnAbility: {fileID: 11400000, guid: 4b3e7e00000000000000000000000136, type: 2}
+  trailDropInterval: 0.07
+  landingPushAbility: {fileID: 11400000, guid: 4b3e7e00000000000000000000000138, type: 2}
+  modeDuration: 12
+  burningTraceAbility: {fileID: 11400000, guid: 4b3e7e00000000000000000000000137, type: 2}
+  traceInterval: 0.3
+  fillPerDamage: 0.004
+  fillPerSkillUse: 0.12
+  fillPerMeter: 0.02
+  explosionAbility: {fileID: 11400000, guid: 4b3e7e00000000000000000000000139, type: 2}
