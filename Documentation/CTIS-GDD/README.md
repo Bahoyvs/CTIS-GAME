@@ -26,4 +26,5 @@ The current GDD for **CTIS Game** (working title **C.T.I.S.**), a 4-player coope
 | 04 | [04-labels.md](04-labels.md) | Labels (Origin & Class) |
 | 05 | [05-items.md](05-items.md) | Items (Teacher-Office Artifacts) |
 | 06 | [06-skill-tree.md](06-skill-tree.md) | Skill Tree |
-| 07 | [07-enemies.md](07-enemies.md) | Regular Enemies |
+| 07 | [07-enemies.md](07-enemies.md) | Regular Enemies and elites |
+| 08 | [08-mvp-scope.md](08-mvp-scope.md) | MVP Scope (first playable demo) |

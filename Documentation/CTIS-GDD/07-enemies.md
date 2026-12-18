@@ -33,3 +33,12 @@ Base enemy roster. Stage-specific enemies are documented in each stage's file.
 | **The Greedy** | Blocking Tank | 2100 | Completely blocks ("eats") any single incoming hit greater than 700 damage. |
 | **The Contented** | Blocking Tank | 2750 | Completely blocks ("eats") any single incoming hit smaller than 550 damage. |
 | **Pegasus** | Melee Transporter | 1390 | Fast. Carries up to 3 enemy units. When a player enters its range while carrying, it drops its passengers and grants them a short movement speed boost. |
+
+## Elites
+The following Regular Enemies are **elites**; every rule that treats elites differently (e.g., Seize, executes, Bodyguards, % HP caps) applies to them:
+- The Ground-Slammer
+- Big Bertha
+- Alarm-Bringer
+- The Greedy
+- The Contented
+- Juggernaut Blender

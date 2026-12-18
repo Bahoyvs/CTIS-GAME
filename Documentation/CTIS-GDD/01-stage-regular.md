@@ -2,6 +2,11 @@
 
 The first Stage of every run. Enemy pool: Regular Enemies (see `07-enemies.md`).
 
+## Map
+- The C Building across 5 floors: **Basement, Ground, Floor 1, Floor 2, Roof**.
+- Floors are connected by staircases. Floor transitions are team-wide: all living heroes must be in the transition zone, and Glitched heroes travel with the team.
+- The **Roof** is the Stage Boss arena, reached when the boss is summoned.
+
 ## Stage Boss: Wall Weaver
 _Currently the only Regular Stage boss; more may be added later._
 
@@ -14,11 +19,12 @@ Earth manipulation, battlefield isolation and movement punishment. The boss forc
 
 **Basic Attack — Tectonic Slam**
 Slams its fists into the ground, dealing moderate AoE damage in a circular radius around itself and applying a 0.25 s **Micro-Stun** to all caught players.
+- Can be Blocked, including by player barriers.
 
 **Seismic Expanse**
 Stomps violently, releasing an earthen shockwave in a wide 180° frontal arc.
 - Infinite range: travels the full length of the arena until it reaches the map boundary.
-- Passes through walls.
+- Passes through walls, including player barriers (e.g., Hex Barrier, Sky Bastion).
 - Players hit take moderate damage and are **Stunned** for 1.5 s.
 
 **Concentric Spikes**
@@ -31,7 +37,7 @@ Executed 3 times back-to-back in rapid succession; each cast targets a different
 Unleashes 4 slow-moving, closely spaced parallel seismic lines that travel together along the ground in a target direction.
 - A player struck takes minor damage and is **Stunned** for 3 s.
 - The boss immediately locks aggro onto the Stunned victim and rapidly fires 3 high-velocity explosive artillery rocks at them, each dealing devastating AoE damage.
-- The rocks are projectiles and can be **Blocked** (see hero blocking mechanic).
+- The rocks are projectiles and can be **Blocked** (see hero blocking mechanic), including by player barriers.
 - After the 3 shots, the victim is freed from the Stun.
 
 **Monolith Conjure**
@@ -41,6 +47,7 @@ Channels briefly, then instantly raises 3 massive, impassable stone walls near t
 Usable only while walls from Monolith Conjure are active. The boss targets one active wall and performs a high-speed, unstoppable **Dash** toward it.
 - On collision, the wall shatters into shrapnel: players near the wall take massive **Crush** damage and are **Knocked Back**.
 - Players along the dash path take lower damage and are also Knocked Back.
+- The dash breaks any player barrier in its path. The shrapnel can be Blocked.
 
 **Siphon Bulwark**
 Conjures an energy-absorbing earthen barrier in front of itself for exactly 4 s, intercepting and consuming all incoming player projectiles.
