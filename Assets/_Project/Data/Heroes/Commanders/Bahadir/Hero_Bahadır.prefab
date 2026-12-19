@@ -250,6 +250,8 @@ MonoBehaviour:
   weaponVisual: {fileID: 8857128975853223881}
   holdThreshold: 0.18
   rollDuration: 0.25
+  rollCooldown: 8
+  commanderRollCooldown: 5
   synergyAoePrefab: {fileID: 0}
   skill1Cooldown: 8
   skill1CastRange: 6
@@ -362,6 +364,7 @@ MonoBehaviour:
   proximityCheckInterval: 0.5
   proximityRange: 5
   procCooldown: 4
+  enableFinalPassive: 0
   finalPassiveCooldownReduction: {fileID: 11400000, guid: 8a4d1c0e8a4d1c0e8a4d1c0e8a4d0008, type: 2}
   finalPassiveSpeedBuff: {fileID: 11400000, guid: 8a4d1c0e8a4d1c0e8a4d1c0e8a4d0003, type: 2}
   finalPassiveDebounceSeconds: 0.5
@@ -378,9 +381,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CBuilding.Heroes.ComposedBasicAttackBehaviour
   autoFire: 1
-  section1Ability: {fileID: 11400000, guid: 62d80d876855696498cbe1f58e85eb34, type: 2}
-  section2Ability: {fileID: 11400000, guid: eb81c1682d3914f408cae2866aa7e26e, type: 2}
-  section3Ability: {fileID: 11400000, guid: d14b2e384d3b8fe40a2ab95f33e28688, type: 2}
+  section1Ability: {fileID: 11400000, guid: 42b229df39ce55d4da8ae5bbaae4e3b4, type: 2}
+  section2Ability: {fileID: 11400000, guid: fa1c37bb1d03b2f4db424b45264ad59e, type: 2}
+  section3Ability: {fileID: 11400000, guid: 4c32ea9ba62ac134784cc28b564a2f37, type: 2}
 --- !u!114 &3832384037415499595
 MonoBehaviour:
   m_ObjectHideFlags: 0

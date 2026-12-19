@@ -16,7 +16,7 @@ namespace CBuilding.Abilities.Delivery
 
             Vector3 knockDir = ctx.Target.transform.position - ctx.CastOrigin;
             damageable.TakeDamage(new DamageInfo(
-                damage, ctx.HitPoint, knockDir, knockbackForce, ctx.Caster, DamageFlags.Ability));
+                damage * ctx.DamageMultiplier, ctx.HitPoint, knockDir, knockbackForce, ctx.Caster, DamageFlags.Ability));
         }
     }
 }

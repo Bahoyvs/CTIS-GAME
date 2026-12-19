@@ -1,0 +1,62 @@
+using Unity.Netcode;
+using UnityEngine;
+
+namespace CBuilding.VFX
+{
+    /// <summary>
+    /// Client-side pixel art effects for an AbilityProjectile (Pierce Bolt and anything built
+    /// like it). Sits on the projectile prefab next to AbilityProjectile:
+    ///   - muzzle: played once where the projectile spawns, on every client;
+    ///   - flightVisual: a looping PixelFxSprite child that follows the flight direction;
+    ///   - hit: played each time the projectile hits an enemy and keeps going;
+    ///   - end: played where it dissipates (wall, max range or last pierce).
+    /// AbilityProjectile is server-only, so hits and the end reach clients through the
+    /// ClientRpcs below. Any slot may be left empty. Never touches gameplay.
+    /// </summary>
+    public class AbilityProjectileVfx : NetworkBehaviour
+    {
+        [SerializeField] private PixelFxSprite muzzle;
+        [Tooltip("The looping in-flight sprite: a child of this prefab.")]
+        [SerializeField] private PixelFxSprite flightVisual;
+        [SerializeField] private PixelFxSprite hit;
+        [SerializeField] private PixelFxSprite end;
+
+        public override void OnNetworkSpawn()
+        {
+            PixelFxSprite.Spawn(muzzle, transform.position, transform.forward);
+            if (flightVisual != null) flightVisual.SetDirection(transform.forward);
+        }
+
+        private void LateUpdate()
+        {
+            // Follows a retarget snap too (the rotation is replicated).
+            if (flightVisual != null) flightVisual.SetDirection(transform.forward);
+        }
+
+        /// <summary>Server: the projectile went through an enemy at this point.</summary>
+        public void ServerPlayHit(Vector3 position)
+        {
+            if (hit != null) PlayHitClientRpc(position, transform.forward);
+        }
+
+        /// <summary>Server: the projectile is about to despawn at this point.</summary>
+        public void ServerPlayEnd(Vector3 position)
+        {
+            if (flightVisual != null) flightVisual.gameObject.SetActive(false);
+            if (end != null) PlayEndClientRpc(position, transform.forward);
+        }
+
+        [ClientRpc]
+        private void PlayHitClientRpc(Vector3 position, Vector3 direction)
+        {
+            PixelFxSprite.Spawn(hit, position, direction);
+        }
+
+        [ClientRpc]
+        private void PlayEndClientRpc(Vector3 position, Vector3 direction)
+        {
+            if (flightVisual != null) flightVisual.gameObject.SetActive(false);
+            PixelFxSprite.Spawn(end, position, direction);
+        }
+    }
+}

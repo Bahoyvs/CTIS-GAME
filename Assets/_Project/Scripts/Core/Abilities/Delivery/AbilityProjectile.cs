@@ -27,6 +27,8 @@ namespace CBuilding.Abilities.Delivery
         private float _traveled;
         private float _lifetime;
         private int _hitsLeft;
+        private int _enemiesPierced; // Pierce Bolt S2 — damage grows with each enemy already pierced
+        private CBuilding.VFX.AbilityProjectileVfx _vfx; // optional client-side pixel art effects
         private bool _retargeted; // GS-17 rec #12 — one snap per projectile, not continuous homing
         private readonly HashSet<GameObject> _alreadyHit = new();
 
@@ -39,6 +41,11 @@ namespace CBuilding.Abilities.Delivery
             _caster = caster;
             _direction = direction.normalized;
             _hitsLeft = settings.pierceCount;
+        }
+
+        private void Awake()
+        {
+            _vfx = GetComponent<CBuilding.VFX.AbilityProjectileVfx>();
         }
 
         public override void OnNetworkSpawn()
@@ -134,17 +141,25 @@ namespace CBuilding.Abilities.Delivery
                 if (!AbilityTargeting.PassesFilter(root, _caster, _ability.teamFilter)) continue;
 
                 _alreadyHit.Add(root);
+                bool hostile = AbilityTargeting.PassesFilter(root, _caster, TeamFilter.Enemies);
+                float damageMultiplier = hostile ? 1f + _settings.damageBonusPerPierce * _enemiesPierced : 1f;
+                Vector3 hitPoint = Buffer[i].ClosestPoint(transform.position);
                 AbilityTargeting.ApplyEffects(
-                    _ability, root, _caster, Buffer[i].ClosestPoint(transform.position), _caster.transform.position);
+                    _ability, root, _caster, hitPoint, _caster.transform.position, damageMultiplier);
 
                 // Only HOSTILE hits consume pierce. With a mixed teamFilter (Gobluna S1:
                 // EnemiesAndAllies) an ally crossing the dart's path is healed in passing —
                 // it must not shorten the dart. Enemies-only abilities are unaffected
                 // (allies never reach this line for them).
-                if (AbilityTargeting.PassesFilter(root, _caster, TeamFilter.Enemies) && --_hitsLeft <= 0)
+                if (hostile)
                 {
-                    Detonate();
-                    return;
+                    _enemiesPierced++;
+                    if (_vfx != null) _vfx.ServerPlayHit(hitPoint);
+                    if (--_hitsLeft <= 0)
+                    {
+                        Detonate();
+                        return;
+                    }
                 }
             }
         }
@@ -171,6 +186,7 @@ namespace CBuilding.Abilities.Delivery
                 // Hook: explosion VFX ClientRpc here.
             }
 
+            if (_vfx != null) _vfx.ServerPlayEnd(transform.position);
             _settings = null; // stop simulating even if despawn is deferred a frame
             if (NetworkObject.IsSpawned) NetworkObject.Despawn(true);
         }
