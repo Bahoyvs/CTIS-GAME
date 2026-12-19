@@ -70,7 +70,15 @@ namespace CBuilding.UI
         {
             var widget = GetWidget(slot);
             var data = bound != null ? bound.GetAssignedData(slot) : null;
-            if (widget != null && data != null) widget.SetIcon(data.GetIcon(variant));
+            if (widget != null && data != null)
+                widget.PlayIconTransition(data.GetIconTransition(variant), data.IconTransitionFps, data.GetIcon(variant));
+        }
+
+        /// <summary>Play a short animation over a slot's icon (e.g. a cooldown refund flash).</summary>
+        public void PlaySlotFlash(AbilitySlot slot, Sprite[] frames, float fps)
+        {
+            var widget = GetWidget(slot);
+            if (widget != null) widget.PlayIconOverlay(frames, fps);
         }
 
         private AbilitySlotWidget GetWidget(AbilitySlot slot) => slot switch

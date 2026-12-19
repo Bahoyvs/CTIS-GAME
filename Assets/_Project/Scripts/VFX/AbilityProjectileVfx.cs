@@ -20,6 +20,8 @@ namespace CBuilding.VFX
         [SerializeField] private PixelFxSprite flightVisual;
         [SerializeField] private PixelFxSprite hit;
         [SerializeField] private PixelFxSprite end;
+        [Tooltip("Play the hit on the target's body (its sprite's centre) instead of where the projectile touched it.")]
+        [SerializeField] private bool hitOnTargetBody;
 
         public override void OnNetworkSpawn()
         {
@@ -34,9 +36,15 @@ namespace CBuilding.VFX
         }
 
         /// <summary>Server: the projectile went through an enemy at this point.</summary>
-        public void ServerPlayHit(Vector3 position)
+        public void ServerPlayHit(Vector3 position, GameObject target = null)
         {
-            if (hit != null) PlayHitClientRpc(position, transform.forward);
+            if (hit == null) return;
+            if (hitOnTargetBody && target != null)
+            {
+                var body = target.GetComponentInChildren<SpriteRenderer>();
+                if (body != null) position = body.transform.position;
+            }
+            PlayHitClientRpc(position, transform.forward);
         }
 
         /// <summary>Server: the projectile is about to despawn at this point.</summary>

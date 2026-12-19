@@ -8,6 +8,9 @@ namespace CBuilding.Heroes.Bahadir
     /// <summary>Logic half of <see cref="BahadirSkill1DataSO"/>. See that class for the design note.</summary>
     public class BahadirSkill1Runtime : AbilityRuntime
     {
+        /// <summary>Server-side VFX hook: the Form1 chain stab hit these Spyware-marked enemies.</summary>
+        public static event System.Action<UnityEngine.GameObject, System.Collections.Generic.List<BaseEnemy>> OnChainStab;
+
         private int _currentForm; // 0 = Form0 ("0"), 1 = Form1 ("1")
 
         /// <summary>
@@ -41,7 +44,10 @@ namespace CBuilding.Heroes.Bahadir
         {
             if (data.chainDamageEffect == null && data.chainSlowEffect == null) return;
 
-            foreach (BaseEnemy marked in EnemyRegistry.GetAllWithEffect<SpywareMarkStatus>())
+            var markedEnemies = EnemyRegistry.GetAllWithEffect<SpywareMarkStatus>();
+            if (markedEnemies.Count > 0) OnChainStab?.Invoke(Controller.gameObject, markedEnemies);
+
+            foreach (BaseEnemy marked in markedEnemies)
             {
                 var ctx = new EffectContext(
                     marked.gameObject, Controller.gameObject,

@@ -68,13 +68,64 @@ namespace CBuilding.UI
         /// <summary>Swap the icon (e.g. a two-form skill switching form).</summary>
         public void SetIcon(Sprite sprite)
         {
+            if (iconFlipRoutine != null) { StopCoroutine(iconFlipRoutine); iconFlipRoutine = null; }
             if (sprite != null) icon.sprite = sprite;
+        }
+
+        /// <summary>Play a short icon animation (a form flip), then settle on <paramref name="final"/>.</summary>
+        public void PlayIconTransition(Sprite[] frames, float fps, Sprite final)
+        {
+            if (frames == null || frames.Length == 0 || fps <= 0f || !isActiveAndEnabled) { SetIcon(final); return; }
+            SetIcon(null);
+            iconFlipRoutine = StartCoroutine(IconFlipRoutine(frames, fps, final));
+        }
+
+        private Coroutine iconFlipRoutine;
+
+        /// <summary>Play frames in an Image laid over the icon, then remove it (the icon underneath is untouched).</summary>
+        public void PlayIconOverlay(Sprite[] frames, float fps)
+        {
+            if (frames == null || frames.Length == 0 || fps <= 0f || !isActiveAndEnabled) return;
+            var go = new GameObject("IconOverlay", typeof(RectTransform), typeof(Image));
+            var rt = (RectTransform)go.transform;
+            rt.SetParent(icon.transform, false);
+            rt.anchorMin = Vector2.zero; rt.anchorMax = Vector2.one; rt.offsetMin = rt.offsetMax = Vector2.zero;
+            var img = go.GetComponent<Image>();
+            img.raycastTarget = false;
+            img.preserveAspect = icon.preserveAspect;
+            StartCoroutine(IconOverlayRoutine(img, frames, fps));
+        }
+
+        private IEnumerator IconOverlayRoutine(Image img, Sprite[] frames, float fps)
+        {
+            var wait = new WaitForSecondsRealtime(1f / fps);
+            foreach (var f in frames)
+            {
+                if (img == null) yield break;
+                img.sprite = f;
+                img.enabled = f != null;
+                yield return wait;
+            }
+            if (img != null) Destroy(img.gameObject);
+        }
+
+        private IEnumerator IconFlipRoutine(Sprite[] frames, float fps, Sprite final)
+        {
+            var wait = new WaitForSecondsRealtime(1f / fps);
+            foreach (var f in frames)
+            {
+                if (f != null) icon.sprite = f;
+                yield return wait;
+            }
+            iconFlipRoutine = null;
+            if (final != null) icon.sprite = final;
         }
 
         public void Clear()
         {
             if (cooldownRoutine != null) { StopCoroutine(cooldownRoutine); cooldownRoutine = null; }
             if (pulseRoutine != null) { StopCoroutine(pulseRoutine); pulseRoutine = null; }
+            if (iconFlipRoutine != null) { StopCoroutine(iconFlipRoutine); iconFlipRoutine = null; }
             isCooling = false;
         }
 

@@ -154,7 +154,7 @@ namespace CBuilding.Abilities.Delivery
                 if (hostile)
                 {
                     _enemiesPierced++;
-                    if (_vfx != null) _vfx.ServerPlayHit(hitPoint);
+                    if (_vfx != null) _vfx.ServerPlayHit(hitPoint, root);
                     if (--_hitsLeft <= 0)
                     {
                         Detonate();

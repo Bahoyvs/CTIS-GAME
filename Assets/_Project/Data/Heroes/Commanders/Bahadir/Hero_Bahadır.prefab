@@ -144,6 +144,8 @@ GameObject:
   - component: {fileID: 9446618233979654}
   - component: {fileID: 8823501960002784997}
   - component: {fileID: 3969182914720938418}
+  - component: {fileID: 1589954331521485099}
+  - component: {fileID: 7506000989487760546}
   m_Layer: 7
   m_Name: "Hero_Bahad\u0131r"
   m_TagString: Untagged
@@ -555,6 +557,70 @@ MonoBehaviour:
   streakTint: {r: 0.36, g: 0.94, b: 1, a: 0.9}
   feetBelowCentre: 0.44
   liftTowardsCamera: 1
+--- !u!114 &1589954331521485099
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5919461068272317267}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b40d5e26d98d40f4e975ad6cb2a11e16, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CBuilding.VFX.BahadirSkill1Vfx
+  ShowTopMostFoldoutHeaderGroup: 1
+  overlays:
+  - effect: {fileID: 11400000, guid: 8a4d1c0e8a4d1c0e8a4d1c0e8a4d0009, type: 2}
+    prefab: {fileID: 6721959932134968033, guid: 1eeb447c5ac04914facaca673e5f7722, type: 3}
+    holdFirstFrame: 0
+    offset: {x: 0, y: 0}
+  - effect: {fileID: 11400000, guid: 8a4d1c0e8a4d1c0e8a4d1c0e8a4d0002, type: 2}
+    prefab: {fileID: 8864771003916838791, guid: c624a3fee32bf684590b35e97011d901, type: 3}
+    holdFirstFrame: 1
+    offset: {x: 0.06, y: 0.3}
+  - effect: {fileID: 11400000, guid: 8a4d1c0e8a4d1c0e8a4d1c0e8a4d0007, type: 2}
+    prefab: {fileID: 4382780157592348422, guid: 95f40c7e21833b14f9bdf16a4155f079, type: 3}
+    holdFirstFrame: 0
+    offset: {x: 0, y: 0}
+  chainStabFx: {fileID: 7278933748606408458, guid: 9950068822e6f0641b0b506d7fa485b8, type: 3}
+  chainLinkFx: {fileID: 4088693484566967331, guid: 9269f75a18a6bf94eadb963e00ed5881, type: 3}
+  linkHeight: 0.32
+  enemyFeetBelowCentre: 0.28
+  scanInterval: 0.15
+--- !u!114 &7506000989487760546
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5919461068272317267}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0624ac8de0180fd4380f3ebb798e4d6a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CBuilding.VFX.BahadirSkill2Vfx
+  ShowTopMostFoldoutHeaderGroup: 1
+  spyware: {fileID: 11400000, guid: 8a4d1c0e8a4d1c0e8a4d1c0e8a4d0007, type: 2}
+  beamFx: {fileID: 4870532551177041638, guid: 51e29dbdda4347b4d9bf3d65213696b7, type: 3}
+  beamSeconds: 0.25
+  infectFx: {fileID: 8111311182916188797, guid: 498ce00ba16afea4e80fed292407512a, type: 3}
+  chipFx: {fileID: 2956899487221525562, guid: 3acb0ee1e24aadf43914140a79ce8884, type: 3}
+  returnFx: {fileID: 5211646715421319554, guid: 9948feaebab12ee4c972b80fa2dcd956, type: 3}
+  returnSpeed: 9
+  hoverFx: {fileID: 1856270304635273965, guid: 8a0fc5723765e184dbb639bf59890b59, type: 3}
+  hoverExpiringFx: {fileID: 99986702814570097, guid: 7c53246622d83c54e820ced04147cc3f, type: 3}
+  expiringSeconds: 1
+  orbitRadius: 0.55
+  orbitDegreesPerSecond: 220
+  refundFrames:
+  - {fileID: 6691733809219953577, guid: cbff736c92263d14a98ec0eea71b0474, type: 3}
+  - {fileID: -1556867549266099619, guid: cbff736c92263d14a98ec0eea71b0474, type: 3}
+  - {fileID: 9028926011182534195, guid: cbff736c92263d14a98ec0eea71b0474, type: 3}
+  - {fileID: 8384729642656499613, guid: cbff736c92263d14a98ec0eea71b0474, type: 3}
+  - {fileID: 2297613622016384545, guid: cbff736c92263d14a98ec0eea71b0474, type: 3}
+  refundFps: 20
+  enemyFeetBelowCentre: 0.28
 --- !u!1 &7017064909612548309
 GameObject:
   m_ObjectHideFlags: 0

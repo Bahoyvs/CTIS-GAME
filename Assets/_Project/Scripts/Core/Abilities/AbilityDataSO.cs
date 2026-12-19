@@ -44,6 +44,12 @@ namespace CBuilding.Abilities
         /// </summary>
         public virtual Sprite GetIcon(int variant) => icon;
 
+        /// <summary>HUD frames to play when the slot switches to <paramref name="toVariant"/>; null = just swap the icon.</summary>
+        public virtual Sprite[] GetIconTransition(int toVariant) => null;
+
+        /// <summary>Frame rate of <see cref="GetIconTransition"/>.</summary>
+        public virtual float IconTransitionFps => 20f;
+
         protected virtual void OnValidate()
         {
             if (string.IsNullOrEmpty(abilityId)) abilityId = name;

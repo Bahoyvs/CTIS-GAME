@@ -25,7 +25,15 @@ namespace CBuilding.Heroes.Bahadir
         public DamageEffectSO chainDamageEffect;
         public ApplyStatusEffectSO chainSlowEffect;
 
+        [Header("HUD (B-13)")]
+        [Tooltip("Split-flap frames played when the slot flips from the \"0\" form to the \"1\" form.")]
+        public Sprite[] flipTo1Frames;
+        [Tooltip("Split-flap frames played when the slot flips back to the \"0\" form.")]
+        public Sprite[] flipTo0Frames;
+
         public override AbilityRuntime CreateRuntime() => new BahadirSkill1Runtime();
+
+        public override Sprite[] GetIconTransition(int toVariant) => toVariant == 1 ? flipTo1Frames : flipTo0Frames;
 
         /// <summary>HUD icon per form: Form0's icon (falls back to <see cref="AbilityDataSO.icon"/>) or Form1's.</summary>
         public override Sprite GetIcon(int variant)
