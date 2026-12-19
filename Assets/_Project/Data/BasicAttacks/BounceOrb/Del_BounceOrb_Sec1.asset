@@ -17,6 +17,7 @@ MonoBehaviour:
   maxRange: 10
   maxBounces: 2
   bounceRadius: 3.5
+  splashRadius: 1.2
   allowAllyBounce: 0
   allowSelfBounce: 0
   allowWallBounce: 0

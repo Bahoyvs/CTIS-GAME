@@ -25,3 +25,4 @@ MonoBehaviour:
   teamFilter: 0
   effects:
   - {fileID: 11400000, guid: 6a5af93c700bd624681528d21f815217, type: 2}
+  attackInterval: 0.55

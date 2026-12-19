@@ -23,6 +23,6 @@ MonoBehaviour:
   MoveSpeed: 6
   RollSpeed: 14
   AttackDamage: 10
-  AttackCooldown: 0.9
-  AttackRange: 1.6
+  AttackCooldown: 0
+  AttackRange: 3.1
   KnockbackForce: 0

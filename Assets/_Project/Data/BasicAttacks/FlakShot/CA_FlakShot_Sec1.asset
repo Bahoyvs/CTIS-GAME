@@ -10,18 +10,20 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 18a28dc17962be44d92109323727a8f6, type: 3}
-  m_Name: CA_RapidNeedle_Sec1 2
+  m_Name: CA_FlakShot_Sec1
   m_EditorClassIdentifier: Assembly-CSharp::CBuilding.Abilities.Delivery.ComposedAbilitySO
-  abilityId: CA_RapidNeedle_Sec1
-  displayName: 
-  description: 
+  abilityId: CA_FlakShot_Sec1
+  displayName: Flak Shot
+  description: 'Volatile shell at moderate speed: detonates on the first enemy it
+    strikes, full damage to that target and 30% splash around it.'
   icon: {fileID: 0}
   mode: 0
   cooldown: 5
   channelDuration: 0
   maxCharges: 1
   blockedBySilence: 1
-  delivery: {fileID: 11400000, guid: 513f978c9df570b44b3085f0e8749e0d, type: 2}
+  delivery: {fileID: 11400000, guid: eaa0fa6701d588e4bb34c9318e78ca23, type: 2}
   teamFilter: 0
   effects:
-  - {fileID: 11400000, guid: e0d88d23ad76f2041ab721fa28f8a7bf, type: 2}
+  - {fileID: 11400000, guid: 2ca8e6aac66be4e4d938a4e1fc354f7e, type: 2}
+  attackInterval: 1

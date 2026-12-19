@@ -39,6 +39,8 @@ namespace CBuilding.Abilities.Delivery
         [Min(1)] public int maxBounces = 2;
         [Tooltip("Search radius around the current target for the next bounce.")]
         [Min(0.5f)] public float bounceRadius = 5f;
+        [Tooltip("GDD: 'light AoE damage on each bounce'. Each landed hit also applies the ability's effects to the OTHER enemies within this radius of the hit target (enemies only, never allies). 0 = single-target.")]
+        [Min(0f)] public float splashRadius = 0f;
         [Tooltip("Section 3: allies become valid bounce targets (heal) once no enemy remains in radius.")]
         public bool allowAllyBounce = false;
         [Tooltip("Section 2+: the caster themself becomes a valid fallback bounce target (heal).")]

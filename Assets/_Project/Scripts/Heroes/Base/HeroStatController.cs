@@ -26,17 +26,27 @@ namespace CBuilding.Heroes
         private readonly Dictionary<StatType, float> _cache = new();
         private readonly HashSet<StatType> _dirty = new();
         private readonly HashSet<SkillNodeData> _unlockedNodes = new();
+        private IBasicAttackBehaviour _primaryAttack;
+
+        /// <summary>Used when neither the hero nor its Primary Attack defines an attack interval.</summary>
+        private const float FallbackAttackInterval = 0.5f;
+        private bool _warnedNoInterval;
 
         private void Awake()
         {
             if (baseStats == null)
                 Debug.LogError($"[HeroStatController] No HeroStatsData assigned on {name}.", this);
+            _primaryAttack = GetComponent<IBasicAttackBehaviour>();
         }
 
         // ---------------------------------------------------------------- Queries
 
         public float GetStat(StatType stat)
         {
+            // AttackCooldown's base can come from the Primary Attack, whose active asset
+            // changes with the Section (Stage upgrades) — never serve it from the cache.
+            if (stat == StatType.AttackCooldown) return Calculate(stat);
+
             if (_dirty.Contains(stat) || !_cache.TryGetValue(stat, out float value))
             {
                 value = Calculate(stat);
@@ -110,10 +120,33 @@ namespace CBuilding.Heroes
             OnStatChanged?.Invoke(stat);
         }
 
+        /// <summary>
+        /// Attack speed belongs to the Primary Attack: its interval is the default; the hero's
+        /// HeroStatsData.AttackCooldown replaces it only when set (> 0). Modifiers (items, buffs,
+        /// AP's Royalty Points) then apply on top of whichever base won.
+        /// </summary>
+        private float BaseAttackInterval()
+        {
+            if (baseStats != null && baseStats.AttackCooldown > 0f) return baseStats.AttackCooldown;
+
+            _primaryAttack ??= GetComponent<IBasicAttackBehaviour>();
+            float fromAttack = _primaryAttack != null ? _primaryAttack.DefaultAttackInterval : 0f;
+            if (fromAttack > 0f) return fromAttack;
+
+            if (!_warnedNoInterval)
+            {
+                _warnedNoInterval = true;
+                Debug.LogWarning($"[HeroStatController] {name}: neither the Primary Attack asset (attackInterval) nor HeroStatsData.AttackCooldown sets an attack interval — using {FallbackAttackInterval}s.", this);
+            }
+            return FallbackAttackInterval;
+        }
+
         /// <summary>Final = (Base + ΣFlat) * (1 + ΣPercentAdd) * Π(1 + PercentMult)</summary>
         private float Calculate(StatType stat)
         {
-            float value = baseStats != null ? baseStats.GetBaseValue(stat) : 0f;
+            float value = stat == StatType.AttackCooldown
+                ? BaseAttackInterval()
+                : (baseStats != null ? baseStats.GetBaseValue(stat) : 0f);
 
             if (!_modifiers.TryGetValue(stat, out List<StatModifier> list) || list.Count == 0)
                 return value;

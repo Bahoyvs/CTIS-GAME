@@ -60,6 +60,16 @@ namespace CBuilding.Heroes
             _ => _active != null ? _active : section1Ability
         };
 
+        // Resolved on demand (not from _active) so it is valid before OnEnable too (prefab/edit time).
+        public float DefaultAttackInterval
+        {
+            get
+            {
+                ComposedAbilitySO a = _active != null ? _active : ResolveForSection(SectionManager.CurrentSection);
+                return a != null ? a.attackInterval : 0f;
+            }
+        }
+
         /// <summary>SERVER-only (called from HeroController's validated attack path).</summary>
         public void Fire(HeroController hero, Vector3 aimPoint)
         {

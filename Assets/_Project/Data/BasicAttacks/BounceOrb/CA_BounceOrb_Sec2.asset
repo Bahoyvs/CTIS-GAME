@@ -27,3 +27,4 @@ MonoBehaviour:
   effects:
   - {fileID: 11400000, guid: 60b10a5e000000000000000000000201, type: 2}
   - {fileID: 11400000, guid: 60b10a5e000000000000000000000202, type: 2}
+  attackInterval: 0.9

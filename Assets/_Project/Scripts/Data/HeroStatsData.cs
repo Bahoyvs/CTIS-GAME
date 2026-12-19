@@ -49,8 +49,9 @@ namespace CBuilding.Data
 
         [Header("Basic Attack")]
         [Min(0f)] public float AttackDamage = 10f;
-        [Tooltip("Seconds between basic attacks.")]
-        [Min(0.05f)] public float AttackCooldown = 0.5f;
+        [Tooltip("OVERRIDE only. 0 = use the Primary Attack's own attack speed (the archetype asset's attackInterval). " +
+                 "Set > 0 only if this hero should attack at a different speed than its archetype.")]
+        [Min(0f)] public float AttackCooldown = 0f;
         [Tooltip("Reach of the melee hitbox, in world units.")]
         [Min(0.1f)] public float AttackRange = 1.5f;
         [Min(0f)] public float KnockbackForce = 6f;

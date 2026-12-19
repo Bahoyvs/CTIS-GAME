@@ -13,5 +13,5 @@ MonoBehaviour:
   m_Name: Fx_PierceBolt
   m_EditorClassIdentifier: Assembly-CSharp::CBuilding.Abilities.Delivery.DamageEffectSO
   appliesTo: 0
-  damage: 14
+  damage: 140
   knockbackForce: 0

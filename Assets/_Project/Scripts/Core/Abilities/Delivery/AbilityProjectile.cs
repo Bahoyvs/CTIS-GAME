@@ -79,7 +79,7 @@ namespace CBuilding.Abilities.Delivery
 
             if (_settings != null && (_traveled >= _settings.maxRange || _lifetime >= maxLifetime))
             {
-                Detonate(); // explosion at end-of-range (0 radius = nothing) + despawn
+                Detonate(_settings.explodeAtMaxRange); // explosion at end-of-range (0 radius = nothing) + despawn
             }
         }
 
@@ -165,9 +165,9 @@ namespace CBuilding.Abilities.Delivery
         }
 
         /// <summary>Optional AoE (explosionRadius) around the current position, then despawn.</summary>
-        private void Detonate()
+        private void Detonate(bool explode = true)
         {
-            if (_settings != null && _settings.explosionRadius > 0f)
+            if (explode && _settings != null && _settings.explosionRadius > 0f)
             {
                 int count = Physics.OverlapSphereNonAlloc(
                     transform.position, _settings.explosionRadius, Buffer,
@@ -181,7 +181,8 @@ namespace CBuilding.Abilities.Delivery
 
                     _alreadyHit.Add(root);
                     AbilityTargeting.ApplyEffects(
-                        _ability, root, _caster, root.transform.position, transform.position);
+                        _ability, root, _caster, root.transform.position, transform.position,
+                        _settings.explosionDamageMultiplier);
                 }
                 // Hook: explosion VFX ClientRpc here.
             }
