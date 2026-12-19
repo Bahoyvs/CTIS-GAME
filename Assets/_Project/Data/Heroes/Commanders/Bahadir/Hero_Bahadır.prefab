@@ -143,6 +143,7 @@ GameObject:
   - component: {fileID: 8946924492200725170}
   - component: {fileID: 9446618233979654}
   - component: {fileID: 8823501960002784997}
+  - component: {fileID: 3969182914720938418}
   m_Layer: 7
   m_Name: "Hero_Bahad\u0131r"
   m_TagString: Untagged
@@ -532,7 +533,28 @@ MonoBehaviour:
   body: {fileID: 4585818337916842098}
   stealthAlpha: 0.4
   trailSpacing: 0.7
+  feetBelowCentre: 0.44
   stunHitHeight: 0.5
+  stunHitCooldown: 1
+--- !u!114 &3969182914720938418
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5919461068272317267}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ce07f44092740324cac6ae751d5c28a8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CBuilding.VFX.BahadirNetworkSyncVfx
+  ShowTopMostFoldoutHeaderGroup: 1
+  pulseFx: {fileID: 803390546377816430, guid: d7e140d6cc7a2804d8881968d31d4cd2, type: 3}
+  streakFx: {fileID: 5832155692654881547, guid: 0d5bfd7cce0d6ac40b7bd6bf2925d868, type: 3}
+  speedBuff: {fileID: 11400000, guid: 8a4d1c0e8a4d1c0e8a4d1c0e8a4d0003, type: 2}
+  streakTint: {r: 0.36, g: 0.94, b: 1, a: 0.9}
+  feetBelowCentre: 0.44
+  liftTowardsCamera: 1
 --- !u!1 &7017064909612548309
 GameObject:
   m_ObjectHideFlags: 0
