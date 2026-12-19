@@ -38,6 +38,12 @@ namespace CBuilding.Abilities
         /// <summary>Create the server-side logic instance for this ability.</summary>
         public abstract AbilityRuntime CreateRuntime();
 
+        /// <summary>
+        /// HUD icon for a runtime variant (e.g. a two-form skill's current form). Variant 0 is
+        /// the default <see cref="icon"/>; override to return per-variant icons.
+        /// </summary>
+        public virtual Sprite GetIcon(int variant) => icon;
+
         protected virtual void OnValidate()
         {
             if (string.IsNullOrEmpty(abilityId)) abilityId = name;

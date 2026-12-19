@@ -64,6 +64,9 @@ namespace CBuilding.Abilities
         /// <summary>Owner-side charge mirror for HUD stack pips (GS-16): (slot, charges).</summary>
         public event Action<AbilitySlot, int> OnChargesUpdated;
 
+        /// <summary>Owner-side mirror of a slot's display variant (e.g. Bahadır Skill1 form) for the HUD icon.</summary>
+        public event Action<AbilitySlot, int> OnSlotVariantChanged;
+
         // GS-16: Ultimate readiness replicated to EVERYONE (teammate panel LEDs read this;
         // per-slot cooldowns stay owner-only to keep bandwidth minimal).
         private readonly NetworkVariable<bool> _netUltimateReady = new(
@@ -338,6 +341,19 @@ namespace CBuilding.Abilities
             {
                 SyncCooldownRpc(slot, remaining, duration, charges);
             }
+        }
+
+        /// <summary>Server-only. Tells the owner's HUD which icon variant a slot shows now.</summary>
+        public void ServerSetSlotVariant(AbilitySlot slot, int variant)
+        {
+            if (!IsServer) return;
+            SyncSlotVariantRpc(slot, variant);
+        }
+
+        [Rpc(SendTo.Owner)]
+        private void SyncSlotVariantRpc(AbilitySlot slot, int variant)
+        {
+            OnSlotVariantChanged?.Invoke(slot, variant);
         }
 
         [Rpc(SendTo.Owner)]

@@ -27,6 +27,13 @@ namespace CBuilding.Heroes.Bahadir
 
         public override AbilityRuntime CreateRuntime() => new BahadirSkill1Runtime();
 
+        /// <summary>HUD icon per form: Form0's icon (falls back to <see cref="AbilityDataSO.icon"/>) or Form1's.</summary>
+        public override Sprite GetIcon(int variant)
+        {
+            var form = variant == 1 ? form1Ability : form0Ability;
+            return form != null && form.icon != null ? form.icon : icon;
+        }
+
         protected override void OnValidate()
         {
             base.OnValidate();

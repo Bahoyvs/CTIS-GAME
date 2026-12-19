@@ -15,7 +15,7 @@ MonoBehaviour:
   abilityId: Ability_Bahadir_Feature
   displayName: Feature
   description: Self stealth + speed; enemies passed through are stunned.
-  icon: {fileID: 21300000, guid: f8fd2177cc803ee4ab5d1e359c1e85ae, type: 3}
+  icon: {fileID: -2807094085559892232, guid: edd5012095fbc2049831e16cd0b82dd9, type: 3}
   mode: 1
   cooldown: 14
   channelDuration: 4

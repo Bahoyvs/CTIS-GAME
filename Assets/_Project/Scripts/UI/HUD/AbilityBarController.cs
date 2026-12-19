@@ -36,6 +36,7 @@ namespace CBuilding.UI
 
             bound.OnCooldownUpdated += HandleCooldownUpdated;
             bound.OnChargesUpdated += HandleChargesUpdated;
+            bound.OnSlotVariantChanged += HandleSlotVariantChanged;
         }
 
         public void Unbind()
@@ -44,6 +45,7 @@ namespace CBuilding.UI
             {
                 bound.OnCooldownUpdated -= HandleCooldownUpdated;
                 bound.OnChargesUpdated -= HandleChargesUpdated;
+                bound.OnSlotVariantChanged -= HandleSlotVariantChanged;
                 bound = null;
             }
             rmbSlot.Clear();
@@ -62,6 +64,13 @@ namespace CBuilding.UI
         {
             var widget = GetWidget(slot);
             if (widget != null) widget.HandleChargesUpdated(charges);
+        }
+
+        private void HandleSlotVariantChanged(AbilitySlot slot, int variant)
+        {
+            var widget = GetWidget(slot);
+            var data = bound != null ? bound.GetAssignedData(slot) : null;
+            if (widget != null && data != null) widget.SetIcon(data.GetIcon(variant));
         }
 
         private AbilitySlotWidget GetWidget(AbilitySlot slot) => slot switch

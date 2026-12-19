@@ -18,6 +18,7 @@ namespace CBuilding.Heroes.Bahadir
         {
             FireCurrentForm((BahadirSkill1DataSO)Data);
             _currentForm = 1 - _currentForm;
+            Controller.ServerSetSlotVariant(Slot, _currentForm); // HUD shows the form the next press fires
         }
 
         private void FireCurrentForm(BahadirSkill1DataSO data)

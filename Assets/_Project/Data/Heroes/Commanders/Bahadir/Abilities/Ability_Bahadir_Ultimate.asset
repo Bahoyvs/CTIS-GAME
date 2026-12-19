@@ -16,7 +16,7 @@ MonoBehaviour:
   displayName: Ultimate
   description: Channel + self-root; on completion, newly spawned enemies nearby are
     Spyware-marked.
-  icon: {fileID: 21300000, guid: bd04a4caa10fdbe40ab1b99b876a4535, type: 3}
+  icon: {fileID: 2345275797074004073, guid: edd5012095fbc2049831e16cd0b82dd9, type: 3}
   mode: 1
   cooldown: 60
   channelDuration: 3

@@ -14,8 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CBuilding.Abilities.Delivery.ComposedAbilitySO
   abilityId: CA_Bahadir_Form1
   displayName: Skill1 Form1 - Single Target One
-  description:
-  icon: {fileID: 0}
+  description: 
+  icon: {fileID: 9078486164358822865, guid: edd5012095fbc2049831e16cd0b82dd9, type: 3}
   mode: 0
   cooldown: 0
   channelDuration: 0

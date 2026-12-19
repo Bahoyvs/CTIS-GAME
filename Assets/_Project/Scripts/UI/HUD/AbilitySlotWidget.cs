@@ -65,6 +65,12 @@ namespace CBuilding.UI
             isCooling = false;
         }
 
+        /// <summary>Swap the icon (e.g. a two-form skill switching form).</summary>
+        public void SetIcon(Sprite sprite)
+        {
+            if (sprite != null) icon.sprite = sprite;
+        }
+
         public void Clear()
         {
             if (cooldownRoutine != null) { StopCoroutine(cooldownRoutine); cooldownRoutine = null; }
