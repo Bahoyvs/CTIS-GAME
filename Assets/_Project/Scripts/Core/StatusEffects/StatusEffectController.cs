@@ -99,6 +99,13 @@ namespace CBuilding.StatusEffects
         /// <summary>Server-only. Raised when a Stun effect is applied or re-applied (not when blocked by immunity). Args: effect, source.</summary>
         public event Action<EffectDataSO, GameObject> OnStunApplied;
 
+        /// <summary>
+        /// Server-only. Raised for every Stun applied to any controller (target, effect, source).
+        /// Lets a caster react to stuns it caused without knowing its targets (e.g. Bahadır's
+        /// pass-through stun VFX).
+        /// </summary>
+        public static event Action<StatusEffectController, EffectDataSO, GameObject> OnAnyStunApplied;
+
         /// <summary>Server-only. True while new Stuns are ignored.</summary>
         public bool IsStunImmune => Time.time < _stunImmuneUntil;
 
@@ -218,7 +225,7 @@ namespace CBuilding.StatusEffects
                         break;
                 }
                 RebuildAggregatesAndSync();
-                if (isStun) OnStunApplied?.Invoke(data, source);
+                if (isStun) { OnStunApplied?.Invoke(data, source); OnAnyStunApplied?.Invoke(this, data, source); }
                 return;
             }
 
@@ -236,7 +243,7 @@ namespace CBuilding.StatusEffects
             effect.Runtime.OnApply(context);
             OnEffectApplied?.Invoke(data);
             RebuildAggregatesAndSync();
-            if (isStun) OnStunApplied?.Invoke(data, source);
+            if (isStun) { OnStunApplied?.Invoke(data, source); OnAnyStunApplied?.Invoke(this, data, source); }
         }
 
         /// <summary>Server-only. Removes one effect by data reference (dispels, AllyRescue interactions).</summary>

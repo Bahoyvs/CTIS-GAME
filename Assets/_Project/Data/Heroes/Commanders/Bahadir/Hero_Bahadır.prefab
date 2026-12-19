@@ -142,6 +142,7 @@ GameObject:
   - component: {fileID: 6058931742659083174}
   - component: {fileID: 8946924492200725170}
   - component: {fileID: 9446618233979654}
+  - component: {fileID: 8823501960002784997}
   m_Layer: 7
   m_Name: "Hero_Bahad\u0131r"
   m_TagString: Untagged
@@ -255,6 +256,7 @@ MonoBehaviour:
   synergyAoePrefab: {fileID: 0}
   skill1Cooldown: 8
   skill1CastRange: 6
+  reviveRange: 2
 --- !u!114 &3072016564831339104
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -501,6 +503,36 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CBuilding.Economy.PlayerEconomy
   ShowTopMostFoldoutHeaderGroup: 1
+--- !u!114 &8823501960002784997
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5919461068272317267}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d74ee597cb312f545bf285f60b553de6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CBuilding.VFX.BahadirInfiltrationVfx
+  ShowTopMostFoldoutHeaderGroup: 1
+  enterFx: {fileID: 5496886798338529841, guid: 4594fc51b3a35f94f86aa8be4971dd88, type: 3}
+  exitFx: {fileID: 8782124150403219283, guid: 298f3cfe037961c45b5b268dbc701c18, type: 3}
+  trailFx: {fileID: 4813380453127862065, guid: 833615c3ebd279842b80b09a186fbfbf, type: 3}
+  stunHitFx: {fileID: 2473978127663773384, guid: ac6519b545daaf749bcc62385de93bea, type: 3}
+  shimmerFrames:
+  - {fileID: 3098904907650086075, guid: 90452c6c400cc814fb3df4bff8b204cf, type: 3}
+  - {fileID: -3540002988841769076, guid: 90452c6c400cc814fb3df4bff8b204cf, type: 3}
+  - {fileID: 6150881853934956976, guid: 90452c6c400cc814fb3df4bff8b204cf, type: 3}
+  - {fileID: -8903458635743756842, guid: 90452c6c400cc814fb3df4bff8b204cf, type: 3}
+  - {fileID: 8066194173167985067, guid: 90452c6c400cc814fb3df4bff8b204cf, type: 3}
+  - {fileID: -3434472426374103857, guid: 90452c6c400cc814fb3df4bff8b204cf, type: 3}
+  shimmerFps: 10
+  shimmerMaterial: {fileID: 2100000, guid: 9dfc825aed78fcd4ba02077103263b40, type: 2}
+  body: {fileID: 4585818337916842098}
+  stealthAlpha: 0.4
+  trailSpacing: 0.7
+  stunHitHeight: 0.5
 --- !u!1 &7017064909612548309
 GameObject:
   m_ObjectHideFlags: 0
