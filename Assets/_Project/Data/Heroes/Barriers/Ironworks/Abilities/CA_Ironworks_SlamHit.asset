@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 18a28dc17962be44d92109323727a8f6, type: 3}
   m_Name: CA_Ironworks_SlamHit
   m_EditorClassIdentifier: Assembly-CSharp::CBuilding.Abilities.Delivery.ComposedAbilitySO
-  abilityId: 
+  abilityId: CA_Ironworks_SlamHit
   displayName: Impact Slam
   description: 
   icon: {fileID: 0}
@@ -25,3 +25,4 @@ MonoBehaviour:
   teamFilter: 0
   effects:
   - {fileID: 11400000, guid: bebd09a4d9d14b943b05a1524c16ae58, type: 2}
+  attackInterval: 1.2

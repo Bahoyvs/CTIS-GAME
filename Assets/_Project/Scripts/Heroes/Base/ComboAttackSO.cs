@@ -31,5 +31,7 @@ namespace CBuilding.Heroes
         public ComboStep[] steps = Array.Empty<ComboStep>();
         [Tooltip("The combo restarts at step 1 if no Primary Attack lands within this many seconds.")]
         [Min(0.1f)] public float comboResetSeconds = 1.2f;
+        [Tooltip("Seconds between combo hits: the archetype's default attack speed. A hero overrides it only by setting HeroStatsData.AttackCooldown > 0.")]
+        [Min(0f)] public float attackInterval = 0.5f;
     }
 }

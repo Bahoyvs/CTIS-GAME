@@ -71,6 +71,15 @@ namespace CBuilding.Heroes
             _ => section1Combo
         };
 
+        public float DefaultAttackInterval
+        {
+            get
+            {
+                ComboAttackSO c = _active != null ? _active : ResolveForSection(SectionManager.CurrentSection);
+                return c != null ? c.attackInterval : 0f;
+            }
+        }
+
         /// <summary>SERVER-only (HeroController's validated attack path).</summary>
         public void Fire(HeroController hero, Vector3 aimPoint)
         {

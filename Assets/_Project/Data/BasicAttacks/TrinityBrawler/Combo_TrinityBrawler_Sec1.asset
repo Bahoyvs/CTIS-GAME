@@ -24,3 +24,4 @@ MonoBehaviour:
     lungeDistance: 0
     lungeDuration: 0.12
   comboResetSeconds: 1.2
+  attackInterval: 0.5

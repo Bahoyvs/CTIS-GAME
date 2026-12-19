@@ -39,6 +39,9 @@ namespace CBuilding.Heroes.Ironworks
             _abilities = GetComponent<AbilityController>();
         }
 
+        /// <summary>Impact Slam's attack speed (the slamHit asset's attackInterval); the passive beam shares it.</summary>
+        public float DefaultAttackInterval => slamHit != null ? slamHit.attackInterval : 0f;
+
         /// <summary>SERVER-only (HeroController's validated attack path).</summary>
         public void Fire(HeroController hero, Vector3 aimPoint)
         {
