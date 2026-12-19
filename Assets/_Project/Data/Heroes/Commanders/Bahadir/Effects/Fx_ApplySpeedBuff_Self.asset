@@ -13,4 +13,4 @@ MonoBehaviour:
   m_Name: Fx_ApplySpeedBuff_Self
   m_EditorClassIdentifier: Assembly-CSharp::CBuilding.Abilities.Delivery.ApplyStatusEffectSO
   appliesTo: 2
-  statusEffect: {fileID: 11400000, guid: 8a4d1c0e8a4d1c0e8a4d1c0e8a4d0003, type: 2}
+  statusEffect: {fileID: 11400000, guid: 69c89960cf54465192f71d6214797563, type: 2}

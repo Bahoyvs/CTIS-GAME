@@ -1,5 +1,6 @@
 using CBuilding.Abilities;
 using CBuilding.Data;
+using CBuilding.Heroes;
 using UnityEngine;
 
 namespace CBuilding.UI
@@ -7,6 +8,8 @@ namespace CBuilding.UI
     /// <summary>
     /// GS-16 — bottom-center ability bar. Left to right: RMB (Feature), Q (Skill1),
     /// E (Skill2), F (Ultimate). Passive/FinalPassive have no HUD circle.
+    /// A Commander's Feature is his Roll (Shift), so for Commanders the first circle shows
+    /// the Roll cooldown instead of the Feature slot's own cooldown.
     ///
     /// Subscribes once to the local AbilityController's owner-side mirror events
     /// and routes them to the matching widget. Purely event-driven.
@@ -20,8 +23,9 @@ namespace CBuilding.UI
         [SerializeField] private AbilitySlotWidget fSlot;
 
         private AbilityController bound;
+        private HeroController boundRollHero; // set only for Commanders
 
-        public void Bind(AbilityController abilities, HeroRole role)
+        public void Bind(AbilityController abilities, HeroRole role, HeroController hero = null)
         {
             Unbind();
             if (abilities == null) return;
@@ -37,6 +41,12 @@ namespace CBuilding.UI
             bound.OnCooldownUpdated += HandleCooldownUpdated;
             bound.OnChargesUpdated += HandleChargesUpdated;
             bound.OnSlotVariantChanged += HandleSlotVariantChanged;
+
+            if (role == HeroRole.Commander && hero != null)
+            {
+                boundRollHero = hero;
+                boundRollHero.OnRollCooldownStarted += HandleRollCooldownStarted;
+            }
         }
 
         public void Unbind()
@@ -48,6 +58,11 @@ namespace CBuilding.UI
                 bound.OnSlotVariantChanged -= HandleSlotVariantChanged;
                 bound = null;
             }
+            if (boundRollHero != null)
+            {
+                boundRollHero.OnRollCooldownStarted -= HandleRollCooldownStarted;
+                boundRollHero = null;
+            }
             rmbSlot.Clear();
             qSlot.Clear();
             eSlot.Clear();
@@ -56,9 +71,13 @@ namespace CBuilding.UI
 
         private void HandleCooldownUpdated(AbilitySlot slot, float remaining, float duration)
         {
+            if (slot == AbilitySlot.Feature && boundRollHero != null) return; // Roll owns that circle
             var widget = GetWidget(slot);
             if (widget != null) widget.HandleCooldownUpdated(remaining, duration);
         }
+
+        private void HandleRollCooldownStarted(float remaining, float duration) =>
+            rmbSlot.HandleCooldownUpdated(remaining, duration);
 
         private void HandleChargesUpdated(AbilitySlot slot, int charges)
         {

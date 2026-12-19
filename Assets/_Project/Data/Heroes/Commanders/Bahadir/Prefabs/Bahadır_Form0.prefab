@@ -345,7 +345,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CBuilding.Abilities.Delivery.AbilityProjectile
   ShowTopMostFoldoutHeaderGroup: 1
-  hitRadius: 0.35
+  hitRadius: 1.5
   maxLifetime: 6
 --- !u!135 &-8229995989536580044
 SphereCollider:
@@ -386,3 +386,5 @@ MonoBehaviour:
   hit: {fileID: 3165460109583827459, guid: 12e2cf2e1a024b04ebff76a785f84942, type: 3}
   end: {fileID: 0}
   hitOnTargetBody: 1
+  spawnShake: 0.25
+  spawnShakeMaxDistance: 18

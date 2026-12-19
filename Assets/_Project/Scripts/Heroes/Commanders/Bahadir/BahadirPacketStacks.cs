@@ -10,8 +10,8 @@ namespace CBuilding.Heroes.Bahadir
     /// use, +1 for each Roll, max 10 (gains above the cap are lost, and none during a Ping session).
     /// Server-authoritative; the count replicates to everyone for the HUD meter.
     ///
-    /// Only the gains are here for now. Ping is not implemented yet: it should call
-    /// <see cref="ServerSpend"/> per Ping and set <see cref="ServerSetSession"/> while a session runs.
+    /// Gains are here; Ping (BahadirPing) spends them with <see cref="ServerSpend"/>, refunds with
+    /// <see cref="ServerRefund"/> and runs the session flag with <see cref="ServerSetSession"/>.
     /// </summary>
     public class BahadirPacketStacks : NetworkBehaviour
     {
@@ -69,6 +69,13 @@ namespace CBuilding.Heroes.Bahadir
         public void ServerAdd(int amount)
         {
             if (!IsServer || amount <= 0 || _inSession.Value) return;
+            _stacks.Value = Mathf.Min(Max, _stacks.Value + amount);
+        }
+
+        /// <summary>Server: give back stacks spent on Pings that never dropped (works during a session; still capped).</summary>
+        public void ServerRefund(int amount)
+        {
+            if (!IsServer || amount <= 0) return;
             _stacks.Value = Mathf.Min(Max, _stacks.Value + amount);
         }
 

@@ -129,7 +129,7 @@ namespace CBuilding.UI
             }
 
             debuffIcon.gameObject.SetActive(dominant != null);
-            if (dominant != null) debuffIcon.sprite = dominant.icon;
+            if (dominant != null) debuffIcon.sprite = dominant.GetIcon(bestStacks); // e.g. Spyware x2 vs x1
         }
 
         private void OnControlFlagsChanged(ControlFlags _, ControlFlags current) =>

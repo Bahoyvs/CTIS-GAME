@@ -1,4 +1,5 @@
 using CBuilding.Core;
+using CBuilding.Enemies;
 using CBuilding.Heroes;
 using UnityEngine;
 
@@ -77,10 +78,12 @@ namespace CBuilding.Abilities.Delivery
 
             bool isSelf = root == caster;
             bool isHero = root.GetComponent<BaseHero>() != null;
+            // Bahadır's Bodyguards are enemies fighting for the heroes: never a hero ability's enemy target.
+            bool isHeroAlly = !isHero && root.TryGetComponent(out BaseEnemy enemy) && enemy.IsHeroAlly;
 
             return filter switch
             {
-                TeamFilter.Enemies => !isHero && !isSelf,
+                TeamFilter.Enemies => !isHero && !isSelf && !isHeroAlly,
                 TeamFilter.Allies => isHero && !isSelf,
                 TeamFilter.AlliesAndSelf => isHero,
                 TeamFilter.EnemiesAndAllies => !isSelf,

@@ -110,6 +110,23 @@ namespace CBuilding.StatusEffects
         public bool IsStunImmune => Time.time < _stunImmuneUntil;
 
         /// <summary>
+        /// Server-only. GDD general rule: a hidden character who uses a skill or a Primary Attack
+        /// becomes visible — every active effect that grants Stealth ends now.
+        /// </summary>
+        public void ServerBreakStealth()
+        {
+            if (!IsServer || !IsStealthed) return;
+            bool removed = false;
+            for (int i = _active.Count - 1; i >= 0; i--)
+            {
+                if ((_active[i].Data.controlFlags & ControlFlags.Stealth) == 0) continue;
+                ExpireEffect(_active[i], rebuild: false);
+                removed = true;
+            }
+            if (removed) RebuildAggregatesAndSync();
+        }
+
+        /// <summary>
         /// Server-only. Ends every active Stun now and ignores new Stuns for <paramref name="seconds"/>
         /// (extends, never shortens, an existing immunity). Used by the Stun Safety Rule and Boss Stagger.
         /// </summary>

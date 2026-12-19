@@ -17,6 +17,8 @@ namespace CBuilding.StatusEffects
         public string effectId;
         public string displayName;
         public Sprite icon;
+        [Tooltip("Optional icon per stack count: element 0 = 2 stacks, 1 = 3 stacks... Missing entries fall back to the last one, then to icon.")]
+        public Sprite[] stackIcons;
         [Tooltip("Effects marked as debuffs can be filtered by cleanses later.")]
         public bool isDebuff = true;
 
@@ -49,6 +51,14 @@ namespace CBuilding.StatusEffects
         public int EffectHash => string.IsNullOrEmpty(effectId)
             ? name.GetHashCode()
             : effectId.GetHashCode();
+
+        /// <summary>The icon to show for <paramref name="stacks"/> stacks (see <see cref="stackIcons"/>).</summary>
+        public Sprite GetIcon(int stacks)
+        {
+            if (stacks < 2 || stackIcons == null || stackIcons.Length == 0) return icon;
+            Sprite s = stackIcons[Mathf.Min(stacks - 2, stackIcons.Length - 1)];
+            return s != null ? s : icon;
+        }
 
         public virtual IStatusEffect CreateRuntime()
         {

@@ -86,6 +86,10 @@ namespace CBuilding.Heroes
         // for the Gladiators. HeroController's call sites are IDENTICAL for both.
         private IBasicAttackBehaviour _basicAttack;
         private IHoldableBasicAttack _holdableAttack;
+        private IPrimaryAttackOverride _primaryOverride;
+
+        /// <summary>OWNER-side: the Primary Attack button is held down right now.</summary>
+        public bool IsAttackHeld => IsOwner && _input != null && _input.Player.Attack.IsPressed();
         // Commander archetype hook (BahadirRollController etc.) — optional, most heroes
         // have no component implementing this and that's fine (see IRollBehaviour).
         private IRollBehaviour _rollBehaviour;
@@ -103,6 +107,15 @@ namespace CBuilding.Heroes
         private float _rollTimeRemaining;
         private Vector3 _rollDirection;
         private float _nextRollTime;
+
+        /// <summary>OWNER-side: a Roll started its cooldown (remaining, duration). HUD hook.</summary>
+        public event System.Action<float, float> OnRollCooldownStarted;
+
+        /// <summary>OWNER-side: scales the Roll cooldown (Bahadır's Root Access shortens it).</summary>
+        public float RollCooldownMultiplier { get; set; } = 1f;
+
+        /// <summary>How far a normal Roll carries him (roll speed × roll duration).</summary>
+        public float RollDistance => Stats.GetStat(StatType.RollSpeed) * rollDuration;
         // Primary Attack micro-dash / backstep (Duelist's Advance) — owner-authoritative like Roll.
         private float _lungeTimeRemaining;
         private Vector3 _lungeVelocity;
@@ -135,6 +148,7 @@ namespace CBuilding.Heroes
             // component sits on this prefab.
             _basicAttack = GetComponent<IBasicAttackBehaviour>();
             _holdableAttack = _basicAttack as IHoldableBasicAttack;
+            _primaryOverride = GetComponent<IPrimaryAttackOverride>();
             if (_basicAttack == null)
                 Debug.LogWarning($"[HeroController] {name} has no IBasicAttackBehaviour component — basic attacks will do nothing. Add ComposedBasicAttackBehaviour (generic heroes) or a bespoke controller (Gladiators).", this);
 
@@ -363,7 +377,9 @@ namespace CBuilding.Heroes
         {
             if (!IsAlive || _rollTimeRemaining > 0f || Time.time < _nextRollTime) return;
             bool isCommander = Stats.BaseStats != null && Stats.BaseStats.Role == HeroRole.Commander;
-            _nextRollTime = Time.time + (isCommander ? commanderRollCooldown : rollCooldown);
+            float cooldown = (isCommander ? commanderRollCooldown : rollCooldown) * Mathf.Max(0f, RollCooldownMultiplier);
+            _nextRollTime = Time.time + cooldown;
+            OnRollCooldownStarted?.Invoke(cooldown, cooldown);
             _rollDirection = direction.sqrMagnitude > 0.01f ? direction.normalized : AimDirection;
             _rollTimeRemaining = rollDuration;
             // Roll is owner-authoritative movement — local-only log, zero network traffic.
@@ -371,6 +387,20 @@ namespace CBuilding.Heroes
 
             _rollBehaviour?.OnRollStart(this, _rollDirection);
         }
+
+        /// <summary>OWNER-side. Warps the hero (ClientNetworkTransform carries it to everyone).</summary>
+        public void OwnerTeleport(Vector3 position)
+        {
+            if (!IsOwner) return;
+            bool wasEnabled = _controller != null && _controller.enabled;
+            if (wasEnabled) _controller.enabled = false;
+            transform.position = position;
+            Physics.SyncTransforms();
+            if (wasEnabled) _controller.enabled = true;
+        }
+
+        /// <summary>OWNER-side. Ends the roll's dash now (a roll behaviour replaced it, e.g. a teleport).</summary>
+        public void OwnerCancelRollDash() => _rollTimeRemaining = 0f;
 
         /// <summary>
         /// OWNER-side. Short forced move from a Primary Attack (Duelist's Advance micro-dash
@@ -476,6 +506,7 @@ namespace CBuilding.Heroes
 
         private void OnAttackStarted(InputAction.CallbackContext ctx)
         {
+            if (_primaryOverride != null && _primaryOverride.OwnerTryHandlePress(this)) return;
             if (_basicAttack == null) return;
 
             if (_holdableAttack != null && _holdableAttack.HoldEnabled(this))
@@ -580,9 +611,16 @@ namespace CBuilding.Heroes
         /// rejects this RPC from anyone but the owner — free anti-spoofing.
         /// </summary>
         [ServerRpc]
-        private void AttackServerRpc(Vector3 aimPoint)
+        private void AttackServerRpc(Vector3 aimPoint) => ServerTryBasicAttack(aimPoint);
+
+        /// <summary>
+        /// SERVER. The Primary Attack request, cooldown-gated (also Bahadır's Ping falling back
+        /// to a normal Pierce Bolt when no enemy is under the cursor).
+        /// </summary>
+        public void ServerTryBasicAttack(Vector3 aimPoint)
         {
-            if (!IsAlive) return;
+            if (!IsServer || !IsAlive) return;
+            if (_abilities != null && _abilities.IsPrimaryAttackLocked) return; // e.g. Bahadır's Rootkit hack
 
             // GS-17 §2 — server-authoritative cooldown through the SAME CooldownManager
             // as Skill1/2/Ultimate. The duration is re-read from Stats on every trigger,
@@ -603,6 +641,7 @@ namespace CBuilding.Heroes
                 _serverNextAttackTime = Time.time + attackCooldown * 0.95f;
             }
 
+            if (_status != null) _status.ServerBreakStealth(); // GDD: attacking reveals a hidden hero
             PerformBasicAttack(aimPoint);
         }
 

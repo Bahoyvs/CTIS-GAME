@@ -13,6 +13,15 @@ namespace CBuilding.Enemies
     /// </summary>
     public static class EnemyRegistry
     {
+        /// <summary>Every living enemy in the scene (Bodyguards included — filter IsHeroAlly yourself).</summary>
+        public static List<BaseEnemy> GetAllAlive()
+        {
+            var result = new List<BaseEnemy>();
+            foreach (BaseEnemy enemy in Object.FindObjectsByType<BaseEnemy>())
+                if (enemy != null && enemy.IsAlive) result.Add(enemy);
+            return result;
+        }
+
         /// <summary>All alive enemies whose StatusEffectController has an active runtime of type T.</summary>
         public static List<BaseEnemy> GetAllWithEffect<T>() where T : class, IStatusEffect
         {

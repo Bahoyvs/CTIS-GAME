@@ -114,6 +114,11 @@ namespace CBuilding.Bosses
 
             Ability pick = options[Random.Range(0, options.Count)];
             _readyAt[(int)pick] = Time.time + TimingOf(pick).Cooldown;
+            if (ServerTryCancelCastByHack(pick.ToString()))
+            {
+                _nextAbilityTime = Time.time + ww.AbilityGap; // the cancelled cast still costs its turn
+                return;
+            }
             StartCoroutine(Cast(pick));
         }
 

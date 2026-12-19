@@ -1,3 +1,4 @@
+using CBuilding.Core;
 using Unity.Netcode;
 using UnityEngine;
 
@@ -22,11 +23,22 @@ namespace CBuilding.VFX
         [SerializeField] private PixelFxSprite end;
         [Tooltip("Play the hit on the target's body (its sprite's centre) instead of where the projectile touched it.")]
         [SerializeField] private bool hitOnTargetBody;
+        [Tooltip("Screen shake on every client near the throw (Bahadır's Form 0). 0 = none.")]
+        [Min(0f)] [SerializeField] private float spawnShake;
+        [Tooltip("Only cameras within this distance of the throw shake.")]
+        [Min(0f)] [SerializeField] private float spawnShakeMaxDistance = 18f;
 
         public override void OnNetworkSpawn()
         {
             PixelFxSprite.Spawn(muzzle, transform.position, transform.forward);
             if (flightVisual != null) flightVisual.SetDirection(transform.forward);
+
+            if (spawnShake > 0f && GameFeelManager.Instance != null && Camera.main != null)
+            {
+                Vector3 d = Camera.main.transform.position - transform.position;
+                d.y = 0f; // top-down camera: compare ground distance, not height
+                if (d.magnitude <= spawnShakeMaxDistance) GameFeelManager.Instance.RequestScreenShake(spawnShake);
+            }
         }
 
         private void LateUpdate()

@@ -12,7 +12,7 @@ namespace CBuilding.VFX
     /// Bahadır's Skill 1 (Binary World) visuals that aren't on the projectiles themselves
     /// (those are AbilityProjectileVfx on Bahadır_Form0 / Bahadır_Form1):
     ///   - status overlays on enemies, read from the replicated status list (no extra traffic):
-    ///     B-04 Bugged (Glitch) loops at the feet; B-11 the stuck "1" holds its first frame while
+    ///     B-04 Bugged loops at the feet; B-11 the stuck "1" holds its first frame while
     ///     the Slow lasts, then plays out its fade;
     ///   - B-12 the Form1 chain stab: the server sees which Spyware-marked enemies it hit and
     ///     tells everyone to drop a spike on each, with B-12b network links from the nearest one.
@@ -56,12 +56,12 @@ namespace CBuilding.VFX
 
         public override void OnNetworkSpawn()
         {
-            if (IsServer) BahadirSkill1Runtime.OnChainStab += HandleChainStab;
+            if (IsServer) SpywareChainStabEffectSO.OnChainStab += HandleChainStab;
         }
 
         public override void OnNetworkDespawn()
         {
-            BahadirSkill1Runtime.OnChainStab -= HandleChainStab;
+            SpywareChainStabEffectSO.OnChainStab -= HandleChainStab;
             foreach (var l in _live.Values) if (l.Fx != null) Destroy(l.Fx.gameObject);
             _live.Clear();
         }

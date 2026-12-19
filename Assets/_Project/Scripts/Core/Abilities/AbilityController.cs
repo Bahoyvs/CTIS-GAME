@@ -47,6 +47,13 @@ namespace CBuilding.Abilities
         /// <summary>Server-side cooldown manager — the shared ReduceAllActive API (GS-9.5, GS-13, GS-14).</summary>
         public CooldownManager Cooldowns => _cooldowns;
 
+        /// <summary>Server: a channel is running (it blocks every other cast).</summary>
+        public bool IsChanneling => _isChanneling;
+
+        /// <summary>Server: the running channel forbids the Primary Attack (AbilityDataSO.channelBlocksPrimaryAttack).</summary>
+        public bool IsPrimaryAttackLocked =>
+            _isChanneling && _runtimes.TryGetValue(_channelSlot, out var r) && r.Data.channelBlocksPrimaryAttack;
+
         /// <summary>
         /// Server-only, valid during runtime hooks (Execute/ChannelTick): the caster's aim
         /// point at activation time (owner's mouse-on-ground-plane point, sent with the RPC).
@@ -211,7 +218,15 @@ namespace CBuilding.Abilities
                 return;
             }
 
-            if (runtime.TryRecast()) return; // recast mechanics work during cooldown
+            // GDD: using a skill reveals a hidden caster. The Feature is exempt: a Commander's
+            // Feature rides his Roll, and Bahadır's Feature is what grants the Stealth.
+            bool breaksStealth = slot != AbilitySlot.Feature && _status != null;
+
+            if (runtime.TryRecast()) // recast mechanics work during cooldown
+            {
+                if (breaksStealth) _status.ServerBreakStealth();
+                return;
+            }
 
             if (!_cooldowns.IsReady(slot))
             {
@@ -232,6 +247,8 @@ namespace CBuilding.Abilities
                 CombatLogManager.LogAbilityBlocked(casterName, data.displayName, "Cannot Activate");
                 return;
             }
+
+            if (breaksStealth) _status.ServerBreakStealth();
 
             switch (data.mode)
             {
@@ -290,14 +307,23 @@ namespace CBuilding.Abilities
 
             if (_isChanneling)
             {
-                // Stun/freeze interrupts the channel (GS-5).
-                if (_status != null && _status.IsStunned)
+                var runtime = _runtimes[_channelSlot];
+
+                // A dead caster's channel is cancelled (Glitch Form can't keep channelling).
+                if (_hero != null && !_hero.IsAlive)
                 {
                     ServerEndChannel(_channelSlot, completed: false);
                     return;
                 }
 
-                var runtime = _runtimes[_channelSlot];
+                // Stun/freeze interrupts the channel (GS-5) — or only pauses it, when the
+                // ability says so (it resumes where it was once the Stun ends).
+                if (_status != null && _status.IsStunned)
+                {
+                    if (!runtime.Data.stunPausesChannel) ServerEndChannel(_channelSlot, completed: false);
+                    return;
+                }
+
                 runtime.ChannelTick(Time.deltaTime);
 
                 _channelRemaining -= Time.deltaTime;

@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CBuilding.Heroes.Bahadir.BahadirSkill2DataSO
   abilityId: Ability_Bahadir_Skill2
   displayName: Skill2
-  description: Charge-based mark shot; a marked kill refunds CD and opens a chain
+  description: Uploads Spyware onto the enemy under the cursor; a marked kill refunds CD and opens a chain
     window.
   icon: {fileID: 6050315224062963216, guid: edd5012095fbc2049831e16cd0b82dd9, type: 3}
   mode: 3
@@ -22,7 +22,8 @@ MonoBehaviour:
   channelDuration: 0
   maxCharges: 4
   blockedBySilence: 1
-  markAbility: {fileID: 11400000, guid: 8a4d1c0e8a4d1c0e8a4d1c0e8a4d0016, type: 2}
+  markEffect: {fileID: 11400000, guid: 8a4d1c0e8a4d1c0e8a4d1c0e8a4d0010, type: 2}
+  cursorRadius: 1.2
   cooldownReductionEffect: {fileID: 11400000, guid: 8a4d1c0e8a4d1c0e8a4d1c0e8a4d0008, type: 2}
   chainWindowSeconds: 3
   chainMarkEffect: {fileID: 11400000, guid: 8a4d1c0e8a4d1c0e8a4d1c0e8a4d0010, type: 2}

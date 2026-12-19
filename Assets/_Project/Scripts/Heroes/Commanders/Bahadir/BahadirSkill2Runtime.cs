@@ -1,6 +1,7 @@
 using System.Collections;
 using CBuilding.Abilities;
 using CBuilding.Abilities.Delivery;
+using CBuilding.Enemies;
 using CBuilding.StatusEffects;
 using UnityEngine;
 
@@ -23,10 +24,38 @@ namespace CBuilding.Heroes.Bahadir
             ApplyStatusEffectSO.OnAnyStatusApplied += HandleAnyStatusApplied;
         }
 
+        private BaseEnemy _target; // picked in CanActivate, used by the Execute right after it
+
+        /// <summary>No enemy under the cursor → the press does nothing (no charge spent).</summary>
+        public override bool CanActivate()
+        {
+            var data = (BahadirSkill2DataSO)Data;
+            _target = FindEnemyUnderCursor(Controller.CurrentAimPoint, data.cursorRadius);
+            return _target != null && data.markEffect != null;
+        }
+
         public override void Execute()
         {
             var data = (BahadirSkill2DataSO)Data;
-            data.markAbility?.ExecuteDelivery(Controller, Controller.CurrentAimPoint);
+            if (_target == null) return;
+            var ctx = new EffectContext(_target.gameObject, Controller.gameObject,
+                _target.transform.position, Controller.transform.position);
+            data.markEffect.Apply(in ctx);
+            _target = null;
+        }
+
+        private static BaseEnemy FindEnemyUnderCursor(Vector3 cursor, float radius)
+        {
+            BaseEnemy best = null;
+            float bestSq = radius * radius;
+            foreach (BaseEnemy enemy in EnemyRegistry.GetAllAlive())
+            {
+                if (enemy.IsHeroAlly || enemy.IsSpawning) continue; // never a Bodyguard
+                Vector3 d = enemy.transform.position - cursor;
+                d.y = 0f;
+                if (d.sqrMagnitude <= bestSq) { bestSq = d.sqrMagnitude; best = enemy; }
+            }
+            return best;
         }
 
         // ---- Virus-return: a target WE marked died while marked ----

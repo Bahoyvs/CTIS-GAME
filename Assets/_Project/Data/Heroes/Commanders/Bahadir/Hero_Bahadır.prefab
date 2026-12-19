@@ -148,6 +148,10 @@ GameObject:
   - component: {fileID: 7506000989487760546}
   - component: {fileID: 2888843764346364404}
   - component: {fileID: 3087953488686341406}
+  - component: {fileID: 4283810611621731445}
+  - component: {fileID: 3259299856294283459}
+  - component: {fileID: 7526854245123912225}
+  - component: {fileID: 2034683618592737280}
   m_Layer: 7
   m_Name: "Hero_Bahad\u0131r"
   m_TagString: Untagged
@@ -585,6 +589,10 @@ MonoBehaviour:
     prefab: {fileID: 4382780157592348422, guid: 95f40c7e21833b14f9bdf16a4155f079, type: 3}
     holdFirstFrame: 0
     offset: {x: 0, y: 0}
+  - effect: {fileID: 11400000, guid: aa517436a1a44db2a246db3d23e889c9, type: 2}
+    prefab: {fileID: 4382780157592348422, guid: 95f40c7e21833b14f9bdf16a4155f079, type: 3}
+    holdFirstFrame: 0
+    offset: {x: 0, y: 0}
   chainStabFx: {fileID: 7278933748606408458, guid: 9950068822e6f0641b0b506d7fa485b8, type: 3}
   chainLinkFx: {fileID: 4088693484566967331, guid: 9269f75a18a6bf94eadb963e00ed5881, type: 3}
   linkHeight: 0.32
@@ -676,6 +684,94 @@ MonoBehaviour:
   ShowTopMostFoldoutHeaderGroup: 1
   gainPerSkill: 2
   gainPerRoll: 1
+--- !u!114 &4283810611621731445
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5919461068272317267}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 154a5f097625d464e9dd7f4eb941b0b0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CBuilding.Heroes.Bahadir.BahadirBodyguards
+  ShowTopMostFoldoutHeaderGroup: 1
+  buggedEffect: {fileID: 11400000, guid: 8a4d1c0e8a4d1c0e8a4d1c0e8a4d0009, type: 2}
+  bodyguardEffect: {fileID: 11400000, guid: e1db9c06e20447ecaffe9c6cd1320843, type: 2}
+  lifetimeSeconds: 8
+  decayTickInterval: 0.5
+  guardDistance: 1.6
+  guardAngles:
+  - 0
+  - 60
+  - -60
+  - 180
+  - 120
+  - -120
+  threatRange: 12
+  coverHalfAngle: 45
+  maxCoverDistance: 3
+--- !u!114 &3259299856294283459
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5919461068272317267}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f6b2266b01645da468534d36eeb26e6d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CBuilding.Heroes.Bahadir.BahadirZeroRide
+  ShowTopMostFoldoutHeaderGroup: 1
+  minRideSeconds: 0.12
+--- !u!114 &7526854245123912225
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5919461068272317267}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2943ba7c4be153b46a1a74ddf3dc1283, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CBuilding.Heroes.Bahadir.BahadirRootAccess
+  ShowTopMostFoldoutHeaderGroup: 1
+  rootAccessStatus: {fileID: 11400000, guid: d4f556cb2bf047da8b7d8308a0c45d45, type: 2}
+  speedBuff: {fileID: 11400000, guid: 74751fd08f2e47168c22f81de27be737, type: 2}
+  speedRadius: 6
+  speedPulseInterval: 0.5
+  rollCooldownMultiplier: 0.5
+  teleportLineStun: {fileID: 11400000, guid: baf2329c6106411897e14c2c6b7873c0, type: 2}
+  lineHalfWidth: 0.8
+  landingSearchRadius: 4
+  firewallCount: 2
+  firewallOrbitRadius: 1.4
+  firewallDegreesPerSecond: 180
+  firewallBlockRadius: 0.7
+--- !u!114 &2034683618592737280
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5919461068272317267}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2e57f19389783ea42af47596d4de36c0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CBuilding.Heroes.Bahadir.BahadirPing
+  ShowTopMostFoldoutHeaderGroup: 1
+  sessionThreshold: 5
+  cursorRadius: 1.5
+  pingInterval: 0.2
+  dropStartDelay: 0.5
+  dropInterval: 0.12
+  dropFallTime: 0.4
+  dropRadius: 1.5
+  dropDamage: 20
 --- !u!1 &7017064909612548309
 GameObject:
   m_ObjectHideFlags: 0

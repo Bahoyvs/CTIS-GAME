@@ -10,7 +10,8 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 52ba816c115de9b43b47825e2a9f3da5, type: 3}
-  m_Name: Fx_ApplyGlitch_Enemies
+  m_Name: Fx_ApplyStun_Enemies_NoBoss
   m_EditorClassIdentifier: Assembly-CSharp::CBuilding.Abilities.Delivery.ApplyStatusEffectSO
   appliesTo: 0
-  statusEffect: {fileID: 11400000, guid: 8a4d1c0e8a4d1c0e8a4d1c0e8a4d0009, type: 2}
+  statusEffect: {fileID: 11400000, guid: 8a4d1c0e8a4d1c0e8a4d1c0e8a4d0001, type: 2}
+  skipStageBosses: 1

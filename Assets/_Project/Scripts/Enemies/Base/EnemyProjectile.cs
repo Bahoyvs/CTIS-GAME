@@ -45,6 +45,20 @@ namespace CBuilding.Enemies
         private float _despawnTime;
         private readonly HashSet<BaseHero> _alreadyHit = new();
 
+        /// <summary>Server: every enemy projectile in flight (Bahadır's Firewalls look for them).</summary>
+        public static readonly List<EnemyProjectile> Active = new();
+
+        /// <summary>Server: (projectile, where) a projectile was Blocked. VFX hook.</summary>
+        public static event System.Action<EnemyProjectile, Vector3> OnBlocked;
+
+        /// <summary>Server: stop it here — no hit, no puddle (Blocked by a Firewall).</summary>
+        public void ServerBlock()
+        {
+            if (!IsServer || !NetworkObject.IsSpawned) return;
+            OnBlocked?.Invoke(this, transform.position);
+            Expire(spawnPuddle: false);
+        }
+
         /// <summary>Server-side, call BEFORE NetworkObject.Spawn(). Plain fields — never replicated.</summary>
         public void ServerInit(Vector3 direction, float speed, float damage, bool piercing,
                                EffectDataSO onHitEffect, EnemyHazardZone impactPuddlePrefab,
@@ -66,8 +80,11 @@ namespace CBuilding.Enemies
 
         public override void OnNetworkSpawn()
         {
-            if (!IsServer) enabled = false; // Clients: NetworkTransform moves the visual.
+            if (!IsServer) { enabled = false; return; } // Clients: NetworkTransform moves the visual.
+            Active.Add(this);
         }
+
+        public override void OnNetworkDespawn() => Active.Remove(this);
 
         private void Update()
         {

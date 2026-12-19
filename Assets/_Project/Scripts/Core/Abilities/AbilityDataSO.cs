@@ -22,6 +22,10 @@ namespace CBuilding.Abilities
 
         [Header("Channel (mode = Channel)")]
         [Min(0f)] public float channelDuration = 0f;
+        [Tooltip("A Stun pauses the channel and it resumes when the Stun ends, instead of cancelling it (Bahadır's Rootkit hack).")]
+        public bool stunPausesChannel = false;
+        [Tooltip("While this channel runs, the caster can't use their Primary Attack.")]
+        public bool channelBlocksPrimaryAttack = false;
 
         [Header("Charges (mode = ChargeBased)")]
         [Min(1)] public int maxCharges = 1;

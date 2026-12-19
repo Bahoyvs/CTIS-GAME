@@ -44,6 +44,22 @@ namespace CBuilding.Bosses
             0f, NetworkVariableReadPermission.Everyone, NetworkVariableWritePermission.Server);
 
         public float StaggerFill => _netStagger.Value;
+
+        // ---- Hacked (Bahadır's Rootkit) ----
+        /// <summary>Server: (boss, cancels left) a cast was cancelled by Hacked. VFX hook (R-09).</summary>
+        public static event System.Action<BossBase, int> OnHackedCastCancelled;
+
+        private readonly NetworkVariable<byte> _netHackedCancelsLeft = new(
+            0, NetworkVariableReadPermission.Everyone, NetworkVariableWritePermission.Server);
+
+        /// <summary>All peers: how many of its next ability casts Hacked will still cancel (0 = not Hacked). Drives the overlay.</summary>
+        public int HackedCancelsLeft => _netHackedCancelsLeft.Value;
+        public NetworkVariable<byte> NetHackedCancelsLeft => _netHackedCancelsLeft;
+
+        private float _hackedUntil;
+        private float _hackedDamagePerCancel;
+        private GameObject _hacker;
+        private EffectDataSO _hackedStatus;
         public EnemyShield Shield { get; private set; }
 
         protected StatusEffectController Status { get; private set; }
@@ -85,6 +101,7 @@ namespace CBuilding.Bosses
 
         protected override void Update()
         {
+            if (IsServer && _netHackedCancelsLeft.Value > 0 && Time.time >= _hackedUntil) EndHack();
             if (IsServer && _staggerImmuneUntil > 0f && Time.time >= _staggerImmuneUntil)
             {
                 _staggerImmuneUntil = 0f;
@@ -103,6 +120,51 @@ namespace CBuilding.Bosses
             if (!Agent.enabled || !Agent.isOnNavMesh) return;
             Agent.isStopped = true;
             Agent.velocity = Vector3.zero;
+        }
+
+        // ---------------------------------------------------------------- Hacked (SERVER)
+
+        /// <summary>
+        /// Server: Bahadır's Rootkit finished on this boss. For <paramref name="duration"/> s its
+        /// next <paramref name="cancels"/> ability casts are cancelled, each dealing
+        /// <paramref name="damagePerCancel"/> to it. <paramref name="hackedStatus"/> (optional)
+        /// shows it as a status while it lasts.
+        /// </summary>
+        public void ServerHack(GameObject hacker, int cancels, float duration, float damagePerCancel, EffectDataSO hackedStatus)
+        {
+            if (!IsServer || !IsAlive || cancels <= 0 || duration <= 0f) return;
+            _hacker = hacker;
+            _hackedUntil = Time.time + duration;
+            _hackedDamagePerCancel = damagePerCancel;
+            _hackedStatus = hackedStatus;
+            _netHackedCancelsLeft.Value = (byte)Mathf.Min(cancels, 255);
+            if (hackedStatus != null) Status.ApplyEffect(hackedStatus, hacker);
+        }
+
+        /// <summary>
+        /// Server: every boss calls this right before starting an ability cast. True = Hacked
+        /// cancelled it: skip the cast (its cooldown is still spent) — the boss took the damage.
+        /// </summary>
+        protected bool ServerTryCancelCastByHack(string abilityName)
+        {
+            if (_netHackedCancelsLeft.Value == 0) return false;
+            if (Time.time >= _hackedUntil) { EndHack(); return false; }
+
+            int left = _netHackedCancelsLeft.Value - 1;
+            _netHackedCancelsLeft.Value = (byte)left;
+            CombatLogManager.LogAction(DisplayName, "had", $"{abilityName} cancelled (Hacked, {left} left)", transform.position);
+            OnHackedCastCancelled?.Invoke(this, left);
+            if (_hackedDamagePerCancel > 0f)
+                TakeDamage(new DamageInfo(_hackedDamagePerCancel, transform.position, Vector3.zero, 0f, _hacker, DamageFlags.DoT));
+            if (left == 0) EndHack();
+            return true;
+        }
+
+        private void EndHack()
+        {
+            _netHackedCancelsLeft.Value = 0;
+            if (_hackedStatus != null) Status.RemoveEffect(_hackedStatus);
+            _hackedStatus = null;
         }
 
         // ---------------------------------------------------------------- Stagger (SERVER)

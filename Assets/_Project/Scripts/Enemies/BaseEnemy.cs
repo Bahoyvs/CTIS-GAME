@@ -97,6 +97,40 @@ namespace CBuilding.Enemies
 
         protected NavMeshAgent Agent { get; private set; }
         protected BaseHero CurrentTarget { get; private set; }
+
+        /// <summary>
+        /// SERVER: while set, this enemy fights for the heroes (Bahadır's Bodyguard): the override
+        /// replaces the whole brain, heroes' hits skip it and hero abilities don't treat it as an enemy.
+        /// </summary>
+        public IEnemyBrainOverride BrainOverride { get; private set; }
+        public bool IsHeroAlly => BrainOverride != null;
+        private float _stoppingDistanceBeforeOverride;
+
+        /// <summary>SERVER: hand the brain to an override (null gives it back).</summary>
+        public void ServerSetBrainOverride(IEnemyBrainOverride brainOverride)
+        {
+            if (!IsServer) return;
+            // Its own brain stops at attack range; an override walks to exact points (guard slots).
+            if (Agent != null)
+            {
+                if (brainOverride != null && BrainOverride == null) _stoppingDistanceBeforeOverride = Agent.stoppingDistance;
+                Agent.stoppingDistance = brainOverride != null ? 0.1f : _stoppingDistanceBeforeOverride;
+            }
+            BrainOverride = brainOverride;
+            CurrentTarget = null;
+            _tauntedBy = null;
+        }
+
+        /// <summary>SERVER: walk to a point (brain overrides).</summary>
+        public void ServerMoveTo(Vector3 destination)
+        {
+            if (!IsServer || !Agent.enabled || !Agent.isOnNavMesh) return;
+            Agent.isStopped = false;
+            Agent.SetDestination(destination);
+        }
+
+        /// <summary>SERVER: face a direction when standing still (brain overrides).</summary>
+        public void ServerFace(Vector3 direction) => ApplyFacing(direction);
         protected EnemyState State { get; private set; } = EnemyState.Idle;
 
         // ---- Server-only working state ----
@@ -191,6 +225,7 @@ namespace CBuilding.Enemies
             ResetPresentation();
 
             CurrentTarget = null;
+            BrainOverride = null;
             _threatByClientId.Clear();
             _lastDamageInstigator = null;
             _nextRetargetTime = 0f;
@@ -278,6 +313,12 @@ namespace CBuilding.Enemies
                     Agent.isStopped = true;
                     Agent.velocity = Vector3.zero;
                 }
+                return;
+            }
+
+            if (BrainOverride != null)
+            {
+                BrainOverride.ServerTick(this);
                 return;
             }
 
@@ -448,10 +489,16 @@ namespace CBuilding.Enemies
         private void UpdateFacing()
         {
             if (spriteDirection == null || CurrentTarget == null) return;
+            ApplyFacing(CurrentTarget.transform.position - transform.position);
+        }
 
-            Vector3 facing = Agent.velocity.sqrMagnitude > 0.1f
-                ? Agent.velocity
-                : CurrentTarget.transform.position - transform.position;
+        /// <summary>Faces the walk direction while moving, otherwise <paramref name="idleFacing"/>.</summary>
+        private void ApplyFacing(Vector3 idleFacing)
+        {
+            if (spriteDirection == null) return;
+
+            Vector3 facing = Agent.velocity.sqrMagnitude > 0.1f ? Agent.velocity : idleFacing;
+            if (facing.sqrMagnitude < 0.0001f) return;
 
             // Host-server computes the sector locally (camera orientation is identical on
             // every machine — fixed 45° iso rig), then replicates the 1-byte result.
@@ -482,6 +529,10 @@ namespace CBuilding.Enemies
             // Spawning state = invulnerable. Colliders are off so hits shouldn't even land,
             // but collider-less damage paths (DoTs applied at spawn, zones) end here too.
             if (_netIsSpawning.Value) return;
+
+            // A Bodyguard is on the heroes' side: no friendly fire (its own decay has no instigator).
+            if (IsHeroAlly && !info.IsHealing && info.Instigator != null
+                && info.Instigator.GetComponentInParent<BaseHero>() != null) return;
 
             // GS-5.4: run the modifier chain (marks, vulnerability effects) before health math.
             float amount = _damagePipeline != null ? _damagePipeline.Process(in info) : info.Amount;

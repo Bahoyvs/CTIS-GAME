@@ -23,8 +23,6 @@ MonoBehaviour:
   blockedBySilence: 1
   form0Ability: {fileID: 11400000, guid: 8a4d1c0e8a4d1c0e8a4d1c0e8a4d0014, type: 2}
   form1Ability: {fileID: 11400000, guid: 8a4d1c0e8a4d1c0e8a4d1c0e8a4d0015, type: 2}
-  chainDamageEffect: {fileID: 11400000, guid: 8a4d1c0e8a4d1c0e8a4d1c0e8a4d0006, type: 2}
-  chainSlowEffect: {fileID: 11400000, guid: 8a4d1c0e8a4d1c0e8a4d1c0e8a4d000c, type: 2}
   flipTo1Frames:
   - {fileID: -813775878417527462, guid: d9c318a00609a4242a49bb5f44d2cd46, type: 3}
   - {fileID: 4073543331624371054, guid: d9c318a00609a4242a49bb5f44d2cd46, type: 3}

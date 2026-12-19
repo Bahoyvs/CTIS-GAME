@@ -24,5 +24,6 @@ MonoBehaviour:
   delivery: {fileID: 11400000, guid: 8a4d1c0e8a4d1c0e8a4d1c0e8a4d001b, type: 2}
   teamFilter: 0
   effects:
+  - {fileID: 11400000, guid: 8badd3c01fa0415ea2e79999b5f23c2f, type: 2}
   - {fileID: 11400000, guid: 8a4d1c0e8a4d1c0e8a4d1c0e8a4d0006, type: 2}
   - {fileID: 11400000, guid: 8a4d1c0e8a4d1c0e8a4d1c0e8a4d000c, type: 2}

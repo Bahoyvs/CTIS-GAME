@@ -16,7 +16,7 @@ MonoBehaviour:
   displayName: Stealth
   icon: {fileID: -386646643574250156, guid: 0818444a514e45a41921b955ad50bd2b, type: 3}
   isDebuff: 0
-  duration: 4
+  duration: 2
   tickInterval: 0
   stackingPolicy: 0
   maxStacks: 1

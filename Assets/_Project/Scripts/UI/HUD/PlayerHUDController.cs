@@ -59,7 +59,7 @@ namespace CBuilding.UI
             HeroRole role = bound.Stats != null && bound.Stats.BaseStats != null
                 ? bound.Stats.BaseStats.Role
                 : HeroRole.Gladiator;
-            abilityBar.Bind(bound.GetComponent<AbilityController>(), role);
+            abilityBar.Bind(bound.GetComponent<AbilityController>(), role, bound.GetComponent<HeroController>());
         }
 
         private void OnHeroDespawned(BaseHero hero)

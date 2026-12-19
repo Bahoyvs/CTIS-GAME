@@ -141,7 +141,8 @@ namespace CBuilding.Enemies.Spawning
             // Virus injection: applied the instant the enemy exists on the network, so a
             // hacked node's spawns are born carrying Bahadır's Spyware.
             if (IsHacked && _hackEffect != null &&
-                enemy.TryGetComponent(out StatusEffectController status))
+                enemy.TryGetComponent(out StatusEffectController status) &&
+                !status.HasEffect(_hackEffect)) // spawn hooks may have infected it already; don't stack it twice
             {
                 status.ApplyEffect(_hackEffect, _hacker);
             }
