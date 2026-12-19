@@ -147,6 +147,7 @@ GameObject:
   - component: {fileID: 1589954331521485099}
   - component: {fileID: 7506000989487760546}
   - component: {fileID: 2888843764346364404}
+  - component: {fileID: 3087953488686341406}
   m_Layer: 7
   m_Name: "Hero_Bahad\u0131r"
   m_TagString: Untagged
@@ -660,6 +661,21 @@ MonoBehaviour:
   zoneInfectedFx: {fileID: 5546911388721423631, guid: 96c386476896e92408b65ca3cdba2f4c, type: 3}
   feetBelowBody: 0.44
   liftTowardsCamera: 1.5
+--- !u!114 &3087953488686341406
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5919461068272317267}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e7c1cb92a9e364f4b98aef6f33373ed8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CBuilding.Heroes.Bahadir.BahadirPacketStacks
+  ShowTopMostFoldoutHeaderGroup: 1
+  gainPerSkill: 2
+  gainPerRoll: 1
 --- !u!1 &7017064909612548309
 GameObject:
   m_ObjectHideFlags: 0

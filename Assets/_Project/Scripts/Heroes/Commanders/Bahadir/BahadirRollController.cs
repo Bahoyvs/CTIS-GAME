@@ -37,6 +37,7 @@ namespace CBuilding.Heroes.Bahadir
         public void OnRollStart(HeroController hero, Vector3 rollDirection)
         {
             if (!IsOwner || _abilities == null) return;
+            if (TryGetComponent(out BahadirPacketStacks stacks)) stacks.OwnerReportRoll();
             if (!_abilities.HasSlotAssigned(AbilitySlot.Feature)) return;
 
             // TryActivate sends the owner->server RPC; ServerTryActivate re-checks the
