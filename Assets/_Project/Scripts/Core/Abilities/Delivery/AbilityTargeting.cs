@@ -43,13 +43,17 @@ namespace CBuilding.Abilities.Delivery
         public readonly GameObject Caster;
         public readonly Vector3 HitPoint;
         public readonly Vector3 CastOrigin;  // for displacement direction (push away / pull toward)
+        /// <summary>Scales damage for this one hit (Pierce Bolt S2: damage grows per enemy pierced). 1 = unchanged.</summary>
+        public readonly float DamageMultiplier;
 
-        public EffectContext(GameObject target, GameObject caster, Vector3 hitPoint, Vector3 castOrigin)
+        public EffectContext(GameObject target, GameObject caster, Vector3 hitPoint, Vector3 castOrigin,
+            float damageMultiplier = 1f)
         {
             Target = target;
             Caster = caster;
             HitPoint = hitPoint;
             CastOrigin = castOrigin;
+            DamageMultiplier = damageMultiplier;
         }
 
         public bool TargetIsHero => Target.GetComponent<BaseHero>() != null;
@@ -87,11 +91,11 @@ namespace CBuilding.Abilities.Delivery
 
         /// <summary>Runs the ability's whole effect list against one target.</summary>
         public static void ApplyEffects(ComposedAbilitySO ability, GameObject targetRoot,
-            GameObject caster, Vector3 hitPoint, Vector3 castOrigin)
+            GameObject caster, Vector3 hitPoint, Vector3 castOrigin, float damageMultiplier = 1f)
         {
             if (targetRoot == null || ability.effects == null) return;
 
-            var ctx = new EffectContext(targetRoot, caster, hitPoint, castOrigin);
+            var ctx = new EffectContext(targetRoot, caster, hitPoint, castOrigin, damageMultiplier);
             for (int i = 0; i < ability.effects.Length; i++)
             {
                 if (ability.effects[i] != null) ability.effects[i].Apply(in ctx);
