@@ -16,7 +16,19 @@ _A Commander's Feature is a modification of their Roll (see `03-hero-system.md`)
 Bahadır enters invisibility, gaining a significant movement speed boost and 100% **Ghost Effect**. During this stealth period (duration TBD), he **Stuns** any enemy he passes directly through. Stage Bosses are not Stunned by Infiltration.
 
 ### Passive — Network Sync
-If Bahadır successfully triggers a **Spyware** recovery (this has a cooldown), or if he is near an ally, he and nearby allies gain a movement speed boost.
+- **Speed Sync:** If Bahadır successfully triggers a **Spyware** recovery (this has a cooldown), or if he is near an ally, he and nearby allies gain a movement speed boost.
+- **Packet Stacks:** Bahadır gains 2 **Packet Stacks** each time he uses Skill 1, Skill 2 or his Ultimate, and 1 each time he uses his Roll (Infiltration). Max 10; gains above the cap are lost.
+- **Ping:** While Bahadır has 5 or more Packet Stacks, his Primary Attack becomes **Ping**. Each Left Click spends 1 Packet Stack and marks the enemy inside the cursor circle (Ping range TBD). Holding Left Click repeats Ping at the Ping interval (TBD). The same enemy can be Pinged multiple times; its count is shown as a single counter ring above it.
+  - A Ping session starts at 5 or more stacks and lasts until his stacks reach 0; he cannot leave it earlier. He cannot gain Packet Stacks during a session.
+  - If no enemy is inside the cursor circle, the Primary Attack fires a normal Pierce Bolt instead (no stack is spent), except during the Rootkit hack, when he can only Ping.
+- **Packet Drop:** No Drop falls during the session. When his stacks reach 0, the Drops start falling 0.5 s later, in click order, in quick succession (interval TBD), beginning with the first Pinged target. Each Drop locks onto its target's position when it starts falling (fall time TBD), shows a ring on the ground, and deals small area damage (damage and radius TBD).
+  - Walking, Rolling and using skills do not interrupt a Ping session.
+  - Packet Drop deals damage only (no Stun). Spyware's increased damage applies, and Spyware recovery on death works as normal.
+  - If a Pinged enemy dies or despawns before the Drops launch (before his stacks reach 0), the stacks spent on it return to Bahadır. Once the 0.5 s countdown has started, a Drop whose target has died or despawned lands at its last position.
+  - Bodyguards and allies cannot be Pinged and are never damaged (no friendly fire).
+  - Stage Bosses can be Pinged; damage is flat.
+  - Packet Drop is not a projectile: it falls from above, so effects that intercept or Block projectiles (e.g., Wall Weaver's Siphon Bulwark) do not stop it.
+  - Pending Pings are cleared, and their stacks refunded, on a floor transition.
 
 ### Final Passive (in development)
 When allies kill a zombie, their ability recharge times are reduced by 2 s and they gain movement speed.
@@ -35,8 +47,13 @@ Skill 1 has two forms, **0** and **1**. Using one form automatically switches to
 
 ### Ultimate — Rootkit
 Bahadır roots himself in place to hack a target (hack time TBD). The target can be a spawn zone or a Stage Boss.
+- **While hacking:** A Stun pauses the hack, and it resumes when the Stun ends. If Bahadır dies, the hack is cancelled. Using the Ultimate grants his Packet Stacks immediately. During the hack he cannot use other skills or his normal Primary Attack; the only action available is Ping (if he has 5 or more Packet Stacks).
 - **Spawn zone** (spawn zones are visible to players): once the hack is complete, all enemies emerging from that zone spawn pre-infected with Spyware (duration of the effect TBD). This Spyware does not return to Bahadır and grants no cooldown reduction.
 - **Stage Boss:** the boss becomes **Hacked** for TBD s. Its next 2 ability casts are cancelled, and it takes damage on each cancelled cast. A visible Hacked overlay shows the remaining cancels.
+- **Root Access:** Once the hack is complete (on either target type), Bahadır enters **Root Access** for TBD s (~10 s). Nothing of Root Access is active during the hack, so his allies must protect him while he is rooted.
+  - **Firewalls:** Two Firewalls orbit Bahadır. When an enemy projectile collides with a Firewall, it is Blocked. Firewalls cannot be damaged and disappear when Root Access ends.
+  - He and nearby allies gain movement speed (TBD; radius TBD). Only his Roll cooldown is reduced (TBD).
+  - His Roll becomes a teleport with the same range as his normal Roll, and he can teleport through walls. If the destination is not a valid standing position, he lands at the nearest valid one. Infiltration still applies: he turns invisible with 100% **Ghost Effect** and gains its movement speed boost for its normal duration, and every enemy on the straight line between his start and end points is **Stunned** (Stage Bosses are not).
 
 ---
 
