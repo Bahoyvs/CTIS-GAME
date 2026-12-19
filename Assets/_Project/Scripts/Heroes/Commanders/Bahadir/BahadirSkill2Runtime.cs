@@ -9,6 +9,11 @@ namespace CBuilding.Heroes.Bahadir
     /// <summary>Logic half of <see cref="BahadirSkill2DataSO"/>. See that class for the design note.</summary>
     public class BahadirSkill2Runtime : AbilityRuntime
     {
+        /// <summary>Server-side VFX hooks: (caster, where the marked enemy died, chain window seconds).</summary>
+        public static event System.Action<GameObject, Vector3, float> OnVirusReturned;
+        /// <summary>Server-side VFX hook: the chain window closed (used by a stun, or timed out). (caster)</summary>
+        public static event System.Action<GameObject> OnChainWindowClosed;
+
         private bool _returningVirus;
         private Coroutine _windowRoutine;
 
@@ -29,10 +34,12 @@ namespace CBuilding.Heroes.Bahadir
         private void HandleMarkedTargetDied(GameObject source, GameObject victim)
         {
             if (source != Controller.gameObject) return;
-            OnVirusReturned();
+            OnVirusReturned?.Invoke(Controller.gameObject, victim != null ? victim.transform.position : Controller.transform.position,
+                ((BahadirSkill2DataSO)Data).chainWindowSeconds);
+            HandleVirusReturned();
         }
 
-        private void OnVirusReturned()
+        private void HandleVirusReturned()
         {
             var data = (BahadirSkill2DataSO)Data;
 
@@ -51,6 +58,7 @@ namespace CBuilding.Heroes.Bahadir
             yield return new WaitForSeconds(seconds);
             _returningVirus = false;
             _windowRoutine = null;
+            OnChainWindowClosed?.Invoke(Controller.gameObject);
         }
 
         // ---- Chain re-mark: the next Bahadır-sourced stun inside the window ----
@@ -68,6 +76,7 @@ namespace CBuilding.Heroes.Bahadir
         private void OnBahadirSourcedStunLanded(GameObject target, BahadirSkill2DataSO data)
         {
             _returningVirus = false;
+            OnChainWindowClosed?.Invoke(Controller.gameObject);
             if (_windowRoutine != null)
             {
                 Controller.StopCoroutine(_windowRoutine);
