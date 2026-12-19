@@ -12,8 +12,8 @@ namespace CBuilding.VFX
     ///   - N-01 the Speed Sync pulse at his feet each time the passive procs (server event → one RPC);
     ///   - N-02 speed streaks at the feet of every hero carrying the speed buff, tinted
     ///     <see cref="streakTint"/>. Read from the replicated status list, so no extra traffic.
-    /// Ping, Packet Stacks and Packet Drop (N-03..N-11) aren't in the game yet; their prefabs are
-    /// ready under Prefabs/VFX/Bahadir/ for when they are.
+    ///     Root Access's speed (Fx_SpeedBuff_RootAccess) draws the same streaks in amber.
+    /// Packet Stacks, Ping and Packet Drop (N-03..N-11) are on <see cref="BahadirPingVfx"/>.
     ///
     /// Ground effects sit just behind the hero sprites (sortingOrder -1) and are pulled towards the
     /// camera so the floor doesn't clip them: for an orthographic camera that doesn't move them on screen.
@@ -27,6 +27,9 @@ namespace CBuilding.VFX
         [Tooltip("The status that shows the streaks (Fx_SpeedBuff).")]
         [SerializeField] private EffectDataSO speedBuff;
         [SerializeField] private Color streakTint = new(0.36f, 0.94f, 1f, 0.9f);
+        [Tooltip("Root Access's speed buff (Fx_SpeedBuff_RootAccess): the same streaks, amber.")]
+        [SerializeField] private EffectDataSO rootAccessSpeedBuff;
+        [SerializeField] private Color rootAccessTint = new(1f, 0.76f, 0.24f, 0.95f);
 
         [Tooltip("Hero sprites are 64 px with a centre pivot; the feet are this far below the centre.")]
         [SerializeField] private float feetBelowCentre = 0.44f;
@@ -80,18 +83,21 @@ namespace CBuilding.VFX
 
         private void LateUpdate()
         {
-            if (!IsSpawned || streakFx == null || speedBuff == null) return;
+            if (!IsSpawned || streakFx == null || (speedBuff == null && rootAccessSpeedBuff == null)) return;
             if (!IsStreakOwner()) return;
 
-            int hash = speedBuff.EffectHash;
+            int hash = speedBuff != null ? speedBuff.EffectHash : 0;
+            int amberHash = rootAccessSpeedBuff != null ? rootAccessSpeedBuff.EffectHash : 0;
             foreach (var hero in BaseHero.ActiveHeroes)
             {
                 if (hero == null) continue;
-                bool fast = hero.TryGetComponent(out StatusEffectController st) && HasEffect(st, hash);
+                bool has = hero.TryGetComponent(out StatusEffectController st);
+                bool amber = has && amberHash != 0 && HasEffect(st, amberHash);
+                bool fast = amber || (has && hash != 0 && HasEffect(st, hash));
                 _streaks.TryGetValue(hero, out var s);
                 if (fast && s == null) _streaks[hero] = s = CreateStreak(hero);
                 else if (!fast && s != null) { Destroy(s.Fx.gameObject); _streaks.Remove(hero); continue; }
-                if (s != null) UpdateStreak(hero, s);
+                if (s != null) { s.Renderer.color = amber ? rootAccessTint : streakTint; UpdateStreak(hero, s); }
             }
 
             _gone.Clear();

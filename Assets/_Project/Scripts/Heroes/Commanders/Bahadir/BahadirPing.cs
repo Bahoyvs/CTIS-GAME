@@ -57,6 +57,8 @@ namespace CBuilding.Heroes.Bahadir
         public static event Action<GameObject, Vector3, float> OnDropLanded;
         /// <summary>Server: (Bahadır, stacks) Ping stacks came back (early death / floor change). VFX hook.</summary>
         public static event Action<GameObject, int> OnRefunded;
+        /// <summary>Server: (Bahadır, from) one Ping stack came back from a dead/despawned target at that spot. VFX hook.</summary>
+        public static event Action<GameObject, Vector3> OnStackReturned;
 
         [Header("Ping (TBD values)")]
         [Tooltip("Stacks needed to start a Ping session.")]
@@ -106,6 +108,9 @@ namespace CBuilding.Heroes.Bahadir
         public NetworkList<PingMark> Marks => _marks;
 
         /// <summary>All peers: his Primary Attack is Ping right now.</summary>
+        /// <summary>The circle round the cursor a Ping looks for an enemy in (the cursor VFX shows it).</summary>
+        public float CursorRadius => cursorRadius;
+
         public bool PingMode => _stacks != null && (_stacks.InSession || _stacks.Stacks >= sessionThreshold);
 
         private void Awake()
@@ -249,6 +254,7 @@ namespace CBuilding.Heroes.Bahadir
                 if (IsAlive(click.Enemy)) { click.LastPosition = click.Enemy.transform.position; continue; }
                 _pending.RemoveAt(i);
                 if (click.Enemy != null) ChangeMark(click.Enemy.NetworkObjectId, -1);
+                OnStackReturned?.Invoke(gameObject, click.LastPosition);
                 refund++;
             }
             if (refund == 0) return;

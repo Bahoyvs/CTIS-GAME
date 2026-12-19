@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using CBuilding.Enemies;
 using CBuilding.Heroes.Bahadir;
@@ -15,7 +16,10 @@ namespace CBuilding.VFX
     ///     B-04 Bugged loops at the feet; B-11 the stuck "1" holds its first frame while
     ///     the Slow lasts, then plays out its fade;
     ///   - B-12 the Form1 chain stab: the server sees which Spyware-marked enemies it hit and
-    ///     tells everyone to drop a spike on each, with B-12b network links from the nearest one.
+    ///     tells everyone to drop a spike on each, with B-12b network links from the nearest one;
+    ///   - B-05 the ride: a hop as he jumps on the 0, then its trail under him until he stops;
+    ///   - B-06 / B-08: an enemy turning into his Bodyguard, and a Bodyguard dissolving when it dies
+    ///     (B-07, the Bodyguard's own look, is a status overlay on Fx_Bodyguard).
     /// </summary>
     public class BahadirSkill1Vfx : NetworkBehaviour
     {
@@ -39,6 +43,17 @@ namespace CBuilding.VFX
         [Tooltip("Where the link attaches above an enemy's feet.")]
         [SerializeField] private float linkHeight = 0.32f;
 
+        [Header("B-05 ride")]
+        [SerializeField] private PixelFxSprite rideHopFx;
+        [Tooltip("Looping trail; its pivot (the disc) sits under his feet.")]
+        [SerializeField] private PixelFxSprite rideTrailFx;
+        [SerializeField] private float rideMaxSeconds = 1.5f;
+        [SerializeField] private float heroFeetBelowBody = 0.44f;
+
+        [Header("B-06 / B-08 Bodyguards")]
+        [SerializeField] private PixelFxSprite bodyguardConvertFx;
+        [SerializeField] private PixelFxSprite bodyguardDeathFx;
+
         [Tooltip("Enemy sprites have a centre pivot; their feet are this far below the centre (the Grunt: 19 px at 68 PPU).")]
         [SerializeField] private float enemyFeetBelowCentre = 0.28f;
         [SerializeField] private float scanInterval = 0.15f;
@@ -56,14 +71,90 @@ namespace CBuilding.VFX
 
         public override void OnNetworkSpawn()
         {
-            if (IsServer) SpywareChainStabEffectSO.OnChainStab += HandleChainStab;
+            if (!IsServer) return;
+            SpywareChainStabEffectSO.OnChainStab += HandleChainStab;
+            BahadirZeroRide.OnRideStarted += HandleRide;
+            BahadirBodyguards.OnBodyguardConverted += HandleConverted;
+            BahadirBodyguards.OnBodyguardDied += HandleGuardDied;
         }
 
         public override void OnNetworkDespawn()
         {
             SpywareChainStabEffectSO.OnChainStab -= HandleChainStab;
+            BahadirZeroRide.OnRideStarted -= HandleRide;
+            BahadirBodyguards.OnBodyguardConverted -= HandleConverted;
+            BahadirBodyguards.OnBodyguardDied -= HandleGuardDied;
+            if (_ride != null) Destroy(_ride.gameObject);
             foreach (var l in _live.Values) if (l.Fx != null) Destroy(l.Fx.gameObject);
             _live.Clear();
+        }
+
+        // ---------------- B-05 ride ----------------
+
+        private PixelFxSprite _ride;
+        private Coroutine _rideRoutine;
+
+        private void HandleRide(GameObject caster, Vector3 from, Vector3 to)
+        {
+            if (caster == gameObject) RideRpc(from, to);
+        }
+
+        [Rpc(SendTo.Everyone)]
+        private void RideRpc(Vector3 from, Vector3 to)
+        {
+            PixelFxSprite.Spawn(rideHopFx, MyFeet(), Vector3.zero);
+            if (rideTrailFx == null) return;
+            if (_rideRoutine != null) StopCoroutine(_rideRoutine);
+            if (_ride != null) Destroy(_ride.gameObject);
+            _rideRoutine = StartCoroutine(RideRoutine(from, to));
+        }
+
+        private IEnumerator RideRoutine(Vector3 from, Vector3 to)
+        {
+            _ride = Instantiate(rideTrailFx, MyFeet(), Quaternion.identity);
+            _ride.SetDirection(to - from);
+            float start = Time.time, still = 0f;
+            Vector3 last = transform.position;
+            while (_ride != null && Time.time - start < rideMaxSeconds)
+            {
+                _ride.transform.position = MyFeet();
+                Vector3 left = to - transform.position;
+                left.y = 0f;
+                if (left.sqrMagnitude < 0.09f) break;
+                // he stopped short (a wall): end it once he hasn't moved for a moment
+                still = (transform.position - last).sqrMagnitude < 1e-6f ? still + Time.deltaTime : 0f;
+                last = transform.position;
+                if (Time.time - start > 0.15f && still > 0.1f) break;
+                yield return null;
+            }
+            if (_ride != null) Destroy(_ride.gameObject);
+            _ride = null;
+            _rideRoutine = null;
+        }
+
+        private Vector3 MyFeet()
+        {
+            var t = transform.Find("Sprite");
+            return t != null ? t.position - t.up * heroFeetBelowBody : transform.position;
+        }
+
+        // ---------------- B-06 / B-08 Bodyguards ----------------
+
+        private void HandleConverted(GameObject caster, BaseEnemy enemy)
+        {
+            if (caster == gameObject && enemy != null) PlayAtRpc(0, Feet(BodyOf(enemy.gameObject), enemy.transform));
+        }
+
+        private void HandleGuardDied(GameObject caster, BaseEnemy enemy)
+        {
+            if (caster == gameObject && enemy != null) PlayAtRpc(1, Feet(BodyOf(enemy.gameObject), enemy.transform));
+        }
+
+        [Rpc(SendTo.Everyone)]
+        private void PlayAtRpc(byte which, Vector3 feet)
+        {
+            var prefab = which == 0 ? bodyguardConvertFx : bodyguardDeathFx;
+            Behind(PixelFxSprite.Spawn(prefab, feet, Vector3.zero), 101);
         }
 
         // ---------------- B-12 ----------------

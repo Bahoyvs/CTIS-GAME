@@ -24,6 +24,9 @@ namespace CBuilding.Heroes.Bahadir
         private readonly NetworkVariable<bool> _inSession = new(false);
         private AbilityController _abilities;
 
+        /// <summary>Server: (Bahadır, stacks actually gained) a skill or Roll gave stacks. VFX hook (N-03).</summary>
+        public static event Action<GameObject, int> OnGained;
+
         public int Stacks => _stacks.Value;
         public bool InSession => _inSession.Value;
 
@@ -69,7 +72,9 @@ namespace CBuilding.Heroes.Bahadir
         public void ServerAdd(int amount)
         {
             if (!IsServer || amount <= 0 || _inSession.Value) return;
-            _stacks.Value = Mathf.Min(Max, _stacks.Value + amount);
+            int before = _stacks.Value;
+            _stacks.Value = Mathf.Min(Max, before + amount);
+            if (_stacks.Value > before) OnGained?.Invoke(gameObject, _stacks.Value - before);
         }
 
         /// <summary>Server: give back stacks spent on Pings that never dropped (works during a session; still capped).</summary>
