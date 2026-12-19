@@ -10,18 +10,19 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 18a28dc17962be44d92109323727a8f6, type: 3}
-  m_Name: CA_RapidNeedle_Sec1 2
+  m_Name: CA_CleaveSweep_Sec1
   m_EditorClassIdentifier: Assembly-CSharp::CBuilding.Abilities.Delivery.ComposedAbilitySO
-  abilityId: CA_RapidNeedle_Sec1
-  displayName: 
-  description: 
+  abilityId: CA_CleaveSweep_Sec1
+  displayName: Cleave Sweep
+  description: "Wide 180\xB0 frontal swing hitting every enemy inside, with a soft
+    knock-aside."
   icon: {fileID: 0}
   mode: 0
   cooldown: 5
   channelDuration: 0
   maxCharges: 1
   blockedBySilence: 1
-  delivery: {fileID: 11400000, guid: 513f978c9df570b44b3085f0e8749e0d, type: 2}
+  delivery: {fileID: 11400000, guid: c630834c84f582e4b9f61f7a0329e581, type: 2}
   teamFilter: 0
   effects:
-  - {fileID: 11400000, guid: e0d88d23ad76f2041ab721fa28f8a7bf, type: 2}
+  - {fileID: 11400000, guid: de5954c35abd99d46ab72ed8c3872642, type: 2}

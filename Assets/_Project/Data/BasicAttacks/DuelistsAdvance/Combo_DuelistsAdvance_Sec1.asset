@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1aa9df9db34251d45a193a9bdab298fd, type: 3}
+  m_Name: Combo_DuelistsAdvance_Sec1
+  m_EditorClassIdentifier: Assembly-CSharp::CBuilding.Heroes.ComboAttackSO
+  displayName: Duelist's Advance
+  steps:
+  - ability: {fileID: 11400000, guid: 19b67e0b4ee5e56418747634580cafc2, type: 2}
+    lungeDistance: 1.5
+    lungeDuration: 0.12
+  - ability: {fileID: 11400000, guid: bc9b5fa12f511ec49b945541bdda744b, type: 2}
+    lungeDistance: -1
+    lungeDuration: 0.15
+  comboResetSeconds: 1.2

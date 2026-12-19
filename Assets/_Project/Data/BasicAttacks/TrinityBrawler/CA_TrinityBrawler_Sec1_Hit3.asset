@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 18a28dc17962be44d92109323727a8f6, type: 3}
+  m_Name: CA_TrinityBrawler_Sec1_Hit3
+  m_EditorClassIdentifier: Assembly-CSharp::CBuilding.Abilities.Delivery.ComposedAbilitySO
+  abilityId: CA_TrinityBrawler_Sec1_Hit3
+  displayName: "Trinity Brawler \u2014 Heavy Punch"
+  description: 'Heavy straight punch in a long rectangle: high damage, Stuns everyone
+    hit for 1 s.'
+  icon: {fileID: 0}
+  mode: 0
+  cooldown: 5
+  channelDuration: 0
+  maxCharges: 1
+  blockedBySilence: 1
+  delivery: {fileID: 11400000, guid: 0a7cad40e70d5784f95d84a82c316ef6, type: 2}
+  teamFilter: 0
+  effects:
+  - {fileID: 11400000, guid: 16ce9f2cb91d1b84bac36dbd9b308379, type: 2}
+  - {fileID: 11400000, guid: b9dfd2e43997d7d4d97fd8acf3cd936f, type: 2}

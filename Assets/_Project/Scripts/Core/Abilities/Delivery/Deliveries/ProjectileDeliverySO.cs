@@ -33,6 +33,10 @@ namespace CBuilding.Abilities.Delivery
         [Min(0f)] public float damageBonusPerPierce = 0f;
         [Tooltip("If > 0: on each hit (and at max range), also detonate an AoE of this radius.")]
         [Min(0f)] public float explosionRadius = 0f;
+        [Tooltip("Damage scale for enemies caught in the explosion (the enemy that was hit directly is never hit twice). Flak Shot: 0.3 = 30% splash. 1 = full damage.")]
+        [Range(0f, 1f)] public float explosionDamageMultiplier = 1f;
+        [Tooltip("Off = the explosion only happens on a hit or a wall, not when the projectile fizzles at max range (Flak Shot detonates on the first enemy it strikes).")]
+        public bool explodeAtMaxRange = true;
         public LayerMask hitLayers = ~0;
 
         [Header("Walls (GS-17 §7.2 — Pierce Bolt S3)")]

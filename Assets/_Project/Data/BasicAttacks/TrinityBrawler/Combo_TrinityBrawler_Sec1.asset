@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1aa9df9db34251d45a193a9bdab298fd, type: 3}
+  m_Name: Combo_TrinityBrawler_Sec1
+  m_EditorClassIdentifier: Assembly-CSharp::CBuilding.Heroes.ComboAttackSO
+  displayName: Trinity Brawler
+  steps:
+  - ability: {fileID: 11400000, guid: f15b1b1391d799f4ba4f6dc4b7cfe881, type: 2}
+    lungeDistance: 0
+    lungeDuration: 0.12
+  - ability: {fileID: 11400000, guid: e71727c29c0b5ae4b9ebe4b923a82456, type: 2}
+    lungeDistance: 0
+    lungeDuration: 0.12
+  - ability: {fileID: 11400000, guid: e939be9ff3da0ce4a95384cdda820f0a, type: 2}
+    lungeDistance: 0
+    lungeDuration: 0.12
+  comboResetSeconds: 1.2
