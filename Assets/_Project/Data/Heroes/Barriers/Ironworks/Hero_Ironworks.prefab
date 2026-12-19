@@ -247,6 +247,8 @@ MonoBehaviour:
   weaponVisual: {fileID: 8857128975853223881}
   holdThreshold: 0.18
   rollDuration: 0.25
+  rollCooldown: 8
+  commanderRollCooldown: 5
   synergyAoePrefab: {fileID: 0}
   skill1Cooldown: 8
   skill1CastRange: 6

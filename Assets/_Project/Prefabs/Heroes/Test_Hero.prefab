@@ -52,7 +52,7 @@ CharacterController:
     m_Bits: 0
   m_ExcludeLayers:
     serializedVersion: 2
-    m_Bits: 0
+    m_Bits: 512
   m_LayerOverridePriority: 0
   m_ProvidesContacts: 0
   m_Enabled: 1
@@ -121,11 +121,15 @@ MonoBehaviour:
     m_Bits: 256
   isoCamera: {fileID: 0}
   spriteDirection: {fileID: 997633108523598759}
-  attackRadius: 0.9
+  weaponVisual: {fileID: 0}
+  holdThreshold: 0.18
   rollDuration: 0.25
+  rollCooldown: 8
+  commanderRollCooldown: 5
   synergyAoePrefab: {fileID: 0}
   skill1Cooldown: 8
   skill1CastRange: 6
+  reviveRange: 2
 --- !u!114 &3072016564831339104
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -201,8 +205,9 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 7c3e91a5b8d24f1e9a6c3d5f2b8e4a71, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CBuilding.Core.CameraModeController
+  ShowTopMostFoldoutHeaderGroup: 1
   ownedPriority: 20
 --- !u!1 &7017064909612548309
 GameObject:

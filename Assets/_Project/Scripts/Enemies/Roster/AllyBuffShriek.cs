@@ -39,7 +39,7 @@ namespace CBuilding.Enemies.Roster
 
             int buffed = 0;
             // MVP-scale scan, same trade-off as EnemyRegistry — revisit if counts explode.
-            foreach (RosterEnemy ally in FindObjectsByType<RosterEnemy>(FindObjectsSortMode.None))
+            foreach (RosterEnemy ally in FindObjectsByType<RosterEnemy>())
             {
                 if (ally == null || !ally.IsAlive || ally.IsSpawning) continue;
                 if ((ally.transform.position - transform.position).sqrMagnitude > radius * radius) continue;

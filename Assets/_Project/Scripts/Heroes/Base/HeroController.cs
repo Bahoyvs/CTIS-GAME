@@ -2,6 +2,7 @@ using Unity.Netcode;
 using UnityEngine;
 using UnityEngine.InputSystem; // Project is set to "Input System Package (New)" only.
 using CBuilding.Abilities;
+using CBuilding.Economy;
 using CBuilding.Core;
 using CBuilding.Data;
 using CBuilding.StatusEffects;
@@ -49,6 +50,10 @@ namespace CBuilding.Heroes
         [SerializeField] private NetworkObject synergyAoePrefab;
         [SerializeField] private float skill1Cooldown = 8f;
         [SerializeField] private float skill1CastRange = 6f;
+
+        [Header("Revive (GDD 08 Death & Revive)")]
+        [Tooltip("Max distance to a Glitched ally while holding Interact.")]
+        [SerializeField] private float reviveRange = 2f;
 
         public Vector3 AimPoint { get; private set; }
         public Vector3 AimDirection { get; private set; } = Vector3.forward;
@@ -110,9 +115,14 @@ namespace CBuilding.Heroes
         // Mouse.current polling with the "Player" action map (Move, Aim, Attack, Roll, Skill1).
         private InputSystem_Actions _input;
 
+        private PlayerEconomy _economy;
+        private BaseHero _reviveTarget;
+        private float _reviveHeld;
+
         protected override void Awake()
         {
             base.Awake();
+            _economy = GetComponent<PlayerEconomy>();
             _controller = GetComponent<CharacterController>();
             _abilities = GetComponent<AbilityController>();
             _status = GetComponent<StatusEffectController>();
@@ -202,11 +212,12 @@ namespace CBuilding.Heroes
             }
         }
 
-        private void OnDestroy()
+        public override void OnDestroy()
         {
             // Generated input action classes hold native (unmanaged) resources — dispose or
             // they leak for the lifetime of the process, not just the scene.
             _input?.Dispose();
+            base.OnDestroy();
         }
 
         private void HandleFacingChanged(byte previous, byte current)
@@ -233,7 +244,16 @@ namespace CBuilding.Heroes
 
         private void Update()
         {
-            if (!IsSpawned || !IsOwner || !IsAlive) return;
+            if (!IsSpawned || !IsOwner) return;
+
+            if (!IsAlive)
+            {
+                // Glitch Form: movement only.
+                ReadMoveInput();
+                ApplyMovement();
+                UpdateFacing();
+                return;
+            }
 
             ReadMoveInput();
             UpdateAim();
@@ -241,6 +261,7 @@ namespace CBuilding.Heroes
             UpdateHold();
             ApplyMovement();
             UpdateFacing();
+            UpdateRevive();
             // Attack / Roll / Skill1 no longer polled here — they arrive as input
             // callbacks (OnAttackStarted/Canceled / OnRollPerformed / OnSkill1Performed).
         }
@@ -332,7 +353,7 @@ namespace CBuilding.Heroes
 
         public override void PerformRoll(Vector3 direction)
         {
-            if (_rollTimeRemaining > 0f || Time.time < _nextRollTime) return;
+            if (!IsAlive || _rollTimeRemaining > 0f || Time.time < _nextRollTime) return;
             bool isCommander = Stats.BaseStats != null && Stats.BaseStats.Role == HeroRole.Commander;
             _nextRollTime = Time.time + (isCommander ? commanderRollCooldown : rollCooldown);
             _rollDirection = direction.sqrMagnitude > 0.01f ? direction.normalized : AimDirection;
@@ -341,6 +362,57 @@ namespace CBuilding.Heroes
             CombatLogManager.LogLocal(DisplayName, "used", "Roll", transform.position);
 
             _rollBehaviour?.OnRollStart(this, _rollDirection);
+        }
+
+        // ---------------------------------------------------------------- Revive (OWNER asks, SERVER decides)
+
+        // Hold Interact next to a Glitched ally for ReviveHoldSeconds, then pay their NextReviveCost.
+        private void UpdateRevive()
+        {
+            BaseHero target = Bosses.BossBase.Active == null && _input.Player.Interact.IsPressed()
+                ? FindGlitchedAllyInRange() : null;
+            if (target != _reviveTarget) { _reviveTarget = target; _reviveHeld = 0f; }
+            if (target == null) return;
+
+            _reviveHeld += Time.deltaTime;
+            if (_reviveHeld < MvpTuningSO.Current.ReviveHoldSeconds) return;
+            _reviveHeld = 0f;
+
+            int cost = target.NextReviveCost;
+            if (_economy == null || !_economy.TrySpend(cost))
+            {
+                CombatLogManager.LogLocal(DisplayName, "needs", $"{cost} Pixel Points to revive", transform.position);
+                return;
+            }
+            RequestReviveServerRpc(target.NetworkObject, cost);
+        }
+
+        private BaseHero FindGlitchedAllyInRange()
+        {
+            BaseHero best = null;
+            float bestSqr = reviveRange * reviveRange;
+            foreach (BaseHero hero in ActiveHeroes)
+            {
+                if (hero == this || hero.IsAlive) continue;
+                float sqr = (hero.transform.position - transform.position).sqrMagnitude;
+                if (sqr <= bestSqr) { best = hero; bestSqr = sqr; }
+            }
+            return best;
+        }
+
+        [ServerRpc]
+        private void RequestReviveServerRpc(NetworkObjectReference targetRef, int paid)
+        {
+            float maxRange = reviveRange + 1f; // slack: positions are owner-authoritative and arrive late
+            BaseHero target = null;
+            bool ok = IsAlive && Bosses.BossBase.Active == null
+                && targetRef.TryGet(out NetworkObject targetObj)
+                && targetObj.TryGetComponent(out target)
+                && target != this && !target.IsAlive && paid == target.NextReviveCost
+                && (target.transform.position - transform.position).sqrMagnitude <= maxRange * maxRange;
+
+            if (!ok) { if (_economy != null) _economy.GrantPointsRpc(paid); return; } // refund the owner-side debit
+            target.ServerReviveByAlly(this);
         }
 
         // ---------------------------------------------------------------- Aiming & Facing (OWNER)

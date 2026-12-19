@@ -159,6 +159,11 @@ Definitions are added only once confirmed. "TBD" = term exists, definition not y
 - **Bugged** (Bahadır) — Mark applied by Form 0. A Bugged enemy that receives Spyware becomes a Bodyguard.
 - **Bodyguard** (Bahadır) — A Bugged, Spyware-infected enemy that fights for Bahadır, losing HP over time until it dies. Elites and Stage Bosses cannot become Bodyguards.
 - **Hacked** (Bahadır) — State a Stage Boss enters when Rootkit completes on it: its next 2 ability casts are cancelled, and it takes damage on each cancelled cast.
+- **Packet Stacks** (Bahadır) — Resource gained from Skill 1, Skill 2 and the Ultimate (2 each) and Roll (1); max 10. At 5 or more, his Primary Attack becomes Ping.
+- **Ping** (Bahadır) — His Primary Attack while he has 5 or more Packet Stacks: spends 1 stack to mark an enemy under the cursor; the same enemy can be Pinged repeatedly. A Ping session lasts until his stacks reach 0.
+- **Packet Drop** (Bahadır) — The area strike that falls on each Pinged enemy, in click order, starting 0.5 s after his stacks reach 0.
+- **Firewalls** (Bahadır) — Two guards orbiting Bahadır during Root Access; they Block enemy projectiles that collide with them.
+- **Root Access** (Bahadır) — Mode after a completed Rootkit hack: Firewalls, movement speed (shared with nearby allies), reduced Roll cooldown, and his Roll becomes a Stunning teleport.
 - **Bonded / Forest Bond** (OK) — Allies linked to OK by Skill 2; they share her Feature and her Skill 1 and Ultimate effects, and can be pulled behind her and Cleansed.
 - **Suppression** (OK) — Every 5 s, enemies near OK at or below 20% HP cannot attack and are Slowed by 99%.
 - **X Trace** (Barış) — Lingering X mark left by Barış's Skill 2 and his Roll (Phase Step); burns and Slows enemies on it when he recasts Skill 2 or hits it with his Ultimate beam.
@@ -261,7 +266,7 @@ Definitions are added only once confirmed. "TBD" = term exists, definition not y
 - **Anomaly Label:** now has two holders (Elastikya, Anaporta) — its ability is still TBD.
 - **Siphoner Label:** single holder (Gobluna), so currently inactive; no changes for now.
 - **Scha:** Feature (Roll modification) missing; Primary Attack; Skill 2 step window and mark duration/value; Ultimate duration.
-- **Bahadır:** Bodyguard cap; Form 1 range; Infiltration duration; Rootkit hack time and effect duration; Hacked duration and per-cancel damage.
+- **Bahadır:** Bodyguard cap; Form 1 range; Infiltration duration; Rootkit hack time and effect duration; Hacked duration and per-cancel damage; Ping range, Ping interval, Packet Drop interval, fall time, damage and radius; Root Access duration, movement speed (and its ally radius) and Roll cooldown; Firewall size and orbit speed.
 - **OK:** radii (Passive, Skill 1, Ultimate); Bonded allies' arrow rain location; Ultimate damage timing (5 s rain vs "80% over 3 s"); flat damage value vs Stage Bosses; whether Bonded allies getting 3 instant 3-shots (vs OK's 1) is intentional. Kept as-is for now, to revisit if too strong: overlapping arrow rains stacking, Suppression on Stage Bosses, pulling channeling/pinned allies.
 - **Barış:** which skill receives upgrade points (player choice?); other upgrade point sources; Improvement options.
 - **Horo:** Skill 1 damage-reduction duration; Ultimate duration and Reflect %.
@@ -299,6 +304,11 @@ Definitions are added only once confirmed. "TBD" = term exists, definition not y
 - **Enemy placeholders:** Wyrmling breath duration/interval, Stalker-Stitch reveal radius and possible audio cue, Screamer shriek interval, Juggernaut Blender damage cap.
 
 ## Changelog
+- 2026-12-19 — Bahadır: Packet Stacks cannot be gained during a Ping session; stack pip display and Glitched loss line removed (display to be designed separately); Firewall description trimmed to rely on the Block rules.
+- 2026-12-19 — Bahadır: Root Access movement speed is shared with nearby allies; Packet Drop is not a projectile (Siphon Bulwark does not intercept it).
+- 2026-12-19 — Bahadır: Rootkit hack is paused by a Stun and cancelled by his death; while hacking he cannot use other skills or Pierce Bolt, only Ping (with 5+ Packet Stacks).
+- 2026-12-19 — Bahadır: Ultimate also grants Packet Stacks; stacks spent on a Pinged enemy return if it dies before the Drops launch. Rootkit gains Root Access after a completed hack (Firewalls Block enemy projectiles, movement speed, reduced Roll cooldown, Roll becomes a Stunning teleport). Glossary: Firewalls, Root Access.
+- 2026-12-19 — Bahadır: Passive extended with Packet Stacks (Skill 1/2 +2, Roll +1, max 10), Ping (Primary Attack at 5+ stacks, session lasts until stacks reach 0) and Packet Drop (falls 0.5 s after stacks reach 0, in click order). Glossary: Packet Stacks, Ping, Packet Drop.
 - 2026-12-18 — MVP scope agreed (08-mvp-scope.md): Stage 1 + Wall Weaver, 3–4 players, Wave 1 heroes Kerem, Ironworks, Bahadır, Gobluna (Wave 2: AP, Ug, OK, TL), base Primary Attacks only, 3-player enemy scaling to 80%, MVP Stun Safety (4 s / 6 s) and Stagger (6 s) values.
 - 2026-12-18 — Death rules: revive by holding Interact 3 s + Pixel Points, cost doubles per revive of the same hero (resets each Stage), disabled during boss fights; wipe = immediate Game Over. Glossary: Revive, Wipe.
 - 2026-12-18 — Global Combat Rules: Stage Bosses are immune to Taunt.
@@ -1678,7 +1688,19 @@ _A Commander's Feature is a modification of their Roll (see `03-hero-system.md`)
 Bahadır enters invisibility, gaining a significant movement speed boost and 100% **Ghost Effect**. During this stealth period (duration TBD), he **Stuns** any enemy he passes directly through. Stage Bosses are not Stunned by Infiltration.
 
 ### Passive — Network Sync
-If Bahadır successfully triggers a **Spyware** recovery (this has a cooldown), or if he is near an ally, he and nearby allies gain a movement speed boost.
+- **Speed Sync:** If Bahadır successfully triggers a **Spyware** recovery (this has a cooldown), or if he is near an ally, he and nearby allies gain a movement speed boost.
+- **Packet Stacks:** Bahadır gains 2 **Packet Stacks** each time he uses Skill 1, Skill 2 or his Ultimate, and 1 each time he uses his Roll (Infiltration). Max 10; gains above the cap are lost.
+- **Ping:** While Bahadır has 5 or more Packet Stacks, his Primary Attack becomes **Ping**. Each Left Click spends 1 Packet Stack and marks the enemy inside the cursor circle (Ping range TBD). Holding Left Click repeats Ping at the Ping interval (TBD). The same enemy can be Pinged multiple times; its count is shown as a single counter ring above it.
+  - A Ping session starts at 5 or more stacks and lasts until his stacks reach 0; he cannot leave it earlier. He cannot gain Packet Stacks during a session.
+  - If no enemy is inside the cursor circle, the Primary Attack fires a normal Pierce Bolt instead (no stack is spent), except during the Rootkit hack, when he can only Ping.
+- **Packet Drop:** No Drop falls during the session. When his stacks reach 0, the Drops start falling 0.5 s later, in click order, in quick succession (interval TBD), beginning with the first Pinged target. Each Drop locks onto its target's position when it starts falling (fall time TBD), shows a ring on the ground, and deals small area damage (damage and radius TBD).
+  - Walking, Rolling and using skills do not interrupt a Ping session.
+  - Packet Drop deals damage only (no Stun). Spyware's increased damage applies, and Spyware recovery on death works as normal.
+  - If a Pinged enemy dies or despawns before the Drops launch (before his stacks reach 0), the stacks spent on it return to Bahadır. Once the 0.5 s countdown has started, a Drop whose target has died or despawned lands at its last position.
+  - Bodyguards and allies cannot be Pinged and are never damaged (no friendly fire).
+  - Stage Bosses can be Pinged; damage is flat.
+  - Packet Drop is not a projectile: it falls from above, so effects that intercept or Block projectiles (e.g., Wall Weaver's Siphon Bulwark) do not stop it.
+  - Pending Pings are cleared, and their stacks refunded, on a floor transition.
 
 ### Final Passive (in development)
 When allies kill a zombie, their ability recharge times are reduced by 2 s and they gain movement speed.
@@ -1697,8 +1719,13 @@ Skill 1 has two forms, **0** and **1**. Using one form automatically switches to
 
 ### Ultimate — Rootkit
 Bahadır roots himself in place to hack a target (hack time TBD). The target can be a spawn zone or a Stage Boss.
+- **While hacking:** A Stun pauses the hack, and it resumes when the Stun ends. If Bahadır dies, the hack is cancelled. Using the Ultimate grants his Packet Stacks immediately. During the hack he cannot use other skills or his normal Primary Attack; the only action available is Ping (if he has 5 or more Packet Stacks).
 - **Spawn zone** (spawn zones are visible to players): once the hack is complete, all enemies emerging from that zone spawn pre-infected with Spyware (duration of the effect TBD). This Spyware does not return to Bahadır and grants no cooldown reduction.
 - **Stage Boss:** the boss becomes **Hacked** for TBD s. Its next 2 ability casts are cancelled, and it takes damage on each cancelled cast. A visible Hacked overlay shows the remaining cancels.
+- **Root Access:** Once the hack is complete (on either target type), Bahadır enters **Root Access** for TBD s (~10 s). Nothing of Root Access is active during the hack, so his allies must protect him while he is rooted.
+  - **Firewalls:** Two Firewalls orbit Bahadır. When an enemy projectile collides with a Firewall, it is Blocked. Firewalls cannot be damaged and disappear when Root Access ends.
+  - He and nearby allies gain movement speed (TBD; radius TBD). Only his Roll cooldown is reduced (TBD).
+  - His Roll becomes a teleport with the same range as his normal Roll, and he can teleport through walls. If the destination is not a valid standing position, he lands at the nearest valid one. Infiltration still applies: he turns invisible with 100% **Ghost Effect** and gains its movement speed boost for its normal duration, and every enemy on the straight line between his start and end points is **Stunned** (Stage Bosses are not).
 
 ---
 

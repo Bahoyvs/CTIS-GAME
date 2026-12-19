@@ -169,7 +169,7 @@ namespace CBuilding.Abilities
             RequestActivateRpc(slot, aimPoint);
         }
 
-        [Rpc(SendTo.Server, RequireOwnership = true)]
+        [Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Owner)]
         private void RequestActivateRpc(AbilitySlot slot, Vector3 aimPoint)
         {
             ServerTryActivate(slot, aimPoint);
@@ -198,6 +198,8 @@ namespace CBuilding.Abilities
                 CombatLogManager.LogAbilityToggle(casterName, data.displayName, false, transform.position);
                 return;
             }
+
+            if (_hero != null && !_hero.IsAlive) return; // Glitch Form: movement only (GDD 08).
 
             // Gating (GS-5 integration).
             if (data.blockedBySilence && _status != null && !_status.CanUseAbilities)

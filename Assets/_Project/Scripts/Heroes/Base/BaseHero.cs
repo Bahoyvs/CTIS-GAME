@@ -44,6 +44,11 @@ namespace CBuilding.Heroes
         private readonly System.Collections.Generic.List<Vector2> _shieldGrants = new(); // x = amount, y = expiry time (∞ = no expiry)
         private Coroutine _shieldExpiryRoutine;
 
+        // Ally revives taken this Stage (GDD 08 Death & Revive). Replicated so the reviver's owner knows the price.
+        // shortcut: resets only on spawn; MVP has one Stage, reset it on Stage change once Stages 2+ exist.
+        private readonly NetworkVariable<int> _netReviveCount = new(
+            0, NetworkVariableReadPermission.Everyone, NetworkVariableWritePermission.Server);
+
         // ------------------------------------------------------------ Events (fire on ALL peers)
         public event Action<float, float> OnHealthChanged; // (current, max) — drives HP bars.
         public event Action<BaseHero> OnDied;
@@ -62,6 +67,16 @@ namespace CBuilding.Heroes
         public float SpeedMultiplier => _netSpeedMultiplier.Value;
         public bool IsAlive => _netHealth.Value > 0f;
         public float CurrentShield => _netShield.Value;
+
+        /// <summary>Pixel Points an ally pays to revive this hero from Glitch Form (doubles per revive).</summary>
+        public int NextReviveCost
+        {
+            get
+            {
+                MvpTuningSO t = MvpTuningSO.Current;
+                return Mathf.RoundToInt(t.ReviveBaseCost * Mathf.Pow(t.ReviveCostMultiplier, _netReviveCount.Value));
+            }
+        }
 
         /// <summary>"Player_2 (Kerem)" — used everywhere by CombatLogManager.</summary>
         public string DisplayName =>
@@ -154,6 +169,10 @@ namespace CBuilding.Heroes
             SyncShield();
             CombatLogManager.LogAction(DisplayName, "was", "defeated", transform.position);
             DiedClientRpc();
+
+            // GDD 08: a dead hero is in Glitch Form (HP 0 = IsAlive false, so enemies already ignore it).
+            RunFlowEvents.RaiseHeroGlitched(gameObject);
+            if (TeamRoster.GetAllHeroes().Count == 0) RunFlowEvents.RaiseTeamWiped();
         }
 
         /// <summary>Death presentation runs everywhere: local events, disable visuals, etc.</summary>
@@ -161,7 +180,7 @@ namespace CBuilding.Heroes
         private void DiedClientRpc()
         {
             OnDied?.Invoke(this);
-            // MVP: leave the body; co-op down/revive flow (GDD roguelite death rules) hooks in here.
+            // Glitch Form: the body stays and keeps moving (HeroController); allies revive via ServerReviveByAlly.
         }
 
         /// <summary>Fired on EVERY peer after a section-transition revival (GS-2 GDD rule:
@@ -180,6 +199,15 @@ namespace CBuilding.Heroes
             _netHealth.Value = Stats.GetStat(StatType.MaxHealth);
             CombatLogManager.LogAction(DisplayName, "was", "revived", transform.position);
             RevivedClientRpc();
+        }
+
+        /// <summary>SERVER-ONLY. Ally revive out of Glitch Form (payment already validated by the caller).</summary>
+        public void ServerReviveByAlly(BaseHero reviver)
+        {
+            if (!IsServer || IsAlive || reviver == null) return;
+            _netReviveCount.Value++;
+            ServerReviveFullHealth();
+            RunFlowEvents.RaiseHeroRevived(gameObject, reviver.gameObject);
         }
 
         [ClientRpc]

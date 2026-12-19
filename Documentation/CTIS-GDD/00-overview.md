@@ -150,6 +150,11 @@ Definitions are added only once confirmed. "TBD" = term exists, definition not y
 - **Bugged** (Bahadır) — Mark applied by Form 0. A Bugged enemy that receives Spyware becomes a Bodyguard.
 - **Bodyguard** (Bahadır) — A Bugged, Spyware-infected enemy that fights for Bahadır, losing HP over time until it dies. Elites and Stage Bosses cannot become Bodyguards.
 - **Hacked** (Bahadır) — State a Stage Boss enters when Rootkit completes on it: its next 2 ability casts are cancelled, and it takes damage on each cancelled cast.
+- **Packet Stacks** (Bahadır) — Resource gained from Skill 1, Skill 2 and the Ultimate (2 each) and Roll (1); max 10. At 5 or more, his Primary Attack becomes Ping.
+- **Ping** (Bahadır) — His Primary Attack while he has 5 or more Packet Stacks: spends 1 stack to mark an enemy under the cursor; the same enemy can be Pinged repeatedly. A Ping session lasts until his stacks reach 0.
+- **Packet Drop** (Bahadır) — The area strike that falls on each Pinged enemy, in click order, starting 0.5 s after his stacks reach 0.
+- **Firewalls** (Bahadır) — Two guards orbiting Bahadır during Root Access; they Block enemy projectiles that collide with them.
+- **Root Access** (Bahadır) — Mode after a completed Rootkit hack: Firewalls, movement speed (shared with nearby allies), reduced Roll cooldown, and his Roll becomes a Stunning teleport.
 - **Bonded / Forest Bond** (OK) — Allies linked to OK by Skill 2; they share her Feature and her Skill 1 and Ultimate effects, and can be pulled behind her and Cleansed.
 - **Suppression** (OK) — Every 5 s, enemies near OK at or below 20% HP cannot attack and are Slowed by 99%.
 - **X Trace** (Barış) — Lingering X mark left by Barış's Skill 2 and his Roll (Phase Step); burns and Slows enemies on it when he recasts Skill 2 or hits it with his Ultimate beam.
@@ -252,7 +257,7 @@ Definitions are added only once confirmed. "TBD" = term exists, definition not y
 - **Anomaly Label:** now has two holders (Elastikya, Anaporta) — its ability is still TBD.
 - **Siphoner Label:** single holder (Gobluna), so currently inactive; no changes for now.
 - **Scha:** Feature (Roll modification) missing; Primary Attack; Skill 2 step window and mark duration/value; Ultimate duration.
-- **Bahadır:** Bodyguard cap; Form 1 range; Infiltration duration; Rootkit hack time and effect duration; Hacked duration and per-cancel damage.
+- **Bahadır:** Bodyguard cap; Form 1 range; Infiltration duration; Rootkit hack time and effect duration; Hacked duration and per-cancel damage; Ping range, Ping interval, Packet Drop interval, fall time, damage and radius; Root Access duration, movement speed (and its ally radius) and Roll cooldown; Firewall size and orbit speed.
 - **OK:** radii (Passive, Skill 1, Ultimate); Bonded allies' arrow rain location; Ultimate damage timing (5 s rain vs "80% over 3 s"); flat damage value vs Stage Bosses; whether Bonded allies getting 3 instant 3-shots (vs OK's 1) is intentional. Kept as-is for now, to revisit if too strong: overlapping arrow rains stacking, Suppression on Stage Bosses, pulling channeling/pinned allies.
 - **Barış:** which skill receives upgrade points (player choice?); other upgrade point sources; Improvement options.
 - **Horo:** Skill 1 damage-reduction duration; Ultimate duration and Reflect %.
@@ -290,6 +295,11 @@ Definitions are added only once confirmed. "TBD" = term exists, definition not y
 - **Enemy placeholders:** Wyrmling breath duration/interval, Stalker-Stitch reveal radius and possible audio cue, Screamer shriek interval, Juggernaut Blender damage cap.
 
 ## Changelog
+- 2026-12-19 — Bahadır: Packet Stacks cannot be gained during a Ping session; stack pip display and Glitched loss line removed (display to be designed separately); Firewall description trimmed to rely on the Block rules.
+- 2026-12-19 — Bahadır: Root Access movement speed is shared with nearby allies; Packet Drop is not a projectile (Siphon Bulwark does not intercept it).
+- 2026-12-19 — Bahadır: Rootkit hack is paused by a Stun and cancelled by his death; while hacking he cannot use other skills or Pierce Bolt, only Ping (with 5+ Packet Stacks).
+- 2026-12-19 — Bahadır: Ultimate also grants Packet Stacks; stacks spent on a Pinged enemy return if it dies before the Drops launch. Rootkit gains Root Access after a completed hack (Firewalls Block enemy projectiles, movement speed, reduced Roll cooldown, Roll becomes a Stunning teleport). Glossary: Firewalls, Root Access.
+- 2026-12-19 — Bahadır: Passive extended with Packet Stacks (Skill 1/2 +2, Roll +1, max 10), Ping (Primary Attack at 5+ stacks, session lasts until stacks reach 0) and Packet Drop (falls 0.5 s after stacks reach 0, in click order). Glossary: Packet Stacks, Ping, Packet Drop.
 - 2026-12-18 — MVP scope agreed (08-mvp-scope.md): Stage 1 + Wall Weaver, 3–4 players, Wave 1 heroes Kerem, Ironworks, Bahadır, Gobluna (Wave 2: AP, Ug, OK, TL), base Primary Attacks only, 3-player enemy scaling to 80%, MVP Stun Safety (4 s / 6 s) and Stagger (6 s) values.
 - 2026-12-18 — Death rules: revive by holding Interact 3 s + Pixel Points, cost doubles per revive of the same hero (resets each Stage), disabled during boss fights; wipe = immediate Game Over. Glossary: Revive, Wipe.
 - 2026-12-18 — Global Combat Rules: Stage Bosses are immune to Taunt.

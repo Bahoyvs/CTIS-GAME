@@ -1,0 +1,86 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a4654666981937a4eb61231776e850bd, type: 3}
+  m_Name: WallWeaverData
+  m_EditorClassIdentifier: Assembly-CSharp::CBuilding.Bosses.WallWeaverDataSO
+  FirstAbilityDelay: 4
+  AbilityGap: 3
+  SlamRadius: 3.5
+  SlamMicroStun: {fileID: 11400000, guid: 9120f6b600e71ed4c896e06a067cbd95, type: 2}
+  Seismic:
+    Cooldown: 14
+    Windup: 1.2
+  SeismicDamage: 30
+  SeismicSpeed: 14
+  SeismicRange: 40
+  SeismicStun: {fileID: 11400000, guid: a401c05b2be747148af0d05997741ea8, type: 2}
+  Spikes:
+    Cooldown: 18
+    Windup: 1
+  SpikeCasts: 3
+  SpikeCastInterval: 0.7
+  SpikeCenterRadius: 1.5
+  SpikeCenterDamage: 60
+  SpikeStun: {fileID: 11400000, guid: ac4dec8d1ae7b824684db51d18e975db, type: 2}
+  SpikeRingWidth: 1.2
+  SpikeRingInterval: 0.15
+  SpikeLingerDuration: 4
+  SpikeLingerTick: 0.5
+  SpikeLingerDamage:
+  - 12
+  - 9
+  - 6
+  - 4
+  - 2
+  SpikeLingerSlow:
+  - {fileID: 11400000, guid: 0625f3f214c9b064898afb71c7394b4e, type: 2}
+  - {fileID: 11400000, guid: 700ca6a6749ac63408fe6b93393b166e, type: 2}
+  - {fileID: 11400000, guid: 5ed18d27a9757da4eb4f12c5e4f90554, type: 2}
+  - {fileID: 11400000, guid: 1c78ca9bea9d9d341be6eb33342a1514, type: 2}
+  - {fileID: 11400000, guid: 7a0b7971caa07f842b04e8270ac69824, type: 2}
+  Focal:
+    Cooldown: 16
+    Windup: 0.8
+  FocalLines: 4
+  FocalLineSpacing: 0.8
+  FocalSpeed: 6
+  FocalRange: 25
+  FocalDamage: 10
+  FocalStun: {fileID: 11400000, guid: 2cd3ce6d4d224ec4cb60e0a40581c493, type: 2}
+  RockCount: 3
+  RockInterval: 0.5
+  RockSpeed: 18
+  RockRadius: 2.5
+  RockDamage: 70
+  Monolith:
+    Cooldown: 22
+    Windup: 1.2
+  WallCount: 3
+  WallSize: {x: 6, y: 3, z: 1}
+  WallDuration: 10
+  WallOffset: 3
+  WallPrefab: {fileID: 0}
+  Demolition:
+    Cooldown: 8
+    Windup: 0.8
+  DashSpeed: 22
+  DashPathRadius: 1.5
+  DashPathDamage: 25
+  DashPathKnockback: 3
+  ShatterRadius: 4
+  ShatterDamage: 90
+  ShatterKnockback: 5
+  Bulwark:
+    Cooldown: 20
+    Windup: 0.5
+  BulwarkDuration: 4
+  BulwarkFp: 300

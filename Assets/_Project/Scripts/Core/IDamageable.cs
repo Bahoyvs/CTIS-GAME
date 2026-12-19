@@ -24,6 +24,8 @@ namespace CBuilding.Core
         BypassModifiers = 1 << 4,
         /// <summary>Melee/contact damage (BaseEnemy.TickAttack). Bahadır's Feature ghost keys off this.</summary>
         Melee = 1 << 5,
+        /// <summary>Passes through player barriers (Hex Barrier, Sky Bastion). Wall Weaver's Seismic Expanse.</summary>
+        IgnoresBarriers = 1 << 6,
     }
 
     /// <summary>
