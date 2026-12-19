@@ -442,7 +442,7 @@ MonoBehaviour:
   dragLerpSpeed: 10
   floatHeight: 1.2
   grabbedEffect: {fileID: 11400000, guid: 4b3e7e00000000000000000000000106, type: 2}
-  slamDamage: 15
+  slamDamage: 150
   slamKnockback: 8
   slamConsumesMark: 1
   stackingMarkEffect: {fileID: 11400000, guid: 4b3e7e00000000000000000000000101, type: 2}

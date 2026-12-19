@@ -14,7 +14,7 @@ Components (all siblings, same as every hero prefab):
 |---|---|
 | `HeroController` + `HeroStatController` + `StatusEffectController` + `DamageModifierPipeline` | stock |
 | `AbilityController` | slot assignments below |
-| `ComposedBasicAttackBehaviour` | **unassigned** — the "Bounce Orb" asset that used to sit here was a shared basic-attack archetype mistakenly wired to Gobluna only; it has been moved to `_Project/Data/BasicAttacks/BounceOrb` (`CA_BounceOrb_Sec1/2/3`) so any hero can pick it up. Gobluna needs her own real basic attack assigned. |
+| `ComposedBasicAttackBehaviour` | Bounce Orb (GDD `03-5-roster-guardian.md`): the shared archetype assets `_Project/Data/BasicAttacks/BounceOrb/CA_BounceOrb_Sec1/2/3`. Values: `_Project/Docs/PrimaryAttackTuning.md`. |
 | `GoblunaHeroController` | **bespoke** — Siphoner, Green Fire mark, Ult loop, CD override, leap RPC |
 | `GoblunaSkill2Controller` | **bespoke** — lock / resource bar / purge-stun |
 
