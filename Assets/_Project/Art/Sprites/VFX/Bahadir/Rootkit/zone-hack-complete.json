@@ -1,0 +1,237 @@
+{
+ "frames": [
+  {
+   "filename": "zone-hack-complete 0",
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 128,
+    "h": 64
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 128,
+    "h": 64
+   },
+   "sourceSize": {
+    "w": 128,
+    "h": 64
+   },
+   "duration": 50
+  },
+  {
+   "filename": "zone-hack-complete 1",
+   "frame": {
+    "x": 128,
+    "y": 0,
+    "w": 128,
+    "h": 64
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 128,
+    "h": 64
+   },
+   "sourceSize": {
+    "w": 128,
+    "h": 64
+   },
+   "duration": 50
+  },
+  {
+   "filename": "zone-hack-complete 2",
+   "frame": {
+    "x": 256,
+    "y": 0,
+    "w": 128,
+    "h": 64
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 128,
+    "h": 64
+   },
+   "sourceSize": {
+    "w": 128,
+    "h": 64
+   },
+   "duration": 50
+  },
+  {
+   "filename": "zone-hack-complete 3",
+   "frame": {
+    "x": 0,
+    "y": 64,
+    "w": 128,
+    "h": 64
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 128,
+    "h": 64
+   },
+   "sourceSize": {
+    "w": 128,
+    "h": 64
+   },
+   "duration": 50
+  },
+  {
+   "filename": "zone-hack-complete 4",
+   "frame": {
+    "x": 128,
+    "y": 64,
+    "w": 128,
+    "h": 64
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 128,
+    "h": 64
+   },
+   "sourceSize": {
+    "w": 128,
+    "h": 64
+   },
+   "duration": 50
+  },
+  {
+   "filename": "zone-hack-complete 5",
+   "frame": {
+    "x": 256,
+    "y": 64,
+    "w": 128,
+    "h": 64
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 128,
+    "h": 64
+   },
+   "sourceSize": {
+    "w": 128,
+    "h": 64
+   },
+   "duration": 50
+  },
+  {
+   "filename": "zone-hack-complete 6",
+   "frame": {
+    "x": 0,
+    "y": 128,
+    "w": 128,
+    "h": 64
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 128,
+    "h": 64
+   },
+   "sourceSize": {
+    "w": 128,
+    "h": 64
+   },
+   "duration": 50
+  },
+  {
+   "filename": "zone-hack-complete 7",
+   "frame": {
+    "x": 128,
+    "y": 128,
+    "w": 128,
+    "h": 64
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 128,
+    "h": 64
+   },
+   "sourceSize": {
+    "w": 128,
+    "h": 64
+   },
+   "duration": 50
+  },
+  {
+   "filename": "zone-hack-complete 8",
+   "frame": {
+    "x": 256,
+    "y": 128,
+    "w": 128,
+    "h": 64
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 128,
+    "h": 64
+   },
+   "sourceSize": {
+    "w": 128,
+    "h": 64
+   },
+   "duration": 50
+  }
+ ],
+ "meta": {
+  "app": "https://github.com/patch-gg/pixelfx",
+  "version": "1",
+  "image": "zone-hack-complete.png",
+  "format": "RGBA8888",
+  "size": {
+   "w": 384,
+   "h": 192
+  },
+  "scale": "1",
+  "frameTags": [
+   {
+    "name": "zone-hack-complete",
+    "from": 0,
+    "to": 8,
+    "direction": "forward"
+   }
+  ],
+  "pixelfx": {
+   "id": "bahadir/zone-hack-complete",
+   "name": "Zone hack complete",
+   "fps": 20,
+   "loop": false,
+   "frames": 9,
+   "frameSize": [
+    128,
+    64
+   ],
+   "pivot": [
+    64,
+    32
+   ],
+   "columns": 3
+  }
+ }
+}

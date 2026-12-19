@@ -146,6 +146,7 @@ GameObject:
   - component: {fileID: 3969182914720938418}
   - component: {fileID: 1589954331521485099}
   - component: {fileID: 7506000989487760546}
+  - component: {fileID: 2888843764346364404}
   m_Layer: 7
   m_Name: "Hero_Bahad\u0131r"
   m_TagString: Untagged
@@ -621,6 +622,44 @@ MonoBehaviour:
   - {fileID: 2297613622016384545, guid: cbff736c92263d14a98ec0eea71b0474, type: 3}
   refundFps: 20
   enemyFeetBelowCentre: 0.28
+--- !u!114 &2888843764346364404
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5919461068272317267}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0fa833997c8565942bca0914a9c9525a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CBuilding.VFX.BahadirUltimateVfx
+  ShowTopMostFoldoutHeaderGroup: 1
+  rootInFx: {fileID: 8109310155687022734, guid: 9f35c7c3eb1f2a34080fe9762c80bf26, type: 3}
+  rootedFx: {fileID: 412995043182834494, guid: a0452fbcf8c74c443a8fe368ac212e6e, type: 3}
+  linkFx: {fileID: 1241433325193026957, guid: aa1ce09b2a4e84d438d4989ba6212164, type: 3}
+  linkHeight: 0.45
+  nodeHeight: 0.2
+  ringFrames:
+  - {fileID: -3574592205402412876, guid: 43155ade75e64b2488e40d859cc4864c, type: 3}
+  - {fileID: 2845241478063158689, guid: 43155ade75e64b2488e40d859cc4864c, type: 3}
+  - {fileID: -7932546386373211528, guid: 43155ade75e64b2488e40d859cc4864c, type: 3}
+  - {fileID: 9019104681019118994, guid: 43155ade75e64b2488e40d859cc4864c, type: 3}
+  - {fileID: -5947452812941247624, guid: 43155ade75e64b2488e40d859cc4864c, type: 3}
+  - {fileID: 6114703914167795080, guid: 43155ade75e64b2488e40d859cc4864c, type: 3}
+  - {fileID: -5789386474564660490, guid: 43155ade75e64b2488e40d859cc4864c, type: 3}
+  - {fileID: 9103508631960003348, guid: 43155ade75e64b2488e40d859cc4864c, type: 3}
+  - {fileID: 5825319074274296310, guid: 43155ade75e64b2488e40d859cc4864c, type: 3}
+  - {fileID: 3643804668805585166, guid: 43155ade75e64b2488e40d859cc4864c, type: 3}
+  - {fileID: -7572133745237949067, guid: 43155ade75e64b2488e40d859cc4864c, type: 3}
+  - {fileID: 6888248307456137870, guid: 43155ade75e64b2488e40d859cc4864c, type: 3}
+  - {fileID: 2653756452650129759, guid: 43155ade75e64b2488e40d859cc4864c, type: 3}
+  ringHeight: 1.7
+  cancelFx: {fileID: 322793621738842235, guid: 91c4864d7f32c9e44b4f9af0dc0a33dc, type: 3}
+  zoneCompleteFx: {fileID: 3768730444009891803, guid: 6f0a5987a696888438709d99be45d6ab, type: 3}
+  zoneInfectedFx: {fileID: 5546911388721423631, guid: 96c386476896e92408b65ca3cdba2f4c, type: 3}
+  feetBelowBody: 0.44
+  liftTowardsCamera: 1.5
 --- !u!1 &7017064909612548309
 GameObject:
   m_ObjectHideFlags: 0
