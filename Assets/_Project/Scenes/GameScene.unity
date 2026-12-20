@@ -806574,6 +806574,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1904192660}
   - component: {fileID: 1904192659}
+  - component: {fileID: 1904192661}
   m_Layer: 0
   m_Name: MusicDirector
   m_TagString: Untagged
@@ -806598,9 +806599,9 @@ MonoBehaviour:
   autoStart: 1
   threatProviderBehaviour: {fileID: 0}
   scheduleAheadTime: 0.15
-  outputGroup: {fileID: 24300002, guid: 2bab081d966c65e4c90c65303086027d, type: 2}
+  outputGroup: {fileID: 24300010, guid: 2bab081d966c65e4c90c65303086027d, type: 2}
   volume: 1
-  showDebugOverlay: 1
+  showDebugOverlay: 0
 --- !u!4 &1904192660
 Transform:
   m_ObjectHideFlags: 0
@@ -806616,6 +806617,21 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1904192661
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1904192658}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2c59bc349043bad41b895c1b796ddd42, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CBuilding.Audio.LocalThreatProvider
+  engageRadius: 12
+  calmDelay: 4
+  scanInterval: 0.5
 --- !u!43 &1904271204
 Mesh:
   m_ObjectHideFlags: 0
