@@ -806595,7 +806595,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CBuilding.Audio.MusicDirector
   clipSetsBySection: []
-  initialClipSet: {fileID: 11400000, guid: 91c09d444353f01408260410fba4cebb, type: 2}
+  initialClipSet: {fileID: 11400000, guid: f20b5e3b3dc849a44bf6aab8dda429a2, type: 2}
   autoStart: 1
   threatProviderBehaviour: {fileID: 0}
   scheduleAheadTime: 0.15

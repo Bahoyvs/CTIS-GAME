@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 96492e0f99a3e964281e24326adc4a7a, type: 3}
+  m_Name: MCS_Stage1_Regular
+  m_EditorClassIdentifier: Assembly-CSharp::CBuilding.Audio.MusicClipSetSO
+  biomeName: Stage 1 - Regular
+  exploreLoop: {fileID: 8300000, guid: 5313905fe1ffa354a98b017940fc4c3a, type: 3}
+  combatTransition: {fileID: 8300000, guid: 43ba12511e14b734693b6e7672487da4, type: 3}
+  combatLoop: {fileID: 8300000, guid: ffbe45878c48f954fb206023b22cd264, type: 3}
+  combatEnd: {fileID: 8300000, guid: 817e5149827b98a45b1b68c6b944ecaf, type: 3}
+  bpm: 128
+  beatsPerBar: 4
+  exploreLoopLeadIn: 0
+  combatTransitionLeadIn: 0
+  combatLoopLeadIn: 0
+  combatEndLeadIn: 0
+  quantizeDurationToWholeBars: 1
