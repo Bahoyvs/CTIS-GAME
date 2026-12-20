@@ -150,6 +150,7 @@ namespace CBuilding.Abilities.Delivery
             // one code path, the same rule Gobluna S1 already uses.
             AbilityTargeting.ApplyEffects(_ability, target, _caster,
                 target.transform.position, transform.position);
+            ApplySplash(target);
 
             _bouncesDone++;
             if (_bouncesDone >= _settings.maxBounces) { Despawn(); return; }
@@ -175,6 +176,26 @@ namespace CBuilding.Abilities.Delivery
             }
 
             Despawn();
+        }
+
+        /// <summary>Light AoE around each landed hit: enemies only, the hit target itself excluded (it already took the hit).</summary>
+        private void ApplySplash(GameObject target)
+        {
+            if (_settings.splashRadius <= 0f) return;
+
+            Vector3 center = target.transform.position;
+            int count = Physics.OverlapSphereNonAlloc(
+                center, _settings.splashRadius, Buffer, _settings.hitLayers, QueryTriggerInteraction.Collide);
+
+            // An enemy can own several colliders: dedupe roots so it takes the splash once.
+            var done = new System.Collections.Generic.HashSet<GameObject> { target };
+            for (int i = 0; i < count; i++)
+            {
+                GameObject root = AbilityTargeting.ResolveRoot(Buffer[i]);
+                if (root == null || !done.Add(root)) continue;
+                if (!AbilityTargeting.PassesFilter(root, _caster, TeamFilter.Enemies)) continue;
+                AbilityTargeting.ApplyEffects(_ability, root, _caster, Buffer[i].ClosestPoint(center), center);
+            }
         }
 
         /// <summary>Section 3: nearest wall collider in bounceRadius, reflected off its approximate surface normal.</summary>

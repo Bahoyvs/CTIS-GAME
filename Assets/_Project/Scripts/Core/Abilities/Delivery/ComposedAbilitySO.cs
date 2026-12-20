@@ -34,6 +34,10 @@ namespace CBuilding.Abilities.Delivery
         [Header("Effects (what lands on each acquired target — each self-filters via appliesTo)")]
         public AbilityEffectSO[] effects;
 
+        [Header("Primary Attack only")]
+        [Tooltip("Seconds between attacks when this asset is a hero's Primary Attack: the archetype's default attack speed. A hero overrides it only by setting HeroStatsData.AttackCooldown > 0. Ignored for skills (they use 'cooldown').")]
+        [Min(0f)] public float attackInterval = 0f;
+
         public override AbilityRuntime CreateRuntime() => new Runtime();
 
         /// <summary>

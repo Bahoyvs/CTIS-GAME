@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 07262cec4ba1cbc48b392933a015eaf2, type: 3}
+  m_Name: Del_PierceBolt_Sec3
+  m_EditorClassIdentifier: Assembly-CSharp::CBuilding.Abilities.Delivery.ProjectileDeliverySO
+  projectilePrefab: {fileID: 4332653480065912592, guid: 37ba3083115671e42bf3820d16e39483, type: 3}
+  count: 1
+  spreadAngle: 20
+  radialSpread: 0
+  speed: 32
+  maxRange: 13
+  pierceCount: 4
+  damageBonusPerPierce: 0.15
+  explosionRadius: 0
+  hitLayers:
+    serializedVersion: 2
+    m_Bits: 256
+  canPierceWalls: 1
+  wallLayers:
+    serializedVersion: 2
+    m_Bits: 64
+  retargetOnApproach: 0
+  retargetWindowFraction: 0.25
+  retargetConeDeg: 30
+  retargetRadius: 2.5

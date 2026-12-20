@@ -83,6 +83,9 @@ namespace CBuilding.Heroes
 
         // ---- IBasicAttackBehaviour (SERVER) ----
 
+        /// <summary>Base interval of the primary shot; Royalty Points speed it up as a StatModifier on top.</summary>
+        public float DefaultAttackInterval => primaryShotAbility != null ? primaryShotAbility.attackInterval : 0f;
+
         public void Fire(HeroController hero, Vector3 aimPoint)
         {
             if (hero.IsInUltimateMode) return; // ult mode: taps do nothing, hold = beam

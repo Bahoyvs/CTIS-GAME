@@ -18,6 +18,13 @@ namespace CBuilding.Heroes
         /// multiple Delivery calls internally — HeroController doesn't know or care.
         /// </summary>
         void Fire(HeroController hero, Vector3 aimPoint);
+
+        /// <summary>
+        /// Seconds between attacks defined by the Primary Attack itself (the archetype's
+        /// attack speed, for the current Section). This is the base of StatType.AttackCooldown
+        /// unless the hero's HeroStatsData.AttackCooldown overrides it (> 0). 0 = not defined.
+        /// </summary>
+        float DefaultAttackInterval { get; }
     }
 
     /// <summary>

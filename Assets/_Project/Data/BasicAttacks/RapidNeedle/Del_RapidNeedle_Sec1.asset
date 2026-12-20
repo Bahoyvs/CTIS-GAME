@@ -17,9 +17,12 @@ MonoBehaviour:
   spreadAngle: 20
   radialSpread: 0
   speed: 24
-  maxRange: 15
+  maxRange: 11
   pierceCount: 1
+  damageBonusPerPierce: 0
   explosionRadius: 0
+  explosionDamageMultiplier: 1
+  explodeAtMaxRange: 1
   hitLayers:
     serializedVersion: 2
     m_Bits: 256

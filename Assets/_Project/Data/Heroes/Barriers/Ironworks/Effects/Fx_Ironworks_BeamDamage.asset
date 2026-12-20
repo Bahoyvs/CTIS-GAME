@@ -13,5 +13,5 @@ MonoBehaviour:
   m_Name: Fx_Ironworks_BeamDamage
   m_EditorClassIdentifier: Assembly-CSharp::CBuilding.Abilities.Delivery.DamageEffectSO
   appliesTo: 0
-  damage: 30
+  damage: 300
   knockbackForce: 0

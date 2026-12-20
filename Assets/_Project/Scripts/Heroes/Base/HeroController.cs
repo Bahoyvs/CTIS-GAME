@@ -103,6 +103,9 @@ namespace CBuilding.Heroes
         private float _rollTimeRemaining;
         private Vector3 _rollDirection;
         private float _nextRollTime;
+        // Primary Attack micro-dash / backstep (Duelist's Advance) — owner-authoritative like Roll.
+        private float _lungeTimeRemaining;
+        private Vector3 _lungeVelocity;
 
         // Cooldown gates: the local one is UX (don't spam RPCs); the SERVER one is law.
         private float _localNextAttackTime;
@@ -336,6 +339,11 @@ namespace CBuilding.Heroes
                 if (_rollTimeRemaining <= 0f)
                     _rollBehaviour?.OnRollEnd(this);
             }
+            else if (_lungeTimeRemaining > 0f)
+            {
+                _lungeTimeRemaining -= Time.deltaTime;
+                horizontal = _lungeVelocity;
+            }
             else
             {
                 // Two independent, stacking speed sources, both server-authoritative:
@@ -362,6 +370,20 @@ namespace CBuilding.Heroes
             CombatLogManager.LogLocal(DisplayName, "used", "Roll", transform.position);
 
             _rollBehaviour?.OnRollStart(this, _rollDirection);
+        }
+
+        /// <summary>
+        /// OWNER-side. Short forced move from a Primary Attack (Duelist's Advance micro-dash
+        /// forward / micro-backstep). Overrides walking input for <paramref name="duration"/>;
+        /// a Roll in progress wins, Stun/root still blocks it (ApplyMovement).
+        /// </summary>
+        public void StartAttackLunge(Vector3 direction, float distance, float duration)
+        {
+            if (!IsOwner || !IsAlive || duration <= 0f || Mathf.Approximately(distance, 0f)) return;
+            direction.y = 0f;
+            if (direction.sqrMagnitude < 0.0001f) return;
+            _lungeVelocity = direction.normalized * (distance / duration);
+            _lungeTimeRemaining = duration;
         }
 
         // ---------------------------------------------------------------- Revive (OWNER asks, SERVER decides)

@@ -13,5 +13,5 @@ MonoBehaviour:
   m_Name: Fx_Ironworks_SlamHit
   m_EditorClassIdentifier: Assembly-CSharp::CBuilding.Abilities.Delivery.DamageEffectSO
   appliesTo: 0
-  damage: 45
+  damage: 400
   knockbackForce: 2

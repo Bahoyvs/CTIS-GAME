@@ -90,6 +90,8 @@ namespace CBuilding.Heroes
 
         // ---- IBasicAttackBehaviour (SERVER, via HeroController's validated path) ----
 
+        public float DefaultAttackInterval => spreadAbility != null ? spreadAbility.attackInterval : 0f;
+
         public void Fire(HeroController hero, Vector3 aimPoint)
         {
             if (spreadAbility == null || _abilities == null) return;

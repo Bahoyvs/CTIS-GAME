@@ -14,9 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CBuilding.Abilities.Delivery.ComposedAbilitySO
   abilityId: CA_BounceOrb_Sec1
   displayName: Bounce Orb
-  description: Launches a slow, heavy orb that bounces to the nearest different
-    enemy within a small radius (up to 2 bounces total), dealing light AoE damage
-    on each bounce.
+  description: Launches a slow, heavy orb that bounces to the nearest different enemy
+    within a small radius (up to 2 bounces total), dealing light AoE damage on each
+    bounce.
   icon: {fileID: 0}
   mode: 0
   cooldown: 0
@@ -27,3 +27,4 @@ MonoBehaviour:
   teamFilter: 0
   effects:
   - {fileID: 11400000, guid: 60b10a5e000000000000000000000201, type: 2}
+  attackInterval: 0.9
