@@ -73,8 +73,8 @@ namespace CBuilding.Audio
         [SerializeField] private bool autoStart = true;
 
         [Header("Threat input")]
-        [Tooltip("Any component implementing IThreatStateProvider (e.g. ThreatStateRelay). " +
-                 "Optional — can also be injected via SetThreatProvider().")]
+        [Tooltip("Any component implementing IThreatStateProvider. Optional — " +
+                 "LocalThreatProvider on the same GameObject injects itself via SetThreatProvider().")]
         [SerializeField] private MonoBehaviour threatProviderBehaviour;
 
         [Header("Scheduling")]
@@ -190,6 +190,9 @@ namespace CBuilding.Audio
 
         private void Start()
         {
+            // Player volume settings live on the mixer's exposed params (GameAudioSettings).
+            if (outputGroup != null) GameAudioSettings.Bind(outputGroup.audioMixer);
+
             if (!autoStart) return;
             MusicClipSetSO set = ResolveSectionSet(SectionManager.CurrentSection) ?? initialClipSet;
             if (set != null) StartMusic(set);

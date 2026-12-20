@@ -249,6 +249,13 @@ namespace CBuilding.Heroes
         {
             if (!IsSpawned || !IsOwner) return;
 
+            // Settings menu open → gameplay input off, so clicks on the menu don't attack.
+            if (CBuilding.UI.SettingsMenuUI.IsOpen == _input.Player.enabled)
+            {
+                if (_input.Player.enabled) _input.Player.Disable();
+                else _input.Player.Enable();
+            }
+
             if (!IsAlive)
             {
                 // Glitch Form: movement only.
