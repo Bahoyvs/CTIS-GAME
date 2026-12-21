@@ -233,3 +233,27 @@ def dim(im, levels=1):
             out[m] = C[dst]
         a = out
     return Image.fromarray(a, 'RGBA')
+
+
+def lens_streak(img, x0, y0, L, hw, tip='B'):
+    """horizontal lens-shaped flare to the right: thin at the origin, widest ~1/3 along, tapering to a point."""
+    for dx in range(0, L + 1):
+        t = dx / max(1, L)
+        half = hw * math.sin(math.pi * min(1.0, t ** 0.55 * 0.999)) if t < 1 else 0
+        half = max(half, 0.0)
+        n = int(round(half))
+        for dy in range(-n, n + 1):
+            r = abs(dy) / max(0.5, half)
+            if r < 0.28:
+                k = 'W'
+            elif r < 0.55:
+                k = 'L'
+            elif r < 0.85:
+                k = 'C'
+            else:
+                k = 'B'
+            if t > 0.8 and k == 'W':
+                k = 'L'
+            if t > 0.9 and k == 'L':
+                k = 'C'
+            px(img, x0 + dx, y0 + dy, k)
