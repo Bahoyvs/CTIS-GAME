@@ -29,6 +29,9 @@ namespace CBuilding.VFX
         [Min(0f)] [SerializeField] private float healMinGap = 0.4f;
         [SerializeField] private float lift = 0.06f;
 
+        [Header("GOB-S1-02 (Skill 1 throw puff, pivot at the hand)")]
+        [SerializeField] private PixelFxSprite throwFx;
+
         private float _lastPulse;
         private readonly Dictionary<(ulong, byte), float> _lastHeal = new();
 
@@ -40,12 +43,14 @@ namespace CBuilding.VFX
         {
             if (!IsServer) return;
             GoblunaHeroController.OnSiphonPulse += HandlePulse;
+            GoblunaDartVisual.OnVolleyStarted += HandleVolley;
             TeamEventBus.OnHealVfx += HandleHeal;
         }
 
         public override void OnNetworkDespawn()
         {
             GoblunaHeroController.OnSiphonPulse -= HandlePulse;
+            GoblunaDartVisual.OnVolleyStarted -= HandleVolley;
             TeamEventBus.OnHealVfx -= HandleHeal;
             _follow.Clear();
         }
@@ -58,6 +63,11 @@ namespace CBuilding.VFX
             if (Time.time - _lastPulse < pulseMinGap) return;
             _lastPulse = Time.time;
             PulseRpc(VfxBodies.Feet(VfxBodies.BodyOf(victim), victim.transform));
+        }
+
+        private void HandleVolley(GameObject caster, Vector3 position, Vector3 direction)
+        {
+            if (caster == gameObject) ThrowRpc(position, direction);
         }
 
         private void HandleHeal(GameObject caster, GameObject target, HealVfxSize size)
@@ -77,6 +87,12 @@ namespace CBuilding.VFX
         private void PulseRpc(Vector3 feet)
         {
             PixelFxSprite.Spawn(siphonPulseFx, VfxBodies.Lift(feet, lift), Vector3.zero);
+        }
+
+        [Rpc(SendTo.Everyone, Delivery = RpcDelivery.Unreliable)]
+        private void ThrowRpc(Vector3 position, Vector3 direction)
+        {
+            PixelFxSprite.Spawn(throwFx, position, direction);
         }
 
         [Rpc(SendTo.Everyone, Delivery = RpcDelivery.Unreliable)]

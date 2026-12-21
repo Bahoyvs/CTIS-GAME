@@ -64,6 +64,9 @@ namespace CBuilding.Heroes.Gobluna
         private Coroutine _ultLoop;
         private float _ultModeEndTime;
 
+        /// <summary>Server: is her Ultimate mode (Effect_GoblunaUltMode) currently running?</summary>
+        public bool IsUltModeActive => ultModeEffect != null && _status != null && _status.HasEffect(ultModeEffect);
+
         private void Awake()
         {
             _abilities = GetComponent<AbilityController>();

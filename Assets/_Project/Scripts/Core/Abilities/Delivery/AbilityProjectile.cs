@@ -23,6 +23,9 @@ namespace CBuilding.Abilities.Delivery
         private ComposedAbilitySO _ability;
         private ProjectileDeliverySO _settings;
         private GameObject _caster;
+
+        /// <summary>Server-only: who fired this projectile (set before Spawn). Cosmetic hooks read it.</summary>
+        public GameObject Caster => _caster;
         private Vector3 _direction;
         private float _traveled;
         private float _lifetime;

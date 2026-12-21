@@ -12,14 +12,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 07262cec4ba1cbc48b392933a015eaf2, type: 3}
   m_Name: Del_Gobluna_S1_Darts
   m_EditorClassIdentifier: Assembly-CSharp::CBuilding.Abilities.Delivery.ProjectileDeliverySO
-  projectilePrefab: {fileID: -4486280381636799712, guid: fc802b376e9ebed4d82637bf3760cd13, type: 3}
+  projectilePrefab: {fileID: 4332653480065912592, guid: e558986128e9dbc40ac619ee7d59049d, type: 3}
   count: 3
   spreadAngle: 25
   radialSpread: 0
   speed: 16
   maxRange: 9
   pierceCount: 99
+  damageBonusPerPierce: 0
   explosionRadius: 0
+  explosionDamageMultiplier: 1
+  explodeAtMaxRange: 1
   hitLayers:
     serializedVersion: 2
     m_Bits: 4294967295

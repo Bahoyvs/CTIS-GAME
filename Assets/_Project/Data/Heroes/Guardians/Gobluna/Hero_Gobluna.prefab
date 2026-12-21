@@ -502,6 +502,7 @@ MonoBehaviour:
   healLargeFx: {fileID: 2956899487221525562, guid: a7b38a11b0d4f33409b2e8f4e974f835, type: 3}
   healMinGap: 0.4
   lift: 0.06
+  throwFx: {fileID: 2956899487221525562, guid: 3a958f2eef084b44d82444c5eb6ab75d, type: 3}
 --- !u!1 &7017064909612548309
 GameObject:
   m_ObjectHideFlags: 0
