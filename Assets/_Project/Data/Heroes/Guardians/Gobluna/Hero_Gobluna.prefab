@@ -141,6 +141,7 @@ GameObject:
   - component: {fileID: 2950894366414205341}
   - component: {fileID: 6194136327729326068}
   - component: {fileID: 8218498979247893563}
+  - component: {fileID: 3744990419098667192}
   m_Layer: 7
   m_Name: Hero_Gobluna
   m_TagString: Untagged
@@ -503,6 +504,52 @@ MonoBehaviour:
   healMinGap: 0.4
   lift: 0.06
   throwFx: {fileID: 2956899487221525562, guid: 3a958f2eef084b44d82444c5eb6ab75d, type: 3}
+--- !u!114 &3744990419098667192
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5919461068272317267}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d91ab03d652dd4047bbe25ba92e16925, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CBuilding.VFX.GoblunaSkill2Vfx
+  ShowTopMostFoldoutHeaderGroup: 1
+  castFlareFx: {fileID: 2956899487221525562, guid: d4e34eb4355484c40bf9f7e5cc25ccce, type: 3}
+  eruptionFx: {fileID: 2956899487221525562, guid: 77cb3af71c82ef74e9c44812ad263444, type: 3}
+  scorchFx:
+  - {fileID: 2956899487221525562, guid: 65e30e151ba07f64ab877b66a0f523bf, type: 3}
+  - {fileID: 2956899487221525562, guid: bb85beb5051e6e244b083dba9183c2f8, type: 3}
+  - {fileID: 2956899487221525562, guid: 7275d3c1183b7674cbc9e86cb92d6d69, type: 3}
+  rangeEdgeFx: {fileID: 2956899487221525562, guid: 0da3e8f0c9842e54baa0318ba2e51e5a, type: 3}
+  eruptionsOnArc: 14
+  eruptionsInside: 5
+  sweepSeconds: 0.35
+  arcRadiusFraction: 0.88
+  edgeStep: 0.2
+  handsBelowCentre: 0.1
+  greenFire: {fileID: 11400000, guid: 60b10a5e000000000000000000000102, type: 2}
+  ignitePopFx: {fileID: 2956899487221525562, guid: 5e9135bb0a5a2294fb97c32f47521c4b, type: 3}
+  burnXS: {fileID: 2956899487221525562, guid: 4a0947d7aee1e664396d36b0b2cc6016, type: 3}
+  burnS: {fileID: 2956899487221525562, guid: ec07541103283d24d866a6454e17e8da, type: 3}
+  burnM: {fileID: 2956899487221525562, guid: f528837ba25c9bf4ab538dd801870744, type: 3}
+  burnL: {fileID: 2956899487221525562, guid: e412d59fe1f86ed41bc1c3d85fbbd8ae, type: 3}
+  mediumFromHeight: 1.3
+  largeFromHeight: 2.4
+  crowdThreshold: 14
+  deathPuffFx: {fileID: 2956899487221525562, guid: 77c200f2d967c9f46846fea4eee33eb3, type: 3}
+  readyFlashFx: {fileID: 2956899487221525562, guid: 7e0c5c43d40ebfc4fa4ed55babb60b58, type: 3}
+  readyLoopFx: {fileID: 2956899487221525562, guid: db5478aefb360c340921cb6b98a6deec, type: 3}
+  detonateFx: {fileID: 2956899487221525562, guid: 01de4f929d245b14e944a36b796af2e2, type: 3}
+  consumeSmallFx: {fileID: 2956899487221525562, guid: e3141e6b2455ac84eb9f1b754e369197, type: 3}
+  consumeLargeFx: {fileID: 2956899487221525562, guid: 7182c1dd8a205044a9769fce0c792fe4, type: 3}
+  stunEffect: {fileID: 11400000, guid: 60b10a5e000000000000000000000103, type: 2}
+  stunFx: {fileID: 2956899487221525562, guid: 97177b752d7b64d4aae08d1ac210f453, type: 3}
+  stunAboveHead: 0.08
+  scanInterval: 0.15
+  lift: 0.05
 --- !u!1 &7017064909612548309
 GameObject:
   m_ObjectHideFlags: 0

@@ -21,6 +21,14 @@ namespace CBuilding.VFX
         [SerializeField] private PixelFxSprite boostedFlight;
         [Min(0f)] [SerializeField] private float volleyWindow = 0.08f;
 
+        [Header("Fading green-black trace (client-side)")]
+        [SerializeField] private PixelFxSprite traceFx;
+        [Tooltip("World distance between two trace segments (a segment is ~0.35 units long).")]
+        [Min(0.05f)] [SerializeField] private float traceSpacing = 0.3f;
+
+        private Vector3 _lastTrace;
+        private bool _traceStarted;
+
         private static readonly Dictionary<ulong, float> LastThrow = new();
 
         /// <summary>Server: the first dart of a volley spawned (caster, where, which way). GoblunaHealVfx plays the throw puff.</summary>
@@ -64,6 +72,27 @@ namespace CBuilding.VFX
             // follows a retarget snap too (the rotation is replicated)
             if (normalFlight != null) normalFlight.SetDirection(transform.forward);
             if (boostedFlight != null) boostedFlight.SetDirection(transform.forward);
+            DropTrace();
+        }
+
+        private void DropTrace()
+        {
+            if (traceFx == null || !IsSpawned) return;
+            Vector3 p = transform.position;
+            if (!_traceStarted) { _lastTrace = p; _traceStarted = true; return; }
+
+            Vector3 d = p - _lastTrace;
+            float len = d.magnitude;
+            if (len < traceSpacing) return;
+            Vector3 dir = d / len;
+            int guard = 8; // a teleport/retarget snap shouldn't spawn a wall of segments
+            while (len >= traceSpacing && guard-- > 0)
+            {
+                PixelFxSprite.Spawn(traceFx, _lastTrace + dir * (traceSpacing * 0.5f), dir);
+                _lastTrace += dir * traceSpacing;
+                len -= traceSpacing;
+            }
+            if (guard <= 0) _lastTrace = p;
         }
     }
 }

@@ -185,6 +185,8 @@ MonoBehaviour:
   normalFlight: {fileID: 4464965803137927426}
   boostedFlight: {fileID: 7888888450866345771}
   volleyWindow: 0.08
+  traceFx: {fileID: 2956899487221525562, guid: e988221fcc0c826428c2d9170c6e7a33, type: 3}
+  traceSpacing: 0.3
 --- !u!1001 &1513133432435254584
 PrefabInstance:
   m_ObjectHideFlags: 0

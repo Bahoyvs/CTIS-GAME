@@ -90,7 +90,7 @@ def streak_field(W, H, head, tail, r_head, r_tail=0.6):
     return soft(dist, r)
 
 
-def fire(shape, t, seed=1, heal=False, drift=(0, -1), edge_amp=0.3, tongue=0.25, scale=1.0, bands=(2.3, 3.3, 4.3)):
+def fire(shape, t, seed=1, heal=False, drift=(0, -1), edge_amp=0.3, tongue=0.25, scale=1.0, bands=(2.3, 3.3, 4.3), rim2=False):
     """Render a field (>0.5 inside) as stepped inverted-green fire. Returns RGBA np array."""
     H, W = shape.shape
     n1 = field(W, H, t, seed, 1.0 * scale, drift)
@@ -120,6 +120,8 @@ def fire(shape, t, seed=1, heal=False, drift=(0, -1), edge_amp=0.3, tongue=0.25,
                 dd = d + 0.9 * j
                 if d == 1:
                     k = 'W' if j > 0.92 else ('L' if j > 0.45 else 'B')
+                elif rim2 and d == 2 and j > -0.35:
+                    k = 'B'
                 elif d >= 2 and n2[y, x] > tongue and d >= 3:
                     k = 'K' if d >= 3 else 'S'
                 elif dd <= b1:
