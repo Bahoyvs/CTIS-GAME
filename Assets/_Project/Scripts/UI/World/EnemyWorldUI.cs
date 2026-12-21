@@ -39,6 +39,9 @@ namespace CBuilding.UI
         private BaseEnemy enemy;
         private StatusEffectController status;
         private Coroutine healthRoutine;
+        private Sprite[] iconFrames;   // dominant debuff's looping frames (null = static icon)
+        private float iconFps;
+        private float iconPhase;       // per-enemy offset so a burning pack doesn't flicker in lockstep
 
         private void Awake()
         {
@@ -48,6 +51,7 @@ namespace CBuilding.UI
 
             enemy = GetComponentInParent<BaseEnemy>();
             status = GetComponentInParent<StatusEffectController>();
+            iconPhase = Random.value;
         }
 
         private void OnEnable()
@@ -129,7 +133,18 @@ namespace CBuilding.UI
             }
 
             debuffIcon.gameObject.SetActive(dominant != null);
+            iconFrames = dominant != null ? dominant.GetIconFrames(bestStacks) : null;
+            iconFps = dominant != null ? dominant.iconFps : 0f;
             if (dominant != null) debuffIcon.sprite = dominant.GetIcon(bestStacks); // e.g. Spyware x2 vs x1
+        }
+
+        // Animated debuff icon (EffectDataSO.iconFrames) — only runs work while one is shown.
+        private void Update()
+        {
+            if (iconFrames == null || iconFrames.Length == 0) return;
+            int frame = (int)((Time.time + iconPhase) * iconFps) % iconFrames.Length;
+            Sprite s = iconFrames[frame];
+            if (s != null && debuffIcon.sprite != s) debuffIcon.sprite = s;
         }
 
         private void OnControlFlagsChanged(ControlFlags _, ControlFlags current) =>

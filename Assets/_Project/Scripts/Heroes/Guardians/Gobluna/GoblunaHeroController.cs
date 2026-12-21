@@ -32,7 +32,7 @@ namespace CBuilding.Heroes.Gobluna
     /// </summary>
     [RequireComponent(typeof(AbilityController))]
     [RequireComponent(typeof(StatusEffectController))]
-    public class GoblunaHeroController : NetworkBehaviour
+    public class GoblunaHeroController : NetworkBehaviour, IPassiveProcSource
     {
         [Header("Siphoner passive")]
         [Tooltip("Radius of the ally search around the DAMAGED TARGET (not around Gobluna).")]
@@ -57,6 +57,14 @@ namespace CBuilding.Heroes.Gobluna
         [SerializeField] private NetworkObject allyBounceProjectilePrefab;
         [Tooltip("GDD 03-5: sending a blast heals Gobluna for 40% of her max HP.")]
         [Range(0f, 1f)] [SerializeField] private float blastSelfHealRatio = 0.4f;
+
+        [Header("HUD")]
+        [Tooltip("Min seconds between passive-icon flashes sent to the owner (DoT ticks proc constantly).")]
+        [Min(0f)] [SerializeField] private float passiveFlashMinGap = 0.4f;
+
+        /// <summary>Owner-side: the Siphoner passive just healed someone (HUD passive icon flash).</summary>
+        public event System.Action OnPassiveProc;
+        private float _nextPassiveFlashTime;
 
         private AbilityController _abilities;
         private StatusEffectController _status;
@@ -142,8 +150,19 @@ namespace CBuilding.Heroes.Gobluna
                 }
             }
 
-            if (anyHealed) OnSiphonPulse?.Invoke(gameObject, victim); // GOB-PS-01: heal wave at the damaged spot
+            if (anyHealed)
+            {
+                OnSiphonPulse?.Invoke(gameObject, victim); // GOB-PS-01: heal wave at the damaged spot
+                if (Time.time >= _nextPassiveFlashTime)
+                {
+                    _nextPassiveFlashTime = Time.time + passiveFlashMinGap;
+                    PassiveProcRpc();
+                }
+            }
         }
+
+        [Rpc(SendTo.Owner)]
+        private void PassiveProcRpc() => OnPassiveProc?.Invoke();
 
         // ---------------------------------------------------------------- Ultimate mode (SERVER)
 

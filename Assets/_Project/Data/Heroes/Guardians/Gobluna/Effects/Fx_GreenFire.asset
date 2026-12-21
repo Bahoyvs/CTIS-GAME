@@ -16,6 +16,12 @@ MonoBehaviour:
   displayName: Green Fire
   icon: {fileID: 3986287607220102130, guid: b106e458d7bf40e7a786c0b8975bd581, type: 3}
   stackIcons: []
+  iconFrames:
+  - {fileID: 757303879358031121, guid: 481fdd01d579491f946286f0e1f59a91, type: 3}
+  - {fileID: 290047752299360270, guid: 481fdd01d579491f946286f0e1f59a91, type: 3}
+  - {fileID: 2089787445876480462, guid: 481fdd01d579491f946286f0e1f59a91, type: 3}
+  - {fileID: 1719898070014255924, guid: 481fdd01d579491f946286f0e1f59a91, type: 3}
+  iconFps: 8
   isDebuff: 1
   duration: 9999
   tickInterval: 1

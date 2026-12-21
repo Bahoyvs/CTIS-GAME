@@ -8,7 +8,8 @@ namespace CBuilding.UI
 {
     /// <summary>
     /// GS-16 — bottom-center ability bar. Left to right: RMB (Feature), Q (Skill1),
-    /// E (Skill2), F (Ultimate). Passive/FinalPassive have no HUD circle.
+    /// E (Skill2), F (Ultimate). Passive/FinalPassive have no HUD circle — the Passive
+    /// gets a small icon left of RMB (HeroStatsData.PassiveIcon) that flashes on procs.
     /// A Commander's Feature is his Roll (Shift), so for Commanders the first circle shows
     /// the Roll cooldown instead of the Feature slot's own cooldown.
     ///
@@ -22,6 +23,13 @@ namespace CBuilding.UI
         [SerializeField] private AbilitySlotWidget qSlot;
         [SerializeField] private AbilitySlotWidget eSlot;
         [SerializeField] private AbilitySlotWidget fSlot;
+
+        [Header("Passive icon (left of RMB; built at runtime if not assigned)")]
+        [SerializeField] private PassiveIconWidget passiveIcon;
+        [Tooltip("Passive icon size relative to an ability circle.")]
+        [Range(0.3f, 1f)] [SerializeField] private float passiveIconScale = 0.7f;
+        [SerializeField] private float passiveIconGap = 12f;
+        private IPassiveProcSource boundPassive;
 
         private AbilityController bound;
         private HeroController boundRollHero; // set only for Commanders
@@ -61,6 +69,39 @@ namespace CBuilding.UI
                 boundRollHero = hero;
                 boundRollHero.OnRollCooldownStarted += HandleRollCooldownStarted;
             }
+
+            BindPassive(abilities);
+        }
+
+        // ---- Passive icon ----
+
+        private void BindPassive(AbilityController abilities)
+        {
+            // A passive AbilityDataSO's icon wins; otherwise the hero sheet's PassiveIcon.
+            AbilityDataSO passiveData = abilities.GetAssignedData(AbilitySlot.Passive);
+            Sprite sprite = passiveData != null ? passiveData.icon : null;
+            if (sprite == null && abilities.TryGetComponent<BaseHero>(out var hero) &&
+                hero.Stats != null && hero.Stats.BaseStats != null)
+            {
+                sprite = hero.Stats.BaseStats.PassiveIcon;
+            }
+
+            if (sprite == null)
+            {
+                if (passiveIcon != null) passiveIcon.Hide();
+                return;
+            }
+
+            if (passiveIcon == null) passiveIcon = PassiveIconWidget.CreateNextTo(rmbSlot, passiveIconScale, passiveIconGap);
+            passiveIcon.Show(sprite);
+
+            boundPassive = abilities.GetComponent<IPassiveProcSource>();
+            if (boundPassive != null) boundPassive.OnPassiveProc += HandlePassiveProc;
+        }
+
+        private void HandlePassiveProc()
+        {
+            if (passiveIcon != null) passiveIcon.Flash();
         }
 
         public void Unbind()
@@ -83,6 +124,12 @@ namespace CBuilding.UI
                 boundRollHero.OnRollCooldownStarted -= HandleRollCooldownStarted;
                 boundRollHero = null;
             }
+            if (boundPassive != null)
+            {
+                boundPassive.OnPassiveProc -= HandlePassiveProc;
+                boundPassive = null;
+            }
+            if (passiveIcon != null) passiveIcon.Hide();
             rmbSlot.Clear();
             qSlot.Clear();
             eSlot.Clear();
