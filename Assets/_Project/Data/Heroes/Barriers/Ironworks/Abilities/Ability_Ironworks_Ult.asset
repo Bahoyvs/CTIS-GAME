@@ -15,12 +15,17 @@ MonoBehaviour:
   abilityId: Ability_Ironworks_Ult
   displayName: Overdrive Overlord
   description: 
-  icon: {fileID: 0}
+  icon: {fileID: 3431012295765780328, guid: 97523aa0d2154cb3baf3aea98ed81d94, type: 3}
+  readyFrames: []
+  readyFps: 10
   mode: 0
   cooldown: 70
   channelDuration: 0
+  stunPausesChannel: 0
+  channelBlocksPrimaryAttack: 0
   maxCharges: 1
   blockedBySilence: 1
+  repeatWhileHeld: 0
   duration: 8
   moveSpeedMultiplier: 1.5
   passiveShieldInterval: 3

@@ -15,12 +15,17 @@ MonoBehaviour:
   abilityId: Ability_Ironworks_HexBarrier
   displayName: Hex Barrier
   description: 
-  icon: {fileID: 0}
+  icon: {fileID: 232121623502711391, guid: 97523aa0d2154cb3baf3aea98ed81d94, type: 3}
+  readyFrames: []
+  readyFps: 10
   mode: 0
   cooldown: 14
   channelDuration: 0
+  stunPausesChannel: 0
+  channelBlocksPrimaryAttack: 0
   maxCharges: 1
   blockedBySilence: 1
+  repeatWhileHeld: 0
   prefab: {fileID: 4206903754254875469, guid: b430862ee0836ee42bcba54216992dba, type: 3}
   castRange: 7
   pickupRadius: 1.5

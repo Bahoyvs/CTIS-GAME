@@ -15,12 +15,17 @@ MonoBehaviour:
   abilityId: Ability_Ironworks_Pylon
   displayName: Magnetic Pylon
   description: 
-  icon: {fileID: 0}
+  icon: {fileID: 3582120683632606194, guid: 97523aa0d2154cb3baf3aea98ed81d94, type: 3}
+  readyFrames: []
+  readyFps: 10
   mode: 0
   cooldown: 16
   channelDuration: 0
+  stunPausesChannel: 0
+  channelBlocksPrimaryAttack: 0
   maxCharges: 1
   blockedBySilence: 1
+  repeatWhileHeld: 0
   prefab: {fileID: 587886541987313164, guid: fc380d3f056f3f24e8d3c7eb577ff58f, type: 3}
   castRange: 7
   pickupRadius: 1.5

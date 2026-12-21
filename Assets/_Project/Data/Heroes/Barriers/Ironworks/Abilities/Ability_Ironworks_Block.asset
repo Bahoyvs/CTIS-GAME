@@ -12,13 +12,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7979d81a76f641c0b0d6eac50ee695d6, type: 3}
   m_Name: Ability_Ironworks_Block
   m_EditorClassIdentifier: Assembly-CSharp::CBuilding.Heroes.BarrierBlockDataSO
-  abilityId: 
+  abilityId: Ability_Ironworks_Block
   displayName: Aegis Feedback
   description: 'Right Click: instant Block. Successful Blocks grant a small Shield.'
-  icon: {fileID: 0}
+  icon: {fileID: 4525578580380699255, guid: 97523aa0d2154cb3baf3aea98ed81d94, type: 3}
+  readyFrames: []
+  readyFps: 10
   mode: 0
   cooldown: 1.5
   channelDuration: 0
+  stunPausesChannel: 0
+  channelBlocksPrimaryAttack: 0
   maxCharges: 1
   blockedBySilence: 1
+  repeatWhileHeld: 0
   parryWindow: 0.35
