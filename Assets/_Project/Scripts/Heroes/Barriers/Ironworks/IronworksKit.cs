@@ -44,7 +44,17 @@ namespace CBuilding.Heroes.Ironworks
         /// <summary>Server-only, cosmetic: (caster, ally) for every other hero the wave healed.</summary>
         public static event System.Action<GameObject, BaseHero> OnAllyHealed;
 
+        /// <summary>Server-only, cosmetic: the hero entered Overdrive.</summary>
+        public static event System.Action<GameObject> OnOverdriveBegan;
+        /// <summary>Server-only, cosmetic: Overdrive ended (time ran out or he died).</summary>
+        public static event System.Action<GameObject> OnOverdriveEnded;
+        /// <summary>Server-only, cosmetic: (caster, taunted enemies, taunt duration, radius) for each Taunt pulse.</summary>
+        public static event System.Action<GameObject, IReadOnlyList<GameObject>, float, float> OnTaunt;
+        /// <summary>Server-only, cosmetic: Overdrive's cheat death fired.</summary>
+        public static event System.Action<GameObject> OnCheatDeath;
+
         private static readonly Collider[] Buffer = new Collider[64];
+        private readonly List<GameObject> _tauntedBuffer = new();
 
         private BaseHero _hero;
         private readonly Dictionary<AbilitySlot, IronworksDeployment> _deployments = new();
@@ -151,6 +161,7 @@ namespace CBuilding.Heroes.Ironworks
             _shieldTimer = Mathf.Min(_shieldTimer, data.passiveShieldInterval);
             _hero.ServerApplySpeedBuff(data.moveSpeedMultiplier, data.duration);
             CombatLogManager.LogAction(_hero.DisplayName, "entered", "Overdrive", transform.position);
+            OnOverdriveBegan?.Invoke(gameObject);
         }
 
         private void TickOverdrive()
@@ -162,11 +173,15 @@ namespace CBuilding.Heroes.Ironworks
                 _nextTaunt = Time.time + _overdrive.tauntInterval;
                 int n = Physics.OverlapSphereNonAlloc(transform.position, _overdrive.tauntRadius, Buffer,
                     enemyLayers, QueryTriggerInteraction.Collide);
+                _tauntedBuffer.Clear();
                 for (int i = 0; i < n; i++)
                 {
                     var enemy = Buffer[i].GetComponentInParent<BaseEnemy>();
-                    if (enemy != null) enemy.ServerTaunt(_hero, _overdrive.tauntDuration);
+                    if (enemy == null) continue;
+                    enemy.ServerTaunt(_hero, _overdrive.tauntDuration);
+                    if (!_tauntedBuffer.Contains(enemy.gameObject)) _tauntedBuffer.Add(enemy.gameObject);
                 }
+                OnTaunt?.Invoke(gameObject, _tauntedBuffer, _overdrive.tauntDuration, _overdrive.tauntRadius);
             }
 
             // Mini-barriers left behind while he runs (movement is owner-side; the server
@@ -183,7 +198,9 @@ namespace CBuilding.Heroes.Ironworks
 
         private void EndOverdrive()
         {
+            bool wasOn = _overdrive != null;
             _overdrive = null;
+            if (wasOn) OnOverdriveEnded?.Invoke(gameObject);
             _shieldTimer = Mathf.Min(_shieldTimer, passiveShieldInterval);
         }
 
@@ -200,6 +217,7 @@ namespace CBuilding.Heroes.Ironworks
             if (toHp < _hero.CurrentHealth) return currentAmount;
 
             _cheatDeathUsed = true;
+            OnCheatDeath?.Invoke(gameObject);
             float maxHp = _hero.Stats.GetStat(StatType.MaxHealth);
             // Leave exactly 1 HP, then grant the big Shield (after this hit lands).
             float allowed = Mathf.Max(0f, _hero.CurrentHealth - 1f + armor + _hero.CurrentShield);

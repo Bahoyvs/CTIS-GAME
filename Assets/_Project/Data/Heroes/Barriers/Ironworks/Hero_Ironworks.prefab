@@ -140,6 +140,7 @@ GameObject:
   - component: {fileID: 4352172548413639213}
   - component: {fileID: 9148560220987131655}
   - component: {fileID: 3577859047985349422}
+  - component: {fileID: 2342339694654545948}
   m_Layer: 7
   m_Name: Hero_Ironworks
   m_TagString: Untagged
@@ -503,6 +504,35 @@ MonoBehaviour:
   lift: 0.06
   handsBelowCentre: 0.1
   muzzleForward: 0.45
+--- !u!114 &2342339694654545948
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5919461068272317267}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d7fe275e30e00194cb3dfc82434e7769, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CBuilding.VFX.IronworksUltimateVfx
+  ShowTopMostFoldoutHeaderGroup: 1
+  activationFx: {fileID: 4268850233343467936, guid: 891d45b38053bcb46b6a21575a6a5e9b, type: 3}
+  auraFx: {fileID: 7296534866448451271, guid: 225f3dc470586854caad8436f1d5cc29, type: 3}
+  afterimageFx: {fileID: 3259592493732078919, guid: b3caac0ad13aeb5438646b43e88125b7, type: 3}
+  tauntPulseFx: {fileID: 4863377268981869364, guid: 1303a00d8b9e8344fb4fafd819af4193, type: 3}
+  tauntMarkFx: {fileID: 3434300357012520840, guid: 5b330afc4fac92a48911f1c9df5e458a, type: 3}
+  rebootFx: {fileID: 5740112483114508018, guid: 10a97a0ec30f9074e9eb352edf47e1b7, type: 3}
+  endFx: {fileID: 5684140129469314073, guid: 8b34b48344300e542b72411c7b918ef5, type: 3}
+  activationDuration: 1.1
+  afterimageGap: 0.09
+  afterimageMinSpeed: 1.5
+  pulseArtRadius: 1.9
+  markHeight: 0.3
+  glitchTime: 0.3
+  lift: 0.06
+  zoneOrder: 53
+  overlayOrder: 106
 --- !u!1 &7017064909612548309
 GameObject:
   m_ObjectHideFlags: 0
