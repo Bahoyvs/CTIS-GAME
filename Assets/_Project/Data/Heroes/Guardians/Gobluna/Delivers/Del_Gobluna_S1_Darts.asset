@@ -16,6 +16,7 @@ MonoBehaviour:
   count: 3
   spreadAngle: 25
   radialSpread: 0
+  parallelSpacing: 0.45
   speed: 16
   maxRange: 9
   pierceCount: 99

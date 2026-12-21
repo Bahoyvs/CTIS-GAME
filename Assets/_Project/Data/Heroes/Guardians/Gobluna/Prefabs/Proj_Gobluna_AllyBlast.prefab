@@ -198,7 +198,7 @@ MonoBehaviour:
   ShowTopMostFoldoutHeaderGroup: 1
   speed: 5
   hitRadius: 0.6
-  allySearchRadius: 14
+  allySearchRadius: 0
   healPerArrival: 30
   damagePerPass: 15
   enemyHitLayers:

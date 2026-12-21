@@ -37,6 +37,10 @@ namespace CBuilding.Abilities
         [Tooltip("Passives usually can't be silenced; actives can.")]
         public bool blockedBySilence = true;
 
+        [Header("Input")]
+        [Tooltip("Holding the key re-casts this ability automatically every time it comes off cooldown (Gobluna Skill 1). Owner-side input only; the server still validates every cast.")]
+        public bool repeatWhileHeld = false;
+
         /// <summary>Stable hash for RPC payloads / sync.</summary>
         public int AbilityHash => string.IsNullOrEmpty(abilityId)
             ? name.GetHashCode()

@@ -32,8 +32,8 @@ namespace CBuilding.Heroes.Gobluna
         [Tooltip("Kit spec: a SLOW projectile — enemies dodge it, allies walk to meet it.")]
         [Min(0.1f)] [SerializeField] private float speed = 5f;
         [Min(0.05f)] [SerializeField] private float hitRadius = 0.6f;
-        [Tooltip("Max distance from the CURRENT ally to the next bounce candidate. No living ally in range = the blessing fizzles (despawn).")]
-        [Min(0.5f)] [SerializeField] private float allySearchRadius = 14f;
+        [Tooltip("Max distance from the CURRENT ally to the next bounce candidate. 0 = unlimited (GDD 03-5: it bounces between allies 'wherever they are'). No living ally in range = the blessing fizzles (despawn).")]
+        [Min(0f)] [SerializeField] private float allySearchRadius = 0f;
 
         [Header("Payload")]
         [Tooltip("HP restored to each ally the blast reaches (per arrival, so a long life = many heals).")]
@@ -69,9 +69,17 @@ namespace CBuilding.Heroes.Gobluna
                 return;
             }
 
-            // No-ally case (shouldn't happen — the caster is a valid target) is handled by
-            // the first Update: despawning INSIDE the spawn callback is fragile in NGO.
+            // GDD 03-5: the blast goes to the nearest ALLY first — skip Gobluna herself (it
+            // spawns inside her) unless she is the only hero alive (solo: one heal, then fizzle).
+            // No-ally case is handled by the first Update: despawning INSIDE the spawn
+            // callback is fragile in NGO.
+            _previousTarget = _caster != null ? _caster.GetComponent<BaseHero>() : null;
             _seekTarget = PickNextAlly(transform.position);
+            if (_seekTarget == null)
+            {
+                _previousTarget = null;
+                _seekTarget = PickNextAlly(transform.position);
+            }
         }
 
         private void Update()
@@ -152,14 +160,14 @@ namespace CBuilding.Heroes.Gobluna
         }
 
         /// <summary>
-        /// Nearest living hero (INCLUDING the caster — solo/duo runs need a valid ping-pong
-        /// partner) within allySearchRadius, excluding only the immediately prior target.
+        /// Nearest living hero (INCLUDING the caster — a duo run needs a valid ping-pong
+        /// partner) within allySearchRadius (0 = anywhere), excluding only the immediately prior target.
         /// Registry scan, not physics: heroes are few and never miss a layer mask.
         /// </summary>
         private BaseHero PickNextAlly(Vector3 from)
         {
             BaseHero best = null;
-            float bestSqr = allySearchRadius * allySearchRadius;
+            float bestSqr = allySearchRadius > 0f ? allySearchRadius * allySearchRadius : float.MaxValue;
 
             for (int i = 0; i < BaseHero.ActiveHeroes.Count; i++)
             {

@@ -31,7 +31,7 @@ no `IPassiveTrigger` tick needed).
 |---|---|---|
 | `Fx_GreenFireMark` | duration **9999** (permanent), tickInterval 0, damagePerTick 0, StackingPolicy **Ignore**, isDebuff ON | Passive — stamped on everything she damages. Pure mark (UI icon / future synergies). **Must be a different asset from the DoT below**, or the passive would lock Skill2 forever. |
 | `Fx_GreenFire` | duration **9999**, tickInterval 1, damagePerTick ~4, StackingPolicy **Ignore**, isDebuff ON | Skill2 cone DoT. The lock and the purge-stun key off THIS asset (assign it to `GoblunaSkill2Controller.greenFireDoT` **and** inside `CA_Gobluna_S2_Cone` — same reference). |
-| `Fx_GoblunaStun` | duration 1.5–2, ControlFlags **Stun**, StackingPolicy Refresh, isDebuff ON | Skill2 purge (`purgeStunEffect`). `BaseEnemy` now honors Stun flags (this change also makes Bahadır's stuns real). |
+| `Fx_GoblunaStun` | duration **1.5** (GDD), ControlFlags **Stun**, StackingPolicy Refresh, isDebuff ON | Skill2 purge (`purgeStunEffect`). `BaseEnemy` now honors Stun flags (this change also makes Bahadır's stuns real). |
 | `Effect_GoblunaUltMode` | duration **18**, no flags, no ticks, StackingPolicy Refresh, isDebuff **OFF** | Applied to self by the Ult cast; `GoblunaHeroController` reacts to apply/expire (CD override + blast loop). Duration IS the mode length — tune here, nowhere else. |
 | `Fx_GoblunaLeapRoot` | duration 0.35 (≈ leapDuration), ControlFlags **Root**, isDebuff OFF | Feature — stops WASD fighting the owner-side leap. |
 
@@ -43,7 +43,7 @@ are the tuning valves if it sustains too hard.
 
 | Asset | Type | Key fields |
 |---|---|---|
-| `Del_Gobluna_S1_Darts` | `ProjectileDeliverySO` | **count 3, spreadAngle ~25, pierceCount 99**, speed 16, maxRange 9, explosionRadius 0, retarget OFF, hitLayers = Enemy \| Hero (allies must be hittable to be healable!). Prefab: shared `AbilityProjectile` prefab. |
+| `Del_Gobluna_S1_Darts` | `ProjectileDeliverySO` | **count 3, parallelSpacing 0.45 (3 PARALLEL darts, no fan), pierceCount 99**, speed 16, maxRange 9, explosionRadius 0, retarget OFF, hitLayers = Enemy \| Hero (allies must be hittable to be healable!). Prefab: shared `AbilityProjectile` prefab. |
 | `Del_Gobluna_S2_Cone` | `ArcDeliverySO` | range 6–7, **arcAngle 180** ("massive frontal half-circle"), hitLayers = Enemy. |
 | `Del_Gobluna_Feature_Zone` | `ZoneDeliverySO` | castRange 0 (dropped programmatically at the ally), radius 3, **duration 6, tickInterval 1**, hitLayers = Hero. Prefab: shared `AbilityZone` prefab (green ring visual). `AbilityZone` team-filters already — no ally-flavored `EnemyHazardZone` needed. |
 | `Del_Self` | `SelfDeliverySO` | shared existing asset (Ult cast). |
@@ -62,7 +62,7 @@ are the tuning valves if it sustains too hard.
 
 | Asset | Delivery | TeamFilter | Effects | AbilityDataSO fields |
 |---|---|---|---|---|
-| `Ability_Gobluna_Skill1` | `Del_Gobluna_S1_Darts` | **EnemiesAndAllies** | DartDamage + DartHeal | mode Instant, **cooldown 1.0** |
+| `Ability_Gobluna_Skill1` | `Del_Gobluna_S1_Darts` | **EnemiesAndAllies** | DartDamage + DartHeal | mode Instant, **cooldown 1.5**, **repeatWhileHeld** (hold the key = auto-cast) |
 | `CA_Gobluna_S2_Cone` | `Del_Gobluna_S2_Cone` | Enemies | ApplyGreenFire (+ optional small Damage) | referenced by `Ability_Gobluna_Skill2`, never slotted directly |
 | `Ability_Gobluna_Ult` | `Del_Self` | AlliesAndSelf | ApplyUltMode (each blast heals her 40% max HP, `GoblunaHeroController.blastSelfHealRatio`) | mode Instant, cooldown 60+ |
 
@@ -76,7 +76,7 @@ healZoneAbility = `CA_Gobluna_Feature_Zone`, cooldown ~12).
 `AllyBounceProjectile` + `NetworkObject` + `NetworkTransform` (server-auth) + child visual.
 Register in the Network Prefabs list. Assign to `GoblunaHeroController.allyBounceProjectilePrefab`.
 Serialized tuning lives on the prefab: speed 5 (slow!), healPerArrival 30, damagePerPass 15,
-allySearchRadius 14.
+allySearchRadius 0 (= unlimited: "wherever they are"). The first leg skips Gobluna herself and goes to the nearest ally.
 
 ## 7. Flow summary (who talks to whom)
 

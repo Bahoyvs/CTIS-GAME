@@ -201,6 +201,7 @@ namespace CBuilding.Heroes.Gobluna
             {
                 yield return wait;
                 if (Time.time >= _ultModeEndTime) break;
+                if (_hero != null && !_hero.IsAlive) continue; // Glitch Form: no blasts (and no 40% self-heal) while down
                 SpawnBlast();
             }
             _ultLoop = null;

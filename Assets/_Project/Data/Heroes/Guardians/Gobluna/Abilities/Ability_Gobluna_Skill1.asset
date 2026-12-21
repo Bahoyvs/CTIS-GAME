@@ -19,12 +19,13 @@ MonoBehaviour:
   readyFrames: []
   readyFps: 10
   mode: 0
-  cooldown: 1
+  cooldown: 1.5
   channelDuration: 0
   stunPausesChannel: 0
   channelBlocksPrimaryAttack: 0
   maxCharges: 1
   blockedBySilence: 1
+  repeatWhileHeld: 1
   delivery: {fileID: 11400000, guid: 60b10a5e000000000000000000000302, type: 2}
   teamFilter: 3
   effects:
