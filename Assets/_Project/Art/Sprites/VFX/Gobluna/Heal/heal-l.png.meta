@@ -115,10 +115,10 @@ TextureImporter:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 40
-        height: 56
+        width: 50
+        height: 66
       alignment: 9
-      pivot: {x: 0.5, y: 0.1339}
+      pivot: {x: 0.5, y: 0.1894}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -135,12 +135,12 @@ TextureImporter:
       name: heal-l_1
       rect:
         serializedVersion: 2
-        x: 40
+        x: 50
         y: 0
-        width: 40
-        height: 56
+        width: 50
+        height: 66
       alignment: 9
-      pivot: {x: 0.5, y: 0.1339}
+      pivot: {x: 0.5, y: 0.1894}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -157,12 +157,12 @@ TextureImporter:
       name: heal-l_2
       rect:
         serializedVersion: 2
-        x: 80
+        x: 100
         y: 0
-        width: 40
-        height: 56
+        width: 50
+        height: 66
       alignment: 9
-      pivot: {x: 0.5, y: 0.1339}
+      pivot: {x: 0.5, y: 0.1894}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -179,12 +179,12 @@ TextureImporter:
       name: heal-l_3
       rect:
         serializedVersion: 2
-        x: 120
+        x: 150
         y: 0
-        width: 40
-        height: 56
+        width: 50
+        height: 66
       alignment: 9
-      pivot: {x: 0.5, y: 0.1339}
+      pivot: {x: 0.5, y: 0.1894}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -201,12 +201,12 @@ TextureImporter:
       name: heal-l_4
       rect:
         serializedVersion: 2
-        x: 160
+        x: 200
         y: 0
-        width: 40
-        height: 56
+        width: 50
+        height: 66
       alignment: 9
-      pivot: {x: 0.5, y: 0.1339}
+      pivot: {x: 0.5, y: 0.1894}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -223,12 +223,12 @@ TextureImporter:
       name: heal-l_5
       rect:
         serializedVersion: 2
-        x: 200
+        x: 250
         y: 0
-        width: 40
-        height: 56
+        width: 50
+        height: 66
       alignment: 9
-      pivot: {x: 0.5, y: 0.1339}
+      pivot: {x: 0.5, y: 0.1894}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -245,12 +245,12 @@ TextureImporter:
       name: heal-l_6
       rect:
         serializedVersion: 2
-        x: 240
+        x: 300
         y: 0
-        width: 40
-        height: 56
+        width: 50
+        height: 66
       alignment: 9
-      pivot: {x: 0.5, y: 0.1339}
+      pivot: {x: 0.5, y: 0.1894}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -267,12 +267,12 @@ TextureImporter:
       name: heal-l_7
       rect:
         serializedVersion: 2
-        x: 280
+        x: 350
         y: 0
-        width: 40
-        height: 56
+        width: 50
+        height: 66
       alignment: 9
-      pivot: {x: 0.5, y: 0.1339}
+      pivot: {x: 0.5, y: 0.1894}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []

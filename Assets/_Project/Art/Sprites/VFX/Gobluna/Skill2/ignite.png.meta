@@ -115,10 +115,10 @@ TextureImporter:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 24
-        height: 24
+        width: 34
+        height: 34
       alignment: 9
-      pivot: {x: 0.5208, y: 0.1042}
+      pivot: {x: 0.5147, y: 0.2206}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -135,12 +135,12 @@ TextureImporter:
       name: ignite_1
       rect:
         serializedVersion: 2
-        x: 24
+        x: 34
         y: 0
-        width: 24
-        height: 24
+        width: 34
+        height: 34
       alignment: 9
-      pivot: {x: 0.5208, y: 0.1042}
+      pivot: {x: 0.5147, y: 0.2206}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -157,12 +157,12 @@ TextureImporter:
       name: ignite_2
       rect:
         serializedVersion: 2
-        x: 48
+        x: 68
         y: 0
-        width: 24
-        height: 24
+        width: 34
+        height: 34
       alignment: 9
-      pivot: {x: 0.5208, y: 0.1042}
+      pivot: {x: 0.5147, y: 0.2206}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -179,12 +179,12 @@ TextureImporter:
       name: ignite_3
       rect:
         serializedVersion: 2
-        x: 72
+        x: 102
         y: 0
-        width: 24
-        height: 24
+        width: 34
+        height: 34
       alignment: 9
-      pivot: {x: 0.5208, y: 0.1042}
+      pivot: {x: 0.5147, y: 0.2206}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -201,12 +201,12 @@ TextureImporter:
       name: ignite_4
       rect:
         serializedVersion: 2
-        x: 96
+        x: 136
         y: 0
-        width: 24
-        height: 24
+        width: 34
+        height: 34
       alignment: 9
-      pivot: {x: 0.5208, y: 0.1042}
+      pivot: {x: 0.5147, y: 0.2206}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []

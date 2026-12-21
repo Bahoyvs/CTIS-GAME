@@ -115,10 +115,10 @@ TextureImporter:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 48
-        height: 48
+        width: 58
+        height: 58
       alignment: 9
-      pivot: {x: 0.5, y: 0.4583}
+      pivot: {x: 0.5, y: 0.4655}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -135,12 +135,12 @@ TextureImporter:
       name: arrival_1
       rect:
         serializedVersion: 2
-        x: 48
+        x: 58
         y: 0
-        width: 48
-        height: 48
+        width: 58
+        height: 58
       alignment: 9
-      pivot: {x: 0.5, y: 0.4583}
+      pivot: {x: 0.5, y: 0.4655}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -157,12 +157,12 @@ TextureImporter:
       name: arrival_2
       rect:
         serializedVersion: 2
-        x: 96
+        x: 116
         y: 0
-        width: 48
-        height: 48
+        width: 58
+        height: 58
       alignment: 9
-      pivot: {x: 0.5, y: 0.4583}
+      pivot: {x: 0.5, y: 0.4655}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -179,12 +179,12 @@ TextureImporter:
       name: arrival_3
       rect:
         serializedVersion: 2
-        x: 144
+        x: 174
         y: 0
-        width: 48
-        height: 48
+        width: 58
+        height: 58
       alignment: 9
-      pivot: {x: 0.5, y: 0.4583}
+      pivot: {x: 0.5, y: 0.4655}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -201,12 +201,12 @@ TextureImporter:
       name: arrival_4
       rect:
         serializedVersion: 2
-        x: 192
+        x: 232
         y: 0
-        width: 48
-        height: 48
+        width: 58
+        height: 58
       alignment: 9
-      pivot: {x: 0.5, y: 0.4583}
+      pivot: {x: 0.5, y: 0.4655}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -223,12 +223,12 @@ TextureImporter:
       name: arrival_5
       rect:
         serializedVersion: 2
-        x: 240
+        x: 290
         y: 0
-        width: 48
-        height: 48
+        width: 58
+        height: 58
       alignment: 9
-      pivot: {x: 0.5, y: 0.4583}
+      pivot: {x: 0.5, y: 0.4655}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -245,12 +245,12 @@ TextureImporter:
       name: arrival_6
       rect:
         serializedVersion: 2
-        x: 288
+        x: 348
         y: 0
-        width: 48
-        height: 48
+        width: 58
+        height: 58
       alignment: 9
-      pivot: {x: 0.5, y: 0.4583}
+      pivot: {x: 0.5, y: 0.4655}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []

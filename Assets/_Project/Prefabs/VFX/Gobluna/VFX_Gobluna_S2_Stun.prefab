@@ -116,3 +116,5 @@ MonoBehaviour:
   loop: 1
   destroyOnEnd: 0
   faceCamera: 1
+  keepUpright: 0
+  maxTilt: 35

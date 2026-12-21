@@ -29,10 +29,14 @@ def from_ascii(rows):
     return im
 
 
+GLOW_ALPHAS = (150, 84, 40)
+
+
 def check_palette(im):
     a = np.array(im.convert('RGBA')).reshape(-1, 4)
     for p in {tuple(v) for v in a}:
-        assert p[3] in (0, 255) and (p[3] == 0 or p in PALSET), p
+        # opaque palette pixels, or palette colours at one of the stepped glow alphas
+        assert p[3] == 0 or (p[:3] + (255,) in PALSET and p[3] in (255,) + GLOW_ALPHAS), p
     return True
 
 

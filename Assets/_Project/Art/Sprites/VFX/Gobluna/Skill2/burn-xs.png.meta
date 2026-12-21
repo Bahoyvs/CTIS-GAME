@@ -115,8 +115,8 @@ TextureImporter:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 12
-        height: 16
+        width: 22
+        height: 26
       alignment: 9
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -135,10 +135,10 @@ TextureImporter:
       name: burn-xs_1
       rect:
         serializedVersion: 2
-        x: 12
+        x: 22
         y: 0
-        width: 12
-        height: 16
+        width: 22
+        height: 26
       alignment: 9
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -157,10 +157,10 @@ TextureImporter:
       name: burn-xs_2
       rect:
         serializedVersion: 2
-        x: 24
+        x: 44
         y: 0
-        width: 12
-        height: 16
+        width: 22
+        height: 26
       alignment: 9
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -179,10 +179,10 @@ TextureImporter:
       name: burn-xs_3
       rect:
         serializedVersion: 2
-        x: 36
+        x: 66
         y: 0
-        width: 12
-        height: 16
+        width: 22
+        height: 26
       alignment: 9
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -201,10 +201,10 @@ TextureImporter:
       name: burn-xs_4
       rect:
         serializedVersion: 2
-        x: 48
+        x: 88
         y: 0
-        width: 12
-        height: 16
+        width: 22
+        height: 26
       alignment: 9
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -223,10 +223,10 @@ TextureImporter:
       name: burn-xs_5
       rect:
         serializedVersion: 2
-        x: 60
+        x: 110
         y: 0
-        width: 12
-        height: 16
+        width: 22
+        height: 26
       alignment: 9
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -245,10 +245,10 @@ TextureImporter:
       name: burn-xs_6
       rect:
         serializedVersion: 2
-        x: 72
+        x: 132
         y: 0
-        width: 12
-        height: 16
+        width: 22
+        height: 26
       alignment: 9
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -267,10 +267,10 @@ TextureImporter:
       name: burn-xs_7
       rect:
         serializedVersion: 2
-        x: 84
+        x: 154
         y: 0
-        width: 12
-        height: 16
+        width: 22
+        height: 26
       alignment: 9
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}

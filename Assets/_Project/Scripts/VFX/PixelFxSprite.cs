@@ -20,6 +20,10 @@ namespace CBuilding.VFX
         [SerializeField] private bool destroyOnEnd = true;
         [Tooltip("Face the camera fully (tilt included), so the pixel grid stays square on screen.")]
         [SerializeField] private bool faceCamera = true;
+        [Tooltip("For art with a face or an up side (a skull): instead of turning upside down when it flies left, " +
+                 "mirror the sprite and only tilt it, up to Max Tilt degrees.")]
+        [SerializeField] private bool keepUpright;
+        [Range(0f, 90f)] [SerializeField] private float maxTilt = 35f;
 
         private SpriteRenderer _renderer;
         private Transform _cam;
@@ -49,6 +53,14 @@ namespace CBuilding.VFX
             float x = Vector3.Dot(worldDirection, cam.right);
             float y = Vector3.Dot(worldDirection, cam.up);
             _screenAngle = Mathf.Atan2(y, x) * Mathf.Rad2Deg;
+            if (keepUpright)
+            {
+                bool left = x < 0f;
+                _renderer.flipX = left;
+                float a = left ? Mathf.DeltaAngle(180f, _screenAngle) : _screenAngle;
+                a = Mathf.Clamp(a, -maxTilt, maxTilt);
+                _screenAngle = a; // a mirrored sprite already points left; tilt it the same way
+            }
         }
 
         /// <summary>Spawn an effect prefab at a point, pointing along a world direction.</summary>

@@ -115,8 +115,8 @@ TextureImporter:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 96
-        height: 48
+        width: 106
+        height: 58
       alignment: 9
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -135,10 +135,10 @@ TextureImporter:
       name: detonate-ring_1
       rect:
         serializedVersion: 2
-        x: 96
+        x: 106
         y: 0
-        width: 96
-        height: 48
+        width: 106
+        height: 58
       alignment: 9
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -157,10 +157,10 @@ TextureImporter:
       name: detonate-ring_2
       rect:
         serializedVersion: 2
-        x: 192
+        x: 212
         y: 0
-        width: 96
-        height: 48
+        width: 106
+        height: 58
       alignment: 9
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -179,10 +179,10 @@ TextureImporter:
       name: detonate-ring_3
       rect:
         serializedVersion: 2
-        x: 288
+        x: 318
         y: 0
-        width: 96
-        height: 48
+        width: 106
+        height: 58
       alignment: 9
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -201,10 +201,10 @@ TextureImporter:
       name: detonate-ring_4
       rect:
         serializedVersion: 2
-        x: 384
+        x: 424
         y: 0
-        width: 96
-        height: 48
+        width: 106
+        height: 58
       alignment: 9
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -223,10 +223,10 @@ TextureImporter:
       name: detonate-ring_5
       rect:
         serializedVersion: 2
-        x: 480
+        x: 530
         y: 0
-        width: 96
-        height: 48
+        width: 106
+        height: 58
       alignment: 9
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -245,10 +245,10 @@ TextureImporter:
       name: detonate-ring_6
       rect:
         serializedVersion: 2
-        x: 576
+        x: 636
         y: 0
-        width: 96
-        height: 48
+        width: 106
+        height: 58
       alignment: 9
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
