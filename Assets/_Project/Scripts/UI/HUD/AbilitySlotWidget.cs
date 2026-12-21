@@ -58,11 +58,17 @@ namespace CBuilding.UI
 
             if (data != null && data.icon != null) icon.sprite = data.icon;
 
+            readyFrames = data != null && data.readyFrames != null && data.readyFrames.Length > 0 ? data.readyFrames : null;
+            readyFps = data != null ? Mathf.Max(1f, data.readyFps) : 10f;
+            ringStates = null; ringFull = null; ringVisible = false;
+
             // Charges are only meaningful for ChargeBased abilities (Kerem's stacks).
             showCharges = data != null && data.mode == AbilityMode.ChargeBased;
             RedrawStacks(showCharges ? data.maxCharges : 0);
 
             isCooling = false;
+            RefreshReadyFrame();
+            RefreshRing();
         }
 
         /// <summary>Swap the icon (e.g. a two-form skill switching form).</summary>
@@ -127,6 +133,10 @@ namespace CBuilding.UI
             if (pulseRoutine != null) { StopCoroutine(pulseRoutine); pulseRoutine = null; }
             if (iconFlipRoutine != null) { StopCoroutine(iconFlipRoutine); iconFlipRoutine = null; }
             isCooling = false;
+            readyFrames = null; ringStates = null; ringFull = null; ringVisible = false;
+            StopOverlayRoutines();
+            if (readyImg != null) readyImg.enabled = false;
+            if (ringImg != null) ringImg.enabled = false;
         }
 
         // ================= Cooldown (event-driven) =================
@@ -141,10 +151,12 @@ namespace CBuilding.UI
                 cooldownMask.enabled = false;
                 if (isCooling && isActiveAndEnabled) Pulse(); // cooling -> ready: single subtle pulse
                 isCooling = false;
+                RefreshReadyFrame();
                 return;
             }
 
             isCooling = true;
+            RefreshReadyFrame();
             if (!isActiveAndEnabled)
             {
                 cooldownMask.enabled = true;
@@ -171,6 +183,7 @@ namespace CBuilding.UI
             cooldownMask.enabled = false;
             cooldownRoutine = null;
             isCooling = false;
+            RefreshReadyFrame();
             Pulse();
         }
 
@@ -200,6 +213,108 @@ namespace CBuilding.UI
             pulseRing.color = baseColor;
             pulseRing.gameObject.SetActive(false);
             pulseRoutine = null;
+        }
+
+        // ================= Ready frame + radial fill ring (pixel-art overlays, 36x36 around a 32x32 icon) =================
+
+        private const float OverlayScale = 36f / 32f;
+        private Sprite[] readyFrames, ringStates, ringFull;
+        private float readyFps = 10f, ringFullFps = 10f, ringFill;
+        private bool ringVisible;
+        private Image readyImg, ringImg;
+        private Coroutine readyRoutine, ringRoutine;
+
+        private void OnEnable()
+        {
+            RefreshReadyFrame();
+            RefreshRing();
+        }
+
+        private void OnDisable() => StopOverlayRoutines();
+
+        private void StopOverlayRoutines()
+        {
+            if (readyRoutine != null) { StopCoroutine(readyRoutine); readyRoutine = null; }
+            if (ringRoutine != null) { StopCoroutine(ringRoutine); ringRoutine = null; }
+        }
+
+        private Image MakeOverlay(string objName)
+        {
+            var go = new GameObject(objName, typeof(RectTransform), typeof(Image));
+            var rt = (RectTransform)go.transform;
+            rt.SetParent(icon.transform, false);
+            rt.anchorMin = Vector2.zero; rt.anchorMax = Vector2.one; rt.offsetMin = rt.offsetMax = Vector2.zero;
+            rt.localScale = new Vector3(OverlayScale, OverlayScale, 1f);
+            var img = go.GetComponent<Image>();
+            img.raycastTarget = false;
+            img.preserveAspect = true;
+            img.enabled = false;
+            return img;
+        }
+
+        private void RefreshReadyFrame()
+        {
+            bool show = readyFrames != null && !isCooling && isActiveAndEnabled;
+            if (!show)
+            {
+                if (readyRoutine != null) { StopCoroutine(readyRoutine); readyRoutine = null; }
+                if (readyImg != null) readyImg.enabled = false;
+                return;
+            }
+            if (readyImg == null) readyImg = MakeOverlay("ReadyFrame");
+            readyImg.enabled = true;
+            if (readyRoutine == null) readyRoutine = StartCoroutine(LoopFrames(readyImg, () => readyFrames, () => readyFps));
+        }
+
+        private IEnumerator LoopFrames(Image img, System.Func<Sprite[]> frames, System.Func<float> fps)
+        {
+            int i = 0;
+            while (true)
+            {
+                var f = frames();
+                if (f == null || f.Length == 0) yield break;
+                img.sprite = f[i % f.Length];
+                i++;
+                yield return new WaitForSecondsRealtime(1f / Mathf.Max(1f, fps()));
+            }
+        }
+
+        /// <summary>Radial progress ring around the icon (e.g. Gobluna's Step 2 bar). States are 0%..100%; fullLoop plays at 100%.</summary>
+        public void SetFillRing(Sprite[] states, Sprite[] fullLoop, float fullFps)
+        {
+            ringStates = states != null && states.Length > 0 ? states : null;
+            ringFull = fullLoop != null && fullLoop.Length > 0 ? fullLoop : null;
+            ringFullFps = Mathf.Max(1f, fullFps);
+            RefreshRing();
+        }
+
+        /// <summary>fill01 in 0..1; the ring is only drawn while <paramref name="visible"/>.</summary>
+        public void SetFill(float fill01, bool visible)
+        {
+            ringFill = Mathf.Clamp01(fill01);
+            ringVisible = visible;
+            RefreshRing();
+        }
+
+        private void RefreshRing()
+        {
+            if (ringStates == null || !ringVisible || !isActiveAndEnabled)
+            {
+                if (ringRoutine != null) { StopCoroutine(ringRoutine); ringRoutine = null; }
+                if (ringImg != null) ringImg.enabled = false;
+                return;
+            }
+            if (ringImg == null) ringImg = MakeOverlay("FillRing");
+            ringImg.enabled = true;
+
+            if (ringFill >= 0.999f && ringFull != null)
+            {
+                if (ringRoutine == null) ringRoutine = StartCoroutine(LoopFrames(ringImg, () => ringFull, () => ringFullFps));
+                return;
+            }
+            if (ringRoutine != null) { StopCoroutine(ringRoutine); ringRoutine = null; }
+            int idx = Mathf.Clamp(Mathf.RoundToInt(ringFill * (ringStates.Length - 1)), 0, ringStates.Length - 1);
+            ringImg.sprite = ringStates[idx];
         }
 
         // ================= Charges / stacks =================

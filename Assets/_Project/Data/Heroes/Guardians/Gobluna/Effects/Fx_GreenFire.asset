@@ -14,7 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CBuilding.StatusEffects.EffectDataSO
   effectId: Fx_GreenFire
   displayName: Green Fire
-  icon: {fileID: 0}
+  icon: {fileID: 3986287607220102130, guid: b106e458d7bf40e7a786c0b8975bd581, type: 3}
+  stackIcons: []
   isDebuff: 1
   duration: 9999
   tickInterval: 1

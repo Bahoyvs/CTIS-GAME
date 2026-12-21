@@ -15,6 +15,9 @@ namespace CBuilding.Abilities
         public string displayName;
         [TextArea] public string description;
         public Sprite icon;
+        [Tooltip("Optional HUD overlay frames (36x36 around a 32x32 icon), looped while the slot is READY (not cooling down). E.g. Gobluna's Ultimate-ready flames.")]
+        public Sprite[] readyFrames;
+        [Min(1f)] public float readyFps = 10f;
 
         [Header("Activation (GS-9.4)")]
         public AbilityMode mode = AbilityMode.Instant;
