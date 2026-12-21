@@ -38,6 +38,12 @@ namespace CBuilding.Heroes.Ironworks
 
         public NetworkVariable<float> FortificationPoints => _fp;
 
+        /// <summary>Server-only, cosmetic: an attack came from <c>source</c> and FP soaked some of it.</summary>
+        public event System.Action<Vector3> ServerAbsorbedHit;
+
+        /// <summary>Server-only: it fell (FP gone, or broken by a boss) rather than being picked up.</summary>
+        public bool Broken => _broken;
+
         public bool Contains(Vector3 point)
         {
             Vector3 d = point - transform.position;
@@ -61,17 +67,22 @@ namespace CBuilding.Heroes.Ironworks
         }
 
         /// <summary>Server: FP soaks <paramref name="amount"/>; returns what got through.</summary>
-        public float ServerAbsorb(float amount)
+        public float ServerAbsorb(float amount, Vector3? source = null)
         {
             if (!IsServer || !IsSpawned) return amount;
             float soaked = Mathf.Min(_fp.Value, amount);
             _fp.Value -= soaked;
+            if (soaked > 0f) ServerAbsorbedHit?.Invoke(source ?? transform.position);
             // Falls next frame: despawning here would unregister guards mid damage-pipeline loop.
             if (_fp.Value <= 0f) _broken = true;
             return amount - soaked;
         }
 
-        public void ServerBreak() => ServerDestroy();
+        public void ServerBreak()
+        {
+            _broken = true;
+            ServerDestroy();
+        }
 
         private void Update()
         {
@@ -129,7 +140,7 @@ namespace CBuilding.Heroes.Ironworks
 
                 // Projectiles report the shooter as instigator, so "outside" = where the attack came from.
                 Vector3 source = info.Instigator != null ? info.Instigator.transform.position : info.HitPoint;
-                return _barrier.Contains(source) ? currentAmount : _barrier.ServerAbsorb(currentAmount);
+                return _barrier.Contains(source) ? currentAmount : _barrier.ServerAbsorb(currentAmount, source);
             }
         }
     }
