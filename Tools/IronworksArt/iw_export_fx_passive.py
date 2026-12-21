@@ -58,3 +58,8 @@ export('beam-aura', [aura(i) for i in range(6)], (0.5, 0.5), ms=100)
 export('beam-muzzle', [muzzle(i) for i in range(5)], (round(MZ_CX / 48, 4), 0.5))     # pivot = aperture centre, left-middle
 export('beam-body', [body(i) for i in range(6)], (0.5, 0.5), tile_preview=3, ms=90)
 export('beam-impact', [impact(i) for i in range(6)], (round(IM_CX / 64, 4), 0.5))     # pivot = contact point
+
+# the beam body is tiled by the engine (SpriteRenderer Tiled) -> needs Full Rect meshes
+m = os.path.join(GROUP, 'beam-body.png.meta')
+t = open(m, encoding='utf8').read()
+open(m, 'w', encoding='utf8', newline='\n').write(t.replace('spriteMeshType: 1', 'spriteMeshType: 0'))

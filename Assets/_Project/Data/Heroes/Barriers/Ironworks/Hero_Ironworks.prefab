@@ -139,6 +139,7 @@ GameObject:
   - component: {fileID: 6194136327729326068}
   - component: {fileID: 4352172548413639213}
   - component: {fileID: 9148560220987131655}
+  - component: {fileID: 3577859047985349422}
   m_Layer: 7
   m_Name: Hero_Ironworks
   m_TagString: Untagged
@@ -464,6 +465,35 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 256
   beam: {fileID: 11400000, guid: 1e00034cf806c0846953cee0d41481a7, type: 2}
+--- !u!114 &3577859047985349422
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5919461068272317267}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: df2dcf37a35eb2b438afb7113ece3cce, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CBuilding.VFX.IronworksVfx
+  ShowTopMostFoldoutHeaderGroup: 1
+  slamImpactFx: {fileID: 3062953421184384342, guid: 4bd7499a8328ced499aec063bb35a053, type: 3}
+  slamHitSparkFx: {fileID: 6281893241170909283, guid: e8044995aed3097448904ff5033953c7, type: 3}
+  slamStage2Fx: {fileID: 4427987276303834907, guid: 92dbb5c3ccb29414fad7dd82556129f0, type: 3}
+  slamStage3Fx: {fileID: 7492964304604069187, guid: f7814bd0b891ba04782ffe93b1fab632, type: 3}
+  beamAuraFx: {fileID: 6277791860956017277, guid: 6cffaa907d64902419aeffcc5a4fec59, type: 3}
+  beamMuzzleFx: {fileID: 787007175431583680, guid: 7ce61ca7302b98547a14388419a54367, type: 3}
+  beamBodyFx: {fileID: 4078389926499208908, guid: 8f27734b6f4544d4ba15b88b85951a7f, type: 3}
+  beamImpactFx: {fileID: 6161464999514161143, guid: ede6880c31a3c644781c4fee0f576fb0, type: 3}
+  beamLifetime: 0.3
+  parryFx: {fileID: 7158254549175731387, guid: 8bca38d2f76c7c74c9fa3135c48690ea, type: 3}
+  shieldGainFx: {fileID: 4167283084765870096, guid: 1927efe2ed5d77f42bcd42c008b0cb3b, type: 3}
+  parryDistance: 0.9
+  shieldGainDelay: 0.2
+  lift: 0.06
+  handsBelowCentre: 0.1
+  muzzleForward: 0.45
 --- !u!1 &7017064909612548309
 GameObject:
   m_ObjectHideFlags: 0

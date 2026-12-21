@@ -29,6 +29,11 @@ namespace CBuilding.Heroes.Ironworks
         [Header("Passive beam (while a deployment is active)")]
         public ComposedAbilitySO beam;
 
+        /// <summary>Server-only, cosmetic: (caster, slam spot, slam direction, primary target or null).</summary>
+        public static event System.Action<GameObject, Vector3, Vector3, GameObject> OnSlam;
+        /// <summary>Server-only, cosmetic: (caster, beam origin, direction, visible length, true if it ended on an enemy).</summary>
+        public static event System.Action<GameObject, Vector3, Vector3, float, bool> OnBeamFired;
+
         private static readonly Collider[] Buffer = new Collider[32];
         private IronworksKit _kit;
         private AbilityController _abilities;
@@ -50,6 +55,7 @@ namespace CBuilding.Heroes.Ironworks
             if (_kit.HasActiveDeployment && beam != null)
             {
                 beam.ExecuteDelivery(_abilities, aimPoint);
+                RaiseBeamFired(hero, aimPoint);
                 return;
             }
 
@@ -75,6 +81,8 @@ namespace CBuilding.Heroes.Ironworks
             if (primary != null && slamHit != null)
                 AbilityTargeting.ApplyEffects(slamHit, primary, gameObject, primary.transform.position, origin);
 
+            OnSlam?.Invoke(gameObject, spot, dir, primary);
+
             if (slamSplash == null) return;
             var done = new System.Collections.Generic.HashSet<GameObject> { primary };
             for (int i = 0; i < n; i++)
@@ -84,6 +92,28 @@ namespace CBuilding.Heroes.Ironworks
                 if (!AbilityTargeting.PassesFilter(root, gameObject, TeamFilter.Enemies)) continue;
                 AbilityTargeting.ApplyEffects(slamSplash, root, gameObject, Buffer[i].ClosestPoint(spot), spot);
             }
+        }
+
+        // Cosmetic only: where the beam visibly ends (first enemy on the line, else full length).
+        private void RaiseBeamFired(HeroController hero, Vector3 aimPoint)
+        {
+            if (OnBeamFired == null) return;
+            Vector3 origin = hero.transform.position;
+            Vector3 dir = aimPoint - origin;
+            dir.y = 0f;
+            dir = dir.sqrMagnitude > 0.01f ? dir.normalized : hero.transform.forward;
+
+            float length = 8f, radius = 0.5f;
+            LayerMask layers = hitLayers;
+            if (beam.delivery is LineDeliverySO line)
+            {
+                length = line.length;
+                radius = Mathf.Max(0.1f, line.width * 0.25f);
+                layers = line.hitLayers;
+            }
+            bool hit = Physics.SphereCast(origin + Vector3.up * 0.5f, radius, dir, out RaycastHit h, length, layers,
+                QueryTriggerInteraction.Collide);
+            OnBeamFired.Invoke(gameObject, origin, dir, hit ? Mathf.Max(0.3f, h.distance) : length, hit);
         }
     }
 }
