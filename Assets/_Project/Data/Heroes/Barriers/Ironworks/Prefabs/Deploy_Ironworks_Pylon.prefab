@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 1033186091233935820}
   - component: {fileID: 587886541987313164}
   - component: {fileID: 5612884863723753626}
+  - component: {fileID: 5939302851992432087}
   m_Layer: 0
   m_Name: Deploy_Ironworks_Pylon
   m_TagString: Untagged
@@ -192,6 +193,45 @@ LineRenderer:
   m_UseWorldSpace: 1
   m_Loop: 0
   m_ApplyActiveColorSpace: 1
+--- !u!114 &5939302851992432087
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1342853124173523176}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4520ce4ee5ac4aa47942c14aeefabb5d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CBuilding.VFX.IronworksPylonVfx
+  ShowTopMostFoldoutHeaderGroup: 1
+  projectileFx: {fileID: 3464448137209200337, guid: 63296bceef8c8eb43a77d73deba8da65, type: 3}
+  deployFx: {fileID: 1418161541238723642, guid: 4c4de3eec299fc54a98bac8004354703, type: 3}
+  idleFx: {fileID: 7972178913887700240, guid: 86ace04c718a949428b83285b6af16d8, type: 3}
+  destroyedFx: {fileID: 5290672150447176989, guid: e9f97948fd17b294da6f560860e5b3fe, type: 3}
+  foldFx: {fileID: 7953313260107619690, guid: 908e3a1c22453f246a97a900abf0ccb8, type: 3}
+  retractStreamFx: {fileID: 4683689494751850199, guid: bdad5648dc4077f449fc18f65125a968, type: 3}
+  tetherFx: {fileID: 4114603177834585551, guid: 38377e4156ebaec44a92b7499028d728, type: 3}
+  pulseBeadFx: {fileID: 2032562106855239395, guid: 55ee9ca114129404ab8d7e9767bf9129, type: 3}
+  pulsePopFx: {fileID: 2864380956131389061, guid: 5f2c8cd7782dddf499b8be1422716f12, type: 3}
+  zapFx: {fileID: 4363118332178674620, guid: 0465f4ea57900174080df7cc38bd54a6, type: 3}
+  slowedFx: {fileID: 6222333013742491281, guid: 4e667370c4acdd7458992e69dc4148ae, type: 3}
+  allyBurstFx: {fileID: 9058803381450519645, guid: c730b1f2a7b2ec54c8b1be79329fc13b, type: 3}
+  speedTrailFx: {fileID: 8313204700196507171, guid: 419d8e5d2fb5a5245a9e10acfbe7627f, type: 3}
+  throwDuration: 0.3
+  arcHeight: 1.2
+  deployDuration: 0.9
+  headHeight: 0.95
+  tetherDrop: 0.05
+  beadDuration: 0.35
+  streamDuration: 0.5
+  zapMinGap: 0.8
+  lift: 0.03
+  hidePlaceholder: 1
+  zoneOrder: 52
+  overlayOrder: 104
+  tetherOrder: 100
 --- !u!1 &6895653527612299061
 GameObject:
   m_ObjectHideFlags: 0
