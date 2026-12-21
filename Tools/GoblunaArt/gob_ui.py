@@ -458,3 +458,109 @@ def status_frames(base, tips):
 def status_set():
     return {12: status_frames(F12, [None] + [v for v in T12[:3]]),
             16: status_frames(F16, [None] + [v for v in T16[:3]])}
+
+
+# =====================================================================
+# v2 icons: the comet-orb is now the primary attack, the ghost skull is the Ultimate
+# =====================================================================
+def spiral_orb(img, cx, cy, R, t=0.0):
+    a = np.array(img)
+    for y in range(32):
+        for x in range(32):
+            dx, dy = x - cx, y - cy
+            rho = math.hypot(dx, dy)
+            if rho > R + 1:
+                continue
+            th = math.atan2(dy, dx)
+            if rho > R:
+                k = 'K'
+            elif rho > R - 1.2:
+                k = 'W' if -2.6 < th < -1.9 else 'L'
+            elif rho > R - 2.3:
+                k = 'B'
+            else:
+                sw = math.sin(3 * (th - 6.283 * t / 3) + rho * 0.8)
+                if rho < 2.4 or sw > 0.45:
+                    k = 'K'
+                elif sw > 0.0:
+                    k = 'D'
+                else:
+                    k = 'B' if rho > R - 3.4 else 'M'
+            a[y, x] = C[k]
+    img.paste(Image.fromarray(a, 'RGBA'))
+
+
+def icon_primary():
+    im = new(32, 32)
+    # bounce path: a dotted hop the orb just came off
+    inc = [(3 + 9 * s, 27 - 14 * math.sin(math.pi * s)) for s in np.linspace(0, 1, 16)]
+    dotted(im, inc, ['M', 'D'], 2)
+    ImageDraw.Draw(im).ellipse([9, 26, 16, 29], outline=C['B'])
+    px(im, 12, 25, 'L')
+    # comet tail down-left, then the orb
+    head, tail = (19, 14), (5, 26)
+    sh = streak_field(32, 32, head, tail, 8.0, 1.2)
+    blit(im, fire(sh, 0.3, seed=12, drift=(tail[0] - head[0], tail[1] - head[1]), edge_amp=0.4,
+                  tongue=0.5, bands=(2.8, 4.0, 5.4)))
+    spiral_orb(im, 20, 13, 7.6, 0.1)
+    return im
+
+
+def icon_ult():
+    im = new(32, 32)
+    cx, cy, R = 19.0, 15.0, 8.6
+    ys, xs = np.mgrid[0:32, 0:32].astype(float)
+    # flame hair streaming back to the upper-left behind the skull
+    f = np.zeros((32, 32))
+    for oy, ln, r0, ph in ((-6, 15, 3.2, 0.0), (-1, 18, 3.8, 0.4), (4, 14, 3.0, 0.7)):
+        for q in range(30):
+            u = q / 29
+            x = cx - 4 - u * ln
+            y = cy + oy - u * 7 + 1.6 * math.sin(ph * 6 + u * 4.5) * u
+            f = np.maximum(f, soft(np.hypot(xs - x, ys - y), r0 * (1 - u) ** 0.8 + 0.4))
+    d_c = np.hypot((xs - cx) / (R + 2), (ys - cy) / (R + 1.5))
+    f = np.maximum(f, np.where((d_c < 1) & (d_c > 0.7) & (xs < cx - 3), 0.6, 0))
+    blit(im, fire(f, 0.25, seed=77, drift=(-1, -0.5), edge_amp=0.38, tongue=0.45, bands=(2.2, 3.1, 4.0)))
+    # skull
+    d_head = np.hypot((xs - cx) / R, (ys - cy) / (R * 0.92))
+    d_jaw = np.hypot((xs - (cx + 2)) / 5.8, (ys - (cy + 6)) / 3.6)
+    inside = (d_head < 1) | (d_jaw < 1)
+    edge = inside & ~(np.roll(inside, 1, 0) & np.roll(inside, -1, 0) & np.roll(inside, 1, 1) & np.roll(inside, -1, 1))
+    ring = (~inside) & (np.roll(inside, 1, 0) | np.roll(inside, -1, 0) | np.roll(inside, 1, 1) | np.roll(inside, -1, 1))
+    a = np.array(im)
+    a[ring & (xs > cx - 5)] = C['K']
+    hx, hy = cx - 3, cy - 4.5
+    for y in range(32):
+        for x in range(32):
+            if not inside[y, x]:
+                continue
+            q = math.hypot(x - hx, (y - hy) * 1.1) / (R * 1.55)
+            if edge[y, x]:
+                k = 'W' if q < 0.5 else ('L' if q < 0.85 else 'B')
+            else:
+                k = 'W' if q < 0.14 else 'L' if q < 0.55 else 'B' if q < 0.85 else 'M' if q < 1.05 else 'D'
+            a[y, x] = C[k]
+    im = Image.fromarray(a, 'RGBA')
+    ci = int(round(cy))
+    for yy in range(-3, 4):                      # near eye socket
+        for xx in range(-3, 4):
+            if (xx / 2.8) ** 2 + (yy / 3.2) ** 2 <= 1:
+                px(im, int(cx + 3) + xx, ci - 1 + yy, 'K')
+    for yy in range(-2, 3):                      # far eye
+        px(im, int(cx - 2), ci - 1 + yy, 'K')
+        if abs(yy) < 2:
+            px(im, int(cx - 3), ci - 1 + yy, 'K')
+    px(im, int(cx + 4), ci - 1, 'W'); px(im, int(cx + 4), ci, 'B')
+    px(im, int(cx + 1), ci + 3, 'K'); px(im, int(cx + 2), ci + 3, 'K')
+    for x in range(int(cx - 2), int(cx + 8)):    # grin
+        cut = 1 if x in (int(cx - 2), int(cx + 7)) else 0
+        for y in range(ci + 5 + cut, ci + 8 - cut):
+            px(im, x, y, 'K')
+    for x in range(int(cx - 1), int(cx + 7), 2):
+        px(im, x, ci + 5, 'L'); px(im, x + 1, ci + 7, 'B')
+    return im
+
+
+ICONS = [('primary', icon_primary), ('feature', icon_feature), ('passive', icon_passive),
+         ('skill1', icon_darts), ('skill2-ignite', icon_ignite), ('skill2-detonate', icon_detonate),
+         ('ultimate', icon_ult)]
