@@ -47,6 +47,10 @@ namespace CBuilding.Heroes.Gobluna
         private GameObject _caster;
         private float _lifeRemaining;
         private BaseHero _seekTarget;
+
+        /// <summary>Server-only cosmetic hooks: (caster, ally reached) and (caster, enemy hit point).</summary>
+        public static event System.Action<GameObject, GameObject> OnArrivedAtAlly;
+        public static event System.Action<GameObject, Vector3> OnPassHit;
         private BaseHero _previousTarget; // mirror of BounceProjectile: only the immediately prior ally is excluded
         private readonly HashSet<GameObject> _hitThisLeg = new();
 
@@ -117,6 +121,7 @@ namespace CBuilding.Heroes.Gobluna
 
                 if (root.TryGetComponent<IDamageable>(out var damageable))
                 {
+                    OnPassHit?.Invoke(_caster, Buffer[i].ClosestPoint(transform.position));
                     // Instigator = Gobluna → this damage feeds her Siphoner passive and
                     // Green Fire mark through the SAME TeamEventBus path as everything else.
                     damageable.TakeDamage(new DamageInfo(
@@ -131,6 +136,7 @@ namespace CBuilding.Heroes.Gobluna
         private void ArriveAt(BaseHero ally)
         {
             float healed = ally.ServerHeal(healPerArrival);
+            if (_caster != null) OnArrivedAtAlly?.Invoke(_caster, ally.gameObject);
             if (healed > 0f && _caster != null)
             {
                 // Ult heals fill the Skill2 resource bar too — same pipeline as HealEffectSO.

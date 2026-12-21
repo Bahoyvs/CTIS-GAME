@@ -102,6 +102,8 @@ namespace CBuilding.Heroes.Gobluna
         /// </summary>
         /// <summary>Server-only cosmetic hook: (Gobluna, damaged victim) — the Siphoner just healed someone off this hit.</summary>
         public static event System.Action<GameObject, GameObject> OnSiphonPulse;
+        /// <summary>Server-only cosmetic hook: (caster) — an Ultimate blast just left her hands.</summary>
+        public static event System.Action<GameObject> OnUltBlastSent;
 
         private void HandleAllyDealtDamage(GameObject ally, GameObject victim, float amount)
         {
@@ -221,6 +223,7 @@ namespace CBuilding.Heroes.Gobluna
                 blast.ServerConfigure(gameObject, _ultModeEndTime - Time.time); // BEFORE Spawn
             }
             instance.Spawn(true);
+            OnUltBlastSent?.Invoke(gameObject);
 
             float healed = _hero.ServerHeal(_hero.Stats.GetStat(StatType.MaxHealth) * blastSelfHealRatio);
             if (healed > 0f)

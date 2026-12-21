@@ -188,44 +188,22 @@ BURN = {'XS': (12, 16), 'S': (24, 32), 'M': (40, 48), 'L': (64, 80)}
 
 
 def burn(size, i, n=8):
+    """reference-style flame centred on the enemy (pivot = sprite centre)."""
+    from gob_refflame import ref_flame
     W, H = BURN[size]
     t = i / n
     im = new(W, H)
-    by = H - 2
-    s = W / 24.0
     if size == 'XS':
-        tongues = [(0.25, 0.42, 0.18, 0.0), (0.75, 0.36, 0.17, 0.5)]
+        ref_flame(im, 6, 15, 14, 9, t=t, sway=0.8, inner=False, bumps=False, droplet=False)
+    elif size == 'S':
+        ref_flame(im, 12, 30, 28, 17, t=t)
+    elif size == 'M':
+        ref_flame(im, 9, 46, 20, 11, t=(t + 0.5) % 1, hook=-1, droplet=False, phase=1.0)
+        ref_flame(im, 22, 46, 42, 26, t=t)
     else:
-        tongues = [(0.12, 0.42, 0.13, 0.0), (0.30, 0.30, 0.12, 0.35), (0.50, 0.20, 0.11, 0.7),
-                   (0.70, 0.32, 0.12, 0.15), (0.88, 0.44, 0.13, 0.55)]
-    fs = []
-    for (fx, fh, fw, ph) in tongues:
-        h = H * fh * (0.82 + 0.18 * math.sin(6.283 * (t + ph)))
-        curl = 0.5 * math.sin(6.283 * (t + ph * 0.7))
-        fs.append(tongue_field(W, H, fx * W, by, h, W * fw, curl=curl, phase=ph * 3))
-    if size != 'XS':   # edge licks climbing the sides (body edges)
-        for (fx, fy, ph, side) in ((0.05, 0.62, 0.2, 1), (0.95, 0.58, 0.6, -1)):
-            h = H * 0.2 * (0.8 + 0.2 * math.sin(6.283 * (t + ph)))
-            fs.append(tongue_field(W, H, fx * W, fy * H, h, W * 0.07, curl=0.3 * side, lean=0.1 * side))
-    f = union(*fs)
-    # keep the middle clear so the silhouette and face read
-    ys, xs = np.mgrid[0:H, 0:W].astype(float)
-    hole = np.hypot((xs - W / 2) / (W * 0.27), (ys - H * 0.42) / (H * 0.36)) < 1
-    f = np.where(hole, np.minimum(f, 0.3), f)
-    bands = (1.6, 2.3, 3.0) if size == 'XS' else ((1.8, 2.7, 3.6) if size == 'S' else (2.2, 3.2, 4.4))
-    blit(im, flame_arr(f, t, seed=60, bands=bands, tongue=0.25 if size == 'XS' else 0.12,
-                       edge=0.18 if size == 'XS' else 0.28, scale=1.6 / max(1, s ** 0.5)))
-    if size != 'XS':
-        # one ember rising per loop (seamless)
-        ex = W * 0.62 + math.sin(6.283 * t) * s * 1.5
-        ey = by - H * 0.25 - t * H * 0.55
-        px(im, round(ex), round(ey), 'L' if i % 2 else 'W')
-        # occasional black smoke wisp (frames 3-6 of 8)
-        if 3 <= i <= 6:
-            k = i - 3
-            wx, wy = W * 0.3 - k * s * 0.6, H * 0.45 - k * H * 0.08
-            for dx, dy in ((0, 0), (1, 0), (1, -1), (2, -1))[: (4 if k < 2 else 2)]:
-                px(im, round(wx + dx * max(1, s * 0.6)), round(wy + dy), 'G' if k > 0 else 'K')
+        ref_flame(im, 12, 78, 30, 17, t=(t + 0.5) % 1, hook=-1, droplet=False, phase=1.0)
+        ref_flame(im, 53, 78, 24, 13, t=(t + 0.25) % 1, droplet=False, phase=2.0)
+        ref_flame(im, 32, 78, 70, 40, t=t)
     return im
 
 

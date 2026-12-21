@@ -4,7 +4,7 @@ from gob_fx_s2 import *
 from gob_fx_dart2 import dart_v2, dart_ult_v2, trace
 from gob_meta import write_meta
 
-PROJ = sys.argv[1]
+PROJ = sys.argv[1] if len(sys.argv) > 1 else "S:/Personal_Projects/CTIS_GAME/CTIS-GAME"
 ROOT = os.path.join(PROJ, 'Assets/_Project/Art/Sprites/VFX/Gobluna')
 TEMPLATE = os.path.join(PROJ, 'Assets/_Project/Art/Sprites/VFX/Bahadir/InsecurePayload/infection-burst.png.meta')
 
@@ -43,7 +43,7 @@ export('Skill2', 'cast-flare', [cast_flare(i) for i in range(6)], pv(HX, HY, 48,
 export('Skill2', 'ignite', [ignite(i) for i in range(5)], pv(12, 21, 24, 24))
 for s in ('XS', 'S', 'M', 'L'):
     W, H = BURN[s]
-    export('Skill2', 'burn-' + s.lower(), [burn(s, i) for i in range(8)], pv(W / 2 - 0.5, H - 2, W, H))
+    export('Skill2', 'burn-' + s.lower(), [burn(s, i) for i in range(8)], (0.5, 0.5))
 export('Skill2', 'ready-flash', [ready_flash(i) for i in range(6)], pv(24, 40, 48, 64))
 export('Skill2', 'ready-loop', [ready_loop(i) for i in range(6)], pv(24, 40, 48, 64))
 export('Skill2', 'detonate-ring', [detonate(i) for i in range(7)], (0.5, 0.5))

@@ -325,9 +325,10 @@ namespace CBuilding.VFX
         private void Place(StatusEffectController st, Live l)
         {
             if (st == null || l.Fx == null) return;
+            // stun halo floats above the head; the burn flame sits on the body's centre
             Vector3 p = l.Above
                 ? VfxBodies.Top(l.Body, st.transform) + (Camera.main != null ? Camera.main.transform.up * stunAboveHead : Vector3.up * stunAboveHead)
-                : VfxBodies.Feet(l.Body, st.transform);
+                : VfxBodies.Centre(l.Body, st.transform);
             l.Fx.transform.position = VfxBodies.Lift(p, lift);
         }
 
