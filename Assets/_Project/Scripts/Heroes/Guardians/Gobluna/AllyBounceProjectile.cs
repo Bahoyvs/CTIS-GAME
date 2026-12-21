@@ -135,6 +135,7 @@ namespace CBuilding.Heroes.Gobluna
             {
                 // Ult heals fill the Skill2 resource bar too — same pipeline as HealEffectSO.
                 TeamEventBus.RaiseAllyHealedAlly(_caster, ally.gameObject, healed);
+                TeamEventBus.RaiseHealVfx(_caster, ally.gameObject, HealVfxSize.Large); // received-heal overlay
             }
 
             _previousTarget = ally;

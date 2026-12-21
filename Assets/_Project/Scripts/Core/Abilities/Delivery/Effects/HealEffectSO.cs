@@ -14,6 +14,8 @@ namespace CBuilding.Abilities.Delivery
     public class HealEffectSO : AbilityEffectSO
     {
         [Min(0f)] public float healAmount = 10f;
+        [Tooltip("Received-heal overlay played on the ally (presentation only). None = no overlay.")]
+        public HealVfxSize healVfx = HealVfxSize.None;
 
         private void Reset() => appliesTo = TeamFilter.AlliesAndSelf;
 
@@ -25,6 +27,7 @@ namespace CBuilding.Abilities.Delivery
                 if (healed > 0f)
                 {
                     TeamEventBus.RaiseAllyHealedAlly(ctx.Caster, ctx.Target, healed);
+                    TeamEventBus.RaiseHealVfx(ctx.Caster, ctx.Target, healVfx);
                 }
             }
         }

@@ -10,6 +10,8 @@ namespace CBuilding.Core
     /// killing blow on an enemy, grant the whole roster a CD-reduction + speed pulse."
     /// BaseEnemy.Die() raises this using the last recorded damage instigator.
     /// </summary>
+    public enum HealVfxSize { None, Small, Medium, Large }
+
     public static class TeamEventBus
     {
         /// <summary>(ally who landed the kill, the enemy that died). Server-only.</summary>
@@ -47,6 +49,19 @@ namespace CBuilding.Core
         {
             if (healer == null || target == null || amount <= 0f) return;
             OnAllyHealedAlly?.Invoke(healer, target, amount);
+        }
+
+        /// <summary>
+        /// (caster, healed hero, size). Server-only cosmetic hook: "a heal landed on this ally,
+        /// play the received-heal overlay of this size". Raised by HealEffectSO (when its
+        /// healVfx is set) and by bespoke heal code. Purely presentational.
+        /// </summary>
+        public static event Action<GameObject, GameObject, HealVfxSize> OnHealVfx;
+
+        public static void RaiseHealVfx(GameObject caster, GameObject target, HealVfxSize size)
+        {
+            if (caster == null || target == null || size == HealVfxSize.None) return;
+            OnHealVfx?.Invoke(caster, target, size);
         }
     }
 }

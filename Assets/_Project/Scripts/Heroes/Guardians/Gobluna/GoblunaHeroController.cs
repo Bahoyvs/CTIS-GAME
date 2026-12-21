@@ -97,6 +97,9 @@ namespace CBuilding.Heroes.Gobluna
         /// darts, green fire DoT ticks, ult blast path damage) — they all funnel through
         /// BaseEnemy.TakeDamage → TeamEventBus, so nothing here cares which ability hit.
         /// </summary>
+        /// <summary>Server-only cosmetic hook: (Gobluna, damaged victim) — the Siphoner just healed someone off this hit.</summary>
+        public static event System.Action<GameObject, GameObject> OnSiphonPulse;
+
         private void HandleAllyDealtDamage(GameObject ally, GameObject victim, float amount)
         {
             if (ally != gameObject || _hero == null || !_hero.IsAlive) return;
@@ -114,6 +117,7 @@ namespace CBuilding.Heroes.Gobluna
             if (healAmount <= 0f) return;
 
             Vector3 center = victim.transform.position;
+            bool anyHealed = false;
             float sqrRadius = siphonRadius * siphonRadius;
 
             for (int i = 0; i < BaseHero.ActiveHeroes.Count; i++)
@@ -126,10 +130,14 @@ namespace CBuilding.Heroes.Gobluna
                 float healed = hero.ServerHeal(healAmount);
                 if (healed > 0f)
                 {
+                    anyHealed = true;
+                    TeamEventBus.RaiseHealVfx(gameObject, hero.gameObject, HealVfxSize.Small);
                     // Feeds the Skill2 resource bar through the same pipeline as HealEffectSO.
                     TeamEventBus.RaiseAllyHealedAlly(gameObject, hero.gameObject, healed);
                 }
             }
+
+            if (anyHealed) OnSiphonPulse?.Invoke(gameObject, victim); // GOB-PS-01: heal wave at the damaged spot
         }
 
         // ---------------------------------------------------------------- Ultimate mode (SERVER)
@@ -212,7 +220,11 @@ namespace CBuilding.Heroes.Gobluna
             instance.Spawn(true);
 
             float healed = _hero.ServerHeal(_hero.Stats.GetStat(StatType.MaxHealth) * blastSelfHealRatio);
-            if (healed > 0f) TeamEventBus.RaiseAllyHealedAlly(gameObject, gameObject, healed); // feeds the Skill2 bar like HealEffectSO
+            if (healed > 0f)
+            {
+                TeamEventBus.RaiseAllyHealedAlly(gameObject, gameObject, healed); // feeds the Skill2 bar like HealEffectSO
+                TeamEventBus.RaiseHealVfx(gameObject, gameObject, HealVfxSize.Medium);
+            }
         }
 
         // ---------------------------------------------------------------- Feature leap (SERVER → OWNER)
