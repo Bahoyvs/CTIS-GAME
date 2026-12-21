@@ -257,3 +257,15 @@ def lens_streak(img, x0, y0, L, hw, tip='B'):
             if t > 0.9 and k == 'L':
                 k = 'C'
             px(img, x0 + dx, y0 + dy, k)
+
+
+def safe_over(dst, src):
+    """Composite src onto dst without ever blending colours: opaque src pixels overwrite; stepped-glow (semi-alpha)
+    pixels only land on pixels that are still emptier than they are."""
+    d = np.array(dst)
+    s = np.array(src)
+    opaque = s[..., 3] == 255
+    d[opaque] = s[opaque]
+    semi = (s[..., 3] > 0) & ~opaque & (d[..., 3] < s[..., 3])
+    d[semi] = s[semi]
+    return Image.fromarray(d, 'RGBA')

@@ -13,6 +13,9 @@ namespace CBuilding.Heroes.Ironworks
     [RequireComponent(typeof(NetworkObject))]
     public abstract class IronworksDeployment : NetworkBehaviour
     {
+        /// <summary>Server-only, cosmetic: (owner kit, deployment position) when a deployment is picked up.</summary>
+        public static event System.Action<IronworksKit, Vector3> DeploymentPickedUp;
+
         public IronworksKit Kit { get; private set; }
         public AbilitySlot Slot { get; private set; }
 
@@ -26,6 +29,7 @@ namespace CBuilding.Heroes.Ironworks
         public void ServerPickUp()
         {
             if (!IsServer || !IsSpawned) return;
+            DeploymentPickedUp?.Invoke(Kit, transform.position);
             OnPickedUp();
             ServerDestroy();
         }

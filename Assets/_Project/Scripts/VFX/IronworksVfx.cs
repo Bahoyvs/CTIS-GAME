@@ -16,6 +16,9 @@ namespace CBuilding.VFX
     ///     beam body (B3) and push-wave impact (B4) for every beam shot.
     ///   - Feature, Aegis Feedback: parry flash in front of him (C1) and the shield-gain pulse (C2)
     ///     after a successful Block.
+    ///   - Passive, Adaptive Shield Systems: the hex dome while he has a Shield (form D1, idle loop D2,
+    ///     break D3 when a hit empties it), the energy wave heal on the floor (D4), the heal tick on each
+    ///     ally it healed (D5) and the deployment pickup / cooldown refund (D6).
     /// Effects are authored facing east; <see cref="PixelFxSprite.SetDirection"/> aims or mirrors them.
     /// </summary>
     [RequireComponent(typeof(IronworksKit))]
@@ -46,6 +49,19 @@ namespace CBuilding.VFX
         [Tooltip("Delay between the parry flash and the shield-gain pulse.")]
         [Min(0f)] [SerializeField] private float shieldGainDelay = 0.2f;
 
+        [Header("Passive - Adaptive Shield Systems")]
+        [SerializeField] private PixelFxSprite shieldFormFx;
+        [Tooltip("Looping; lives while the Shield does.")]
+        [SerializeField] private PixelFxSprite shieldIdleFx;
+        [SerializeField] private PixelFxSprite shieldBreakFx;
+        [SerializeField] private PixelFxSprite healWaveFx;
+        [SerializeField] private PixelFxSprite healReceivedFx;
+        [SerializeField] private PixelFxSprite pickupFx;
+        [Tooltip("Seconds the form animation takes (frames / fps) before the idle loop takes over.")]
+        [Min(0.05f)] [SerializeField] private float shieldFormDuration = 0.67f;
+        [Min(0f)] [SerializeField] private float waveMinGap = 0.6f;
+        [Min(0f)] [SerializeField] private float healMinGap = 0.5f;
+
         [Header("Placement")]
         [SerializeField] private float lift = 0.06f;
         [Tooltip("How far below the sprite's centre the gauntlets are.")]
@@ -57,6 +73,10 @@ namespace CBuilding.VFX
         private BaseHero _hero;
         private readonly NetworkVariable<bool> _beamMode = new(false);
         private PixelFxSprite _aura;
+        private PixelFxSprite _dome;
+        private Coroutine _formRoutine;
+        private float _lastWave;
+        private readonly System.Collections.Generic.Dictionary<ulong, float> _lastHeal = new();
 
         private void Awake()
         {
@@ -68,8 +88,14 @@ namespace CBuilding.VFX
         {
             _beamMode.OnValueChanged += OnBeamModeChanged;
             if (_beamMode.Value) SetAura(true);
+            _hero.OnShieldChanged += OnShieldChanged;
+            if (_hero.CurrentShield > 0f) ShowIdleDome();
 
             if (!IsServer) return;
+            _hero.OnShieldAbsorbed += HandleShieldAbsorbed;
+            IronworksKit.OnHealWave += HandleHealWave;
+            IronworksKit.OnAllyHealed += HandleAllyHealed;
+            IronworksDeployment.DeploymentPickedUp += HandlePickedUp;
             IronworksBasicAttack.OnSlam += HandleSlam;
             IronworksBasicAttack.OnBeamFired += HandleBeam;
             BarrierBlockDataSO.OnBlocked += HandleBlocked;
@@ -81,7 +107,13 @@ namespace CBuilding.VFX
             IronworksBasicAttack.OnSlam -= HandleSlam;
             IronworksBasicAttack.OnBeamFired -= HandleBeam;
             BarrierBlockDataSO.OnBlocked -= HandleBlocked;
+            _hero.OnShieldChanged -= OnShieldChanged;
+            _hero.OnShieldAbsorbed -= HandleShieldAbsorbed;
+            IronworksKit.OnHealWave -= HandleHealWave;
+            IronworksKit.OnAllyHealed -= HandleAllyHealed;
+            IronworksDeployment.DeploymentPickedUp -= HandlePickedUp;
             SetAura(false);
+            ClearDome();
         }
 
         // ---------------- server ----------------
@@ -116,7 +148,99 @@ namespace CBuilding.VFX
             ParryRpc(dir.normalized);
         }
 
+        // A hit that eats the last of the Shield breaks the dome (an expiring Shield just fades it).
+        private void HandleShieldAbsorbed(float absorbed)
+        {
+            if (_hero.CurrentShield <= 0.01f) ShieldBreakRpc();
+        }
+
+        private void HandleHealWave(GameObject caster, float amount)
+        {
+            if (caster != gameObject || Time.time - _lastWave < waveMinGap) return;
+            _lastWave = Time.time;
+            HealWaveRpc();
+        }
+
+        private void HandleAllyHealed(GameObject caster, BaseHero ally)
+        {
+            if (caster != gameObject || ally == null || !ally.TryGetComponent(out NetworkObject no)) return;
+            if (_lastHeal.TryGetValue(no.NetworkObjectId, out float last) && Time.time - last < healMinGap) return;
+            _lastHeal[no.NetworkObjectId] = Time.time;
+            AllyHealRpc(no);
+        }
+
+        private void HandlePickedUp(IronworksKit kit, Vector3 position)
+        {
+            if (kit == _kit) PickupRpc();
+        }
+
         // ---------------- clients ----------------
+
+        [Rpc(SendTo.Everyone)]
+        private void ShieldBreakRpc()
+        {
+            if (_dome == null && _formRoutine == null) return;
+            ClearDome();
+            PixelFxSprite fx = PixelFxSprite.Spawn(shieldBreakFx, VfxBodies.Lift(Feet(), lift), Vector3.zero);
+            VfxBodies.SetOrder(fx, 103);
+        }
+
+        [Rpc(SendTo.Everyone, Delivery = RpcDelivery.Unreliable)]
+        private void HealWaveRpc()
+        {
+            VfxBodies.SetOrder(PixelFxSprite.Spawn(healWaveFx, VfxBodies.Lift(Feet(), lift), Vector3.zero), 55);
+        }
+
+        [Rpc(SendTo.Everyone, Delivery = RpcDelivery.Unreliable)]
+        private void AllyHealRpc(NetworkObjectReference ally)
+        {
+            if (healReceivedFx == null || !ally.TryGet(out NetworkObject no)) return;
+            Vector3 feet = VfxBodies.Feet(VfxBodies.BodyOf(no.gameObject), no.transform);
+            PixelFxSprite fx = PixelFxSprite.Spawn(healReceivedFx, VfxBodies.Lift(feet, lift), Vector3.zero);
+            if (fx == null) return;
+            VfxBodies.SetOrder(fx, 103);
+            fx.transform.SetParent(no.transform, true);
+        }
+
+        [Rpc(SendTo.Everyone)]
+        private void PickupRpc()
+        {
+            PixelFxSprite fx = PixelFxSprite.Spawn(pickupFx, HandsPoint(), Vector3.zero);
+            if (fx == null) return;
+            VfxBodies.SetOrder(fx, 105);
+            fx.transform.SetParent(transform, true);
+        }
+
+        // ---------------- shield dome ----------------
+
+        private void OnShieldChanged(float current)
+        {
+            bool has = current > 0.01f;
+            if (has && _dome == null && _formRoutine == null) _formRoutine = StartCoroutine(FormThenIdle());
+            else if (!has) ClearDome();
+        }
+
+        private IEnumerator FormThenIdle()
+        {
+            _dome = PixelFxSprite.Spawn(shieldFormFx, VfxBodies.Lift(Feet(), lift), Vector3.zero);
+            VfxBodies.SetOrder(_dome, 103);
+            yield return new WaitForSeconds(shieldFormDuration);
+            _formRoutine = null;
+            if (_hero.CurrentShield > 0.01f) ShowIdleDome();
+        }
+
+        private void ShowIdleDome()
+        {
+            if (_dome != null) Destroy(_dome.gameObject);
+            _dome = Instantiate(shieldIdleFx, VfxBodies.Lift(Feet(), lift), Quaternion.identity);
+            VfxBodies.SetOrder(_dome, 103);
+        }
+
+        private void ClearDome()
+        {
+            if (_formRoutine != null) { StopCoroutine(_formRoutine); _formRoutine = null; }
+            if (_dome != null) { Destroy(_dome.gameObject); _dome = null; }
+        }
 
         [Rpc(SendTo.Everyone)]
         private void SlamRpc(Vector3 spot, Vector3 dir, NetworkObjectReference primary)
@@ -188,6 +312,7 @@ namespace CBuilding.VFX
         private void LateUpdate()
         {
             if (_aura != null) _aura.transform.position = HandsPoint();
+            if (_dome != null) _dome.transform.position = VfxBodies.Lift(Feet(), lift);
         }
 
         // ---------------- placement ----------------

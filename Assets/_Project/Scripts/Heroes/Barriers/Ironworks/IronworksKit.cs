@@ -39,6 +39,11 @@ namespace CBuilding.Heroes.Ironworks
         [Tooltip("Enemy layer — Taunt pulses and the pylon's tether slow look here.")]
         public LayerMask enemyLayers;
 
+        /// <summary>Server-only, cosmetic: (caster, healed amount) when an absorbed hit sends out the heal wave.</summary>
+        public static event System.Action<GameObject, float> OnHealWave;
+        /// <summary>Server-only, cosmetic: (caster, ally) for every other hero the wave healed.</summary>
+        public static event System.Action<GameObject, BaseHero> OnAllyHealed;
+
         private static readonly Collider[] Buffer = new Collider[64];
 
         private BaseHero _hero;
@@ -105,11 +110,13 @@ namespace CBuilding.Heroes.Ironworks
             float heal = absorbed * fraction;
             if (heal <= 0f) return;
 
+            OnHealWave?.Invoke(gameObject, heal);
             float rSqr = healWaveRadius * healWaveRadius;
             foreach (BaseHero ally in TeamRoster.GetAllHeroes())
             {
-                if ((ally.transform.position - transform.position).sqrMagnitude <= rSqr)
-                    ally.ServerHeal(heal);
+                if ((ally.transform.position - transform.position).sqrMagnitude > rSqr) continue;
+                ally.ServerHeal(heal);
+                if (ally != _hero) OnAllyHealed?.Invoke(gameObject, ally);
             }
         }
 

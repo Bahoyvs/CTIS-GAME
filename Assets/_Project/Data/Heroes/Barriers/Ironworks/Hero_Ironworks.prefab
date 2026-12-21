@@ -491,6 +491,15 @@ MonoBehaviour:
   shieldGainFx: {fileID: 4167283084765870096, guid: 1927efe2ed5d77f42bcd42c008b0cb3b, type: 3}
   parryDistance: 0.9
   shieldGainDelay: 0.2
+  shieldFormFx: {fileID: 5180289899017887473, guid: 40bdba9c68e309d499b6991e00e6f376, type: 3}
+  shieldIdleFx: {fileID: 1106007545518718393, guid: 680ed5d2e7b88394199531b50af1ced5, type: 3}
+  shieldBreakFx: {fileID: 1709141236053719793, guid: e0d0e66f806ceff4fa56ff64579ceafc, type: 3}
+  healWaveFx: {fileID: 2860222300650241256, guid: dbcb07b4faefc494b964180cef351348, type: 3}
+  healReceivedFx: {fileID: 7615984332708059076, guid: 52cc410627aa3884a981e69fc2cdf00e, type: 3}
+  pickupFx: {fileID: 5725602497203981568, guid: 0aa3bbccdf0b7fc44aac93a292a132bb, type: 3}
+  shieldFormDuration: 0.67
+  waveMinGap: 0.6
+  healMinGap: 0.5
   lift: 0.06
   handsBelowCentre: 0.1
   muzzleForward: 0.45
