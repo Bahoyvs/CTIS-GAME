@@ -156,6 +156,7 @@ GameObject:
   - component: {fileID: 3416489947483604634}
   - component: {fileID: 7315643633890879352}
   - component: {fileID: 7250009883951480652}
+  - component: {fileID: 6250828647193802794}
   m_Layer: 7
   m_Name: Hero_Kerem
   m_TagString: Untagged
@@ -480,6 +481,23 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CBuilding.Heroes.KeremUltimateController
   ShowTopMostFoldoutHeaderGroup: 1
+--- !u!114 &6250828647193802794
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1316581476823750579}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: df0d7bab032fa29449372fdd580f6637, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CBuilding.VFX.KeremVfx
+  castFlickFx: {fileID: 3165996677945632689, guid: b460a1d99b3010b499c7ba0fca061fbc, type: 3}
+  handSouth: {x: -14, y: -16}
+  handSide: {x: 8, y: -17}
+  handNorth: {x: 17, y: -16}
+  lift: 0.6
 --- !u!1 &3364202125415428840
 GameObject:
   m_ObjectHideFlags: 0

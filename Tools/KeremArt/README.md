@@ -36,3 +36,8 @@ All effect sizes are multiples of H. pixelfx's stock actor is 24x38, so rescale 
 - `python Tools/KeremArt/kerem_export.py`: sheet + `.meta` into `Assets/_Project/Art/Sprites/Hero/Kerem/`
 - `python Tools/KeremArt/kerem_preview.py <out_dir>`: contact sheet and turnaround GIF
 - Unity menu **CBuilding/Heroes/Apply Kerem Sprite**: puts the sheet on `Hero_Kerem.prefab`
+- `python Tools/KeremArt/kerem_fx.py <effect>`: renders `fx/<effect>.js` in the pixelfx checkout, checks it and writes the
+  strip + `.meta` into `Assets/_Project/Art/Sprites/VFX/Kerem/<group>/` (add new effects to `GROUPS`)
+- `python Tools/KeremArt/kerem_fx_preview.py <effect> <out.gif>`: the effect at his casting hand, real speed then slowed
+- Unity menu **CBuilding/Heroes/Apply Kerem VFX**: builds the prefabs and wires them into `KeremVfx` (add new effects to
+  `KeremVfxBuilder.Effects`)

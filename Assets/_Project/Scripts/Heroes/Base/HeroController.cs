@@ -110,6 +110,8 @@ namespace CBuilding.Heroes
 
         /// <summary>OWNER-side: a Roll started its cooldown (remaining, duration). HUD hook.</summary>
         public event System.Action<float, float> OnRollCooldownStarted;
+        /// <summary>Every client: a basic attack was confirmed, towards this world direction (once per volley). For attack visuals.</summary>
+        public event System.Action<Vector3> OnAttackSwing;
 
         /// <summary>OWNER-side: scales the Roll cooldown (Bahadır's Root Access shortens it).</summary>
         public float RollCooldownMultiplier { get; set; } = 1f;
@@ -706,6 +708,7 @@ namespace CBuilding.Heroes
         private void AttackSwingClientRpc(Vector3 direction)
         {
             if (weaponVisual != null) weaponVisual.PlayRecoil(direction);
+            OnAttackSwing?.Invoke(direction);
             // Hook: swing animation / whiff-vs-hit audio. Impact juice (hitstop, shake,
             // flash) is owned by the VICTIM's hit-reaction RPC so it triggers exactly once.
         }

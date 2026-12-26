@@ -64,6 +64,7 @@ namespace CBuilding.EditorTools
                     ("explosionAbility", Load("CA/CA_Kerem_Passive_Explosion")),
                     ("spiritAbility", Load("CA/CA_Kerem_Passive_Spirit")));
                 go.AddComponent<KeremUltimateController>();
+                KeremVfxBuilder.Apply(go);
 
                 PrefabUtility.SaveAsPrefabAsset(go, PrefabPath);
             }
