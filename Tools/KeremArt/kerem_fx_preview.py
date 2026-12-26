@@ -2,11 +2,10 @@
 
 usage: python Tools/KeremArt/kerem_fx_preview.py cast-flick <out.gif>
 """
-import json
 import os
 import sys
 from PIL import Image, ImageDraw, ImageFont
-from kerem_fx import GROUPS, OUT, PIXELFX
+from kerem_fx import render, sync
 from kerem_sprite import CELL, build
 
 HAND = (40, 49)          # casting hand in the E facing's 64x64 cell
@@ -25,9 +24,8 @@ def scene():
 
 
 def main(name, path):
-    strip = Image.open(os.path.join(OUT, GROUPS[name], name + '.png')).convert('RGBA')
-    info = json.load(open(os.path.join(PIXELFX, 'records/kerem', name, name + '.json'), encoding='utf8'))['meta']['pixelfx']
-    w, h = info['frameSize']
+    sync()
+    art, info = render(name)
     ox, oy = info['pivot']
     at = (4, 14)
     font = ImageFont.load_default(size=18)
@@ -38,14 +36,14 @@ def main(name, path):
         im.alpha_composite(build()['E'], at)
         if i is not None:
             layer = Image.new('RGBA', im.size, (0, 0, 0, 0))
-            layer.paste(strip.crop((i * w, 0, i * w + w, h)), (at[0] + HAND[0] - ox, at[1] + HAND[1] - oy))
+            layer.paste(art[i], (at[0] + HAND[0] - ox, at[1] + HAND[1] - oy))
             im.alpha_composite(layer)
         im = im.resize((W * K, HGT * K), Image.NEAREST)
         ImageDraw.Draw(im).text((10, 8), label, fill=(24, 22, 26, 255), font=font)
         frames.append(im.convert('RGB'))
         ms.append(t)
 
-    n = strip.width // w
+    n = len(art)
     for _ in range(3):
         for i in range(n):
             add(i, 'real speed', 30)

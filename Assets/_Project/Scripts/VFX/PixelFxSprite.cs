@@ -58,6 +58,9 @@ namespace CBuilding.VFX
             if (frames != null && frames.Length > 0 && seconds > 0f) _speed = FramesPerAngle / fps / seconds;
         }
 
+        /// <summary>Jump ahead in the animation, so several copies of a loop don't move in step.</summary>
+        public void Skip(float seconds) => _time += seconds;
+
         /// <summary>Point the effect along a world direction (the XZ plane is enough).</summary>
         public void SetDirection(Vector3 worldDirection)
         {

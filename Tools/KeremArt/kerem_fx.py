@@ -43,6 +43,14 @@ EFFECTS = {
     'seize-drag': dict(group='Seize'),
     'seize-slam': dict(group='Seize', variants={'seize-slam-' + p: {'part': p} for p in ('ground', 'front')}),
     'seize-break': dict(group='Seize'),
+    'malfunction-burst': dict(group='Passive', variants={'malfunction-burst-%d' % n: {'seed': n} for n in (1, 2, 3)}),
+    'recharge-tick': dict(group='Passive'),
+    'spirit-birth': dict(group='Passive'),
+    'spirit-fade': dict(group='Passive'),
+    'spirit-idle': dict(group='Passive'),
+    'spirit-dash': dict(group='Passive', angles=16),
+    'spirit-hit': dict(group='Passive'),
+    'spirit-renew': dict(group='Passive'),
 }
 
 

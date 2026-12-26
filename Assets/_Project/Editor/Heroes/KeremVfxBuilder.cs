@@ -57,6 +57,16 @@ namespace CBuilding.EditorTools
             new() { Strip = "Seize/seize-slam-ground", Prefab = "SeizeSlamGround", On = typeof(KeremSeizeVfx), Field = "slamGroundFx" }, // K10
             new() { Strip = "Seize/seize-slam-front", Prefab = "SeizeSlamFront", On = typeof(KeremSeizeVfx), Field = "slamFrontFx" },
             new() { Strip = "Seize/seize-break", Prefab = "SeizeBreak", On = typeof(KeremSeizeVfx), Field = "breakFx" },      // K11
+            new() { Strip = "Passive/malfunction-burst-1", Prefab = "MalfunctionBurst1", On = typeof(KeremPassiveVfx), Field = "burstFx.Array.data[0]" },               // K16
+            new() { Strip = "Passive/malfunction-burst-2", Prefab = "MalfunctionBurst2", On = typeof(KeremPassiveVfx), Field = "burstFx.Array.data[1]" },
+            new() { Strip = "Passive/malfunction-burst-3", Prefab = "MalfunctionBurst3", On = typeof(KeremPassiveVfx), Field = "burstFx.Array.data[2]" },
+            new() { Strip = "Passive/recharge-tick", Prefab = "RechargeTick", On = typeof(KeremPassiveVfx), Field = "rechargeFx" },                              // K17
+            new() { Strip = "Passive/spirit-birth", Prefab = "SpiritBirth", On = typeof(KeremPassiveVfx), Field = "birthFx" },                                  // K18
+            new() { Strip = "Passive/spirit-fade", Prefab = "SpiritFade", On = typeof(KeremPassiveVfx), Field = "fadeFx" },
+            new() { Strip = "Passive/spirit-idle", Prefab = "SpiritIdle", On = typeof(KeremPassiveVfx), Field = "idleFx", Loop = true },                        // K19
+            new() { Strip = "Passive/spirit-dash", Prefab = "SpiritDash", On = typeof(KeremPassiveVfx), Field = "dashFx", Loop = true, Angles = 16 },           // K20
+            new() { Strip = "Passive/spirit-hit", Prefab = "SpiritHit", On = typeof(KeremPassiveVfx), Field = "hitFx" },
+            new() { Strip = "Passive/spirit-renew", Prefab = "SpiritRenew", On = typeof(KeremPassiveVfx), Field = "renewFx" },                                  // K21
         };
 
         [MenuItem("CBuilding/Heroes/Apply Kerem VFX")]

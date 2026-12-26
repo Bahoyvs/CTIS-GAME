@@ -159,6 +159,7 @@ GameObject:
   - component: {fileID: 6250828647193802794}
   - component: {fileID: 8329665880447686467}
   - component: {fileID: 6771830167312231208}
+  - component: {fileID: 3369751250954299719}
   m_Layer: 7
   m_Name: Hero_Kerem
   m_TagString: Untagged
@@ -550,6 +551,32 @@ MonoBehaviour:
   slamFrontFx: {fileID: 3165996677945632689, guid: d63fd6f2d3f8abe47a385235ed0addf1, type: 3}
   breakFx: {fileID: 3165996677945632689, guid: 8aabf3899ae0bbd498d5d41006b018bc, type: 3}
   slamShake: 0.6
+--- !u!114 &3369751250954299719
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1316581476823750579}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 49226ad438ed2dc4a90645d47fe8d4aa, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CBuilding.VFX.KeremPassiveVfx
+  burstFx:
+  - {fileID: 3165996677945632689, guid: 259f67d956a6b23408c41f6964ee2cf1, type: 3}
+  - {fileID: 3165996677945632689, guid: a7326af2615978a4dad4ecd2efacb0fd, type: 3}
+  - {fileID: 3165996677945632689, guid: 40c39149765bca84aabba714d1207183, type: 3}
+  chainStep: 0.04
+  maxChainDelay: 0.24
+  rechargeFx: {fileID: 3165996677945632689, guid: 2b34892c3cf2861418d3ed606eb1f46d, type: 3}
+  birthFx: {fileID: 3165996677945632689, guid: dc8cc8480d25e8c47968a27dc6cb52d7, type: 3}
+  idleFx: {fileID: 3165996677945632689, guid: 83a436c25df0aa449b693721be2e0911, type: 3}
+  dashFx: {fileID: 3165996677945632689, guid: f08928e8147ef1e47b846f1795539096, type: 3}
+  hitFx: {fileID: 3165996677945632689, guid: cb8493a6be07e9d40ac0452a0624638a, type: 3}
+  renewFx: {fileID: 3165996677945632689, guid: acd59c454cbc4de409faa8da56e5ec49, type: 3}
+  fadeFx: {fileID: 3165996677945632689, guid: cb6c3d3c9b92f9d45acdc447aca8a24b, type: 3}
+  dashSpeed: 26
 --- !u!1 &3364202125415428840
 GameObject:
   m_ObjectHideFlags: 0

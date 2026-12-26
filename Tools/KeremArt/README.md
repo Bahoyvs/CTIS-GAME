@@ -40,7 +40,7 @@ All effect sizes are multiples of H. pixelfx's stock actor is 24x38, so rescale 
   writes the sheet + `.meta` into `Assets/_Project/Art/Sprites/VFX/Kerem/<group>/`. New effects go in `EFFECTS`, which also
   says whether one has pre-drawn `angles`, `variants` or is `tiled`
 - `python Tools/KeremArt/kerem_fx_preview.py cast-flick <out.gif>`: a hand effect on Kerem, real speed then slowed
-- `python Tools/KeremArt/kerem_primary_sheet.py <out.gif>`: every effect of the primary side by side
+- `python Tools/KeremArt/kerem_sheet.py primary|passive <out.gif>`: every effect of an ability side by side
 - Unity menu **CBuilding/Heroes/Apply Kerem VFX**: builds the prefabs, his bolt (`PF_Kerem_Shard`, also registered as a
   network prefab) and wires everything on `Hero_Kerem` (add new effects to `KeremVfxBuilder.Effects`)
 
@@ -56,3 +56,16 @@ All effect sizes are multiples of H. pixelfx's stock actor is 24x38, so rescale 
 | K07 | `seize-area` | `KeremSeizeArea`, drawn at runtime at the attack's `grabRadius`; only its own player sees it |
 | K08, K09 | `tether`, `seize-grip`, `seize-drag` | `KeremSeizeVfx`, from the replicated `GrabbedIds`; sized to the enemy's body |
 | K10, K11 | `seize-slam`, `seize-break` | `KeremSeizeVfx`, from `OnSeizeEnded` (released / broke free) |
+
+## Passive: Chain Malfunction
+
+All in `KeremPassiveVfx`, from `KeremPassiveController`'s replicated `SpiritStates` and its two events.
+
+| | Effect | When |
+|---|---|---|
+| K16 | `malfunction-burst`, 3 seeds | an enemy he killed explodes (`OnMalfunction`); a chain goes off 0.04 s apart; sized to the body |
+| K17 | `recharge-tick` | a kill shortened a running cooldown (`OnRecharged`); only its own player sees it, one at a time |
+| K18 | `spirit-birth`, `spirit-fade` | a spirit appears in / leaves `SpiritStates`; birth ends where `spirit-idle` starts |
+| K19 | `spirit-idle` | waiting beside its enemy, fanned out when several share one |
+| K20 | `spirit-dash` (16 angles), `spirit-hit` | `Jumps` went up. The damage is dealt when the jump starts, the hit is drawn when it lands |
+| K21 | `spirit-renew` | `Renewals` went up; it waits for the ring before jumping on |

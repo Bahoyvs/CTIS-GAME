@@ -1,6 +1,6 @@
-"""One GIF with every exported effect of Kerem's primary side by side, looping, drawn from the game's own sheets.
+"""One GIF with every exported effect of an ability side by side, looping, drawn from the game's own sheets.
 
-usage: python Tools/KeremArt/kerem_primary_sheet.py <out.gif>
+usage: python Tools/KeremArt/kerem_sheet.py primary|passive <out.gif>
 """
 import os
 import re
@@ -9,7 +9,7 @@ from PIL import Image, ImageDraw, ImageFont
 from kerem_fx import OUT
 
 # label, layers (back to front), loops?, first frame of the direction shown, frames per direction
-CELLS = [
+CELLS = {'primary': [
     ('K02 bolt', ['Primary/shard-bolt'], True, 9), ('K03 pierce', ['Primary/shard-pierce'], False, 6),
     ('K04 shatter', ['Primary/shard-shatter'], False, 0), ('K06 charge', ['Seize/seize-charge'], False, 0),
     ('K05 seal 1', ['Sigil/sigil-1'], True, 0), ('K05 seal 2', ['Sigil/sigil-2'], True, 0),
@@ -18,7 +18,13 @@ CELLS = [
     ('K08 tether', ['Seize/tether'], True, 0), ('K09 cage', ['Seize/seize-grip-back', 'Seize/seize-grip-front'], True, 0),
     ('K09 drag', ['Seize/seize-drag'], False, 0), ('K10 slam', ['Seize/seize-slam-ground', 'Seize/seize-slam-front'], False, 0),
     ('K11 break', ['Seize/seize-break'], False, 0),
-]
+], 'passive': [
+    ('K16 burst, seed 1', ['Passive/malfunction-burst-1'], False, 0), ('K16 burst, seed 2', ['Passive/malfunction-burst-2'], False, 0),
+    ('K16 burst, seed 3', ['Passive/malfunction-burst-3'], False, 0), ('K17 recharge', ['Passive/recharge-tick'], False, 0),
+    ('K18 birth', ['Passive/spirit-birth'], False, 0), ('K19 idle', ['Passive/spirit-idle'], True, 0),
+    ('K20 dash', ['Passive/spirit-dash'], True, 9), ('K20 hit', ['Passive/spirit-hit'], False, 0),
+    ('K21 renew', ['Passive/spirit-idle', 'Passive/spirit-renew'], False, 0), ('K18 fade', ['Passive/spirit-fade'], False, 0),
+]}
 K, W, H, COLS, REST, N = 2, 156, 132, 5, 12, 72
 
 
@@ -32,9 +38,9 @@ def frames(path, limit):
     return out[:limit] if limit else out
 
 
-def main(path):
+def main(ability, path):
     font = ImageFont.load_default(size=15)
-    cells = [(label, [frames(p, limit) for p in layers], loop) for label, layers, loop, limit in CELLS]
+    cells = [(label, [frames(p, limit) for p in layers], loop) for label, layers, loop, limit in CELLS[ability]]
     rows = -(-len(cells) // COLS)
     out = []
     for t in range(N):
@@ -57,4 +63,4 @@ def main(path):
 
 
 if __name__ == '__main__':
-    main(sys.argv[1])
+    main(*sys.argv[1:3])
