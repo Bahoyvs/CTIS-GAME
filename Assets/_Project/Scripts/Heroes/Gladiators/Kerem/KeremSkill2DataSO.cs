@@ -75,6 +75,7 @@ namespace CBuilding.Heroes
                 if (targets.Count == 0)
                 {
                     if (Controller.TryGetComponent(out KeremConvergeVfx empty)) empty.ServerPlay(origin, dir, System.Array.Empty<KeremConvergeVfx.Landing>());
+                    LeaveTrace(data, origin, dir, data.lineStart + data.pushDistance);
                     return;
                 }
 
@@ -117,6 +118,9 @@ namespace CBuilding.Heroes
                 if (Controller.TryGetComponent(out KeremConvergeVfx vfx)) vfx.ServerPlay(origin, dir, visual);
 
                 yield return Move(targets, starts, slots, data.pullDuration);
+                float reach = data.lineStart;
+                foreach (Vector3 landing in landings) reach = Mathf.Max(reach, Vector3.Dot(landing - origin, dir));
+                LeaveTrace(data, origin, dir, reach);
                 yield return Move(targets, slots, landings, data.pushDuration);
 
                 for (int i = 0; i < n; i++)
@@ -140,6 +144,16 @@ namespace CBuilding.Heroes
                     if (stun != null && enemy.IsAlive && enemy.TryGetComponent<StatusEffectController>(out var status))
                         status.ApplyEffect(stun, Controller.gameObject);
                 }
+            }
+
+            /// <summary>Ultimate Mode: the line the enemies are pushed along burns, up to the first wall.</summary>
+            private void LeaveTrace(KeremSkill2DataSO data, Vector3 origin, Vector3 dir, float reach)
+            {
+                if (!Controller.TryGetComponent(out KeremUltimateController ult)) return;
+                if (Physics.Raycast(origin + Vector3.up * 0.5f, dir, out RaycastHit hit, reach, data.wallLayers,
+                        QueryTriggerInteraction.Ignore))
+                    reach = Mathf.Max(0f, hit.distance - 0.5f);
+                ult.ServerLeaveTraceLine(origin + dir * Mathf.Min(data.lineStart, reach), origin + dir * reach);
             }
 
             private static IEnumerator Move(List<BaseEnemy> targets, Vector3[] from, Vector3[] to, float duration)

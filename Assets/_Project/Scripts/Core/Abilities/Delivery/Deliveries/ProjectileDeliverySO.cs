@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using Unity.Netcode;
 using UnityEngine;
 
@@ -72,6 +73,9 @@ namespace CBuilding.Abilities.Delivery
             bool parallel = !radialSpread && parallelSpacing > 0f && count > 1;
             Vector3 side = Vector3.Cross(Vector3.up, baseDir); // right of the aim direction
 
+            // Shared by the whole volley, so effects can tell a target's first hit from the rest.
+            var volleyHits = count > 1 ? new HashSet<GameObject>() : null;
+
             for (int i = 0; i < count; i++)
             {
                 float angle;
@@ -100,7 +104,7 @@ namespace CBuilding.Abilities.Delivery
 
                 if (instance.TryGetComponent<AbilityProjectile>(out var projectile))
                 {
-                    projectile.ServerConfigure(ctx.Ability, this, ctx.Caster, dir); // BEFORE Spawn
+                    projectile.ServerConfigure(ctx.Ability, this, ctx.Caster, dir, volleyHits); // BEFORE Spawn
                 }
                 instance.Spawn(true);
             }

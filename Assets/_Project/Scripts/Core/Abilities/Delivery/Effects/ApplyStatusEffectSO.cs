@@ -19,6 +19,9 @@ namespace CBuilding.Abilities.Delivery
         [Tooltip("Don't apply to Stage Bosses (e.g. Bahadır's Infiltration Stun).")]
         public bool skipStageBosses;
 
+        [Tooltip("One attack = one application per target, even when several projectiles of the same volley hit it (Kerem's mark).")]
+        public bool oncePerVolley;
+
         /// <summary>
         /// Fired every time ANY ApplyStatusEffectSO successfully lands a status through the
         /// composed pipeline (caster, target, effect data). Generic cross-system hook — e.g.
@@ -30,6 +33,7 @@ namespace CBuilding.Abilities.Delivery
         protected override void OnApply(in EffectContext ctx)
         {
             if (statusEffect == null) return;
+            if (oncePerVolley && !ctx.FirstOfVolley) return;
             if (skipStageBosses && ctx.Target.TryGetComponent<BaseEnemy>(out var enemy) && enemy.Tier == EnemyTier.Boss)
                 return;
 

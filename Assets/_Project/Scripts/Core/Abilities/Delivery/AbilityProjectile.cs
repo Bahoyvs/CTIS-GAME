@@ -34,17 +34,22 @@ namespace CBuilding.Abilities.Delivery
         private CBuilding.VFX.AbilityProjectileVfx _vfx; // optional client-side pixel art effects
         private bool _retargeted; // GS-17 rec #12 — one snap per projectile, not continuous homing
         private readonly HashSet<GameObject> _alreadyHit = new();
+        private HashSet<GameObject> _volleyHits; // shared with the other projectiles of the same volley; null = fired alone
 
         /// <summary>Server-only. Call BEFORE NetworkObject.Spawn().</summary>
         public void ServerConfigure(ComposedAbilitySO ability, ProjectileDeliverySO settings,
-            GameObject caster, Vector3 direction)
+            GameObject caster, Vector3 direction, HashSet<GameObject> volleyHits = null)
         {
             _ability = ability;
             _settings = settings;
             _caster = caster;
             _direction = direction.normalized;
             _hitsLeft = settings.pierceCount;
+            _volleyHits = volleyHits;
         }
+
+        /// <summary>Records the hit; true = no projectile of this volley had hit this target yet.</summary>
+        private bool IsFirstOfVolley(GameObject root) => _volleyHits == null || _volleyHits.Add(root);
 
         private void Awake()
         {
@@ -148,7 +153,8 @@ namespace CBuilding.Abilities.Delivery
                 float damageMultiplier = hostile ? 1f + _settings.damageBonusPerPierce * _enemiesPierced : 1f;
                 Vector3 hitPoint = Buffer[i].ClosestPoint(transform.position);
                 AbilityTargeting.ApplyEffects(
-                    _ability, root, _caster, hitPoint, _caster.transform.position, damageMultiplier);
+                    _ability, root, _caster, hitPoint, _caster.transform.position, damageMultiplier,
+                    IsFirstOfVolley(root));
 
                 // Only HOSTILE hits consume pierce. With a mixed teamFilter (Gobluna S1:
                 // EnemiesAndAllies) an ally crossing the dart's path is healed in passing —
@@ -185,7 +191,7 @@ namespace CBuilding.Abilities.Delivery
                     _alreadyHit.Add(root);
                     AbilityTargeting.ApplyEffects(
                         _ability, root, _caster, root.transform.position, transform.position,
-                        _settings.explosionDamageMultiplier);
+                        _settings.explosionDamageMultiplier, IsFirstOfVolley(root));
                 }
                 // Hook: explosion VFX ClientRpc here.
             }

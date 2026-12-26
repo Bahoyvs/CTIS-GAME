@@ -34,6 +34,8 @@ namespace CBuilding.Heroes
         public event Action<float> OnGather;
         public event Action<Vector3> OnExploded;
 
+        private const float TraceLineSpacing = 2f; // a trace is 1.2 m in radius, so the line has no gaps
+
         private AbilityController _abilities;
         private HeroController _hero;
         private KeremUltimateDataSO _data;
@@ -170,6 +172,20 @@ namespace CBuilding.Heroes
                 _nextTraceTime = Time.time + _data.traceInterval;
                 _data.burningTraceAbility.ExecuteDelivery(_abilities, victim.transform.position);
             }
+        }
+
+        /// <summary>
+        /// Server: a skill that may deal no damage (Convergence) leaves its burning trace along a line.
+        /// No-op outside Ultimate Mode.
+        /// </summary>
+        public void ServerLeaveTraceLine(Vector3 from, Vector3 to)
+        {
+            if (!IsServer || !_netInMode.Value || _data == null || _data.burningTraceAbility == null) return;
+
+            _nextTraceTime = Time.time + _data.traceInterval; // the skill's own hits don't stack a second trace on top
+            int steps = Mathf.Max(1, Mathf.CeilToInt(Vector3.Distance(from, to) / TraceLineSpacing));
+            for (int i = 0; i <= steps; i++)
+                _data.burningTraceAbility.ExecuteDelivery(_abilities, Vector3.Lerp(from, to, i / (float)steps));
         }
 
         private void HandleAbilityActivated(AbilitySlot slot)

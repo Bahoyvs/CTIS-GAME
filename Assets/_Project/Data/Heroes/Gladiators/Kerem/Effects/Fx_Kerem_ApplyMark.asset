@@ -14,3 +14,5 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CBuilding.Abilities.Delivery.ApplyStatusEffectSO
   appliesTo: 0
   statusEffect: {fileID: 11400000, guid: 4b3e7e00000000000000000000000101, type: 2}
+  skipStageBosses: 0
+  oncePerVolley: 1
