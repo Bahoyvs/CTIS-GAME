@@ -1,4 +1,5 @@
 using CBuilding.Abilities;
+using CBuilding.StatusEffects;
 using UnityEngine;
 
 namespace CBuilding.Heroes.Ironworks
@@ -33,6 +34,8 @@ namespace CBuilding.Heroes.Ironworks
         [Header("Cheat death")]
         [Tooltip("GDD: returns with 1 HP and a Shield of 50% max HP.")]
         [Range(0f, 2f)] public float cheatDeathShieldFraction = 0.5f;
+        [Tooltip("HUD marker (Royal Reboot icon) while cheat death is still available. No gameplay effect; keep its duration = the Overdrive duration.")]
+        public EffectDataSO cheatDeathReadyEffect;
 
         public override AbilityRuntime CreateRuntime() => new Runtime();
 

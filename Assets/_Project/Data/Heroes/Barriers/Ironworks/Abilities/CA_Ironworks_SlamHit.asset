@@ -14,13 +14,19 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CBuilding.Abilities.Delivery.ComposedAbilitySO
   abilityId: CA_Ironworks_SlamHit
   displayName: Impact Slam
-  description: 
-  icon: {fileID: 0}
+  description: 'Slam the ground in front: full damage to the main target, 40% splash
+    around it.'
+  icon: {fileID: 2184639802300959243, guid: 97523aa0d2154cb3baf3aea98ed81d94, type: 3}
+  readyFrames: []
+  readyFps: 10
   mode: 0
   cooldown: 5
   channelDuration: 0
+  stunPausesChannel: 0
+  channelBlocksPrimaryAttack: 0
   maxCharges: 1
   blockedBySilence: 1
+  repeatWhileHeld: 0
   delivery: {fileID: 0}
   teamFilter: 0
   effects:

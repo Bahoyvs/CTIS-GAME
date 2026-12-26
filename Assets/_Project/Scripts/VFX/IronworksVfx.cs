@@ -11,7 +11,7 @@ namespace CBuilding.VFX
     /// Ironworks' visuals (art in Art/Sprites/VFX/Ironworks). All cosmetic: the server only reports
     /// what happened (it already ran the gameplay), clients draw it.
     ///   - Primary, Impact Slam: ground splash at the slam spot (A1) + hit spark on the main target (A2).
-    ///     Stage 2 / Stage 3 variants (A3/A4) are slotted but unused until Primary Attack stages exist.
+    ///     In Stage 2 / Stage 3 the splash is the stun (A3) / crush + slow (A4) variant.
     ///   - Passive, beam mode (a deployment is active): looping gauntlet aura (B1), muzzle (B2), tiled
     ///     beam body (B3) and push-wave impact (B4) for every beam shot.
     ///   - Feature, Aegis Feedback: parry flash in front of him (C1) and the shield-gain pulse (C2)
@@ -27,9 +27,9 @@ namespace CBuilding.VFX
         [Header("Primary - Impact Slam")]
         [SerializeField] private PixelFxSprite slamImpactFx;
         [SerializeField] private PixelFxSprite slamHitSparkFx;
-        [Tooltip("Not used yet: Stage 2 (stun) variant of the splash.")]
+        [Tooltip("Stage 2 (stun) variant of the splash.")]
         [SerializeField] private PixelFxSprite slamStage2Fx;
-        [Tooltip("Not used yet: Stage 3 (crush + slow) variant of the splash.")]
+        [Tooltip("Stage 3 (crush + slow) variant of the splash.")]
         [SerializeField] private PixelFxSprite slamStage3Fx;
 
         [Header("Passive - beam mode")]
@@ -63,7 +63,8 @@ namespace CBuilding.VFX
         [Min(0f)] [SerializeField] private float healMinGap = 0.5f;
 
         [Header("Placement")]
-        [SerializeField] private float lift = 0.06f;
+        [Tooltip("Pulled this far towards the camera (invisible on screen: orthographic) so the floor doesn't cut the lower half of the art.")]
+        [SerializeField] private float lift = 0.6f;
         [Tooltip("How far below the sprite's centre the gauntlets are.")]
         [SerializeField] private float handsBelowCentre = 0.1f;
         [Tooltip("How far in front of him the muzzle sits.")]
@@ -124,17 +125,17 @@ namespace CBuilding.VFX
             _beamMode.Value = _kit.HasActiveDeployment && !_kit.InOverdrive;
         }
 
-        private void HandleSlam(GameObject caster, Vector3 spot, Vector3 dir, GameObject primary)
+        private void HandleSlam(GameObject caster, Vector3 spot, Vector3 dir, GameObject primary, int stage)
         {
             if (caster != gameObject) return;
             NetworkObjectReference target = default;
             if (primary != null && primary.TryGetComponent(out NetworkObject no)) target = no;
-            SlamRpc(spot, dir, target);
+            SlamRpc(spot, dir, target, (byte)stage);
         }
 
-        private void HandleBeam(GameObject caster, Vector3 origin, Vector3 dir, float distance, bool hit)
+        private void HandleBeam(GameObject caster, Vector3 dir, float length, float[] hits)
         {
-            if (caster == gameObject) BeamRpc(dir, distance, hit);
+            if (caster == gameObject) BeamRpc(dir, length, hits);
         }
 
         private void HandleBlocked(BaseHero blocker, DamageInfo info, float amount)
@@ -188,7 +189,9 @@ namespace CBuilding.VFX
         [Rpc(SendTo.Everyone, Delivery = RpcDelivery.Unreliable)]
         private void HealWaveRpc()
         {
-            VfxBodies.SetOrder(PixelFxSprite.Spawn(healWaveFx, VfxBodies.Lift(Feet(), lift), Vector3.zero), 55);
+            PixelFxSprite wave = PixelFxSprite.Spawn(healWaveFx, VfxBodies.Lift(Feet(), lift), Vector3.zero);
+            VfxBodies.LiftClear(wave);
+            VfxBodies.SetOrder(wave, 55);
         }
 
         [Rpc(SendTo.Everyone, Delivery = RpcDelivery.Unreliable)]
@@ -243,10 +246,14 @@ namespace CBuilding.VFX
         }
 
         [Rpc(SendTo.Everyone)]
-        private void SlamRpc(Vector3 spot, Vector3 dir, NetworkObjectReference primary)
+        private void SlamRpc(Vector3 spot, Vector3 dir, NetworkObjectReference primary, byte stage)
         {
+            PixelFxSprite splash = stage >= 3 && slamStage3Fx != null ? slamStage3Fx
+                : stage == 2 && slamStage2Fx != null ? slamStage2Fx : slamImpactFx;
             Vector3 ground = new Vector3(spot.x, Feet().y, spot.z);
-            VfxBodies.SetOrder(PixelFxSprite.Spawn(slamImpactFx, VfxBodies.Lift(ground, lift), Vector3.zero), 60);
+            PixelFxSprite crack = PixelFxSprite.Spawn(splash, VfxBodies.Lift(ground, lift), Vector3.zero);
+            VfxBodies.LiftClear(crack);
+            VfxBodies.SetOrder(crack, 60);
 
             if (slamHitSparkFx != null && primary.TryGet(out NetworkObject no))
             {
@@ -256,10 +263,10 @@ namespace CBuilding.VFX
         }
 
         [Rpc(SendTo.Everyone, Delivery = RpcDelivery.Unreliable)]
-        private void BeamRpc(Vector3 dir, float distance, bool hit)
+        private void BeamRpc(Vector3 dir, float length, float[] hits)
         {
             Vector3 hand = HandsPoint() + dir * muzzleForward;
-            Vector3 end = hand + dir * Mathf.Max(0f, distance - muzzleForward);
+            Vector3 end = hand + dir * Mathf.Max(0f, length - muzzleForward);
 
             VfxBodies.SetOrder(PixelFxSprite.Spawn(beamMuzzleFx, hand, dir), 104);
 
@@ -271,7 +278,10 @@ namespace CBuilding.VFX
                 Destroy(body.gameObject, beamLifetime);
             }
 
-            if (hit) VfxBodies.SetOrder(PixelFxSprite.Spawn(beamImpactFx, end, dir), 104);
+            // The beam passes through the whole line: one push-wave on every enemy it hit.
+            if (hits == null) return;
+            foreach (float at in hits)
+                VfxBodies.SetOrder(PixelFxSprite.Spawn(beamImpactFx, hand + dir * Mathf.Max(0f, at - muzzleForward), dir), 104);
         }
 
         [Rpc(SendTo.Everyone)]

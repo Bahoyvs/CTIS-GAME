@@ -3,6 +3,7 @@ using Unity.Netcode;
 using UnityEngine;
 using CBuilding.Core;
 using CBuilding.Heroes;
+using CBuilding.Heroes.Ironworks;
 using CBuilding.StatusEffects;
 
 namespace CBuilding.Enemies
@@ -90,6 +91,15 @@ namespace CBuilding.Enemies
         {
             // (Server-only: enabled=false everywhere else.)
             transform.position += _direction * (_speed * Time.deltaTime);
+
+            // GDD: a Hex Barrier keeps enemy skills out. The wall eats the shot (FP pays for it).
+            IronworksHexBarrier wall = IronworksHexBarrier.FindBlocking(transform.position, _origin);
+            if (wall != null)
+            {
+                wall.ServerAbsorb(_damage, transform.position);
+                Expire(spawnPuddle: false);
+                return;
+            }
 
             foreach (BaseHero hero in BaseHero.ActiveHeroes)
             {

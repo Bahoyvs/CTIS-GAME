@@ -54,7 +54,8 @@ namespace CBuilding.VFX
         [Min(0.05f)] [SerializeField] private float beadDuration = 0.35f;
         [Min(0.05f)] [SerializeField] private float streamDuration = 0.5f;
         [Min(0f)] [SerializeField] private float zapMinGap = 0.8f;
-        [SerializeField] private float lift = 0.03f;
+        [Tooltip("Pulled this far towards the camera (invisible on screen: orthographic) so the floor doesn't cut the lower half of the art.")]
+        [SerializeField] private float lift = 0.5f;
         [SerializeField] private bool hidePlaceholder = true;
         [SerializeField] private int zoneOrder = 52;
         [SerializeField] private int overlayOrder = 104;
@@ -212,7 +213,9 @@ namespace CBuilding.VFX
             if (no != null) id = no.NetworkObjectId;
             if (_lastZap.TryGetValue(id, out float last) && Time.time - last < zapMinGap) return;
             _lastZap[id] = Time.time;
-            float duration = _pylon.tetherSlow != null ? _pylon.tetherSlow.duration : 1.5f;
+            // Reports come at most every zapMinGap: the dial must outlast that gap or it blinks on an enemy
+            // that stays on the tether.
+            float duration = Mathf.Max(_pylon.tetherSlow != null ? _pylon.tetherSlow.duration : 1.5f, zapMinGap + 0.25f);
             ZapRpc(id, enemy.transform.position, duration);
         }
 
@@ -340,6 +343,7 @@ namespace CBuilding.VFX
                 var follow = trail.gameObject.GetComponent<PixelFxFollowFeet>();
                 if (follow == null) follow = trail.gameObject.AddComponent<PixelFxFollowFeet>();
                 follow.target = ally.transform;
+                follow.lift = lift;
                 Destroy(trail.gameObject, boostDuration);
             }
         }

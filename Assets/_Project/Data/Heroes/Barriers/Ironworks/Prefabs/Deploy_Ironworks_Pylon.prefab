@@ -227,7 +227,7 @@ MonoBehaviour:
   beadDuration: 0.35
   streamDuration: 0.5
   zapMinGap: 0.8
-  lift: 0.03
+  lift: 0.5
   hidePlaceholder: 1
   zoneOrder: 52
   overlayOrder: 104

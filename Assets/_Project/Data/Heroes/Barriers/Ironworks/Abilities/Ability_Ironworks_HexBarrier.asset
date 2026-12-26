@@ -14,7 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CBuilding.Heroes.Ironworks.IronworksDeployDataSO
   abilityId: Ability_Ironworks_HexBarrier
   displayName: Hex Barrier
-  description: 
+  description: 'Throw a hex barrier that keeps enemies and their skills out until
+    its Fortification Points run out. Step on it and recast to pick it up: allies
+    inside take 30% less damage for a short time and part of the cooldown is refunded.'
   icon: {fileID: 232121623502711391, guid: 97523aa0d2154cb3baf3aea98ed81d94, type: 3}
   readyFrames: []
   readyFps: 10

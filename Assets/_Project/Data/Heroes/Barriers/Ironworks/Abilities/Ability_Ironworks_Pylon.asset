@@ -14,7 +14,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CBuilding.Heroes.Ironworks.IronworksDeployDataSO
   abilityId: Ability_Ironworks_Pylon
   displayName: Magnetic Pylon
-  description: 
+  description: 'Throw a pylon that tethers to you and nearby allies: a small Shield
+    every 2 s, and enemies crossing a tether are heavily Slowed. Step on it and recast
+    to pick it up: tethered allies gain speed and a large Shield, and part of the
+    cooldown is refunded.'
   icon: {fileID: 3582120683632606194, guid: 97523aa0d2154cb3baf3aea98ed81d94, type: 3}
   readyFrames: []
   readyFps: 10

@@ -254,6 +254,7 @@ MonoBehaviour:
   synergyAoePrefab: {fileID: 0}
   skill1Cooldown: 8
   skill1CastRange: 6
+  reviveRange: 2
 --- !u!114 &3072016564831339104
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -466,6 +467,11 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 256
   beam: {fileID: 11400000, guid: 1e00034cf806c0846953cee0d41481a7, type: 2}
+  stage2PrimaryEffect: {fileID: 11400000, guid: c0d59fee590e02c4eac29a586748fa07, type: 2}
+  stage3PrimaryEffect: {fileID: 11400000, guid: a858d062eaac97a499869934f78b9600, type: 2}
+  stage3SplashEffect: {fileID: 11400000, guid: fe39b202e3b45854486798e603888732, type: 2}
+  stage3SplashRadius: 1.8
+  stage3SplashDamageMultiplier: 1.5
 --- !u!114 &3577859047985349422
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -501,7 +507,7 @@ MonoBehaviour:
   shieldFormDuration: 0.67
   waveMinGap: 0.6
   healMinGap: 0.5
-  lift: 0.06
+  lift: 0.6
   handsBelowCentre: 0.1
   muzzleForward: 0.45
 --- !u!114 &2342339694654545948
@@ -530,7 +536,7 @@ MonoBehaviour:
   pulseArtRadius: 1.9
   markHeight: 0.3
   glitchTime: 0.3
-  lift: 0.06
+  lift: 1
   zoneOrder: 53
   overlayOrder: 106
 --- !u!1 &7017064909612548309

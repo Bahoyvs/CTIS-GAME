@@ -37,6 +37,15 @@ All assets live in `Data/BasicAttacks/<Archetype>/`. Each asset already carries 
 
 Flak note: the explosion triggers on the first enemy hit and on walls; it does not trigger when the shell simply reaches max range (`explodeAtMaxRange` off).
 
+## Ironworks Stage 2/3 (dormant in the MVP's Stage 1)
+
+Read from `SectionManager.CurrentSection`; the beam inherits the same upgrades. All values are provisional.
+
+| Stage | Main target | Splash | Where |
+|---|---|---|---|
+| 2 | Stun 0.8 s (Stage Bosses take bonus damage instead) | as Stage 1 | `Fx_Ironworks_Stage2Stun`, `Effect_Ironworks_SlamStun` |
+| 3 | Crush: Stun 0.8 s, then Slow to 60% speed for 1.5 s | radius 1.8, damage x1.5, Slow to 70% speed for 1.5 s | `Fx_Ironworks_Stage3Crush`, `Fx_Ironworks_Stage3SplashSlow`, `IronworksBasicAttack.stage3SplashRadius/stage3SplashDamageMultiplier` (prefab) |
+
 ## Shared Primary Attack rules in code
 - **Primary Attack Stuns vs bosses:** `PrimaryAttackStunEffectSO` — Stage Bosses take bonus damage instead of the Stun. Elite diminishing returns: **not implemented yet**.
 - **Stage upgrades:** every archetype has a `_Sec1` asset; Stage 2/3 upgrades are added later as `_Sec2/_Sec3` assets in the behaviour's Section slots (null = falls back to the previous Section).

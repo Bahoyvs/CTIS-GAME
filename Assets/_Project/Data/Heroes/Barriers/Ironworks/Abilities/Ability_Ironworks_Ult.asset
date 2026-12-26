@@ -14,7 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CBuilding.Heroes.Ironworks.IronworksUltimateDataSO
   abilityId: Ability_Ironworks_Ult
   displayName: Overdrive Overlord
-  description: 
+  description: 'Overdrive: high speed, Shields twice as often and stronger heals,
+    Taunt nearby enemies every 3 s and leave mini-barriers behind. No Primary Attacks.
+    The first lethal hit leaves you at 1 HP with a Shield of 50% max HP.'
   icon: {fileID: 3431012295765780328, guid: 97523aa0d2154cb3baf3aea98ed81d94, type: 3}
   readyFrames: []
   readyFps: 10
@@ -38,3 +40,4 @@ MonoBehaviour:
   miniBarrierSpacing: 2
   miniBarrierLifetime: 3
   cheatDeathShieldFraction: 0.5
+  cheatDeathReadyEffect: {fileID: 11400000, guid: b86d313c2be318d458f0bdfd6dfc8e6a, type: 2}

@@ -50,8 +50,11 @@ namespace CBuilding.Abilities
         /// <summary>Server: a channel is running (it blocks every other cast).</summary>
         public bool IsChanneling => _isChanneling;
 
-        /// <summary>Server: the running channel forbids the Primary Attack (AbilityDataSO.channelBlocksPrimaryAttack).</summary>
-        public bool IsPrimaryAttackLocked =>
+        /// <summary>Server: a kit mode without Primary Attacks is active (Ironworks' Overdrive).</summary>
+        public bool PrimaryAttackDisabled { get; set; }
+
+        /// <summary>Server: the Primary Attack is forbidden by a kit mode or the running channel (AbilityDataSO.channelBlocksPrimaryAttack).</summary>
+        public bool IsPrimaryAttackLocked => PrimaryAttackDisabled ||
             _isChanneling && _runtimes.TryGetValue(_channelSlot, out var r) && r.Data.channelBlocksPrimaryAttack;
 
         /// <summary>

@@ -12,12 +12,14 @@ namespace CBuilding.Heroes.Ironworks
     ///  - Enemy movement: a carving NavMeshObstacle on the prefab (no code).
     ///  - Enemy damage: heroes inside get a damage guard; any hit whose source is OUTSIDE
     ///    the barrier is eaten by FP instead. FP 0 = the barrier falls.
+    ///  - Enemy projectiles stop at the wall (EnemyProjectile) and enemy debuffs from outside
+    ///    don't land on heroes inside (StatusEffectController.ApplyEffect), both via <see cref="FindBlocking"/>.
     /// Pickup: heroes inside gain <see cref="pickupDamageReduction"/> (GDD: 30% DR, short).
     ///
     /// For bosses (T2): <see cref="Active"/> lists live barriers; use <see cref="Contains"/>,
     /// <see cref="ServerAbsorb"/> (e.g. rocks hitting a barrier) and <see cref="ServerBreak"/>
-    /// (Demolition's dash). Attacks that pass through barriers (Seismic Expanse) need a way
-    /// past the guard — decide with T2.
+    /// (Demolition's dash). Attacks that pass through barriers (Seismic Expanse) carry
+    /// DamageFlags.IgnoresBarriers.
     /// </summary>
     public class IronworksHexBarrier : IronworksDeployment
     {
@@ -50,6 +52,17 @@ namespace CBuilding.Heroes.Ironworks
             d.y = 0f;
             return d.sqrMagnitude <= radius * radius;
         }
+
+        /// <summary>The live barrier that <paramref name="target"/> is inside of and <paramref name="from"/> is outside of, or null.</summary>
+        public static IronworksHexBarrier FindBlocking(Vector3 target, Vector3 from)
+        {
+            foreach (IronworksHexBarrier b in Active)
+                if (b != null && b.IsSpawned && b.Contains(target) && !b.Contains(from)) return b;
+            return null;
+        }
+
+        /// <summary>True when a barrier stands between an enemy skill at <paramref name="from"/> and <paramref name="target"/>.</summary>
+        public static bool Blocks(Vector3 target, Vector3 from) => FindBlocking(target, from) != null;
 
         public override void OnNetworkSpawn()
         {

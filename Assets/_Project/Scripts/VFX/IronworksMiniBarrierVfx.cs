@@ -20,7 +20,8 @@ namespace CBuilding.VFX
         [Tooltip("Spawn animation length (frames / fps) before the idle loop takes over.")]
         [Min(0.05f)] [SerializeField] private float spawnDuration = 0.5f;
         [SerializeField] private bool hidePlaceholder = true;
-        [SerializeField] private float lift = 0.03f;
+        [Tooltip("Pulled this far towards the camera (invisible on screen: orthographic) so the floor doesn't cut the lower half of the art.")]
+        [SerializeField] private float lift = 0.3f;
         [SerializeField] private int order = 52;
 
         private IronworksMiniBarrier _mini;

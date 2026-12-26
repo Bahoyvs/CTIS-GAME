@@ -3,6 +3,7 @@ using Unity.Netcode;
 using UnityEngine;
 using CBuilding.Core;
 using CBuilding.Heroes;
+using CBuilding.Heroes.Ironworks;
 using CBuilding.StatusEffects;
 
 namespace CBuilding.Enemies
@@ -70,7 +71,10 @@ namespace CBuilding.Enemies
                 if (hero == null || !hero.IsAlive) continue;
                 Vector3 delta = hero.transform.position - transform.position;
                 delta.y = 0f;
-                if (delta.sqrMagnitude <= radius * radius) _pulseScratch.Add(hero);
+                if (delta.sqrMagnitude > radius * radius) continue;
+                // A puddle outside a Hex Barrier doesn't reach the heroes inside it.
+                if (IronworksHexBarrier.Blocks(hero.transform.position, transform.position)) continue;
+                _pulseScratch.Add(hero);
             }
 
             foreach (BaseHero hero in _pulseScratch)
@@ -83,7 +87,7 @@ namespace CBuilding.Enemies
                 }
 
                 if (appliedEffect != null && hero.TryGetComponent(out StatusEffectController status))
-                    status.ApplyEffect(appliedEffect, _instigator);
+                    status.ApplyEffect(appliedEffect, _instigator, ignoresBarriers: true); // checked above
             }
         }
 

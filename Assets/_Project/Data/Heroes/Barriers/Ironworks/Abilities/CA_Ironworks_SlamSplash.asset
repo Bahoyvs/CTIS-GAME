@@ -12,16 +12,22 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 18a28dc17962be44d92109323727a8f6, type: 3}
   m_Name: CA_Ironworks_SlamSplash
   m_EditorClassIdentifier: Assembly-CSharp::CBuilding.Abilities.Delivery.ComposedAbilitySO
-  abilityId: 
+  abilityId: CA_Ironworks_SlamSplash
   displayName: Impact Slam (splash)
   description: 
-  icon: {fileID: 0}
+  icon: {fileID: 2184639802300959243, guid: 97523aa0d2154cb3baf3aea98ed81d94, type: 3}
+  readyFrames: []
+  readyFps: 10
   mode: 0
   cooldown: 5
   channelDuration: 0
+  stunPausesChannel: 0
+  channelBlocksPrimaryAttack: 0
   maxCharges: 1
   blockedBySilence: 1
+  repeatWhileHeld: 0
   delivery: {fileID: 0}
   teamFilter: 0
   effects:
   - {fileID: 11400000, guid: d6b41945414ea0a4cb0de864b993b0a4, type: 2}
+  attackInterval: 0

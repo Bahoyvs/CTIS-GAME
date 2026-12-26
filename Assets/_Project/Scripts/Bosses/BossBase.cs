@@ -6,6 +6,7 @@ using CBuilding.Core;
 using CBuilding.Data;
 using CBuilding.Enemies;
 using CBuilding.Heroes;
+using CBuilding.Heroes.Ironworks;
 using CBuilding.StatusEffects;
 
 namespace CBuilding.Bosses
@@ -233,18 +234,21 @@ namespace CBuilding.Bosses
         protected static Vector3 Flat(Vector3 v) { v.y = 0f; return v; }
 
         /// <summary>Damage + optional status on one hero (server).</summary>
-        /// <returns>False when the hit didn't land (dead, or a Barrier Block negated it: no Stun/knockback then).</returns>
+        /// <returns>False when the hit didn't land (dead, or a Block / Hex Barrier negated it: no Stun/knockback then).</returns>
         protected bool HitHero(BaseHero hero, float damage, EffectDataSO effect, DamageFlags flags = DamageFlags.Ability)
         {
             if (hero == null || !hero.IsAlive) return false;
             // Block negates every non-DoT/Hazard hit inside BaseHero.TakeDamage; mirror that for the rider effects.
             bool blocked = (flags & (DamageFlags.DoT | DamageFlags.Hazard)) == 0 && BarrierBlockDataSO.IsBlocking(hero.gameObject);
+            // Same for a Hex Barrier between the boss and the hero (its FP pays for the damage).
+            bool ignoresBarriers = (flags & (DamageFlags.DoT | DamageFlags.IgnoresBarriers)) != 0;
+            blocked |= !ignoresBarriers && IronworksHexBarrier.Blocks(hero.transform.position, transform.position);
             if (damage > 0f)
                 hero.TakeDamage(new DamageInfo(damage, hero.transform.position,
                     Flat(hero.transform.position - transform.position), 0f, gameObject, flags));
             if (blocked || !hero.IsAlive) return false;
             if (effect != null && hero.TryGetComponent(out StatusEffectController s))
-                s.ApplyEffect(effect, gameObject);
+                s.ApplyEffect(effect, gameObject, ignoresBarriers);
             return true;
         }
 

@@ -88,7 +88,7 @@ NavMeshObstacle:
   m_Extents: {x: 0.6, y: 1, z: 0.25}
   m_MoveThreshold: 0.1
   m_Carve: 1
-  m_CarveOnlyStationary: 1
+  m_CarveOnlyStationary: 0
   m_Center: {x: 0, y: 1, z: 0}
   m_TimeToStationary: 0.5
 --- !u!114 &6301523146596732758
@@ -109,7 +109,7 @@ MonoBehaviour:
   despawnFx: {fileID: 1745663040116295645, guid: 3c78d20d652e5a94b8dc920301060840, type: 3}
   spawnDuration: 0.5
   hidePlaceholder: 1
-  lift: 0.03
+  lift: 0.3
   order: 52
 --- !u!1 &5463123595201829560
 GameObject:

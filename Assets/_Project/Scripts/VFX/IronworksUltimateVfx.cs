@@ -42,7 +42,8 @@ namespace CBuilding.VFX
         [Min(0.1f)] [SerializeField] private float pulseArtRadius = 1.9f;
         [Min(0f)] [SerializeField] private float markHeight = 0.3f;
         [Min(0f)] [SerializeField] private float glitchTime = 0.3f;
-        [SerializeField] private float lift = 0.06f;
+        [Tooltip("Pulled this far towards the camera (invisible on screen: orthographic) so the floor doesn't cut the lower half of the art.")]
+        [SerializeField] private float lift = 1f;
         [SerializeField] private int zoneOrder = 53;
         [SerializeField] private int overlayOrder = 106;
 
@@ -202,6 +203,7 @@ namespace CBuilding.VFX
             if (pulse != null)
             {
                 pulse.transform.localScale = Vector3.one * (radius / pulseArtRadius);
+                VfxBodies.LiftClear(pulse);
                 VfxBodies.SetOrder(pulse, zoneOrder);
             }
 

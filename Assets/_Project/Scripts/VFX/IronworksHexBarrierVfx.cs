@@ -16,6 +16,7 @@ namespace CBuilding.VFX
     ///   - FP gone / broken: the walls shatter (E5)
     ///   - picked up (or replaced): the barrier folds away in a gold pulse (E6); on a real pickup each
     ///     ally inside gets a plate-snap and the orbiting DR plates for the length of the effect (E7)
+    ///   - a Fortification Points bar over the barrier, shown once it has been damaged
     /// The old placeholder mesh is hidden on the barrier while the art is in use.
     /// The art was drawn so that scale 2 fits the barrier's default 3 unit radius.
     /// </summary>
@@ -35,6 +36,12 @@ namespace CBuilding.VFX
         [Tooltip("One-shot snap on each ally when the plates land.")]
         [SerializeField] private PixelFxSprite plateSnapFx;
 
+        [Header("Fortification Points bar")]
+        [SerializeField] private Vector2 fpBarSize = new(1.6f, 0.1f);
+        [Min(0f)] [SerializeField] private float fpBarHeight = 1.7f;
+        [SerializeField] private Color fpBarColor = new(0.36f, 0.88f, 1f, 1f);
+        [SerializeField] private Color fpBarBackColor = new(0.07f, 0.09f, 0.18f, 0.85f);
+
         [Header("Timing / placement")]
         [Min(0.05f)] [SerializeField] private float throwDuration = 0.3f;
         [Min(0f)] [SerializeField] private float arcHeight = 1.1f;
@@ -42,15 +49,20 @@ namespace CBuilding.VFX
         [Min(0.05f)] [SerializeField] private float deployDuration = 0.9f;
         [Min(0f)] [SerializeField] private float hitMinGap = 0.12f;
         [Min(0f)] [SerializeField] private float hitHeight = 0.55f;
-        [SerializeField] private float lift = 0.03f;
+        [Tooltip("Pulled this far towards the camera (invisible on screen: orthographic) so the floor doesn't cut the lower half of the art.")]
+        [SerializeField] private float lift = 1.5f;
         [SerializeField] private bool hidePlaceholderMesh = true;
-        [SerializeField] private int zoneOrder = 52;
+        [Tooltip("The barrier itself: just under the bodies (0), so whoever stands inside stays visible.")]
+        [SerializeField] private int zoneOrder = -1;
         [SerializeField] private int overlayOrder = 104;
 
         private IronworksHexBarrier _barrier;
         private PixelFxSprite _idle;
         private Coroutine _intro;
         private float _lastHit;
+        private Transform _fpBar;
+        private Transform _fpFill;
+        private static Sprite _pixel;
 
         private void Awake() => _barrier = GetComponent<IronworksHexBarrier>();
 
@@ -64,6 +76,8 @@ namespace CBuilding.VFX
                 _barrier.ServerAbsorbedHit += HandleHit;
                 _barrier.ServerEnding += HandleEnding;
             }
+            _barrier.FortificationPoints.OnValueChanged += HandleFpChanged;
+            RefreshFpBar(_barrier.FortificationPoints.Value);
             _intro = StartCoroutine(Intro());
         }
 
@@ -73,12 +87,60 @@ namespace CBuilding.VFX
             {
                 _barrier.ServerAbsorbedHit -= HandleHit;
                 _barrier.ServerEnding -= HandleEnding;
+                _barrier.FortificationPoints.OnValueChanged -= HandleFpChanged;
             }
             if (_intro != null) StopCoroutine(_intro);
             if (_idle != null) Destroy(_idle.gameObject);
         }
 
         private Vector3 Ground() => VfxBodies.Lift(transform.position, lift);
+
+        // ---------------- FP bar (every client, from the synced FP) ----------------
+
+        private void HandleFpChanged(float previous, float current) => RefreshFpBar(current);
+
+        private void RefreshFpBar(float fp)
+        {
+            float k = Mathf.Clamp01(fp / _barrier.maxFortificationPoints);
+            // 0 is also the value before the server fills it at spawn.
+            bool show = k > 0f && k < 1f;
+            if (show && _fpBar == null) BuildFpBar();
+            if (_fpBar == null) return;
+            _fpBar.gameObject.SetActive(show);
+            _fpFill.localScale = new Vector3(fpBarSize.x * k, fpBarSize.y, 1f);
+            _fpFill.localPosition = new Vector3(-fpBarSize.x * (1f - k) * 0.5f, 0f, 0f);
+        }
+
+        private void BuildFpBar()
+        {
+            if (_pixel == null)
+            {
+                Texture2D white = Texture2D.whiteTexture;
+                _pixel = Sprite.Create(white, new Rect(0, 0, white.width, white.height), new Vector2(0.5f, 0.5f), white.width);
+            }
+            _fpBar = new GameObject("FpBar").transform;
+            _fpBar.SetParent(transform, false);
+            const float border = 0.05f;
+            BarPart("Back", fpBarBackColor, overlayOrder + 2).localScale = new Vector3(fpBarSize.x + border, fpBarSize.y + border, 1f);
+            _fpFill = BarPart("Fill", fpBarColor, overlayOrder + 3);
+        }
+
+        private Transform BarPart(string partName, Color color, int order)
+        {
+            var part = new GameObject(partName).AddComponent<SpriteRenderer>();
+            part.sprite = _pixel;
+            part.color = color;
+            part.sortingOrder = order;
+            part.transform.SetParent(_fpBar, false);
+            return part.transform;
+        }
+
+        private void LateUpdate()
+        {
+            var cam = Camera.main;
+            if (_fpBar == null || cam == null) return;
+            _fpBar.SetPositionAndRotation(Ground() + cam.transform.up * fpBarHeight, cam.transform.rotation);
+        }
 
         // ---------------- throw -> deploy -> idle ----------------
 

@@ -2,7 +2,9 @@ using System;
 using System.Collections.Generic;
 using CBuilding.Core;
 using CBuilding.Data;
+using CBuilding.Enemies;
 using CBuilding.Heroes;
+using CBuilding.Heroes.Ironworks;
 using Unity.Netcode;
 using UnityEngine;
 
@@ -82,8 +84,12 @@ namespace CBuilding.StatusEffects
         public bool IsStunned => (Flags & (ControlFlags.Stun | ControlFlags.Freeze)) != 0;
         public bool IsStealthed => (Flags & ControlFlags.Stealth) != 0;
 
-        /// <summary>Server-computed product of all active moveSpeedMultipliers.</summary>
-        public float MoveSpeedMultiplier { get; private set; } = 1f;
+        // Replicated: hero movement is owner-authoritative, so a client-owned hero needs the value too.
+        private readonly NetworkVariable<float> _moveSpeedMultiplier = new(
+            1f, NetworkVariableReadPermission.Everyone, NetworkVariableWritePermission.Server);
+
+        /// <summary>Server-computed product of all active moveSpeedMultipliers (valid on every peer).</summary>
+        public float MoveSpeedMultiplier => _moveSpeedMultiplier.Value;
 
         public NetworkList<ActiveEffectSync> SyncedEffects => _syncedEffects;
 
@@ -204,8 +210,10 @@ namespace CBuilding.StatusEffects
 
         /// <summary>
         /// Server-only. Applies an effect, resolving the data's StackingPolicy (GS-5.2).
+        /// An enemy's debuff is stopped by a Hex Barrier standing between it and the hero, unless
+        /// <paramref name="ignoresBarriers"/> (Seismic Expanse, ground zones already under the hero).
         /// </summary>
-        public void ApplyEffect(EffectDataSO data, GameObject source = null)
+        public void ApplyEffect(EffectDataSO data, GameObject source = null, bool ignoresBarriers = false)
         {
             if (!IsServer)
             {
@@ -213,6 +221,9 @@ namespace CBuilding.StatusEffects
                 return;
             }
             if (data == null) return;
+            if (!ignoresBarriers && data.isDebuff && _stunSafetyEnabled && source != null &&
+                source.GetComponent<BaseEnemy>() != null &&
+                IronworksHexBarrier.Blocks(transform.position, source.transform.position)) return;
             bool isStun = IsStun(data);
             if (isStun && IsStunImmune) return;
 
@@ -382,7 +393,7 @@ namespace CBuilding.StatusEffects
                 speed *= effect.Data.moveSpeedMultiplier;
             }
 
-            MoveSpeedMultiplier = speed;
+            _moveSpeedMultiplier.Value = speed;
             _controlFlags.Value = flags;
 
             _syncedEffects.Clear();
