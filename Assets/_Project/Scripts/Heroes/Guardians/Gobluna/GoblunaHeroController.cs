@@ -113,7 +113,7 @@ namespace CBuilding.Heroes.Gobluna
         /// <summary>Server-only cosmetic hook: (caster) — an Ultimate blast just left her hands.</summary>
         public static event System.Action<GameObject> OnUltBlastSent;
 
-        private void HandleAllyDealtDamage(GameObject ally, GameObject victim, float amount)
+        private void HandleAllyDealtDamage(GameObject ally, GameObject victim, float amount, DamageFlags flags)
         {
             if (ally != gameObject || _hero == null || !_hero.IsAlive) return;
 

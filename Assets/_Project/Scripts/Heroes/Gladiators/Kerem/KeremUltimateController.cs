@@ -1,19 +1,19 @@
 using System;
 using System.Collections;
 using CBuilding.Abilities;
+using CBuilding.Abilities.Delivery;
 using CBuilding.Core;
 using CBuilding.StatusEffects;
 using Unity.Netcode;
 using UnityEngine;
-using UnityEngine.UI;
 
 namespace CBuilding.Heroes
 {
     /// <summary>
     /// Kerem Ultimate — Singularity state (sibling of HeroController/AbilityController).
     /// SERVER: leap, Ultimate Mode timer, Singularity bar, burning traces, explosion.
-    /// OWNER: the leap motion (movement is owner-authoritative, same as Gobluna's leap)
-    /// and a small on-screen bar that is visible only during Ultimate Mode.
+    /// OWNER: the leap motion (movement is owner-authoritative, same as Gobluna's leap).
+    /// The on-screen bar is part of KeremHud.
     /// Bar fills from damage Kerem deals, skill uses and distance moved.
     /// </summary>
     [RequireComponent(typeof(AbilityController))]
@@ -54,7 +54,6 @@ namespace CBuilding.Heroes
                 TeamEventBus.OnAllyDealtDamage += HandleDealtDamage;
                 _abilities.OnAbilityActivated += HandleAbilityActivated;
             }
-            if (IsOwner) BuildBarUI();
         }
 
         public override void OnNetworkDespawn()
@@ -64,7 +63,7 @@ namespace CBuilding.Heroes
                 TeamEventBus.OnAllyDealtDamage -= HandleDealtDamage;
                 _abilities.OnAbilityActivated -= HandleAbilityActivated;
             }
-            if (_barRoot != null) Destroy(_barRoot);
+            EndFlight();
         }
 
         // ---------------------------------------------------------------- SERVER
@@ -158,12 +157,14 @@ namespace CBuilding.Heroes
             _lastPos = pos;
         }
 
-        private void HandleDealtDamage(GameObject ally, GameObject victim, float amount)
+        private void HandleDealtDamage(GameObject ally, GameObject victim, float amount, DamageFlags flags)
         {
             if (ally != gameObject || !_netInMode.Value) return;
             AddBar(amount * _data.fillPerDamage);
 
-            // Every hit (Primary, skills, passive) leaves a burning trace, rate-limited.
+            // Every hit (Primary, skills, passive) leaves a burning trace, rate-limited. Burn ticks and the fire on the
+            // ground are not hits: they would light the next trace themselves, and the fire would never go out.
+            if ((flags & DamageFlags.DoT) != 0 || AbilityZone.IsPulsing) return;
             if (_data.burningTraceAbility != null && Time.time >= _nextTraceTime && victim != null)
             {
                 _nextTraceTime = Time.time + _data.traceInterval;
@@ -198,45 +199,34 @@ namespace CBuilding.Heroes
 
             Vector3 start = transform.position;
             destination.y = start.y;
+            BeginFlight(cc);
             for (float t = 0f; t < duration; t += Time.deltaTime)
             {
                 cc.Move(Vector3.Lerp(start, destination, t / duration) - transform.position);
                 yield return null;
             }
             cc.Move(destination - transform.position);
+            EndFlight();
         }
 
-        // ---------------------------------------------------------------- OWNER: bar UI
+        // In the air he passes over enemies and teammates; only the level stops him.
+        private CharacterController _flying;
+        private LayerMask _groundedExcludes;
 
-        // shortcut: code-built bar, no HUD prefab wiring; move into PlayerHUD when the HUD gets hero-specific widgets.
-        private GameObject _barRoot;
-        private RectTransform _barFill;
-
-        private void BuildBarUI()
+        private void BeginFlight(CharacterController cc)
         {
-            _barRoot = new GameObject("Kerem_SingularityBar", typeof(Canvas), typeof(CanvasScaler));
-            var canvas = _barRoot.GetComponent<Canvas>();
-            canvas.renderMode = RenderMode.ScreenSpaceOverlay;
-            canvas.sortingOrder = 50;
-
-            var bg = new GameObject("Background", typeof(Image)).GetComponent<RectTransform>();
-            bg.SetParent(_barRoot.transform, false);
-            bg.anchorMin = bg.anchorMax = new Vector2(0.5f, 0f);
-            bg.pivot = new Vector2(0.5f, 0f);
-            bg.anchoredPosition = new Vector2(0f, 150f);
-            bg.sizeDelta = new Vector2(320f, 14f);
-            bg.GetComponent<Image>().color = new Color(0f, 0f, 0f, 0.6f);
-
-            _barFill = new GameObject("Fill", typeof(Image)).GetComponent<RectTransform>();
-            _barFill.SetParent(bg, false);
-            _barFill.anchorMin = Vector2.zero;
-            _barFill.anchorMax = new Vector2(0f, 1f);
-            _barFill.offsetMin = _barFill.offsetMax = Vector2.zero;
-            _barFill.GetComponent<Image>().color = new Color(1f, 0.45f, 0.1f);
-
-            _barRoot.SetActive(false);
-            _netInMode.OnValueChanged += (_, inMode) => _barRoot.SetActive(inMode);
-            _netBar.OnValueChanged += (_, value) => _barFill.anchorMax = new Vector2(value, 1f);
+            EndFlight();
+            _flying = cc;
+            _groundedExcludes = cc.excludeLayers;
+            cc.excludeLayers = _groundedExcludes | LayerMask.GetMask("Enemy", "Player");
         }
+
+        private void EndFlight()
+        {
+            if (_flying != null) _flying.excludeLayers = _groundedExcludes;
+            _flying = null;
+        }
+
+        private void OnDisable() => EndFlight();
     }
 }

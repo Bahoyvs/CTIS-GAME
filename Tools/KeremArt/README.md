@@ -116,3 +116,24 @@ change the drawing there first, then in the port.
 | K42 | `sing-gather` (ground, front) | the second press: `explosionWindup` (0.35 s) in the ultimate's data; 0 = explode at once |
 | K43 | `sing-nova` (ground, front), `sing-shock` | the explosion, with the ring out to its real radius |
 | K44 | `sing-end` | the mode ends |
+
+The leap passes over enemies and teammates (`excludeLayers` on his CharacterController while he is in the air); only the
+level stops it. Only real hits leave a burning trace: not burn ticks (`DamageFlags.DoT`), not the fire on the ground
+(`AbilityZone.IsPulsing`), or the fire would keep lighting itself.
+
+## Icons and HUD
+
+Icons are 72 px, one pixel to a HUD pixel at 1080p; the passive's is 50 px because the HUD shows it at 0.7. All are drawn by
+`fx/icon.js` on the plate in `fx/_icon.js` (cut corners; gold rim only for the ultimate). Sheets go to
+`Art/Sprites/UI/Icons/Kerem` and `Art/Sprites/UI/Kerem`. **Apply Kerem VFX** sets them on the ability assets, `HeroStats_Kerem`
+and `KeremHud`, the component on `Hero_Kerem` that adds his own parts to the shared ability bar.
+
+| | Art | Where |
+|---|---|---|
+| I01, I02 | `icon-primary`, `icon-seize` | the first circle (he has no right-click skill); Seize while a fully marked enemy is in reach or held |
+| I03 | `icon-passive` | left of the bar; flashes on a kill |
+| I04, I05 | `icon-arcane`, `icon-converge` | their circles; dark only when a press would do nothing (no charge, or Arcane's pause between casts) |
+| I06, I07 | `icon-ult`, `icon-nova` | the ultimate's circle; the second one in Ultimate Mode, uncovered as the bar fills |
+| U01 | `ui-charge-orb`, `ui-charge-diamond` | under Arcane (6) and Convergence (3), at 2x. Frames: 0 empty, 1-8 filling, 9 full, 10-17 gained |
+| U02 | `ui-sing-bar-frame`, `-fill`, `-tip`, `-full` | above the bar during Ultimate Mode, at 3x |
+| U03 | `cursor-aim`, `cursor-claw` | the system cursor, 32x32; the claw snaps shut while he holds somebody |

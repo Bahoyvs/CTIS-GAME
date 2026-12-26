@@ -67,6 +67,7 @@ namespace CBuilding.UI
             RedrawStacks(showCharges ? data.maxCharges : 0);
 
             isCooling = false;
+            maskTaken = false;
             RefreshReadyFrame();
             RefreshRing();
         }
@@ -143,6 +144,9 @@ namespace CBuilding.UI
 
         public void HandleCooldownUpdated(float remaining, float duration)
         {
+            cooldownEnd = Time.time + remaining;
+            cooldownSeconds = duration;
+            if (maskTaken) return;
             if (cooldownRoutine != null) { StopCoroutine(cooldownRoutine); cooldownRoutine = null; }
 
             if (remaining <= 0f)
@@ -164,6 +168,39 @@ namespace CBuilding.UI
                 return; // can't run coroutines while inactive; next event corrects the fill
             }
             cooldownRoutine = StartCoroutine(CooldownRoutine(remaining, Mathf.Max(duration, 0.01f)));
+        }
+
+        // ---- Mask driven by a hero's own HUD part (KeremHud) ----
+
+        private bool maskTaken;
+        private float cooldownEnd, cooldownSeconds;
+
+        /// <summary>From now on <see cref="SetMask"/> drives the dark mask; cooldown events are only remembered.</summary>
+        public void TakeMask()
+        {
+            if (cooldownRoutine != null) { StopCoroutine(cooldownRoutine); cooldownRoutine = null; }
+            maskTaken = true;
+        }
+
+        /// <summary>Back to the slot's own cooldown, wherever it is by now.</summary>
+        public void ReleaseMask()
+        {
+            if (!maskTaken) return;
+            maskTaken = false;
+            isCooling = false;
+            HandleCooldownUpdated(Mathf.Max(0f, cooldownEnd - Time.time), cooldownSeconds);
+        }
+
+        /// <summary>1 = all dark, 0 = ready. No ready pulse: whoever drives the mask shows that its own way.</summary>
+        public void SetMask(float fill)
+        {
+            if (!maskTaken) return;
+            bool cooling = fill > 0f;
+            cooldownMask.enabled = cooling;
+            cooldownMask.fillAmount = fill;
+            if (cooling == isCooling) return;
+            isCooling = cooling;
+            RefreshReadyFrame();
         }
 
         // Event-initiated animation: counts the replicated remaining time down locally.
@@ -322,6 +359,13 @@ namespace CBuilding.UI
         public void HandleChargesUpdated(int charges)
         {
             if (showCharges) RedrawStacks(charges);
+        }
+
+        /// <summary>The slot's plain pips and counter stay off (a hero's own HUD part draws the charges).</summary>
+        public void HideCharges()
+        {
+            showCharges = false;
+            RedrawStacks(0);
         }
 
         private void RedrawStacks(int count)

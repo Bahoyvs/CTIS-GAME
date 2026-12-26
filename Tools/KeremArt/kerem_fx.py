@@ -29,10 +29,19 @@ MAX = 2048
 # effect: group; angles = that many pre-drawn directions in one sheet (option `dir`); variants = one sheet each,
 # {file name: options}; tiled = full-rect sprites, for SpriteRenderer's Tiled mode; packed = every frame cut to what is drawn
 # in it, each with its own pivot (for the big ones).
+# ui = for the HUD: full-rect sprites, frames that don't move stored once, `size` crops the canvas to its middle;
+# cursor = drawn twice as big (32x32, what the system cursor takes) and readable, KeremHud cuts it up.
 # of = the source file when it isn't the effect's own name; opts = options for every render.
 # Not here, because the game draws them itself at the real size and angle: seize-area (Scripts/VFX/KeremSeizeArea.cs)
 # and converge-preview, -pull, -line, -push and -sweep, sing-streak and sing-shock (Scripts/VFX/KeremGroundFx.cs).
+UI = '../../UI/Kerem' # groups are folders under OUT
 EFFECTS = {
+    'icon': dict(group='../../UI/Icons/Kerem', ui=True, variants=dict(
+        {'icon-' + w: {'which': w} for w in ('primary', 'seize', 'arcane', 'converge', 'ult', 'nova')},
+        **{'icon-passive': {'which': 'passive', 'size': 50}})),
+    'ui-charge': dict(group=UI, ui=True, variants={'ui-charge-' + s: {'shape': s} for s in ('orb', 'diamond')}),
+    'ui-sing-bar': dict(group=UI, ui=True, variants={'ui-sing-bar-' + p: {'part': p} for p in ('frame', 'fill', 'tip', 'full')}),
+    'cursor': dict(group=UI, ui=True, cursor=True, variants={'cursor-' + p: {'part': p} for p in ('aim', 'claw')}),
     'cast-flick': dict(group='Primary'),
     'shard-bolt': dict(group='Primary', angles=16),
     'shard-pierce': dict(group='Primary', angles=16),
@@ -109,7 +118,7 @@ def render(name, opts=None):
     return frames, data['meta']['pixelfx']
 
 
-def write(name, group, frames, meta, tiled=False):
+def write(name, group, frames, meta, tiled=False, cursor=False):
     w, h = frames[0].size
     cols = min(len(frames), MAX // w)
     rows = -(-len(frames) // cols)
@@ -124,7 +133,7 @@ def write(name, group, frames, meta, tiled=False):
     ox, oy = meta['pivot']
     # the middle of the origin pixel; a tile starts exactly at its left edge
     write_meta(png, ['%s_%d' % (name, i) for i in range(len(frames))], w, h, 64, TEMPLATE,
-               pivot=(0 if tiled else (ox + 0.5) / w, 1 - (oy + 0.5) / h))
+               pivot=(0 if tiled and group not in (UI, EFFECTS['icon']['group']) else (ox + 0.5) / w, 1 - (oy + 0.5) / h))
     text = open(png + '.meta', encoding='utf8').read()
 
     def place(m):   # write_meta lays out one row; wrap it (Unity counts y from the bottom)
@@ -135,6 +144,8 @@ def write(name, group, frames, meta, tiled=False):
     text = re.sub(r'textureCompression: \d', 'textureCompression: 0', text)
     if tiled:
         text = re.sub(r'spriteMeshType: \d', 'spriteMeshType: 0', text)
+    if cursor:
+        text = re.sub(r'isReadable: \d', 'isReadable: 1', text)
     open(png + '.meta', 'w', encoding='utf8', newline='\n').write(text)
     print('%s: %d frames of %dx%d, %dx%d sheet, %s fps' % (name, len(frames), w, h, w * cols, h * rows, meta['fps']))
 
@@ -178,6 +189,17 @@ def write_packed(name, group, frames, meta):
     print('%s: %d packed frames, %dx%d sheet, %s fps' % (name, len(frames), width, height, meta['fps']))
 
 
+def write_ui(name, e, frames, meta, opts):
+    if all(f.tobytes() == frames[0].tobytes() for f in frames):
+        frames = frames[:1]
+    if 'size' in opts:
+        s, (w, h) = opts['size'], frames[0].size
+        frames = [f.crop(((w - s) // 2, (h - s) // 2, (w + s) // 2, (h + s) // 2)) for f in frames]
+    k = 2 if e.get('cursor') else 1
+    frames = [f.resize((f.width * k, f.height * k), Image.NEAREST) for f in frames]
+    write(name, e['group'], frames, dict(meta, pivot=[f / 2 - 0.5 for f in frames[0].size]), tiled=True, cursor=e.get('cursor', False))
+
+
 def export(name):
     e = EFFECTS[name]
     src, base = e.get('of', name), e.get('opts', {})
@@ -191,6 +213,9 @@ def export(name):
     else:
         for out, opts in e.get('variants', {name: base}).items():
             frames, meta = render(src, opts)
+            if e.get('ui'):
+                write_ui(out, e, frames, meta, opts)
+                continue
             if e.get('packed'):
                 write_packed(out, e['group'], frames, meta)
             else:

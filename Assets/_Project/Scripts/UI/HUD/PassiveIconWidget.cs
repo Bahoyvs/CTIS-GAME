@@ -91,6 +91,7 @@ namespace CBuilding.UI
             if (anchor.parent != null && anchor.parent.GetComponent<LayoutGroup>() != null)
             {
                 rt.SetAsFirstSibling();
+                rt.sizeDelta = size; // for a layout that leaves its children's size alone, as the HUD's does
                 var le = go.AddComponent<LayoutElement>();
                 le.preferredWidth = size.x;
                 le.preferredHeight = size.y;

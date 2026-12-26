@@ -14,13 +14,19 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CBuilding.Heroes.KeremUltimateDataSO
   abilityId: Ability_Kerem_Ultimate
   displayName: Singularity
-  description: Leap into Ultimate Mode; fill the bar and press again for a massive explosion.
-  icon: {fileID: 0}
+  description: Leap into Ultimate Mode; fill the bar and press again for a massive
+    explosion.
+  icon: {fileID: 4492459146188800455, guid: d5f21483bf7a47e9a76448d7e806e0d2, type: 3}
+  readyFrames: []
+  readyFps: 10
   mode: 0
   cooldown: 0
   channelDuration: 0
+  stunPausesChannel: 0
+  channelBlocksPrimaryAttack: 0
   maxCharges: 1
   blockedBySilence: 1
+  repeatWhileHeld: 0
   ultimateCooldown: 60
   leapRange: 9
   leapDuration: 0.45
@@ -36,3 +42,5 @@ MonoBehaviour:
   fillPerSkillUse: 0.12
   fillPerMeter: 0.02
   explosionAbility: {fileID: 11400000, guid: 4b3e7e00000000000000000000000139, type: 2}
+  explosionIcon: {fileID: 372414417095863330, guid: dfde756272be48f1ae31484c63081345, type: 3}
+  explosionWindup: 0.35

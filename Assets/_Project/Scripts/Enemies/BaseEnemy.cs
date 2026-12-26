@@ -547,7 +547,7 @@ namespace CBuilding.Enemies
             // that scale with "damage dealt" should see what actually landed.
             if (amount > 0f && info.Instigator != null && info.Instigator.GetComponent<BaseHero>() != null)
             {
-                TeamEventBus.RaiseAllyDealtDamage(info.Instigator, gameObject, amount);
+                TeamEventBus.RaiseAllyDealtDamage(info.Instigator, gameObject, amount, info.Flags);
             }
 
             // DoT ticks (GS-5) deal damage only — no hitstun/knockback/hit-flash, otherwise

@@ -36,6 +36,7 @@ namespace CBuilding.UI
         private GoblunaSkill2Controller boundS2; // set only for Gobluna
         private GoblunaSkill2DataSO s2Data;
         private bool s2Armed;
+        private KeremHud boundKerem; // set only for Kerem
 
         public void Bind(AbilityController abilities, HeroRole role, HeroController hero = null)
         {
@@ -69,6 +70,9 @@ namespace CBuilding.UI
                 boundRollHero = hero;
                 boundRollHero.OnRollCooldownStarted += HandleRollCooldownStarted;
             }
+
+            boundKerem = abilities.GetComponent<KeremHud>();
+            if (boundKerem != null) boundKerem.Bind(this, abilities);
 
             BindPassive(abilities);
         }
@@ -119,6 +123,8 @@ namespace CBuilding.UI
                 boundS2.NetLocked.OnValueChanged -= HandleS2Locked;
                 boundS2 = null; s2Data = null; s2Armed = false;
             }
+            if (boundKerem != null) boundKerem.Unbind();
+            boundKerem = null;
             if (boundRollHero != null)
             {
                 boundRollHero.OnRollCooldownStarted -= HandleRollCooldownStarted;
@@ -186,7 +192,7 @@ namespace CBuilding.UI
             if (widget != null) widget.PlayIconOverlay(frames, fps);
         }
 
-        private AbilitySlotWidget GetWidget(AbilitySlot slot) => slot switch
+        public AbilitySlotWidget GetWidget(AbilitySlot slot) => slot switch
         {
             AbilitySlot.Feature  => rmbSlot,
             AbilitySlot.Skill1   => qSlot,

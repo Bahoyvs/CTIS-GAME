@@ -156,6 +156,44 @@ namespace CBuilding.EditorTools
             BuildProjectile(BoltPath, DeliveryPath, "Shard", built["ShardBolt"], built["SingOverlayBolt"], built["ShardShatter"], false, built["ShardPierce"]);
             BuildProjectile(OrbPath, OrbDeliveryPath, "Orb", built["ArcaneOrb"], built["SingOverlayOrb"], built["ArcaneCollapse"], true,
                 built["ArcaneMicro1"], built["ArcaneMicro2"], built["ArcaneMicro3"]);
+            ApplyHud(hero);
+        }
+
+        /// <summary>His ability icons (I01-I07) and KeremHud's charges, Singularity bar and cursor (U01-U03).</summary>
+        private static void ApplyHud(GameObject hero)
+        {
+            const string Icons = "Assets/_Project/Art/Sprites/UI/Icons/Kerem/icon-", Parts = "Assets/_Project/Art/Sprites/UI/Kerem/";
+            Sprite Icon(string n) => AssetDatabase.LoadAllAssetsAtPath(Icons + n + ".png").OfType<Sprite>().FirstOrDefault() ?? throw new FileNotFoundException(n);
+
+            SetSprite("Ability_Kerem_Skill1", "icon", Icon("arcane"));
+            SetSprite("Ability_Kerem_Skill2", "icon", Icon("converge"));
+            SetSprite("Ability_Kerem_Ultimate", "icon", Icon("ult"));
+            SetSprite("Ability_Kerem_Ultimate", "explosionIcon", Icon("nova"));
+            SetSprite("HeroStats_Kerem", "PassiveIcon", Icon("passive"));
+
+            var so = new SerializedObject(hero.TryGetComponent(out CBuilding.UI.KeremHud hud) ? hud : hero.AddComponent<CBuilding.UI.KeremHud>());
+            so.FindProperty("primaryIcon").objectReferenceValue = Icon("primary");
+            so.FindProperty("seizeIcon").objectReferenceValue = Icon("seize");
+            LoadFrames(so.FindProperty("orbPip"), Parts + "ui-charge-orb.png");
+            LoadFrames(so.FindProperty("diamondPip"), Parts + "ui-charge-diamond.png");
+            so.FindProperty("barFrame").objectReferenceValue = AssetDatabase.LoadAllAssetsAtPath(Parts + "ui-sing-bar-frame.png").OfType<Sprite>().First();
+            LoadFrames(so.FindProperty("barFill"), Parts + "ui-sing-bar-fill.png");
+            LoadFrames(so.FindProperty("barTip"), Parts + "ui-sing-bar-tip.png");
+            LoadFrames(so.FindProperty("barFull"), Parts + "ui-sing-bar-full.png");
+            so.FindProperty("aimCursor").objectReferenceValue = AssetDatabase.LoadAssetAtPath<Texture2D>(Parts + "cursor-aim.png");
+            so.FindProperty("clawCursor").objectReferenceValue = AssetDatabase.LoadAssetAtPath<Texture2D>(Parts + "cursor-claw.png");
+            so.ApplyModifiedPropertiesWithoutUndo();
+
+            void SetSprite(string asset, string field, Sprite sprite)
+            {
+                string path = AssetDatabase.FindAssets(asset, new[] { KeremData.TrimEnd('/') }).Select(AssetDatabase.GUIDToAssetPath).First(p => Path.GetFileNameWithoutExtension(p) == asset);
+                Object target = AssetDatabase.LoadMainAssetAtPath(path);
+                var data = new SerializedObject(target);
+                data.FindProperty(field).objectReferenceValue = sprite;
+                data.ApplyModifiedPropertiesWithoutUndo();
+                EditorUtility.SetDirty(target);
+                AssetDatabase.SaveAssetIfDirty(target);
+            }
         }
 
         private static string PrefabPath(string name)

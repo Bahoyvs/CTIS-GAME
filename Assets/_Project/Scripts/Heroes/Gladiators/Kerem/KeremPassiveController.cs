@@ -23,7 +23,7 @@ namespace CBuilding.Heroes
     /// it inside the kill event would re-enter the shared delivery overlap buffer.
     /// </summary>
     [RequireComponent(typeof(AbilityController))]
-    public class KeremPassiveController : NetworkBehaviour
+    public class KeremPassiveController : NetworkBehaviour, IPassiveProcSource
     {
         [Header("Explosion")]
         [Tooltip("CA_Kerem_Passive_Explosion — Point Area (castRange large, so it centers on the corpse) + Damage.")]
@@ -90,6 +90,9 @@ namespace CBuilding.Heroes
 
         /// <summary>Every client: a kill shortened at least one running cooldown. Cosmetic.</summary>
         public event Action OnRecharged;
+
+        /// <summary>Owner: a kill set the passive off (the HUD's passive icon flashes).</summary>
+        public event Action OnPassiveProc;
 
         /// <summary>Server: active spirit count (Ultimate/UI hooks, debugging).</summary>
         public int SpiritCount => _spirits.Count;
@@ -180,6 +183,7 @@ namespace CBuilding.Heroes
         private void MalfunctionClientRpc(ulong[] enemyIds, Vector3[] at, bool recharged)
         {
             OnMalfunction?.Invoke(enemyIds, at);
+            if (IsOwner) OnPassiveProc?.Invoke();
             if (recharged) OnRecharged?.Invoke();
         }
 

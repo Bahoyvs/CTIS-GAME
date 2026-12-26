@@ -45,6 +45,18 @@ namespace CBuilding.VFX
         private KeremBasicAttackController _attack;
         private float _scanTimer;
 
+        /// <summary>Any client: is there an enemy with a complete seal that Seize could grab around this point?</summary>
+        public static bool CanSeizeAt(Vector3 point, float radius)
+        {
+            if (Active.Count == 0) return false;
+            foreach (Seal s in Active[0]._seals.Values)
+            {
+                if (s.Stacks < 4 || s.Enemy == null || !s.Enemy.IsAlive || s.Enemy.Tier == EnemyTier.Boss) continue;
+                if ((s.Enemy.transform.position - point).sqrMagnitude <= radius * radius) return true;
+            }
+            return false;
+        }
+
         private void Awake() => _attack = GetComponent<KeremBasicAttackController>();
         private void OnEnable() => Active.Add(this);
 

@@ -19,6 +19,9 @@ namespace CBuilding.Abilities.Delivery
         private static readonly Collider[] Buffer = new Collider[32];
         private readonly HashSet<GameObject> _affectedThisPulse = new();
 
+        /// <summary>Server: a zone is applying its tick right now, so the damage being dealt is the ground's, not a fresh hit.</summary>
+        public static bool IsPulsing { get; private set; }
+
         private ComposedAbilitySO _ability;
         private ZoneDeliverySO _settings;
         private GameObject _caster;
@@ -63,15 +66,20 @@ namespace CBuilding.Abilities.Delivery
                 _settings.hitLayers, QueryTriggerInteraction.Collide);
 
             _affectedThisPulse.Clear();
-            for (int i = 0; i < count; i++)
+            IsPulsing = true;
+            try
             {
-                GameObject root = AbilityTargeting.ResolveRoot(Buffer[i]);
-                if (root == null || !_affectedThisPulse.Add(root)) continue;
-                if (!AbilityTargeting.PassesFilter(root, _caster, _ability.teamFilter)) continue;
+                for (int i = 0; i < count; i++)
+                {
+                    GameObject root = AbilityTargeting.ResolveRoot(Buffer[i]);
+                    if (root == null || !_affectedThisPulse.Add(root)) continue;
+                    if (!AbilityTargeting.PassesFilter(root, _caster, _ability.teamFilter)) continue;
 
-                AbilityTargeting.ApplyEffects(
-                    _ability, root, _caster, Buffer[i].ClosestPoint(transform.position), transform.position);
+                    AbilityTargeting.ApplyEffects(
+                        _ability, root, _caster, Buffer[i].ClosestPoint(transform.position), transform.position);
+                }
             }
+            finally { IsPulsing = false; }
         }
 
 #if UNITY_EDITOR
