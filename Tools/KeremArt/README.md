@@ -76,7 +76,7 @@ All in `KeremPassiveVfx`, from `KeremPassiveController`'s replicated `SpiritStat
 |---|---|---|
 | K22 | `arcane-cast`, 16 angles | `KeremVfx.PlayArcaneCast`, called by the orb when it spawns. It fires on frame 3, so `KeremShardVisual` keeps the orb hidden for 0.1 s and then lets it leave his hand |
 | K23 | `arcane-orb` (16 angles), `arcane-smoke` (5 seeds, big to small) | `PF_Kerem_Orb`: a stretched comet. The smoke stays in the world: `KeremStamps` scatters a puff every 0.17 units |
-| K24 | `arcane-micro`, 3 seeds | `AbilityProjectileVfx` on the orb: a random seed per pierced enemy, 0.07 s late, when the visible orb gets there |
+| K24 | `arcane-micro`, 3 seeds | `AbilityProjectileVfx` on the orb: three per pierced enemy, 0.12 s apart, starting from a random seed, 0.07 s late, when the visible orb gets there |
 | K25 | `arcane-collapse` | `AbilityProjectileVfx`, at max range or on a wall |
 
 ## Skill 2: Convergence

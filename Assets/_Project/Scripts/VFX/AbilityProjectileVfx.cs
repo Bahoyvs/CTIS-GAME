@@ -25,6 +25,12 @@ namespace CBuilding.VFX
         [SerializeField] private PixelFxSprite end;
         [Tooltip("The hit is shown this much later: for a big hit radius, when the visible projectile arrives.")]
         [Min(0f)] [SerializeField] private float hitDelay;
+        [Tooltip("How many hits are shown per enemy, one after the other (Kerem's Arcane: rapid micro-explosions).")]
+        [Min(1)] [SerializeField] private int hitRepeats = 1;
+        [Tooltip("Seconds between two of them.")]
+        [Min(0f)] [SerializeField] private float hitRepeatInterval = 0.12f;
+        [Tooltip("The repeats land up to this far from the first one.")]
+        [Min(0f)] [SerializeField] private float hitRepeatScatter;
         [Tooltip("Play the hit on the target's body (its sprite's centre) instead of where the projectile touched it.")]
         [SerializeField] private bool hitOnTargetBody;
         [Tooltip("Play the hit where the projectile's path crosses the target's body, and the end at the front of the last " +
@@ -89,8 +95,14 @@ namespace CBuilding.VFX
         private void PlayHitClientRpc(Vector3 position, Vector3 direction)
         {
             int pick = Random.Range(0, hitVariants.Length + 1);
-            PixelFxSprite fx = PixelFxSprite.Spawn(pick == 0 ? hit : hitVariants[pick - 1], position, direction);
-            if (fx != null) fx.Delay(hitDelay);
+            for (int i = 0; i < hitRepeats; i++)
+            {
+                int version = (pick + i) % (hitVariants.Length + 1); // the repeats don't all look the same
+                Vector2 off = i == 0 ? Vector2.zero : Random.insideUnitCircle * hitRepeatScatter;
+                PixelFxSprite fx = PixelFxSprite.Spawn(version == 0 ? hit : hitVariants[version - 1],
+                    position + new Vector3(off.x, 0f, off.y), direction);
+                if (fx != null) fx.Delay(hitDelay + i * hitRepeatInterval);
+            }
         }
 
         [ClientRpc]

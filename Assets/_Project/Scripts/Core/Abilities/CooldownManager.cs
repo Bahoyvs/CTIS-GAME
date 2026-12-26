@@ -122,16 +122,26 @@ namespace CBuilding.Abilities
 
             foreach (var kvp in _entries)
             {
-                var e = kvp.Value;
-                if (e.Remaining <= 0f) continue;
-
-                e.Remaining = Mathf.Max(0f, e.Remaining - seconds);
-                if (e.Remaining <= 0f && e.MaxCharges > 1)
-                {
-                    RefillCharge(e);
-                }
-                OnCooldownChanged?.Invoke(kvp.Key, e.Remaining, e.Duration);
+                Reduce(kvp.Key, kvp.Value, seconds);
             }
+        }
+
+        /// <summary>Like <see cref="ReduceAllActive"/>, for one slot only (Kerem's passive: skills, not Ultimate or Primary Attack).</summary>
+        public void ReduceActive(AbilitySlot slot, float seconds)
+        {
+            if (seconds > 0f && _entries.TryGetValue(slot, out var e)) Reduce(slot, e, seconds);
+        }
+
+        private void Reduce(AbilitySlot slot, Entry e, float seconds)
+        {
+            if (e.Remaining <= 0f) return;
+
+            e.Remaining = Mathf.Max(0f, e.Remaining - seconds);
+            if (e.Remaining <= 0f && e.MaxCharges > 1)
+            {
+                RefillCharge(e);
+            }
+            OnCooldownChanged?.Invoke(slot, e.Remaining, e.Duration);
         }
 
         /// <summary>GS-13.3 — while frozen (stunned boss member), cooldown clocks do not advance.</summary>

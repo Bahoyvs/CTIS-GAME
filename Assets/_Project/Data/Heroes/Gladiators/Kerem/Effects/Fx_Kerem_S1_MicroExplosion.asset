@@ -14,7 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CBuilding.Heroes.KeremMicroExplosionEffectSO
   appliesTo: 0
   radius: 1.8
-  damage: 12
+  damage: 4
+  count: 3
+  interval: 0.12
   hitLayers:
     serializedVersion: 2
     m_Bits: 256

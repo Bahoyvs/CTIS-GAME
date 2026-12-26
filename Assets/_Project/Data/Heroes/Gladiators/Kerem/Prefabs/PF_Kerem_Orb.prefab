@@ -169,6 +169,9 @@ MonoBehaviour:
   - {fileID: 3165996677945632689, guid: 2cd795a7b14d24d43a5b988ef4b0ab4e, type: 3}
   end: {fileID: 3165996677945632689, guid: dd164b99de5bf0540856b6e6fd355dc7, type: 3}
   hitDelay: 0.07
+  hitRepeats: 3
+  hitRepeatInterval: 0.12
+  hitRepeatScatter: 0.35
   hitOnTargetBody: 1
   hitOnPath: 0
   hitOnlyWhenPiercing: 0

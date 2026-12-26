@@ -14,7 +14,7 @@ namespace CBuilding.Heroes
     /// Kerem Passive — Chain Malfunction (server-only, sibling of AbilityController).
     /// On a Kerem kill:
     ///   1. the enemy explodes (explosionAbility fired at the corpse),
-    ///   2. every running cooldown / charge clock is reduced by cooldownReduction,
+    ///   2. the charge clocks of Skill 1 and Skill 2 are reduced by cooldownReduction,
     ///   3. one spirit is released per filled mark segment on the corpse. A spirit jumps
     ///      to the nearest different enemy, deals Damage + Slow (spiritAbility's effects),
     ///      and jumps again every spiritInterval for spiritLifetime. If its host dies, its
@@ -28,7 +28,7 @@ namespace CBuilding.Heroes
         [Header("Explosion")]
         [Tooltip("CA_Kerem_Passive_Explosion — Point Area (castRange large, so it centers on the corpse) + Damage.")]
         [SerializeField] private ComposedAbilitySO explosionAbility;
-        [Tooltip("GDD TBD (~0.2 s): reduction of every running cooldown / charge clock per kill.")]
+        [Tooltip("GDD TBD (~0.2 s): reduction of Skill 1's and Skill 2's charge clocks per kill.")]
         [Min(0f)] [SerializeField] private float cooldownReduction = 0.2f;
 
         [Header("Spirits")]
@@ -144,7 +144,8 @@ namespace CBuilding.Heroes
                 _burstPoints.Add(pos);
                 if (explosionAbility != null) explosionAbility.ExecuteDelivery(_abilities, pos);
                 _cooldownMoved = false;
-                _abilities.Cooldowns.ReduceAllActive(cooldownReduction);
+                _abilities.Cooldowns.ReduceActive(AbilitySlot.Skill1, cooldownReduction);
+                _abilities.Cooldowns.ReduceActive(AbilitySlot.Skill2, cooldownReduction);
                 recharged |= _cooldownMoved;
 
                 // Spirits riding the dead enemy get a fresh lifetime and jump now.

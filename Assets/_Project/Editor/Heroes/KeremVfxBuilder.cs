@@ -319,6 +319,9 @@ namespace CBuilding.EditorTools
                 so.FindProperty("end").objectReferenceValue = end;
                 so.FindProperty("hitOnTargetBody").boolValue = isOrb;
                 so.FindProperty("hitDelay").floatValue = isOrb ? 0.07f : 0f;
+                so.FindProperty("hitRepeats").intValue = isOrb ? 3 : 1; // as many as Fx_Kerem_S1_MicroExplosion deals
+                so.FindProperty("hitRepeatInterval").floatValue = 0.12f;
+                so.FindProperty("hitRepeatScatter").floatValue = isOrb ? 0.35f : 0f;
                 so.FindProperty("hitOnPath").boolValue = !isOrb;
                 so.FindProperty("hitOnlyWhenPiercing").boolValue = !isOrb;
                 so.ApplyModifiedPropertiesWithoutUndo();
