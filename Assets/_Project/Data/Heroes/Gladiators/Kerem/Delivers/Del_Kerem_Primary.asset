@@ -12,14 +12,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 07262cec4ba1cbc48b392933a015eaf2, type: 3}
   m_Name: Del_Kerem_Primary
   m_EditorClassIdentifier: Assembly-CSharp::CBuilding.Abilities.Delivery.ProjectileDeliverySO
-  projectilePrefab: {fileID: -4486280381636799712, guid: fc802b376e9ebed4d82637bf3760cd13, type: 3}
+  projectilePrefab: {fileID: -4486280381636799712, guid: 150c157eaf6df4c4a9d64050203118f0, type: 3}
   count: 3
   spreadAngle: 16
   radialSpread: 0
+  parallelSpacing: 0
   speed: 22
   maxRange: 12
   pierceCount: 2
+  damageBonusPerPierce: 0
   explosionRadius: 0
+  explosionDamageMultiplier: 1
+  explodeAtMaxRange: 1
   hitLayers:
     serializedVersion: 2
     m_Bits: 256

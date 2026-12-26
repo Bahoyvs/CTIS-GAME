@@ -12,9 +12,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 83db776a7403bad409997791dc19133b, type: 3}
   m_Name: Effect_Ironworks_HexDR
   m_EditorClassIdentifier: Assembly-CSharp::CBuilding.StatusEffects.EffectDataSO
-  effectId: 
+  effectId: Effect_Ironworks_HexDR
   displayName: Hex Barrier Protection
-  icon: {fileID: 0}
+  icon: {fileID: 2055221389660456289, guid: ef25a3efed824bd8ae5d734a1f90cae3, type: 3}
+  stackIcons: []
+  iconFrames: []
+  iconFps: 8
   isDebuff: 0
   duration: 3
   tickInterval: 0

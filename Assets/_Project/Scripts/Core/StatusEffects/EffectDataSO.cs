@@ -17,6 +17,11 @@ namespace CBuilding.StatusEffects
         public string effectId;
         public string displayName;
         public Sprite icon;
+        [Tooltip("Optional icon per stack count: element 0 = 2 stacks, 1 = 3 stacks... Missing entries fall back to the last one, then to icon.")]
+        public Sprite[] stackIcons;
+        [Tooltip("Optional looping icon animation (e.g. Gobluna's flickering Green Fire). When set, world/HUD icon slots play these frames instead of the static icon. Ignored while a stack icon applies.")]
+        public Sprite[] iconFrames;
+        [Min(1f)] public float iconFps = 8f;
         [Tooltip("Effects marked as debuffs can be filtered by cleanses later.")]
         public bool isDebuff = true;
 
@@ -49,6 +54,22 @@ namespace CBuilding.StatusEffects
         public int EffectHash => string.IsNullOrEmpty(effectId)
             ? name.GetHashCode()
             : effectId.GetHashCode();
+
+        /// <summary>The icon to show for <paramref name="stacks"/> stacks (see <see cref="stackIcons"/>).</summary>
+        public Sprite GetIcon(int stacks)
+        {
+            if (stacks < 2 || stackIcons == null || stackIcons.Length == 0) return icon;
+            Sprite s = stackIcons[Mathf.Min(stacks - 2, stackIcons.Length - 1)];
+            return s != null ? s : icon;
+        }
+
+        /// <summary>Looping frames for <paramref name="stacks"/> stacks, or null = show <see cref="GetIcon"/> statically.</summary>
+        public Sprite[] GetIconFrames(int stacks)
+        {
+            if (iconFrames == null || iconFrames.Length == 0) return null;
+            if (stacks >= 2 && stackIcons != null && stackIcons.Length > 0) return null; // stack art wins
+            return iconFrames;
+        }
 
         public virtual IStatusEffect CreateRuntime()
         {

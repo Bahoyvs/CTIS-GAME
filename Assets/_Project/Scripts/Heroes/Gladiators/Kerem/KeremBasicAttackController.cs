@@ -54,6 +54,10 @@ namespace CBuilding.Heroes
         [SerializeField] private bool slamConsumesMark = true;
         [SerializeField] private EffectDataSO stackingMarkEffect; // the same asset the spread applies — for removal
 
+        [Header("Visuals")]
+        [Tooltip("The gathering visual waits this long after the press, so quick taps don't show it. It still ends when the hold begins.")]
+        [SerializeField] private float chargeVisualDelay = 0.08f;
+
         // §4 compression pattern reused for the 2D drag point: threshold + rate cap.
         private const float DragSendThreshold = 0.15f;
         private const float DragSendInterval = 1f / 14f;
@@ -77,6 +81,21 @@ namespace CBuilding.Heroes
             writePerm: NetworkVariableWritePermission.Server);
 
         public NetworkList<ulong> GrabbedIds => _grabbedIds;
+
+        /// <summary>Every client: the press is turning into a hold; it begins in this many seconds. Cosmetic.</summary>
+        public event System.Action<float> OnChargeBegan;
+        /// <summary>Every client: one enemy was let go (network id, where it was held, true = it broke free by itself, false = slammed).</summary>
+        public event System.Action<ulong, Vector3, bool> OnSeizeEnded;
+
+        public EffectDataSO MarkEffect => stackingMarkEffect;
+        public float GrabRadius => grabRadius;
+        /// <summary>OWNER-side: pressed long enough to count as more than a tap, but the hold hasn't begun.</summary>
+        public bool IsCharging => _hero != null && IsOwner && _hero.AttackPressTime >= chargeVisualDelay;
+        /// <summary>OWNER-side: seconds since the hold began, or -1.</summary>
+        public float LocalHoldTime => _localHoldStart >= 0f ? Time.time - _localHoldStart : -1f;
+
+        private float _localHoldStart = -1f;
+        private bool _chargeShown;
 
         private AbilityController _abilities;
 
@@ -106,6 +125,7 @@ namespace CBuilding.Heroes
         {
             _lastSentDragPoint = aimPoint;
             _nextDragSendTime = 0f;
+            _localHoldStart = Time.time;
             BeginTelekinesisServerRpc(aimPoint);
         }
 
@@ -123,8 +143,33 @@ namespace CBuilding.Heroes
 
         public void OnHoldRelease(HeroController hero)
         {
+            _localHoldStart = -1f;
             ReleaseTelekinesisServerRpc();
         }
+
+        // ---- Visual events ----
+
+        private void UpdateCharge()
+        {
+            if (!IsCharging) { _chargeShown = false; return; }
+            if (_chargeShown) return;
+            _chargeShown = true;
+            float left = Mathf.Max(0.05f, _hero.HoldThreshold - _hero.AttackPressTime);
+            OnChargeBegan?.Invoke(left);
+            ChargeServerRpc(left);
+        }
+
+        [ServerRpc]
+        private void ChargeServerRpc(float seconds) => ChargeClientRpc(seconds);
+
+        [ClientRpc]
+        private void ChargeClientRpc(float seconds)
+        {
+            if (!IsOwner) OnChargeBegan?.Invoke(seconds);
+        }
+
+        [ClientRpc]
+        private void SeizeEndedClientRpc(ulong enemyId, Vector3 heldAt, bool brokeFree) => OnSeizeEnded?.Invoke(enemyId, heldAt, brokeFree);
 
         // ---- SERVER: telekinesis state machine ----
 
@@ -170,6 +215,7 @@ namespace CBuilding.Heroes
 
         private void Update()
         {
+            if (IsOwner) UpdateCharge();
             if (!IsServer || !_holdActive) return;
 
             if (!_isGrabbing)
@@ -186,7 +232,7 @@ namespace CBuilding.Heroes
 
                 if (enemy.Tier == EnemyTier.Elite && Time.time >= _eliteReleaseTime)
                 {
-                    ReleaseOne(i);
+                    ReleaseOne(i, brokeFree: true);
                     _grabbed[i] = null; // keeps index alignment with _grabOffsets
                     continue;
                 }
@@ -215,7 +261,7 @@ namespace CBuilding.Heroes
             if (!_isGrabbing) return;
             _isGrabbing = false;
 
-            for (int i = 0; i < _grabbed.Count; i++) ReleaseOne(i);
+            for (int i = 0; i < _grabbed.Count; i++) ReleaseOne(i, brokeFree: false);
 
             _grabbed.Clear();
             _grabOffsets.Clear();
@@ -225,8 +271,8 @@ namespace CBuilding.Heroes
                 "used", "Telekinesis_Slam", _dragPoint);
         }
 
-        /// <summary>Server: ground, restore AI and slam one grabbed enemy (null-safe).</summary>
-        private void ReleaseOne(int i)
+        /// <summary>Server: ground, restore AI and slam one grabbed enemy (null-safe). brokeFree only changes the visual.</summary>
+        private void ReleaseOne(int i, bool brokeFree)
         {
             BaseEnemy enemy = _grabbed[i];
             if (enemy == null) return;
@@ -235,10 +281,15 @@ namespace CBuilding.Heroes
             if (grabbedEffect != null && status != null) status.RemoveEffect(grabbedEffect);
 
             // Ground + restore AI regardless of slam outcome.
-            Vector3 ground = enemy.transform.position; ground.y = 0f;
+            Vector3 heldAt = enemy.transform.position;
+            Vector3 ground = heldAt; ground.y = 0f;
             enemy.transform.position = ground;
             if (enemy.TryGetComponent<NavMeshAgent>(out var agent)) agent.enabled = true;
-            if (enemy.TryGetComponent<NetworkObject>(out var netObj)) _grabbedIds.Remove(netObj.NetworkObjectId);
+            if (enemy.TryGetComponent<NetworkObject>(out var netObj))
+            {
+                _grabbedIds.Remove(netObj.NetworkObjectId);
+                if (enemy.IsAlive) SeizeEndedClientRpc(netObj.NetworkObjectId, heldAt, brokeFree);
+            }
 
             // Rec #6 edge resolution AT SLAM TIME: dead target just skips; a shielded
             // target eats the slam normally through the shield.

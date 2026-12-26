@@ -14,8 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CBuilding.Abilities.Delivery.ComposedAbilitySO
   abilityId: CA_Bahadir_S2_Mark
   displayName: Skill2 Mark Shot
-  description:
-  icon: {fileID: 0}
+  description: 
+  icon: {fileID: 6050315224062963216, guid: edd5012095fbc2049831e16cd0b82dd9, type: 3}
   mode: 0
   cooldown: 0
   channelDuration: 0

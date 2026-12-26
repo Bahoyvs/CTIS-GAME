@@ -139,6 +139,8 @@ GameObject:
   - component: {fileID: 6194136327729326068}
   - component: {fileID: 4352172548413639213}
   - component: {fileID: 9148560220987131655}
+  - component: {fileID: 3577859047985349422}
+  - component: {fileID: 2342339694654545948}
   m_Layer: 7
   m_Name: Hero_Ironworks
   m_TagString: Untagged
@@ -252,6 +254,7 @@ MonoBehaviour:
   synergyAoePrefab: {fileID: 0}
   skill1Cooldown: 8
   skill1CastRange: 6
+  reviveRange: 2
 --- !u!114 &3072016564831339104
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -464,6 +467,78 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 256
   beam: {fileID: 11400000, guid: 1e00034cf806c0846953cee0d41481a7, type: 2}
+  stage2PrimaryEffect: {fileID: 11400000, guid: c0d59fee590e02c4eac29a586748fa07, type: 2}
+  stage3PrimaryEffect: {fileID: 11400000, guid: a858d062eaac97a499869934f78b9600, type: 2}
+  stage3SplashEffect: {fileID: 11400000, guid: fe39b202e3b45854486798e603888732, type: 2}
+  stage3SplashRadius: 1.8
+  stage3SplashDamageMultiplier: 1.5
+--- !u!114 &3577859047985349422
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5919461068272317267}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: df2dcf37a35eb2b438afb7113ece3cce, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CBuilding.VFX.IronworksVfx
+  ShowTopMostFoldoutHeaderGroup: 1
+  slamImpactFx: {fileID: 3062953421184384342, guid: 4bd7499a8328ced499aec063bb35a053, type: 3}
+  slamHitSparkFx: {fileID: 6281893241170909283, guid: e8044995aed3097448904ff5033953c7, type: 3}
+  slamStage2Fx: {fileID: 4427987276303834907, guid: 92dbb5c3ccb29414fad7dd82556129f0, type: 3}
+  slamStage3Fx: {fileID: 7492964304604069187, guid: f7814bd0b891ba04782ffe93b1fab632, type: 3}
+  beamAuraFx: {fileID: 6277791860956017277, guid: 6cffaa907d64902419aeffcc5a4fec59, type: 3}
+  beamMuzzleFx: {fileID: 787007175431583680, guid: 7ce61ca7302b98547a14388419a54367, type: 3}
+  beamBodyFx: {fileID: 4078389926499208908, guid: 8f27734b6f4544d4ba15b88b85951a7f, type: 3}
+  beamImpactFx: {fileID: 6161464999514161143, guid: ede6880c31a3c644781c4fee0f576fb0, type: 3}
+  beamLifetime: 0.3
+  parryFx: {fileID: 7158254549175731387, guid: 8bca38d2f76c7c74c9fa3135c48690ea, type: 3}
+  shieldGainFx: {fileID: 4167283084765870096, guid: 1927efe2ed5d77f42bcd42c008b0cb3b, type: 3}
+  parryDistance: 0.9
+  shieldGainDelay: 0.2
+  shieldFormFx: {fileID: 5180289899017887473, guid: 40bdba9c68e309d499b6991e00e6f376, type: 3}
+  shieldIdleFx: {fileID: 1106007545518718393, guid: 680ed5d2e7b88394199531b50af1ced5, type: 3}
+  shieldBreakFx: {fileID: 1709141236053719793, guid: e0d0e66f806ceff4fa56ff64579ceafc, type: 3}
+  healWaveFx: {fileID: 2860222300650241256, guid: dbcb07b4faefc494b964180cef351348, type: 3}
+  healReceivedFx: {fileID: 7615984332708059076, guid: 52cc410627aa3884a981e69fc2cdf00e, type: 3}
+  pickupFx: {fileID: 5725602497203981568, guid: 0aa3bbccdf0b7fc44aac93a292a132bb, type: 3}
+  shieldFormDuration: 0.67
+  waveMinGap: 0.6
+  healMinGap: 0.5
+  lift: 0.6
+  handsBelowCentre: 0.1
+  muzzleForward: 0.45
+--- !u!114 &2342339694654545948
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5919461068272317267}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d7fe275e30e00194cb3dfc82434e7769, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CBuilding.VFX.IronworksUltimateVfx
+  ShowTopMostFoldoutHeaderGroup: 1
+  activationFx: {fileID: 4268850233343467936, guid: 891d45b38053bcb46b6a21575a6a5e9b, type: 3}
+  auraFx: {fileID: 7296534866448451271, guid: 225f3dc470586854caad8436f1d5cc29, type: 3}
+  afterimageFx: {fileID: 3259592493732078919, guid: b3caac0ad13aeb5438646b43e88125b7, type: 3}
+  tauntPulseFx: {fileID: 4863377268981869364, guid: 1303a00d8b9e8344fb4fafd819af4193, type: 3}
+  tauntMarkFx: {fileID: 3434300357012520840, guid: 5b330afc4fac92a48911f1c9df5e458a, type: 3}
+  rebootFx: {fileID: 5740112483114508018, guid: 10a97a0ec30f9074e9eb352edf47e1b7, type: 3}
+  endFx: {fileID: 5684140129469314073, guid: 8b34b48344300e542b72411c7b918ef5, type: 3}
+  activationDuration: 1.1
+  afterimageGap: 0.09
+  afterimageMinSpeed: 1.5
+  pulseArtRadius: 1.9
+  markHeight: 0.3
+  glitchTime: 0.3
+  lift: 1
+  zoneOrder: 53
+  overlayOrder: 106
 --- !u!1 &7017064909612548309
 GameObject:
   m_ObjectHideFlags: 0

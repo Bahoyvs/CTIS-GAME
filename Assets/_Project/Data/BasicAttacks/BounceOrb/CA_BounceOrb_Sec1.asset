@@ -17,10 +17,14 @@ MonoBehaviour:
   description: Launches a slow, heavy orb that bounces to the nearest different enemy
     within a small radius (up to 2 bounces total), dealing light AoE damage on each
     bounce.
-  icon: {fileID: 0}
+  icon: {fileID: 141659729281192560, guid: 7f1fd0a4a9354033bfb3f111dbe037f6, type: 3}
+  readyFrames: []
+  readyFps: 10
   mode: 0
   cooldown: 0
   channelDuration: 0
+  stunPausesChannel: 0
+  channelBlocksPrimaryAttack: 0
   maxCharges: 1
   blockedBySilence: 1
   delivery: {fileID: 11400000, guid: 60b10a5e000000000000000000000301, type: 2}

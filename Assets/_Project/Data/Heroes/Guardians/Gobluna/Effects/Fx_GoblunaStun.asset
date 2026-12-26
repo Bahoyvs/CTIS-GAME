@@ -16,7 +16,7 @@ MonoBehaviour:
   displayName: Fate Stun
   icon: {fileID: 0}
   isDebuff: 1
-  duration: 1.75
+  duration: 1.5
   tickInterval: 0
   stackingPolicy: 0
   maxStacks: 1

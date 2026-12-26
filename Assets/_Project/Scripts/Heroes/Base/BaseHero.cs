@@ -56,6 +56,9 @@ namespace CBuilding.Heroes
         public event Action<float> OnShieldChanged;        // All peers: current shield total.
         public event Action<float> OnShieldAbsorbed;       // Server-only: damage the shield just ate (Ironworks passive).
 
+        /// <summary>Server-only: asked when a hit would kill this hero; true = survive it at 1 HP (Ironworks' Overdrive).</summary>
+        public Func<bool> ServerCheatDeath { get; set; }
+
         // GS-16: spawn registry so HUD panels (local HUD, teammate panel) can discover
         // heroes event-driven on every peer — no scene scans, no polling.
         public static readonly System.Collections.Generic.List<BaseHero> ActiveHeroes = new();
@@ -154,7 +157,12 @@ namespace CBuilding.Heroes
             if (info.Instigator != null && !info.IsHealing) incoming *= MvpTuningSO.Current.EnemyDamageMultiplier;
             float mitigated = Mathf.Max(0f, incoming - Stats.GetStat(StatType.Armor));
             mitigated = AbsorbWithShield(mitigated);
-            _netHealth.Value = Mathf.Max(0f, _netHealth.Value - mitigated);
+            float left = Mathf.Max(0f, _netHealth.Value - mitigated);
+            // Cheat death: only asked about a hit that really kills (after modifiers, armor and Shield).
+            if (left <= 0f && (info.Flags & DamageFlags.BypassModifiers) == 0 &&
+                ServerCheatDeath != null && ServerCheatDeath())
+                left = 1f;
+            _netHealth.Value = left;
             OnDamaged?.Invoke(info);
 
             CombatLogManager.LogAction(DisplayName, "took", $"{mitigated:F0} damage", transform.position);

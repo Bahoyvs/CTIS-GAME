@@ -32,6 +32,9 @@ namespace CBuilding.Data
         [Header("Presentation (Lobby & UI)")]
         [Tooltip("Portrait used in the lobby roster grid and top-bar slots.")]
         public Sprite Icon;
+        [Tooltip("Small passive icon shown left of the ability bar (the Passive has no ability circle). " +
+                 "Empty = no passive icon. Flashes when the hero's IPassiveProcSource reports a proc.")]
+        public Sprite PassiveIcon;
         [Tooltip("Visual-only prefab shown at the lobby desks: SpriteRenderer/Animator only, " +
                  "NO NetworkObject, NO controllers. Falls back to a bare Icon sprite if empty.")]
         public GameObject LobbyAvatarPrefab;

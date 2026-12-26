@@ -15,7 +15,7 @@ MonoBehaviour:
   abilityId: Ability_Bahadir_Skill1
   displayName: Skill1
   description: Two-form weapon; each cast auto-alternates Form0/Form1.
-  icon: {fileID: 21300000, guid: 875114aca69f563448ce269ac7aa97aa, type: 3}
+  icon: {fileID: -2222913951507567702, guid: edd5012095fbc2049831e16cd0b82dd9, type: 3}
   mode: 0
   cooldown: 6
   channelDuration: 0
@@ -23,5 +23,17 @@ MonoBehaviour:
   blockedBySilence: 1
   form0Ability: {fileID: 11400000, guid: 8a4d1c0e8a4d1c0e8a4d1c0e8a4d0014, type: 2}
   form1Ability: {fileID: 11400000, guid: 8a4d1c0e8a4d1c0e8a4d1c0e8a4d0015, type: 2}
-  chainDamageEffect: {fileID: 11400000, guid: 8a4d1c0e8a4d1c0e8a4d1c0e8a4d0006, type: 2}
-  chainSlowEffect: {fileID: 11400000, guid: 8a4d1c0e8a4d1c0e8a4d1c0e8a4d000c, type: 2}
+  flipTo1Frames:
+  - {fileID: -813775878417527462, guid: d9c318a00609a4242a49bb5f44d2cd46, type: 3}
+  - {fileID: 4073543331624371054, guid: d9c318a00609a4242a49bb5f44d2cd46, type: 3}
+  - {fileID: -1607193358660961720, guid: d9c318a00609a4242a49bb5f44d2cd46, type: 3}
+  - {fileID: 4526311391456437547, guid: d9c318a00609a4242a49bb5f44d2cd46, type: 3}
+  - {fileID: -834778985116992034, guid: d9c318a00609a4242a49bb5f44d2cd46, type: 3}
+  - {fileID: 8181202505797758102, guid: d9c318a00609a4242a49bb5f44d2cd46, type: 3}
+  flipTo0Frames:
+  - {fileID: -1421600478148953469, guid: e486da8ce8468204cafcf87875ea0e7b, type: 3}
+  - {fileID: -4194476255384825615, guid: e486da8ce8468204cafcf87875ea0e7b, type: 3}
+  - {fileID: -8369594658749387142, guid: e486da8ce8468204cafcf87875ea0e7b, type: 3}
+  - {fileID: -3605270478694579546, guid: e486da8ce8468204cafcf87875ea0e7b, type: 3}
+  - {fileID: -463119147266176081, guid: e486da8ce8468204cafcf87875ea0e7b, type: 3}
+  - {fileID: -8841946713560974729, guid: e486da8ce8468204cafcf87875ea0e7b, type: 3}

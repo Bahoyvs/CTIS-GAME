@@ -1,0 +1,820 @@
+fileFormatVersion: 2
+guid: 2264ef3df716498085b4233c2cc204ee
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 64
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: sing-nova-front_0
+      rect:
+        serializedVersion: 2
+        x: 746
+        y: 197
+        width: 303
+        height: 183
+      alignment: 9
+      pivot: {x: 0.5, y: 0.3907103825136612}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3c5cd8dea842270d0800000000000000
+      internalID: 4141624589560838741
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-nova-front_1
+      rect:
+        serializedVersion: 2
+        x: 287
+        y: 387
+        width: 433
+        height: 205
+      alignment: 9
+      pivot: {x: 0.5, y: 0.35365853658536583}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0e5e9ac7c9181cff0800000000000000
+      internalID: 403645558092650215
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-nova-front_2
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 382
+        width: 285
+        height: 210
+      alignment: 9
+      pivot: {x: 0.48947368421052634, y: 0.330952380952381}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9811075d8d5137c80800000000000000
+      internalID: 3004259250896508262
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-nova-front_3
+      rect:
+        serializedVersion: 2
+        x: 888
+        y: 624
+        width: 338
+        height: 248
+      alignment: 9
+      pivot: {x: 0.492603550295858, y: 0.3326612903225806}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a608a68bf0a997fc0800000000000000
+      internalID: 3943936076974621722
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-nova-front_4
+      rect:
+        serializedVersion: 2
+        x: 879
+        y: 1170
+        width: 378
+        height: 292
+      alignment: 9
+      pivot: {x: 0.4933862433862434, y: 0.3167808219178082}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 23ecfdc707a1acad0800000000000000
+      internalID: 245615260669276972
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-nova-front_5
+      rect:
+        serializedVersion: 2
+        x: 1305
+        y: 1487
+        width: 407
+        height: 300
+      alignment: 9
+      pivot: {x: 0.4926289926289926, y: 0.33499999999999996}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6237ac316d732d050800000000000000
+      internalID: 2733103433091106557
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-nova-front_6
+      rect:
+        serializedVersion: 2
+        x: 438
+        y: 1474
+        width: 426
+        height: 313
+      alignment: 9
+      pivot: {x: 0.49413145539906106, y: 0.3338658146964856}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1ef921f913b179920800000000000000
+      internalID: 722069479131970938
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-nova-front_7
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1464
+        width: 436
+        height: 323
+      alignment: 9
+      pivot: {x: 0.49426605504587157, y: 0.33281733746130027}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a27c155f220272380800000000000000
+      internalID: 3345640795956278541
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-nova-front_8
+      rect:
+        serializedVersion: 2
+        x: 445
+        y: 596
+        width: 441
+        height: 276
+      alignment: 9
+      pivot: {x: 0.4954648526077097, y: 0.2155797101449275}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 33262dd510c653c80800000000000000
+      internalID: 2849553561202400506
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-nova-front_9
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 594
+        width: 443
+        height: 278
+      alignment: 9
+      pivot: {x: 0.49548532731376976, y: 0.22122302158273377}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4b06071c6e6a9d060800000000000000
+      internalID: 603452396339194985
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-nova-front_10
+      rect:
+        serializedVersion: 2
+        x: 884
+        y: 880
+        width: 442
+        height: 281
+      alignment: 9
+      pivot: {x: 0.49660633484162897, y: 0.2295373665480427}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: beb65428b08ce4d90800000000000000
+      internalID: 1775995955079867453
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-nova-front_11
+      rect:
+        serializedVersion: 2
+        x: 442
+        y: 876
+        width: 440
+        height: 285
+      alignment: 9
+      pivot: {x: 0.4965909090909091, y: 0.24035087719298243}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d37b7e2aff765c6b0800000000000000
+      internalID: 1314133946519317569
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-nova-front_12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 874
+        width: 440
+        height: 287
+      alignment: 9
+      pivot: {x: 0.4965909090909091, y: 0.24912891986062713}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f6d89d64e33303f60800000000000000
+      internalID: 2203864309737038397
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-nova-front_13
+      rect:
+        serializedVersion: 2
+        x: 1259
+        y: 1171
+        width: 439
+        height: 291
+      alignment: 9
+      pivot: {x: 0.4977220956719818, y: 0.2594501718213058}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e2699c8cf4e448b50800000000000000
+      internalID: 3554410813444757129
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-nova-front_14
+      rect:
+        serializedVersion: 2
+        x: 439
+        y: 1167
+        width: 438
+        height: 295
+      alignment: 9
+      pivot: {x: 0.4988584474885845, y: 0.2728813559322034}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3fc958c620294c8a0800000000000000
+      internalID: 1661307370212350705
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-nova-front_15
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1163
+        width: 437
+        height: 299
+      alignment: 9
+      pivot: {x: 0.5, y: 0.28260869565217395}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2ff2dc75ce50d4540800000000000000
+      internalID: 492342291654529874
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-nova-front_16
+      rect:
+        serializedVersion: 2
+        x: 866
+        y: 1484
+        width: 437
+        height: 303
+      alignment: 9
+      pivot: {x: 0.5, y: 0.29537953795379535}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 48b2011a02c89c670800000000000000
+      internalID: 2581814646689505659
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-nova-front_17
+      rect:
+        serializedVersion: 2
+        x: 1228
+        y: 645
+        width: 393
+        height: 227
+      alignment: 9
+      pivot: {x: 0.494910941475827, y: 0.32378854625550657}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 299999dce302d4420800000000000000
+      internalID: 1260336907643704566
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-nova-front_18
+      rect:
+        serializedVersion: 2
+        x: 722
+        y: 397
+        width: 369
+        height: 195
+      alignment: 9
+      pivot: {x: 0.45663956639566394, y: 0.26410256410256405}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cfd1910e20f0a01e0800000000000000
+      internalID: 2466775005189472389
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-nova-front_19
+      rect:
+        serializedVersion: 2
+        x: 373
+        y: 196
+        width: 371
+        height: 184
+      alignment: 9
+      pivot: {x: 0.4568733153638814, y: 0.2744565217391305}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0437d614c4503afb0800000000000000
+      internalID: 2273770659369449691
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-nova-front_20
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 195
+        width: 371
+        height: 185
+      alignment: 9
+      pivot: {x: 0.4568733153638814, y: 0.32162162162162167}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fe4442d72d11ec630800000000000000
+      internalID: 3974348715196964351
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-nova-front_21
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 19
+        width: 372
+        height: 174
+      alignment: 9
+      pivot: {x: 0.45564516129032256, y: 0.3132183908045977}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 486896de961fcbca0800000000000000
+      internalID: 3249976182150151887
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-nova-front_22
+      rect:
+        serializedVersion: 2
+        x: 1051
+        y: 198
+        width: 372
+        height: 182
+      alignment: 9
+      pivot: {x: 0.45564516129032256, y: 0.3708791208791209}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 29b27c9f715fc4b90800000000000000
+      internalID: 3424380213243999825
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-nova-front_23
+      rect:
+        serializedVersion: 2
+        x: 1093
+        y: 402
+        width: 372
+        height: 190
+      alignment: 9
+      pivot: {x: 0.45564516129032256, y: 0.42894736842105263}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e779cf1d83e819620800000000000000
+      internalID: 1399071198451929495
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-nova-front_24
+      rect:
+        serializedVersion: 2
+        x: 374
+        y: 20
+        width: 372
+        height: 173
+      alignment: 9
+      pivot: {x: 0.45564516129032256, y: 0.40751445086705207}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c3bd7d729d4b21800800000000000000
+      internalID: 4146868172449781467
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-nova-front_25
+      rect:
+        serializedVersion: 2
+        x: 748
+        y: 35
+        width: 371
+        height: 158
+      alignment: 9
+      pivot: {x: 0.45417789757412397, y: 0.3892405063291139}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 20d606b3a48918000800000000000000
+      internalID: 1495658076351856684
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-nova-front_26
+      rect:
+        serializedVersion: 2
+        x: 1121
+        y: 127
+        width: 371
+        height: 66
+      alignment: 9
+      pivot: {x: 0.45417789757412397, y: 0.2954545454545454}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 782e80d3d3231e220800000000000000
+      internalID: 3336160795015327321
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-nova-front_27
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 371
+        height: 17
+      alignment: 9
+      pivot: {x: 0.45417789757412397, y: 1.6176470588235294}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 28868d65b4a8e6ae0800000000000000
+      internalID: 2239818124707121571
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-nova-front_28
+      rect:
+        serializedVersion: 2
+        x: 373
+        y: 16
+        width: 1
+        height: 1
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4091e11070c385420800000000000000
+      internalID: 2907934772490877843
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-nova-front_29
+      rect:
+        serializedVersion: 2
+        x: 376
+        y: 16
+        width: 1
+        height: 1
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b633093880caa2d90800000000000000
+      internalID: 3165853979046502907
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      sing-nova-front_0: 4141624589560838741
+      sing-nova-front_1: 403645558092650215
+      sing-nova-front_2: 3004259250896508262
+      sing-nova-front_3: 3943936076974621722
+      sing-nova-front_4: 245615260669276972
+      sing-nova-front_5: 2733103433091106557
+      sing-nova-front_6: 722069479131970938
+      sing-nova-front_7: 3345640795956278541
+      sing-nova-front_8: 2849553561202400506
+      sing-nova-front_9: 603452396339194985
+      sing-nova-front_10: 1775995955079867453
+      sing-nova-front_11: 1314133946519317569
+      sing-nova-front_12: 2203864309737038397
+      sing-nova-front_13: 3554410813444757129
+      sing-nova-front_14: 1661307370212350705
+      sing-nova-front_15: 492342291654529874
+      sing-nova-front_16: 2581814646689505659
+      sing-nova-front_17: 1260336907643704566
+      sing-nova-front_18: 2466775005189472389
+      sing-nova-front_19: 2273770659369449691
+      sing-nova-front_20: 3974348715196964351
+      sing-nova-front_21: 3249976182150151887
+      sing-nova-front_22: 3424380213243999825
+      sing-nova-front_23: 1399071198451929495
+      sing-nova-front_24: 4146868172449781467
+      sing-nova-front_25: 1495658076351856684
+      sing-nova-front_26: 3336160795015327321
+      sing-nova-front_27: 2239818124707121571
+      sing-nova-front_28: 2907934772490877843
+      sing-nova-front_29: 3165853979046502907
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -15,7 +15,7 @@ MonoBehaviour:
   abilityId: CA_PierceBolt_Sec3
   displayName: 
   description: 
-  icon: {fileID: 0}
+  icon: {fileID: -3202278017535786019, guid: edd5012095fbc2049831e16cd0b82dd9, type: 3}
   mode: 0
   cooldown: 5
   channelDuration: 0

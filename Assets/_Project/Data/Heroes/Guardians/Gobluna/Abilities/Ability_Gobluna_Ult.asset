@@ -14,14 +14,28 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CBuilding.Abilities.Delivery.ComposedAbilitySO
   abilityId: Ability_Gobluna_Ult
   displayName: Bouncing Blessing
-  description: 18s mode - each blast heals her 40% max HP - ally-bouncing blasts, Skill1 CD 0.4s.
-  icon: {fileID: 0}
+  description: 18s mode - each blast heals her 40% max HP - ally-bouncing blasts,
+    Skill1 CD 0.4s.
+  icon: {fileID: 3812685922957204577, guid: 7f1fd0a4a9354033bfb3f111dbe037f6, type: 3}
+  readyFrames:
+  - {fileID: 894824811072505931, guid: 1f04d9045c034cef8fbde2660b89f129, type: 3}
+  - {fileID: 1375012582507454981, guid: 1f04d9045c034cef8fbde2660b89f129, type: 3}
+  - {fileID: 3385789140896174052, guid: 1f04d9045c034cef8fbde2660b89f129, type: 3}
+  - {fileID: 978068523880658731, guid: 1f04d9045c034cef8fbde2660b89f129, type: 3}
+  - {fileID: 670183692662038966, guid: 1f04d9045c034cef8fbde2660b89f129, type: 3}
+  - {fileID: 296650540810336433, guid: 1f04d9045c034cef8fbde2660b89f129, type: 3}
+  - {fileID: 3166110711765136168, guid: 1f04d9045c034cef8fbde2660b89f129, type: 3}
+  - {fileID: 1925524855624405199, guid: 1f04d9045c034cef8fbde2660b89f129, type: 3}
+  readyFps: 10
   mode: 0
   cooldown: 60
   channelDuration: 0
+  stunPausesChannel: 0
+  channelBlocksPrimaryAttack: 0
   maxCharges: 1
   blockedBySilence: 1
   delivery: {fileID: 11400000, guid: 8a4d1c0e8a4d1c0e8a4d1c0e8a4d0017, type: 2}
   teamFilter: 2
   effects:
   - {fileID: 11400000, guid: 60b10a5e000000000000000000000208, type: 2}
+  attackInterval: 0

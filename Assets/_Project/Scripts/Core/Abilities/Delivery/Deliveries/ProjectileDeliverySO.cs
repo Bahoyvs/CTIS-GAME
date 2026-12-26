@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using Unity.Netcode;
 using UnityEngine;
 
@@ -23,6 +24,8 @@ namespace CBuilding.Abilities.Delivery
         [Range(0f, 180f)] public float spreadAngle = 20f;
         [Tooltip("Distribute projectiles over a full 360° circle (TL's 8-way vines).")]
         public bool radialSpread = false;
+        [Tooltip("> 0 = the volley flies PARALLEL (all along the aim direction), side by side this many world units apart, instead of fanning out. Ignored when radialSpread is on. Gobluna S1: 3 parallel darts.")]
+        [Min(0f)] public float parallelSpacing = 0f;
 
         [Header("Flight")]
         [Min(0.1f)] public float speed = 14f;
@@ -67,10 +70,23 @@ namespace CBuilding.Abilities.Delivery
             baseDir.y = 0f;
             baseDir = baseDir.sqrMagnitude > 0.01f ? baseDir.normalized : ctx.Caster.transform.forward;
 
+            bool parallel = !radialSpread && parallelSpacing > 0f && count > 1;
+            Vector3 side = Vector3.Cross(Vector3.up, baseDir); // right of the aim direction
+
+            // Shared by the whole volley, so effects can tell a target's first hit from the rest.
+            var volleyHits = count > 1 ? new HashSet<GameObject>() : null;
+
             for (int i = 0; i < count; i++)
             {
                 float angle;
-                if (radialSpread)
+                Vector3 lateral = Vector3.zero;
+                if (parallel)
+                {
+                    // Side by side, centred on the aim line: -(n-1)/2 .. +(n-1)/2 spacings.
+                    angle = 0f;
+                    lateral = side * ((i - (count - 1) * 0.5f) * parallelSpacing);
+                }
+                else if (radialSpread)
                 {
                     angle = (360f / count) * i;
                 }
@@ -81,14 +97,14 @@ namespace CBuilding.Abilities.Delivery
                 }
 
                 Vector3 dir = Quaternion.Euler(0f, angle, 0f) * baseDir;
-                Vector3 spawnPos = ctx.Origin + dir * 0.6f + Vector3.up * 0.5f;
+                Vector3 spawnPos = ctx.Origin + dir * 0.6f + lateral + Vector3.up * 0.5f;
 
                 NetworkObject instance = Object.Instantiate(
                     projectilePrefab, spawnPos, Quaternion.LookRotation(dir));
 
                 if (instance.TryGetComponent<AbilityProjectile>(out var projectile))
                 {
-                    projectile.ServerConfigure(ctx.Ability, this, ctx.Caster, dir); // BEFORE Spawn
+                    projectile.ServerConfigure(ctx.Ability, this, ctx.Caster, dir, volleyHits); // BEFORE Spawn
                 }
                 instance.Spawn(true);
             }

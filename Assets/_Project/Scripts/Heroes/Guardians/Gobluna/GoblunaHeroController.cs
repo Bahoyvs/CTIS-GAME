@@ -32,7 +32,7 @@ namespace CBuilding.Heroes.Gobluna
     /// </summary>
     [RequireComponent(typeof(AbilityController))]
     [RequireComponent(typeof(StatusEffectController))]
-    public class GoblunaHeroController : NetworkBehaviour
+    public class GoblunaHeroController : NetworkBehaviour, IPassiveProcSource
     {
         [Header("Siphoner passive")]
         [Tooltip("Radius of the ally search around the DAMAGED TARGET (not around Gobluna).")]
@@ -58,11 +58,22 @@ namespace CBuilding.Heroes.Gobluna
         [Tooltip("GDD 03-5: sending a blast heals Gobluna for 40% of her max HP.")]
         [Range(0f, 1f)] [SerializeField] private float blastSelfHealRatio = 0.4f;
 
+        [Header("HUD")]
+        [Tooltip("Min seconds between passive-icon flashes sent to the owner (DoT ticks proc constantly).")]
+        [Min(0f)] [SerializeField] private float passiveFlashMinGap = 0.4f;
+
+        /// <summary>Owner-side: the Siphoner passive just healed someone (HUD passive icon flash).</summary>
+        public event System.Action OnPassiveProc;
+        private float _nextPassiveFlashTime;
+
         private AbilityController _abilities;
         private StatusEffectController _status;
         private BaseHero _hero;
         private Coroutine _ultLoop;
         private float _ultModeEndTime;
+
+        /// <summary>Server: is her Ultimate mode (Effect_GoblunaUltMode) currently running?</summary>
+        public bool IsUltModeActive => ultModeEffect != null && _status != null && _status.HasEffect(ultModeEffect);
 
         private void Awake()
         {
@@ -97,7 +108,12 @@ namespace CBuilding.Heroes.Gobluna
         /// darts, green fire DoT ticks, ult blast path damage) — they all funnel through
         /// BaseEnemy.TakeDamage → TeamEventBus, so nothing here cares which ability hit.
         /// </summary>
-        private void HandleAllyDealtDamage(GameObject ally, GameObject victim, float amount)
+        /// <summary>Server-only cosmetic hook: (Gobluna, damaged victim) — the Siphoner just healed someone off this hit.</summary>
+        public static event System.Action<GameObject, GameObject> OnSiphonPulse;
+        /// <summary>Server-only cosmetic hook: (caster) — an Ultimate blast just left her hands.</summary>
+        public static event System.Action<GameObject> OnUltBlastSent;
+
+        private void HandleAllyDealtDamage(GameObject ally, GameObject victim, float amount, DamageFlags flags)
         {
             if (ally != gameObject || _hero == null || !_hero.IsAlive) return;
 
@@ -114,6 +130,7 @@ namespace CBuilding.Heroes.Gobluna
             if (healAmount <= 0f) return;
 
             Vector3 center = victim.transform.position;
+            bool anyHealed = false;
             float sqrRadius = siphonRadius * siphonRadius;
 
             for (int i = 0; i < BaseHero.ActiveHeroes.Count; i++)
@@ -126,11 +143,26 @@ namespace CBuilding.Heroes.Gobluna
                 float healed = hero.ServerHeal(healAmount);
                 if (healed > 0f)
                 {
+                    anyHealed = true;
+                    TeamEventBus.RaiseHealVfx(gameObject, hero.gameObject, HealVfxSize.Small);
                     // Feeds the Skill2 resource bar through the same pipeline as HealEffectSO.
                     TeamEventBus.RaiseAllyHealedAlly(gameObject, hero.gameObject, healed);
                 }
             }
+
+            if (anyHealed)
+            {
+                OnSiphonPulse?.Invoke(gameObject, victim); // GOB-PS-01: heal wave at the damaged spot
+                if (Time.time >= _nextPassiveFlashTime)
+                {
+                    _nextPassiveFlashTime = Time.time + passiveFlashMinGap;
+                    PassiveProcRpc();
+                }
+            }
         }
+
+        [Rpc(SendTo.Owner)]
+        private void PassiveProcRpc() => OnPassiveProc?.Invoke();
 
         // ---------------------------------------------------------------- Ultimate mode (SERVER)
 
@@ -188,6 +220,7 @@ namespace CBuilding.Heroes.Gobluna
             {
                 yield return wait;
                 if (Time.time >= _ultModeEndTime) break;
+                if (_hero != null && !_hero.IsAlive) continue; // Glitch Form: no blasts (and no 40% self-heal) while down
                 SpawnBlast();
             }
             _ultLoop = null;
@@ -210,9 +243,14 @@ namespace CBuilding.Heroes.Gobluna
                 blast.ServerConfigure(gameObject, _ultModeEndTime - Time.time); // BEFORE Spawn
             }
             instance.Spawn(true);
+            OnUltBlastSent?.Invoke(gameObject);
 
             float healed = _hero.ServerHeal(_hero.Stats.GetStat(StatType.MaxHealth) * blastSelfHealRatio);
-            if (healed > 0f) TeamEventBus.RaiseAllyHealedAlly(gameObject, gameObject, healed); // feeds the Skill2 bar like HealEffectSO
+            if (healed > 0f)
+            {
+                TeamEventBus.RaiseAllyHealedAlly(gameObject, gameObject, healed); // feeds the Skill2 bar like HealEffectSO
+                TeamEventBus.RaiseHealVfx(gameObject, gameObject, HealVfxSize.Medium);
+            }
         }
 
         // ---------------------------------------------------------------- Feature leap (SERVER → OWNER)

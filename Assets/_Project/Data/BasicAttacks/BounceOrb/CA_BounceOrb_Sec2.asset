@@ -16,10 +16,14 @@ MonoBehaviour:
   displayName: Bounce Orb
   description: Section 2 - Bounce total is 4. The orb can now also bounce to you,
     healing you.
-  icon: {fileID: 0}
+  icon: {fileID: 141659729281192560, guid: 7f1fd0a4a9354033bfb3f111dbe037f6, type: 3}
+  readyFrames: []
+  readyFps: 10
   mode: 0
   cooldown: 0
   channelDuration: 0
+  stunPausesChannel: 0
+  channelBlocksPrimaryAttack: 0
   maxCharges: 1
   blockedBySilence: 1
   delivery: {fileID: 11400000, guid: ef5dd0b13cb343d196a548919564d94b, type: 2}

@@ -1,4 +1,5 @@
 using CBuilding.Core;
+using CBuilding.Enemies;
 using CBuilding.Heroes;
 using UnityEngine;
 
@@ -45,15 +46,18 @@ namespace CBuilding.Abilities.Delivery
         public readonly Vector3 CastOrigin;  // for displacement direction (push away / pull toward)
         /// <summary>Scales damage for this one hit (Pierce Bolt S2: damage grows per enemy pierced). 1 = unchanged.</summary>
         public readonly float DamageMultiplier;
+        /// <summary>False = another projectile of the same volley already hit this target (see ApplyStatusEffectSO.oncePerVolley).</summary>
+        public readonly bool FirstOfVolley;
 
         public EffectContext(GameObject target, GameObject caster, Vector3 hitPoint, Vector3 castOrigin,
-            float damageMultiplier = 1f)
+            float damageMultiplier = 1f, bool firstOfVolley = true)
         {
             Target = target;
             Caster = caster;
             HitPoint = hitPoint;
             CastOrigin = castOrigin;
             DamageMultiplier = damageMultiplier;
+            FirstOfVolley = firstOfVolley;
         }
 
         public bool TargetIsHero => Target.GetComponent<BaseHero>() != null;
@@ -77,10 +81,12 @@ namespace CBuilding.Abilities.Delivery
 
             bool isSelf = root == caster;
             bool isHero = root.GetComponent<BaseHero>() != null;
+            // Bahadır's Bodyguards are enemies fighting for the heroes: never a hero ability's enemy target.
+            bool isHeroAlly = !isHero && root.TryGetComponent(out BaseEnemy enemy) && enemy.IsHeroAlly;
 
             return filter switch
             {
-                TeamFilter.Enemies => !isHero && !isSelf,
+                TeamFilter.Enemies => !isHero && !isSelf && !isHeroAlly,
                 TeamFilter.Allies => isHero && !isSelf,
                 TeamFilter.AlliesAndSelf => isHero,
                 TeamFilter.EnemiesAndAllies => !isSelf,
@@ -91,11 +97,12 @@ namespace CBuilding.Abilities.Delivery
 
         /// <summary>Runs the ability's whole effect list against one target.</summary>
         public static void ApplyEffects(ComposedAbilitySO ability, GameObject targetRoot,
-            GameObject caster, Vector3 hitPoint, Vector3 castOrigin, float damageMultiplier = 1f)
+            GameObject caster, Vector3 hitPoint, Vector3 castOrigin, float damageMultiplier = 1f,
+            bool firstOfVolley = true)
         {
             if (targetRoot == null || ability.effects == null) return;
 
-            var ctx = new EffectContext(targetRoot, caster, hitPoint, castOrigin, damageMultiplier);
+            var ctx = new EffectContext(targetRoot, caster, hitPoint, castOrigin, damageMultiplier, firstOfVolley);
             for (int i = 0; i < ability.effects.Length; i++)
             {
                 if (ability.effects[i] != null) ability.effects[i].Apply(in ctx);

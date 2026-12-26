@@ -14,13 +14,19 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CBuilding.Heroes.KeremSkill2DataSO
   abilityId: Ability_Kerem_Skill2
   displayName: Convergence
-  description: Pulls nearby enemies into a line in front of Kerem, then pushes them away and Stuns them.
-  icon: {fileID: 0}
+  description: Pulls nearby enemies into a line in front of Kerem, then pushes them
+    away and Stuns them.
+  icon: {fileID: 3320762796687859099, guid: a05578b3ede54a7cb9bbd6cb6806b269, type: 3}
+  readyFrames: []
+  readyFps: 10
   mode: 3
   cooldown: 9
   channelDuration: 0
+  stunPausesChannel: 0
+  channelBlocksPrimaryAttack: 0
   maxCharges: 3
   blockedBySilence: 1
+  repeatWhileHeld: 0
   pullRadius: 6
   lineStart: 1.5
   lineLength: 5

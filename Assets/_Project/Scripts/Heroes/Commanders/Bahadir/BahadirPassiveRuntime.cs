@@ -15,6 +15,9 @@ namespace CBuilding.Heroes.Bahadir
     /// </summary>
     public class BahadirPassiveRuntime : IPassiveTrigger
     {
+        /// <summary>Server-side: a Speed Sync pulse went off from this caster (VFX hook).</summary>
+        public static event System.Action<GameObject> OnSpeedSyncProc;
+
         private readonly ComposedAbilitySO _buffAbility;
         private readonly float _proximityCheckInterval;
         private readonly float _proximityRange;
@@ -78,6 +81,7 @@ namespace CBuilding.Heroes.Bahadir
             if (_procCooldownTimer > 0f || _buffAbility == null) return;
             _procCooldownTimer = _procCooldown;
             _buffAbility.ExecuteDelivery(_controller, _controller.transform.position);
+            OnSpeedSyncProc?.Invoke(_controller.gameObject);
         }
     }
 }

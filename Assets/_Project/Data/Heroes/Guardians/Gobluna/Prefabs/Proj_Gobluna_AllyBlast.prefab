@@ -14,6 +14,7 @@ GameObject:
   - component: {fileID: 602000000000000005}
   - component: {fileID: 602000000000000006}
   - component: {fileID: 602000000000000007}
+  - component: {fileID: 5302268210739270560}
   m_Layer: 0
   m_Name: Proj_Gobluna_AllyBlast
   m_TagString: Untagged
@@ -33,7 +34,8 @@ Transform:
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 0.35, y: 0.35, z: 0.35}
   m_ConstrainProportionsScale: 1
-  m_Children: []
+  m_Children:
+  - {fileID: 5437544477847592262}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &602000000000000003
@@ -44,7 +46,7 @@ SpriteRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 602000000000000001}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 0
   m_ReceiveShadows: 0
   m_DynamicOccludee: 1
@@ -103,7 +105,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 602000000000000001}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 917dd40021d65e24c979270084aa8fe7, type: 3}
   m_Name: 
@@ -193,11 +195,112 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 372dd28863d69534889ed1c6c7afa998, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CBuilding.Heroes.Gobluna.AllyBounceProjectile
+  ShowTopMostFoldoutHeaderGroup: 1
   speed: 5
   hitRadius: 0.6
-  allySearchRadius: 14
+  allySearchRadius: 0
   healPerArrival: 30
   damagePerPass: 15
   enemyHitLayers:
     serializedVersion: 2
     m_Bits: 4294967295
+--- !u!114 &5302268210739270560
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 602000000000000001}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f0764e7b3b3856140b8a7e96f868c216, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CBuilding.VFX.GoblunaBlastVisual
+  orb: {fileID: 3352782000690368267}
+  trailPuffFx: {fileID: 2956899487221525562, guid: 2d3443b8caae819468f5e71da705afb2, type: 3}
+  puffSpacing: 0.28
+--- !u!1001 &544510170951492401
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 602000000000000002}
+    m_Modifications:
+    - target: {fileID: 4629097946407426820, guid: 911b370a6e8ee5047a7cd0b6a5a27e75, type: 3}
+      propertyPath: m_Name
+      value: VFX_Gobluna_U_Blast
+      objectReference: {fileID: 0}
+    - target: {fileID: 5546311554847784567, guid: 911b370a6e8ee5047a7cd0b6a5a27e75, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 2.857143
+      objectReference: {fileID: 0}
+    - target: {fileID: 5546311554847784567, guid: 911b370a6e8ee5047a7cd0b6a5a27e75, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 2.857143
+      objectReference: {fileID: 0}
+    - target: {fileID: 5546311554847784567, guid: 911b370a6e8ee5047a7cd0b6a5a27e75, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 2.857143
+      objectReference: {fileID: 0}
+    - target: {fileID: 5546311554847784567, guid: 911b370a6e8ee5047a7cd0b6a5a27e75, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5546311554847784567, guid: 911b370a6e8ee5047a7cd0b6a5a27e75, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5546311554847784567, guid: 911b370a6e8ee5047a7cd0b6a5a27e75, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5546311554847784567, guid: 911b370a6e8ee5047a7cd0b6a5a27e75, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5546311554847784567, guid: 911b370a6e8ee5047a7cd0b6a5a27e75, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5546311554847784567, guid: 911b370a6e8ee5047a7cd0b6a5a27e75, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5546311554847784567, guid: 911b370a6e8ee5047a7cd0b6a5a27e75, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5546311554847784567, guid: 911b370a6e8ee5047a7cd0b6a5a27e75, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5546311554847784567, guid: 911b370a6e8ee5047a7cd0b6a5a27e75, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5546311554847784567, guid: 911b370a6e8ee5047a7cd0b6a5a27e75, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 911b370a6e8ee5047a7cd0b6a5a27e75, type: 3}
+--- !u!114 &3352782000690368267 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 2956899487221525562, guid: 911b370a6e8ee5047a7cd0b6a5a27e75, type: 3}
+  m_PrefabInstance: {fileID: 544510170951492401}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: db357bc649e74874bbb333736113f797, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CBuilding.VFX.PixelFxSprite
+--- !u!4 &5437544477847592262 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 5546311554847784567, guid: 911b370a6e8ee5047a7cd0b6a5a27e75, type: 3}
+  m_PrefabInstance: {fileID: 544510170951492401}
+  m_PrefabAsset: {fileID: 0}

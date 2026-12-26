@@ -12,17 +12,24 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 18a28dc17962be44d92109323727a8f6, type: 3}
   m_Name: CA_Ironworks_Beam
   m_EditorClassIdentifier: Assembly-CSharp::CBuilding.Abilities.Delivery.ComposedAbilitySO
-  abilityId: 
+  abilityId: CA_Ironworks_Beam
   displayName: Pylon Beam
-  description: 
-  icon: {fileID: 0}
+  description: 'While a deployment is active: a long-range beam that pushes enemies
+    back.'
+  icon: {fileID: 3797538173559546938, guid: 97523aa0d2154cb3baf3aea98ed81d94, type: 3}
+  readyFrames: []
+  readyFps: 10
   mode: 0
   cooldown: 5
   channelDuration: 0
+  stunPausesChannel: 0
+  channelBlocksPrimaryAttack: 0
   maxCharges: 1
   blockedBySilence: 1
+  repeatWhileHeld: 0
   delivery: {fileID: 11400000, guid: b80a75c8359e7a44f95ce13af0af93ac, type: 2}
   teamFilter: 0
   effects:
   - {fileID: 11400000, guid: 2227cb3d5f9ae984fbf371502ca935a7, type: 2}
   - {fileID: 11400000, guid: 44c61342a7dbf554e9c189fa0ffcd0b3, type: 2}
+  attackInterval: 0

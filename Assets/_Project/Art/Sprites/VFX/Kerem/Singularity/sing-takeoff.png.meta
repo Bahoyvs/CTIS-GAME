@@ -1,0 +1,406 @@
+fileFormatVersion: 2
+guid: 9fc8f78b55a444ab892ef84f98eec868
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 64
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: sing-takeoff_0
+      rect:
+        serializedVersion: 2
+        x: 196
+        y: 156
+        width: 169
+        height: 86
+      alignment: 9
+      pivot: {x: 0.5, y: 0.4941860465116279}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9e7cf5ad31ad18020800000000000000
+      internalID: 1688914452713614227
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-takeoff_1
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 149
+        height: 77
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b9fcc56783c10e3f0800000000000000
+      internalID: 3780131874585570227
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-takeoff_2
+      rect:
+        serializedVersion: 2
+        x: 151
+        y: 20
+        width: 100
+        height: 57
+      alignment: 9
+      pivot: {x: 0.495, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 768c38190c3febc50800000000000000
+      internalID: 2982902521558233398
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-takeoff_3
+      rect:
+        serializedVersion: 2
+        x: 253
+        y: 44
+        width: 55
+        height: 33
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fb1af2c9538528720800000000000000
+      internalID: 1604430409711408154
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-takeoff_4
+      rect:
+        serializedVersion: 2
+        x: 111
+        y: 122
+        width: 83
+        height: 120
+      alignment: 9
+      pivot: {x: 0.5, y: 0.1791666666666667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2244a19a4cb826c80800000000000000
+      internalID: 55311899298047779
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-takeoff_5
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 79
+        width: 109
+        height: 163
+      alignment: 9
+      pivot: {x: 0.5, y: 0.17484662576687116}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e70b40ed4487c02d0800000000000000
+      internalID: 3799770961634583669
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-takeoff_6
+      rect:
+        serializedVersion: 2
+        x: 290
+        y: 247
+        width: 127
+        height: 176
+      alignment: 9
+      pivot: {x: 0.5, y: 0.19034090909090906}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 22e4bf9a573b40af0800000000000000
+      internalID: 1334704774866262216
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-takeoff_7
+      rect:
+        serializedVersion: 2
+        x: 149
+        y: 245
+        width: 139
+        height: 178
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2050561797752809}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d333e76c578d1bbb0800000000000000
+      internalID: 1745329781335090031
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-takeoff_8
+      rect:
+        serializedVersion: 2
+        x: 149
+        y: 426
+        width: 145
+        height: 180
+      alignment: 9
+      pivot: {x: 0.5, y: 0.20833333333333337}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 310b40c3bf5f863c0800000000000000
+      internalID: 749109214030172455
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-takeoff_9
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 425
+        width: 147
+        height: 181
+      alignment: 9
+      pivot: {x: 0.5, y: 0.21270718232044195}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 26cedac2cea7382d0800000000000000
+      internalID: 2460071640218865490
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-takeoff_10
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 244
+        width: 147
+        height: 179
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2150837988826816}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b01ac4415c76ebab0800000000000000
+      internalID: 3605429397442799555
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-takeoff_11
+      rect:
+        serializedVersion: 2
+        x: 296
+        y: 426
+        width: 147
+        height: 180
+      alignment: 9
+      pivot: {x: 0.5, y: 0.20833333333333337}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4ba6616cd062f1d10800000000000000
+      internalID: 3051609341741966713
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      sing-takeoff_0: 1688914452713614227
+      sing-takeoff_1: 3780131874585570227
+      sing-takeoff_2: 2982902521558233398
+      sing-takeoff_3: 1604430409711408154
+      sing-takeoff_4: 55311899298047779
+      sing-takeoff_5: 3799770961634583669
+      sing-takeoff_6: 1334704774866262216
+      sing-takeoff_7: 1745329781335090031
+      sing-takeoff_8: 749109214030172455
+      sing-takeoff_9: 2460071640218865490
+      sing-takeoff_10: 3605429397442799555
+      sing-takeoff_11: 3051609341741966713
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -41,6 +41,18 @@ namespace CBuilding.Heroes.Bahadir
         private readonly List<Collider> _ignoredColliders = new();
         private float _nextRescanTime;
         private bool _ghosting;
+        private float _timedGhostUntil; // > 0 while a timed ghost (Form 0 ride) runs
+
+        /// <summary>
+        /// OWNER: pass through enemies for <paramref name="seconds"/> without Stealth (the
+        /// Form 0 ride). Stealth starting or ending meanwhile doesn't cut it short.
+        /// </summary>
+        public void OwnerGhostFor(float seconds)
+        {
+            if (!IsOwner || seconds <= 0f) return;
+            _timedGhostUntil = Mathf.Max(_timedGhostUntil, Time.time + seconds);
+            if (!_ghosting) BeginGhosting();
+        }
 
         private void Awake()
         {
@@ -68,7 +80,7 @@ namespace CBuilding.Heroes.Bahadir
             bool isStealthed = (current & ControlFlags.Stealth) != 0;
 
             if (isStealthed && !wasStealthed) BeginGhosting();
-            else if (!isStealthed && wasStealthed) EndGhosting();
+            else if (!isStealthed && wasStealthed && Time.time >= _timedGhostUntil) EndGhosting();
         }
 
         private void BeginGhosting()
@@ -85,6 +97,12 @@ namespace CBuilding.Heroes.Bahadir
 
         private void Update()
         {
+            if (_timedGhostUntil > 0f && Time.time >= _timedGhostUntil)
+            {
+                _timedGhostUntil = 0f;
+                if (_status == null || !_status.IsStealthed) EndGhosting();
+            }
+
             if (!_ghosting || Time.time < _nextRescanTime) return;
             _nextRescanTime = Time.time + rescanInterval;
             IgnoreCollisionWithAllEnemies();

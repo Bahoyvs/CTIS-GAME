@@ -3,6 +3,7 @@ using CBuilding.Abilities;
 using CBuilding.Core;
 using CBuilding.Data;
 using CBuilding.Enemies;
+using CBuilding.StatusEffects;
 using Unity.Netcode;
 using UnityEngine;
 
@@ -20,7 +21,7 @@ namespace CBuilding.Heroes.Ironworks
     /// Ultimate = IronworksUltimateDataSO.
     /// </summary>
     [RequireComponent(typeof(AbilityController))]
-    public class IronworksKit : NetworkBehaviour, IDamageModifier
+    public class IronworksKit : NetworkBehaviour, IPassiveProcSource
     {
         [Header("Feature — Aegis Feedback")]
         [Min(0f)] public float blockShieldAmount = 30f;
@@ -39,9 +40,32 @@ namespace CBuilding.Heroes.Ironworks
         [Tooltip("Enemy layer — Taunt pulses and the pylon's tether slow look here.")]
         public LayerMask enemyLayers;
 
+        /// <summary>Server-only, cosmetic: (caster, healed amount) when an absorbed hit sends out the heal wave.</summary>
+        public static event System.Action<GameObject, float> OnHealWave;
+        /// <summary>Server-only, cosmetic: (caster, ally) for every other hero the wave healed.</summary>
+        public static event System.Action<GameObject, BaseHero> OnAllyHealed;
+
+        /// <summary>Server-only, cosmetic: the hero entered Overdrive.</summary>
+        public static event System.Action<GameObject> OnOverdriveBegan;
+        /// <summary>Server-only, cosmetic: Overdrive ended (time ran out or he died).</summary>
+        public static event System.Action<GameObject> OnOverdriveEnded;
+        /// <summary>Server-only, cosmetic: (caster, taunted enemies, taunt duration, radius) for each Taunt pulse.</summary>
+        public static event System.Action<GameObject, IReadOnlyList<GameObject>, float, float> OnTaunt;
+        /// <summary>Server-only, cosmetic: Overdrive's cheat death fired.</summary>
+        public static event System.Action<GameObject> OnCheatDeath;
+
         private static readonly Collider[] Buffer = new Collider[64];
+        private readonly List<GameObject> _tauntedBuffer = new();
+
+        /// <summary>Owner-side: the passive gave a Shield or sent out a heal wave (the HUD's passive icon flashes).</summary>
+        public event System.Action OnPassiveProc;
+
+        private const float ProcMinGap = 0.4f;
+        private float _nextProc;
 
         private BaseHero _hero;
+        private AbilityController _abilities;
+        private StatusEffectController _status;
         private readonly Dictionary<AbilitySlot, IronworksDeployment> _deployments = new();
         private float _shieldTimer;
 
@@ -57,7 +81,12 @@ namespace CBuilding.Heroes.Ironworks
         public bool HasActiveDeployment => _deployments.Count > 0;
         public BaseHero Hero => _hero;
 
-        private void Awake() => _hero = GetComponent<BaseHero>();
+        private void Awake()
+        {
+            _hero = GetComponent<BaseHero>();
+            _abilities = GetComponent<AbilityController>();
+            _status = GetComponent<StatusEffectController>();
+        }
 
         public override void OnNetworkSpawn()
         {
@@ -66,7 +95,7 @@ namespace CBuilding.Heroes.Ironworks
             _shieldTimer = passiveShieldInterval;
             _hero.OnShieldAbsorbed += HandleShieldAbsorbed;
             BarrierBlockDataSO.OnBlocked += HandleBlocked;
-            GetComponent<DamageModifierPipeline>()?.Register(this);
+            _hero.ServerCheatDeath = TryCheatDeath;
         }
 
         public override void OnNetworkDespawn()
@@ -74,7 +103,7 @@ namespace CBuilding.Heroes.Ironworks
             if (!IsServer) return;
             _hero.OnShieldAbsorbed -= HandleShieldAbsorbed;
             BarrierBlockDataSO.OnBlocked -= HandleBlocked;
-            GetComponent<DamageModifierPipeline>()?.Unregister(this);
+            _hero.ServerCheatDeath = null;
             foreach (var d in new List<IronworksDeployment>(_deployments.Values)) d.ServerDestroy();
         }
 
@@ -87,6 +116,7 @@ namespace CBuilding.Heroes.Ironworks
             {
                 _shieldTimer = InOverdrive ? _overdrive.passiveShieldInterval : passiveShieldInterval;
                 _hero.ServerAddShield(passiveShieldAmount, passiveShieldDuration);
+                NotifyProc();
             }
 
             if (InOverdrive) TickOverdrive();
@@ -105,13 +135,26 @@ namespace CBuilding.Heroes.Ironworks
             float heal = absorbed * fraction;
             if (heal <= 0f) return;
 
+            OnHealWave?.Invoke(gameObject, heal);
+            NotifyProc();
             float rSqr = healWaveRadius * healWaveRadius;
             foreach (BaseHero ally in TeamRoster.GetAllHeroes())
             {
-                if ((ally.transform.position - transform.position).sqrMagnitude <= rSqr)
-                    ally.ServerHeal(heal);
+                if ((ally.transform.position - transform.position).sqrMagnitude > rSqr) continue;
+                ally.ServerHeal(heal);
+                if (ally != _hero) OnAllyHealed?.Invoke(gameObject, ally);
             }
         }
+
+        private void NotifyProc()
+        {
+            if (Time.time < _nextProc) return;
+            _nextProc = Time.time + ProcMinGap;
+            PassiveProcRpc();
+        }
+
+        [Rpc(SendTo.Owner, Delivery = RpcDelivery.Unreliable)]
+        private void PassiveProcRpc() => OnPassiveProc?.Invoke();
 
         // ---------------------------------------------------------------- Deployments
 
@@ -142,8 +185,11 @@ namespace CBuilding.Heroes.Ironworks
             _lastMiniBarrierPos = transform.position;
             _cheatDeathUsed = false;
             _shieldTimer = Mathf.Min(_shieldTimer, data.passiveShieldInterval);
+            _abilities.PrimaryAttackDisabled = true; // GDD: no Primary Attacks during Overdrive
+            if (data.cheatDeathReadyEffect != null && _status != null) _status.ApplyEffect(data.cheatDeathReadyEffect, gameObject);
             _hero.ServerApplySpeedBuff(data.moveSpeedMultiplier, data.duration);
             CombatLogManager.LogAction(_hero.DisplayName, "entered", "Overdrive", transform.position);
+            OnOverdriveBegan?.Invoke(gameObject);
         }
 
         private void TickOverdrive()
@@ -155,11 +201,16 @@ namespace CBuilding.Heroes.Ironworks
                 _nextTaunt = Time.time + _overdrive.tauntInterval;
                 int n = Physics.OverlapSphereNonAlloc(transform.position, _overdrive.tauntRadius, Buffer,
                     enemyLayers, QueryTriggerInteraction.Collide);
+                _tauntedBuffer.Clear();
                 for (int i = 0; i < n; i++)
                 {
                     var enemy = Buffer[i].GetComponentInParent<BaseEnemy>();
-                    if (enemy != null) enemy.ServerTaunt(_hero, _overdrive.tauntDuration);
+                    // Stage Bosses are immune (Global Combat Rules); Bodyguards fight for the heroes.
+                    if (enemy == null || !enemy.IsAlive || enemy.IsHeroAlly || enemy.Tier == EnemyTier.Boss) continue;
+                    enemy.ServerTaunt(_hero, _overdrive.tauntDuration);
+                    if (!_tauntedBuffer.Contains(enemy.gameObject)) _tauntedBuffer.Add(enemy.gameObject);
                 }
+                OnTaunt?.Invoke(gameObject, _tauntedBuffer, _overdrive.tauntDuration, _overdrive.tauntRadius);
             }
 
             // Mini-barriers left behind while he runs (movement is owner-side; the server
@@ -167,7 +218,11 @@ namespace CBuilding.Heroes.Ironworks
             if (_overdrive.miniBarrierPrefab != null &&
                 (transform.position - _lastMiniBarrierPos).sqrMagnitude >= _overdrive.miniBarrierSpacing * _overdrive.miniBarrierSpacing)
             {
-                var mini = Instantiate(_overdrive.miniBarrierPrefab, _lastMiniBarrierPos, Quaternion.identity);
+                // The wall stands across his path, so it blocks whatever chases him.
+                Vector3 run = transform.position - _lastMiniBarrierPos;
+                run.y = 0f;
+                Quaternion across = run.sqrMagnitude > 0.01f ? Quaternion.LookRotation(run) : Quaternion.identity;
+                var mini = Instantiate(_overdrive.miniBarrierPrefab, _lastMiniBarrierPos, across);
                 mini.ServerSetLifetime(_overdrive.miniBarrierLifetime);
                 mini.NetworkObject.Spawn(true);
                 _lastMiniBarrierPos = transform.position;
@@ -176,36 +231,32 @@ namespace CBuilding.Heroes.Ironworks
 
         private void EndOverdrive()
         {
+            bool wasOn = _overdrive != null;
+            ClearCheatDeathIcon();
             _overdrive = null;
+            _abilities.PrimaryAttackDisabled = false;
+            if (wasOn) OnOverdriveEnded?.Invoke(gameObject);
             _shieldTimer = Mathf.Min(_shieldTimer, passiveShieldInterval);
         }
 
-        // Cheat death: runs last (after Block), before armor and Shield in BaseHero.TakeDamage.
-        public int Priority => 400;
-
-        public float Modify(in DamageInfo info, float currentAmount)
+        // Cheat death (GDD): the first lethal hit in Overdrive leaves him at 1 HP with a Shield of 50% max HP.
+        // BaseHero asks after that hit already went through his old Shield, so it can't eat the new one.
+        private bool TryCheatDeath()
         {
-            if (!InOverdrive || _cheatDeathUsed || info.IsHealing) return currentAmount;
-
-            // Damage that would reach HP after armor + Shield.
-            float armor = _hero.Stats.GetStat(StatType.Armor);
-            float toHp = currentAmount - armor - _hero.CurrentShield;
-            if (toHp < _hero.CurrentHealth) return currentAmount;
+            if (!InOverdrive || _cheatDeathUsed) return false;
 
             _cheatDeathUsed = true;
-            float maxHp = _hero.Stats.GetStat(StatType.MaxHealth);
-            // Leave exactly 1 HP, then grant the big Shield (after this hit lands).
-            float allowed = Mathf.Max(0f, _hero.CurrentHealth - 1f + armor + _hero.CurrentShield);
-            StartCoroutine(GrantCheatDeathShieldNextFrame(maxHp * _overdrive.cheatDeathShieldFraction));
+            ClearCheatDeathIcon();
+            _hero.ServerAddShield(_hero.Stats.GetStat(StatType.MaxHealth) * _overdrive.cheatDeathShieldFraction);
+            OnCheatDeath?.Invoke(gameObject);
             CombatLogManager.LogAction(_hero.DisplayName, "cheated", "death (Overdrive)", transform.position);
-            return allowed;
+            return true;
         }
 
-        // Granted after the lethal hit resolved, so that hit can't eat the new Shield.
-        private System.Collections.IEnumerator GrantCheatDeathShieldNextFrame(float amount)
+        private void ClearCheatDeathIcon()
         {
-            yield return null;
-            _hero.ServerAddShield(amount);
+            if (_overdrive != null && _overdrive.cheatDeathReadyEffect != null && _status != null)
+                _status.RemoveEffect(_overdrive.cheatDeathReadyEffect);
         }
     }
 }

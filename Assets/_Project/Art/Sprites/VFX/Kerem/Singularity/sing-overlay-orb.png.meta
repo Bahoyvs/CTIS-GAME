@@ -1,0 +1,4546 @@
+fileFormatVersion: 2
+guid: f35f921c4e9f4913932d5ea9d943dfe8
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 64
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: sing-overlay-orb_0
+      rect:
+        serializedVersion: 2
+        x: 55
+        y: 128
+        width: 54
+        height: 42
+      alignment: 9
+      pivot: {x: 0.6759259259259259, y: 0.5119047619047619}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 86117ff3605856bf0800000000000000
+      internalID: 2670846154977877113
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-orb_1
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 84
+        width: 54
+        height: 41
+      alignment: 9
+      pivot: {x: 0.75, y: 0.4512195121951219}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 562654198bd58c230800000000000000
+      internalID: 1658589906691749489
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-orb_2
+      rect:
+        serializedVersion: 2
+        x: 110
+        y: 1
+        width: 53
+        height: 38
+      alignment: 9
+      pivot: {x: 0.8207547169811321, y: 0.4605263157894737}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 77d057a11bd8c3ef0800000000000000
+      internalID: 2641926033252544535
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-orb_3
+      rect:
+        serializedVersion: 2
+        x: 200
+        y: 173
+        width: 54
+        height: 43
+      alignment: 9
+      pivot: {x: 0.75, y: 0.5465116279069768}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 07fc42ebfa0d0c750800000000000000
+      internalID: 3030884143373548807
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-orb_4
+      rect:
+        serializedVersion: 2
+        x: 111
+        y: 128
+        width: 54
+        height: 42
+      alignment: 9
+      pivot: {x: 0.6759259259259259, y: 0.5119047619047619}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eb3f6f188fa302df0800000000000000
+      internalID: 167692110839828824
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-orb_5
+      rect:
+        serializedVersion: 2
+        x: 56
+        y: 84
+        width: 54
+        height: 41
+      alignment: 9
+      pivot: {x: 0.75, y: 0.4512195121951219}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dcecdfb8898147850800000000000000
+      internalID: 3612713715148168862
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-orb_6
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 53
+        height: 39
+      alignment: 9
+      pivot: {x: 0.8207547169811321, y: 0.4487179487179487}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 88e425dd89f6531b0800000000000000
+      internalID: 3951266924684908644
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-orb_7
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 173
+        width: 54
+        height: 43
+      alignment: 9
+      pivot: {x: 0.75, y: 0.5465116279069768}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fe7c555f2299e1c50800000000000000
+      internalID: 1567417605516932090
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-orb_8
+      rect:
+        serializedVersion: 2
+        x: 167
+        y: 128
+        width: 54
+        height: 42
+      alignment: 9
+      pivot: {x: 0.6759259259259259, y: 0.5119047619047619}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 86ac3ad7657717020800000000000000
+      internalID: 4286549216658340740
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-orb_9
+      rect:
+        serializedVersion: 2
+        x: 112
+        y: 84
+        width: 53
+        height: 41
+      alignment: 9
+      pivot: {x: 0.7452830188679245, y: 0.4512195121951219}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9cf000d8d183432f0800000000000000
+      internalID: 3494916047920863225
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-orb_10
+      rect:
+        serializedVersion: 2
+        x: 312
+        y: 173
+        width: 54
+        height: 43
+      alignment: 9
+      pivot: {x: 0.6759259259259259, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 52677c091ef947a50800000000000000
+      internalID: 2235307023596165631
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-orb_11
+      rect:
+        serializedVersion: 2
+        x: 368
+        y: 173
+        width: 54
+        height: 43
+      alignment: 9
+      pivot: {x: 0.75, y: 0.5465116279069768}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d77022b9e4db439d0800000000000000
+      internalID: 3900907235389167564
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-orb_12
+      rect:
+        serializedVersion: 2
+        x: 223
+        y: 128
+        width: 55
+        height: 42
+      alignment: 9
+      pivot: {x: 0.6636363636363637, y: 0.44047619047619047}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 427a40539201e6f80800000000000000
+      internalID: 3575912734645218810
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-orb_13
+      rect:
+        serializedVersion: 2
+        x: 167
+        y: 84
+        width: 56
+        height: 41
+      alignment: 9
+      pivot: {x: 0.7053571428571429, y: 0.426829268292683}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 93049f271b385d020800000000000000
+      internalID: 459532183910370932
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-orb_14
+      rect:
+        serializedVersion: 2
+        x: 347
+        y: 42
+        width: 57
+        height: 40
+      alignment: 9
+      pivot: {x: 0.7631578947368421, y: 0.38749999999999996}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d333f9a96f9db1160800000000000000
+      internalID: 4428010515707157199
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-orb_15
+      rect:
+        serializedVersion: 2
+        x: 606
+        y: 410
+        width: 44
+        height: 45
+      alignment: 9
+      pivot: {x: 0.7613636363636364, y: 0.47777777777777775}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e23540e5f9d725ce0800000000000000
+      internalID: 170031485266963118
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-orb_16
+      rect:
+        serializedVersion: 2
+        x: 280
+        y: 128
+        width: 55
+        height: 42
+      alignment: 9
+      pivot: {x: 0.6636363636363637, y: 0.44047619047619047}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 44a32ac1a74ceef10800000000000000
+      internalID: 3103203018622388836
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-orb_17
+      rect:
+        serializedVersion: 2
+        x: 225
+        y: 84
+        width: 56
+        height: 41
+      alignment: 9
+      pivot: {x: 0.7053571428571429, y: 0.426829268292683}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bff35d53c352691b0800000000000000
+      internalID: 2285431058367453800
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-orb_18
+      rect:
+        serializedVersion: 2
+        x: 406
+        y: 42
+        width: 57
+        height: 40
+      alignment: 9
+      pivot: {x: 0.7631578947368421, y: 0.38749999999999996}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7eabfa7a00a7ceed0800000000000000
+      internalID: 1758364284103231754
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-orb_19
+      rect:
+        serializedVersion: 2
+        x: 652
+        y: 410
+        width: 44
+        height: 45
+      alignment: 9
+      pivot: {x: 0.7613636363636364, y: 0.47777777777777775}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 44a564c14a1e4cd50800000000000000
+      internalID: 1037194150837982036
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-orb_20
+      rect:
+        serializedVersion: 2
+        x: 337
+        y: 128
+        width: 55
+        height: 42
+      alignment: 9
+      pivot: {x: 0.6636363636363637, y: 0.44047619047619047}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 70f036caa5c750770800000000000000
+      internalID: 2552318079911719007
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-orb_21
+      rect:
+        serializedVersion: 2
+        x: 283
+        y: 84
+        width: 56
+        height: 41
+      alignment: 9
+      pivot: {x: 0.7053571428571429, y: 0.426829268292683}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 008b0ba0ac0af2ef0800000000000000
+      internalID: 686814644589390906
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-orb_22
+      rect:
+        serializedVersion: 2
+        x: 326
+        y: 407
+        width: 44
+        height: 48
+      alignment: 9
+      pivot: {x: 0.6931818181818182, y: 0.5104166666666667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 982f65be74b3a3590800000000000000
+      internalID: 3066475017492844491
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-orb_23
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 357
+        width: 44
+        height: 45
+      alignment: 9
+      pivot: {x: 0.7613636363636364, y: 0.47777777777777775}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4f4c5299c94638850800000000000000
+      internalID: 369945721900513146
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-orb_24
+      rect:
+        serializedVersion: 2
+        x: 434
+        y: 311
+        width: 53
+        height: 44
+      alignment: 9
+      pivot: {x: 0.5943396226415094, y: 0.375}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4cfd30a7f23a75ba0800000000000000
+      internalID: 502405524886539613
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-orb_25
+      rect:
+        serializedVersion: 2
+        x: 46
+        y: 357
+        width: 51
+        height: 45
+      alignment: 9
+      pivot: {x: 0.6372549019607843, y: 0.3222222222222222}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0942f75e19a3b95b0800000000000000
+      internalID: 726556213977802064
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-orb_26
+      rect:
+        serializedVersion: 2
+        x: 489
+        y: 311
+        width: 55
+        height: 44
+      alignment: 9
+      pivot: {x: 0.7, y: 0.28409090909090906}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0b74a16e4223a19c0800000000000000
+      internalID: 3751677033157468840
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-orb_27
+      rect:
+        serializedVersion: 2
+        x: 445
+        y: 513
+        width: 44
+        height: 53
+      alignment: 9
+      pivot: {x: 0.6704545454545454, y: 0.34905660377358494}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: edadbb6f246155c70800000000000000
+      internalID: 1318254942640934959
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-orb_28
+      rect:
+        serializedVersion: 2
+        x: 546
+        y: 311
+        width: 51
+        height: 44
+      alignment: 9
+      pivot: {x: 0.5980392156862745, y: 0.375}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b6c3cf2789142e1f0800000000000000
+      internalID: 3561947449097447864
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-orb_29
+      rect:
+        serializedVersion: 2
+        x: 99
+        y: 357
+        width: 51
+        height: 45
+      alignment: 9
+      pivot: {x: 0.6372549019607843, y: 0.3222222222222222}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0a0cf2204578c5400800000000000000
+      internalID: 679876722012132363
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-orb_30
+      rect:
+        serializedVersion: 2
+        x: 599
+        y: 311
+        width: 55
+        height: 44
+      alignment: 9
+      pivot: {x: 0.7, y: 0.28409090909090906}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 117abfd713cdb1f10800000000000000
+      internalID: 1268746330504230388
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-orb_31
+      rect:
+        serializedVersion: 2
+        x: 393
+        y: 458
+        width: 44
+        height: 52
+      alignment: 9
+      pivot: {x: 0.6704545454545454, y: 0.3557692307692307}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 73c2d67694907b960800000000000000
+      internalID: 4036690319786668133
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-orb_32
+      rect:
+        serializedVersion: 2
+        x: 152
+        y: 357
+        width: 51
+        height: 45
+      alignment: 9
+      pivot: {x: 0.5980392156862745, y: 0.3666666666666667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 84433c5bf367164d0800000000000000
+      internalID: 713490282680760893
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-orb_33
+      rect:
+        serializedVersion: 2
+        x: 656
+        y: 311
+        width: 51
+        height: 44
+      alignment: 9
+      pivot: {x: 0.6372549019607843, y: 0.3295454545454546}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0beb1fcceb46c54b0800000000000000
+      internalID: 1885187715497514673
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-orb_34
+      rect:
+        serializedVersion: 2
+        x: 491
+        y: 513
+        width: 43
+        height: 53
+      alignment: 9
+      pivot: {x: 0.6162790697674418, y: 0.4056603773584906}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 17a79ef3c30755c10800000000000000
+      internalID: 554657886431489840
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-orb_35
+      rect:
+        serializedVersion: 2
+        x: 439
+        y: 458
+        width: 44
+        height: 52
+      alignment: 9
+      pivot: {x: 0.6704545454545454, y: 0.3557692307692307}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2417c32f4a7d0b830800000000000000
+      internalID: 657537740112609087
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-orb_36
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 264
+        width: 44
+        height: 44
+      alignment: 9
+      pivot: {x: 0.5340909090909091, y: 0.30681818181818177}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e1bdc8a6589c2da60800000000000000
+      internalID: 649960999464825706
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-orb_37
+      rect:
+        serializedVersion: 2
+        x: 205
+        y: 357
+        width: 45
+        height: 45
+      alignment: 9
+      pivot: {x: 0.5444444444444444, y: 0.23333333333333328}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 44ebf4b8fe10260b0800000000000000
+      internalID: 1023412534081796154
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-orb_38
+      rect:
+        serializedVersion: 2
+        x: 252
+        y: 357
+        width: 46
+        height: 45
+      alignment: 9
+      pivot: {x: 0.5978260869565217, y: 0.16666666666666663}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f6765cdf4c2bcbdb0800000000000000
+      internalID: 740060410459557267
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-orb_39
+      rect:
+        serializedVersion: 2
+        x: 168
+        y: 626
+        width: 40
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5625, y: 0.2946428571428571}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0e5e867484a0d95c0800000000000000
+      internalID: 1320522382127254926
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-orb_40
+      rect:
+        serializedVersion: 2
+        x: 46
+        y: 264
+        width: 45
+        height: 44
+      alignment: 9
+      pivot: {x: 0.5222222222222223, y: 0.30681818181818177}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 42cc3c4a92d4280a0800000000000000
+      internalID: 613054315679013431
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-orb_41
+      rect:
+        serializedVersion: 2
+        x: 93
+        y: 264
+        width: 45
+        height: 44
+      alignment: 9
+      pivot: {x: 0.5444444444444444, y: 0.23863636363636365}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 82b579a6f08392270800000000000000
+      internalID: 275025682927666114
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-orb_42
+      rect:
+        serializedVersion: 2
+        x: 300
+        y: 357
+        width: 46
+        height: 45
+      alignment: 9
+      pivot: {x: 0.5978260869565217, y: 0.16666666666666663}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d822b999e53a49c80800000000000000
+      internalID: 2905268661699515110
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-orb_43
+      rect:
+        serializedVersion: 2
+        x: 210
+        y: 626
+        width: 41
+        height: 56
+      alignment: 9
+      pivot: {x: 0.573170731707317, y: 0.2946428571428571}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 99d704c03a0fb9ae0800000000000000
+      internalID: 4375627166436345095
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-orb_44
+      rect:
+        serializedVersion: 2
+        x: 140
+        y: 264
+        width: 45
+        height: 44
+      alignment: 9
+      pivot: {x: 0.5222222222222223, y: 0.30681818181818177}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e1ad7861f46a8e640800000000000000
+      internalID: 944510661699310718
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-orb_45
+      rect:
+        serializedVersion: 2
+        x: 187
+        y: 264
+        width: 44
+        height: 44
+      alignment: 9
+      pivot: {x: 0.5340909090909091, y: 0.23863636363636365}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 194fef30595d758e0800000000000000
+      internalID: 3052121471621789903
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-orb_46
+      rect:
+        serializedVersion: 2
+        x: 682
+        y: 627
+        width: 41
+        height: 55
+      alignment: 9
+      pivot: {x: 0.5487804878048781, y: 0.3363636363636363}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e4013ea51a4f9e240800000000000000
+      internalID: 1159290106939697690
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-orb_47
+      rect:
+        serializedVersion: 2
+        x: 253
+        y: 626
+        width: 41
+        height: 56
+      alignment: 9
+      pivot: {x: 0.573170731707317, y: 0.2946428571428571}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9a113cbd1cbcbb2f0800000000000000
+      internalID: 4263144079667657833
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-orb_48
+      rect:
+        serializedVersion: 2
+        x: 491
+        y: 569
+        width: 42
+        height: 54
+      alignment: 9
+      pivot: {x: 0.5119047619047619, y: 0.32407407407407407}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 03f990fc044191eb0800000000000000
+      internalID: 2511921507926215297
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-orb_49
+      rect:
+        serializedVersion: 2
+        x: 535
+        y: 569
+        width: 41
+        height: 54
+      alignment: 9
+      pivot: {x: 0.45121951219512196, y: 0.25}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b7b633abc14cb9470800000000000000
+      internalID: 4439690404450880692
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-orb_50
+      rect:
+        serializedVersion: 2
+        x: 536
+        y: 513
+        width: 38
+        height: 53
+      alignment: 9
+      pivot: {x: 0.4605263157894737, y: 0.17924528301886788}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b2ad30fbb52a5ac80800000000000000
+      internalID: 208197420414840074
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-orb_51
+      rect:
+        serializedVersion: 2
+        x: 578
+        y: 569
+        width: 43
+        height: 54
+      alignment: 9
+      pivot: {x: 0.5465116279069767, y: 0.25}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 15d6a776b52e5a6b0800000000000000
+      internalID: 4583257054845070931
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-orb_52
+      rect:
+        serializedVersion: 2
+        x: 623
+        y: 569
+        width: 42
+        height: 54
+      alignment: 9
+      pivot: {x: 0.5119047619047619, y: 0.32407407407407407}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9f5fd48d6173c99f0800000000000000
+      internalID: 2288161468122748322
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-orb_53
+      rect:
+        serializedVersion: 2
+        x: 667
+        y: 569
+        width: 41
+        height: 54
+      alignment: 9
+      pivot: {x: 0.45121951219512196, y: 0.25}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ba7a92a0ac22a8230800000000000000
+      internalID: 830469661248272555
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-orb_54
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 513
+        width: 39
+        height: 53
+      alignment: 9
+      pivot: {x: 0.44871794871794873, y: 0.17924528301886788}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: adba3713ac434c520800000000000000
+      internalID: 1578909339396246970
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-orb_55
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 512
+        width: 43
+        height: 54
+      alignment: 9
+      pivot: {x: 0.5465116279069767, y: 0.25}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 204b881c9b6b2c380800000000000000
+      internalID: 2647590865953103306
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-orb_56
+      rect:
+        serializedVersion: 2
+        x: 45
+        y: 512
+        width: 42
+        height: 54
+      alignment: 9
+      pivot: {x: 0.5119047619047619, y: 0.32407407407407407}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a6a8270973f2bc260800000000000000
+      internalID: 439099947587036300
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-orb_57
+      rect:
+        serializedVersion: 2
+        x: 617
+        y: 513
+        width: 41
+        height: 53
+      alignment: 9
+      pivot: {x: 0.45121951219512196, y: 0.2547169811320755}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 431f369d52df9bb00800000000000000
+      internalID: 109507356766114117
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-orb_58
+      rect:
+        serializedVersion: 2
+        x: 89
+        y: 512
+        width: 43
+        height: 54
+      alignment: 9
+      pivot: {x: 0.5, y: 0.32407407407407407}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 62e5371602969b640800000000000000
+      internalID: 848029436052362715
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-orb_59
+      rect:
+        serializedVersion: 2
+        x: 134
+        y: 512
+        width: 43
+        height: 54
+      alignment: 9
+      pivot: {x: 0.5465116279069767, y: 0.25}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4a514d679f2ccbc00800000000000000
+      internalID: 3501768517943440650
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-orb_60
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 568
+        width: 42
+        height: 55
+      alignment: 9
+      pivot: {x: 0.44047619047619047, y: 0.3363636363636363}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 843ad15345872fae0800000000000000
+      internalID: 1516025552286533759
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-orb_61
+      rect:
+        serializedVersion: 2
+        x: 296
+        y: 626
+        width: 41
+        height: 56
+      alignment: 9
+      pivot: {x: 0.4268292682926829, y: 0.2946428571428571}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dfe759ec055d1f0e0800000000000000
+      internalID: 1293600315919698163
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-orb_62
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 625
+        width: 40
+        height: 57
+      alignment: 9
+      pivot: {x: 0.3875, y: 0.23684210526315785}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 797d5420af3dfe660800000000000000
+      internalID: 1878749511655318988
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-orb_63
+      rect:
+        serializedVersion: 2
+        x: 233
+        y: 264
+        width: 45
+        height: 44
+      alignment: 9
+      pivot: {x: 0.4777777777777778, y: 0.23863636363636365}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 55df5f07cca41acf0800000000000000
+      internalID: 1812972508560818101
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-orb_64
+      rect:
+        serializedVersion: 2
+        x: 44
+        y: 568
+        width: 42
+        height: 55
+      alignment: 9
+      pivot: {x: 0.44047619047619047, y: 0.3363636363636363}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e777f98991f2ff650800000000000000
+      internalID: 1851125294220483135
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-orb_65
+      rect:
+        serializedVersion: 2
+        x: 339
+        y: 626
+        width: 41
+        height: 56
+      alignment: 9
+      pivot: {x: 0.4268292682926829, y: 0.2946428571428571}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 01a0299f3ad5191d0800000000000000
+      internalID: 1900247513189980271
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-orb_66
+      rect:
+        serializedVersion: 2
+        x: 42
+        y: 625
+        width: 40
+        height: 57
+      alignment: 9
+      pivot: {x: 0.3875, y: 0.23684210526315785}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9556dd3d7d95c2830800000000000000
+      internalID: 2782475537609569930
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-orb_67
+      rect:
+        serializedVersion: 2
+        x: 280
+        y: 264
+        width: 45
+        height: 44
+      alignment: 9
+      pivot: {x: 0.4777777777777778, y: 0.23863636363636365}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 40bf12d16bd357f30800000000000000
+      internalID: 4006082254080177884
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-orb_68
+      rect:
+        serializedVersion: 2
+        x: 88
+        y: 568
+        width: 42
+        height: 55
+      alignment: 9
+      pivot: {x: 0.44047619047619047, y: 0.3363636363636363}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ac2dcf439ca614620800000000000000
+      internalID: 1829033349714696527
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-orb_69
+      rect:
+        serializedVersion: 2
+        x: 382
+        y: 626
+        width: 41
+        height: 56
+      alignment: 9
+      pivot: {x: 0.4268292682926829, y: 0.2946428571428571}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bdea42066f73c7060800000000000000
+      internalID: 1103886479866831226
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-orb_70
+      rect:
+        serializedVersion: 2
+        x: 327
+        y: 264
+        width: 48
+        height: 44
+      alignment: 9
+      pivot: {x: 0.5104166666666666, y: 0.30681818181818177}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bdd0b54df7b90c780800000000000000
+      internalID: 1944970092169884467
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-orb_71
+      rect:
+        serializedVersion: 2
+        x: 377
+        y: 264
+        width: 45
+        height: 44
+      alignment: 9
+      pivot: {x: 0.4777777777777778, y: 0.23863636363636365}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 464ef46e9cf267af0800000000000000
+      internalID: 2080199099723742270
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-orb_72
+      rect:
+        serializedVersion: 2
+        x: 660
+        y: 513
+        width: 44
+        height: 53
+      alignment: 9
+      pivot: {x: 0.375, y: 0.4056603773584906}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b4ce35225657ef1f0800000000000000
+      internalID: 3288369213258608885
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-orb_73
+      rect:
+        serializedVersion: 2
+        x: 577
+        y: 459
+        width: 45
+        height: 51
+      alignment: 9
+      pivot: {x: 0.32222222222222224, y: 0.36274509803921573}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: befff0596aae70b80800000000000000
+      internalID: 3487878400156451446
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-orb_74
+      rect:
+        serializedVersion: 2
+        x: 132
+        y: 568
+        width: 44
+        height: 55
+      alignment: 9
+      pivot: {x: 0.2840909090909091, y: 0.30000000000000004}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fb65b26db4b648860800000000000000
+      internalID: 3120004349380322432
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-orb_75
+      rect:
+        serializedVersion: 2
+        x: 424
+        y: 264
+        width: 53
+        height: 44
+      alignment: 9
+      pivot: {x: 0.3490566037735849, y: 0.3295454545454546}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c39f139ea816a6660800000000000000
+      internalID: 476970114336441676
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-orb_76
+      rect:
+        serializedVersion: 2
+        x: 624
+        y: 459
+        width: 44
+        height: 51
+      alignment: 9
+      pivot: {x: 0.375, y: 0.4019607843137255}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 37d0e7b7346fe2900800000000000000
+      internalID: 3618677897412328346
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-orb_77
+      rect:
+        serializedVersion: 2
+        x: 670
+        y: 459
+        width: 45
+        height: 51
+      alignment: 9
+      pivot: {x: 0.32222222222222224, y: 0.36274509803921573}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 007539ad1cb835c30800000000000000
+      internalID: 2728620568916835711
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-orb_78
+      rect:
+        serializedVersion: 2
+        x: 178
+        y: 568
+        width: 44
+        height: 55
+      alignment: 9
+      pivot: {x: 0.2840909090909091, y: 0.30000000000000004}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 593c184f77455e490800000000000000
+      internalID: 2770577453923392222
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-orb_79
+      rect:
+        serializedVersion: 2
+        x: 479
+        y: 264
+        width: 52
+        height: 44
+      alignment: 9
+      pivot: {x: 0.3557692307692308, y: 0.3295454545454546}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: de10f22ff5bbc4150800000000000000
+      internalID: 1776638267836470279
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-orb_80
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 404
+        width: 45
+        height: 51
+      alignment: 9
+      pivot: {x: 0.36666666666666664, y: 0.4019607843137255}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 28cfe39be6bb85c30800000000000000
+      internalID: 901629690603774120
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-orb_81
+      rect:
+        serializedVersion: 2
+        x: 47
+        y: 404
+        width: 44
+        height: 51
+      alignment: 9
+      pivot: {x: 0.32954545454545453, y: 0.36274509803921573}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e24f32873e3415c20800000000000000
+      internalID: 1008157036083007078
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-orb_82
+      rect:
+        serializedVersion: 2
+        x: 424
+        y: 173
+        width: 53
+        height: 43
+      alignment: 9
+      pivot: {x: 0.4056603773584906, y: 0.38372093023255816}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6200dedcc91f0c8e0800000000000000
+      internalID: 2214765954666337520
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-orb_83
+      rect:
+        serializedVersion: 2
+        x: 533
+        y: 264
+        width: 52
+        height: 44
+      alignment: 9
+      pivot: {x: 0.3557692307692308, y: 0.3295454545454546}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b47affab96fb03060800000000000000
+      internalID: 2982773245729351411
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-orb_84
+      rect:
+        serializedVersion: 2
+        x: 587
+        y: 264
+        width: 44
+        height: 44
+      alignment: 9
+      pivot: {x: 0.3068181818181818, y: 0.46590909090909094}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e885837eb12418540800000000000000
+      internalID: 921106628900854328
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-orb_85
+      rect:
+        serializedVersion: 2
+        x: 348
+        y: 357
+        width: 45
+        height: 45
+      alignment: 9
+      pivot: {x: 0.23333333333333334, y: 0.4555555555555556}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7c7757689ef73f160800000000000000
+      internalID: 815544286449569018
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-orb_86
+      rect:
+        serializedVersion: 2
+        x: 418
+        y: 409
+        width: 45
+        height: 46
+      alignment: 9
+      pivot: {x: 0.16666666666666666, y: 0.40217391304347827}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1b3f1d51897df90b0800000000000000
+      internalID: 3666382877670673986
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-orb_87
+      rect:
+        serializedVersion: 2
+        x: 465
+        y: 42
+        width: 56
+        height: 40
+      alignment: 9
+      pivot: {x: 0.29464285714285715, y: 0.4375}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e593abf33b78c09d0800000000000000
+      internalID: 3010421901361986175
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-orb_88
+      rect:
+        serializedVersion: 2
+        x: 395
+        y: 357
+        width: 44
+        height: 45
+      alignment: 9
+      pivot: {x: 0.3068181818181818, y: 0.47777777777777775}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1bfa18b043a576170800000000000000
+      internalID: 2290516530704691736
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-orb_89
+      rect:
+        serializedVersion: 2
+        x: 441
+        y: 357
+        width: 44
+        height: 45
+      alignment: 9
+      pivot: {x: 0.23863636363636365, y: 0.4555555555555556}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 69d87b7dc34ea4c20800000000000000
+      internalID: 3025868250360203383
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-orb_90
+      rect:
+        serializedVersion: 2
+        x: 465
+        y: 409
+        width: 45
+        height: 46
+      alignment: 9
+      pivot: {x: 0.16666666666666666, y: 0.40217391304347827}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8904fd85c9404fd60800000000000000
+      internalID: 1105578842323095078
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-orb_91
+      rect:
+        serializedVersion: 2
+        x: 341
+        y: 84
+        width: 56
+        height: 41
+      alignment: 9
+      pivot: {x: 0.29464285714285715, y: 0.426829268292683}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3533e373da1806af0800000000000000
+      internalID: 1034590183534066587
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-orb_92
+      rect:
+        serializedVersion: 2
+        x: 487
+        y: 357
+        width: 44
+        height: 45
+      alignment: 9
+      pivot: {x: 0.3068181818181818, y: 0.47777777777777775}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bf6233a8163457090800000000000000
+      internalID: 2067187118460553606
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-orb_93
+      rect:
+        serializedVersion: 2
+        x: 633
+        y: 264
+        width: 44
+        height: 44
+      alignment: 9
+      pivot: {x: 0.23863636363636365, y: 0.46590909090909094}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c102f55548c04bdb0800000000000000
+      internalID: 4554719921793216939
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-orb_94
+      rect:
+        serializedVersion: 2
+        x: 399
+        y: 84
+        width: 55
+        height: 41
+      alignment: 9
+      pivot: {x: 0.33636363636363636, y: 0.4512195121951219}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2afe72f4c8cb09740800000000000000
+      internalID: 2886480522642017229
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-orb_95
+      rect:
+        serializedVersion: 2
+        x: 456
+        y: 84
+        width: 56
+        height: 41
+      alignment: 9
+      pivot: {x: 0.29464285714285715, y: 0.426829268292683}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0a8c07f51b9ee1500800000000000000
+      internalID: 2674001581038250354
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-orb_96
+      rect:
+        serializedVersion: 2
+        x: 394
+        y: 128
+        width: 54
+        height: 42
+      alignment: 9
+      pivot: {x: 0.32407407407407407, y: 0.48809523809523814}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c714a2fe9a5deb600800000000000000
+      internalID: 1194637623462787854
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-orb_97
+      rect:
+        serializedVersion: 2
+        x: 514
+        y: 84
+        width: 54
+        height: 41
+      alignment: 9
+      pivot: {x: 0.25, y: 0.5487804878048781}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c31438ec22b29be60800000000000000
+      internalID: 4059094073881152971
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-orb_98
+      rect:
+        serializedVersion: 2
+        x: 165
+        y: 1
+        width: 53
+        height: 38
+      alignment: 9
+      pivot: {x: 0.1792452830188679, y: 0.5394736842105263}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b3092ea3363681e90800000000000000
+      internalID: 1166869818044694626
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-orb_99
+      rect:
+        serializedVersion: 2
+        x: 479
+        y: 173
+        width: 54
+        height: 43
+      alignment: 9
+      pivot: {x: 0.25, y: 0.4534883720930233}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eb198ac94a1619ef0800000000000000
+      internalID: 2066498663735009044
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-orb_100
+      rect:
+        serializedVersion: 2
+        x: 450
+        y: 128
+        width: 54
+        height: 42
+      alignment: 9
+      pivot: {x: 0.32407407407407407, y: 0.48809523809523814}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fd05a8feeaea26ee0800000000000000
+      internalID: 1893758608934124781
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-orb_101
+      rect:
+        serializedVersion: 2
+        x: 570
+        y: 84
+        width: 54
+        height: 41
+      alignment: 9
+      pivot: {x: 0.25, y: 0.5487804878048781}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d2100ada49e3e8de0800000000000000
+      internalID: 1283019255504827704
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-orb_102
+      rect:
+        serializedVersion: 2
+        x: 55
+        y: 0
+        width: 53
+        height: 39
+      alignment: 9
+      pivot: {x: 0.1792452830188679, y: 0.5512820512820513}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d5c7639fdf1559350800000000000000
+      internalID: 1610409182131718118
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-orb_103
+      rect:
+        serializedVersion: 2
+        x: 535
+        y: 173
+        width: 54
+        height: 43
+      alignment: 9
+      pivot: {x: 0.25, y: 0.4534883720930233}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9b76c624e218f5160800000000000000
+      internalID: 778774974915427774
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-orb_104
+      rect:
+        serializedVersion: 2
+        x: 506
+        y: 128
+        width: 54
+        height: 42
+      alignment: 9
+      pivot: {x: 0.32407407407407407, y: 0.48809523809523814}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 473cb2a103dcc3e50800000000000000
+      internalID: 1243274768565269562
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-orb_105
+      rect:
+        serializedVersion: 2
+        x: 626
+        y: 84
+        width: 53
+        height: 41
+      alignment: 9
+      pivot: {x: 0.25471698113207547, y: 0.5487804878048781}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 58a8d5cec8ebe3e60800000000000000
+      internalID: 376806278543297692
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-orb_106
+      rect:
+        serializedVersion: 2
+        x: 591
+        y: 173
+        width: 54
+        height: 43
+      alignment: 9
+      pivot: {x: 0.32407407407407407, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5156251d14eab6c00800000000000000
+      internalID: 2931666233570082171
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-orb_107
+      rect:
+        serializedVersion: 2
+        x: 647
+        y: 173
+        width: 54
+        height: 43
+      alignment: 9
+      pivot: {x: 0.25, y: 0.4534883720930233}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ad943bf635a748d60800000000000000
+      internalID: 2681371696124766447
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-orb_108
+      rect:
+        serializedVersion: 2
+        x: 562
+        y: 128
+        width: 55
+        height: 42
+      alignment: 9
+      pivot: {x: 0.33636363636363636, y: 0.5595238095238095}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b255d77e69976ca90800000000000000
+      internalID: 428236363319441194
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-orb_109
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 41
+        width: 56
+        height: 41
+      alignment: 9
+      pivot: {x: 0.29464285714285715, y: 0.5731707317073171}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 05ad89bd286bf6130800000000000000
+      internalID: 1113530845716067831
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-orb_110
+      rect:
+        serializedVersion: 2
+        x: 523
+        y: 42
+        width: 57
+        height: 40
+      alignment: 9
+      pivot: {x: 0.23684210526315788, y: 0.6125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 420ee56c39a73b1a0800000000000000
+      internalID: 4545418221853577815
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-orb_111
+      rect:
+        serializedVersion: 2
+        x: 533
+        y: 357
+        width: 44
+        height: 45
+      alignment: 9
+      pivot: {x: 0.23863636363636365, y: 0.5222222222222221}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 15cbbb9150f746a20800000000000000
+      internalID: 18606625069650800
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-orb_112
+      rect:
+        serializedVersion: 2
+        x: 619
+        y: 128
+        width: 55
+        height: 42
+      alignment: 9
+      pivot: {x: 0.33636363636363636, y: 0.5595238095238095}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 56bbb84280f906e80800000000000000
+      internalID: 2286167481259582647
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-orb_113
+      rect:
+        serializedVersion: 2
+        x: 58
+        y: 41
+        width: 56
+        height: 41
+      alignment: 9
+      pivot: {x: 0.29464285714285715, y: 0.5731707317073171}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0267e610fbd847a20800000000000000
+      internalID: 4328629783944603289
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-orb_114
+      rect:
+        serializedVersion: 2
+        x: 582
+        y: 42
+        width: 57
+        height: 40
+      alignment: 9
+      pivot: {x: 0.23684210526315788, y: 0.6125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c435c0868332c7630800000000000000
+      internalID: 592869611853893326
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-orb_115
+      rect:
+        serializedVersion: 2
+        x: 579
+        y: 357
+        width: 44
+        height: 45
+      alignment: 9
+      pivot: {x: 0.23863636363636365, y: 0.5222222222222221}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bb5dc647b846ba020800000000000000
+      internalID: 1288948162208824807
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-orb_116
+      rect:
+        serializedVersion: 2
+        x: 676
+        y: 128
+        width: 55
+        height: 42
+      alignment: 9
+      pivot: {x: 0.33636363636363636, y: 0.5595238095238095}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fa0b2bf78e155bf70800000000000000
+      internalID: 2846329628097301192
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-orb_117
+      rect:
+        serializedVersion: 2
+        x: 116
+        y: 41
+        width: 56
+        height: 41
+      alignment: 9
+      pivot: {x: 0.29464285714285715, y: 0.5731707317073171}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 682387e6c10d19ad0800000000000000
+      internalID: 3926865567614521956
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-orb_118
+      rect:
+        serializedVersion: 2
+        x: 372
+        y: 407
+        width: 44
+        height: 48
+      alignment: 9
+      pivot: {x: 0.3068181818181818, y: 0.48958333333333337}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f571103c20b49cec0800000000000000
+      internalID: 974394762652116457
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-orb_119
+      rect:
+        serializedVersion: 2
+        x: 625
+        y: 357
+        width: 44
+        height: 45
+      alignment: 9
+      pivot: {x: 0.23863636363636365, y: 0.5222222222222221}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e0ae5901b9d9b6940800000000000000
+      internalID: 2874084949027521913
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-orb_120
+      rect:
+        serializedVersion: 2
+        x: 679
+        y: 264
+        width: 53
+        height: 44
+      alignment: 9
+      pivot: {x: 0.4056603773584906, y: 0.625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9118187cbebf998d0800000000000000
+      internalID: 4523714776214482659
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-orb_121
+      rect:
+        serializedVersion: 2
+        x: 671
+        y: 357
+        width: 51
+        height: 45
+      alignment: 9
+      pivot: {x: 0.3627450980392157, y: 0.6777777777777778}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7a17a8bfd6ef92d90800000000000000
+      internalID: 4093875249873430822
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-orb_122
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 218
+        width: 55
+        height: 44
+      alignment: 9
+      pivot: {x: 0.3, y: 0.7159090909090908}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f0ba24a562d420ee0800000000000000
+      internalID: 3302793120305209439
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-orb_123
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 457
+        width: 44
+        height: 53
+      alignment: 9
+      pivot: {x: 0.32954545454545453, y: 0.6509433962264151}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dbf36ed415aec6420800000000000000
+      internalID: 835240562526679814
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-orb_124
+      rect:
+        serializedVersion: 2
+        x: 57
+        y: 218
+        width: 51
+        height: 44
+      alignment: 9
+      pivot: {x: 0.4019607843137255, y: 0.625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fd9f865f6c71e34b0800000000000000
+      internalID: 1456903325200241634
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-orb_125
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 310
+        width: 51
+        height: 45
+      alignment: 9
+      pivot: {x: 0.3627450980392157, y: 0.6777777777777778}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aa5c9d513d80f8a50800000000000000
+      internalID: 1382612973789493156
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-orb_126
+      rect:
+        serializedVersion: 2
+        x: 110
+        y: 218
+        width: 55
+        height: 44
+      alignment: 9
+      pivot: {x: 0.3, y: 0.7159090909090908}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 19c07f6c71ac0d0b0800000000000000
+      internalID: 2633059115327283315
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-orb_127
+      rect:
+        serializedVersion: 2
+        x: 485
+        y: 458
+        width: 44
+        height: 52
+      alignment: 9
+      pivot: {x: 0.32954545454545453, y: 0.6442307692307692}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 72ae9d3c674b22710800000000000000
+      internalID: 2380898789704798900
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-orb_128
+      rect:
+        serializedVersion: 2
+        x: 53
+        y: 310
+        width: 51
+        height: 45
+      alignment: 9
+      pivot: {x: 0.4019607843137255, y: 0.6333333333333333}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c25e4bb1065642fc0800000000000000
+      internalID: 1426621965594734985
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-orb_129
+      rect:
+        serializedVersion: 2
+        x: 167
+        y: 218
+        width: 51
+        height: 44
+      alignment: 9
+      pivot: {x: 0.3627450980392157, y: 0.6704545454545454}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4042aaaebc170c560800000000000000
+      internalID: 3667726131161314192
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-orb_130
+      rect:
+        serializedVersion: 2
+        x: 46
+        y: 457
+        width: 43
+        height: 53
+      alignment: 9
+      pivot: {x: 0.38372093023255816, y: 0.5943396226415094}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e79c05b99c5909210800000000000000
+      internalID: 1854350443110786007
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-orb_131
+      rect:
+        serializedVersion: 2
+        x: 531
+        y: 458
+        width: 44
+        height: 52
+      alignment: 9
+      pivot: {x: 0.32954545454545453, y: 0.6442307692307692}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3418afe9e0f29a280800000000000000
+      internalID: 2750109963950836381
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-orb_132
+      rect:
+        serializedVersion: 2
+        x: 220
+        y: 218
+        width: 44
+        height: 44
+      alignment: 9
+      pivot: {x: 0.4659090909090909, y: 0.6931818181818181}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2faad1fd469eafb50800000000000000
+      internalID: 57493386962364038
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-orb_133
+      rect:
+        serializedVersion: 2
+        x: 106
+        y: 310
+        width: 45
+        height: 45
+      alignment: 9
+      pivot: {x: 0.45555555555555555, y: 0.7666666666666666}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f6ceeffc828544d90800000000000000
+      internalID: 1608578443903166064
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-orb_134
+      rect:
+        serializedVersion: 2
+        x: 153
+        y: 310
+        width: 46
+        height: 45
+      alignment: 9
+      pivot: {x: 0.40217391304347827, y: 0.8333333333333334}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2b5df8fa2861d1b20800000000000000
+      internalID: 1561346160561641697
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-orb_135
+      rect:
+        serializedVersion: 2
+        x: 425
+        y: 626
+        width: 40
+        height: 56
+      alignment: 9
+      pivot: {x: 0.4375, y: 0.7053571428571428}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8a75cf91d6fa62840800000000000000
+      internalID: 1281493636243640375
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-orb_136
+      rect:
+        serializedVersion: 2
+        x: 266
+        y: 218
+        width: 45
+        height: 44
+      alignment: 9
+      pivot: {x: 0.4777777777777778, y: 0.6931818181818181}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 904281de69bb84140800000000000000
+      internalID: 1791697233750764904
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-orb_137
+      rect:
+        serializedVersion: 2
+        x: 313
+        y: 218
+        width: 45
+        height: 44
+      alignment: 9
+      pivot: {x: 0.45555555555555555, y: 0.7613636363636364}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c1996ab351e43a6b0800000000000000
+      internalID: 2459109628331825949
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-orb_138
+      rect:
+        serializedVersion: 2
+        x: 201
+        y: 310
+        width: 46
+        height: 45
+      alignment: 9
+      pivot: {x: 0.40217391304347827, y: 0.8333333333333334}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 58a40e3c8463d2cb0800000000000000
+      internalID: 3414068575157145745
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-orb_139
+      rect:
+        serializedVersion: 2
+        x: 467
+        y: 626
+        width: 41
+        height: 56
+      alignment: 9
+      pivot: {x: 0.4268292682926829, y: 0.7053571428571428}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4e1785996eba200d0800000000000000
+      internalID: 3110174857448863845
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-orb_140
+      rect:
+        serializedVersion: 2
+        x: 360
+        y: 218
+        width: 45
+        height: 44
+      alignment: 9
+      pivot: {x: 0.4777777777777778, y: 0.6931818181818181}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 340a627d4474ecea0800000000000000
+      internalID: 1293990554358633454
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-orb_141
+      rect:
+        serializedVersion: 2
+        x: 407
+        y: 218
+        width: 44
+        height: 44
+      alignment: 9
+      pivot: {x: 0.4659090909090909, y: 0.7613636363636364}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7724356601caf6a10800000000000000
+      internalID: 891750527802100010
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-orb_142
+      rect:
+        serializedVersion: 2
+        x: 224
+        y: 568
+        width: 41
+        height: 55
+      alignment: 9
+      pivot: {x: 0.45121951219512196, y: 0.6636363636363636}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 11d87a0ab300f93c0800000000000000
+      internalID: 3707933362004956449
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-orb_143
+      rect:
+        serializedVersion: 2
+        x: 510
+        y: 626
+        width: 41
+        height: 56
+      alignment: 9
+      pivot: {x: 0.4268292682926829, y: 0.7053571428571428}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a98216aa790fdfff0800000000000000
+      internalID: 1002196181129816228
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-orb_144
+      rect:
+        serializedVersion: 2
+        x: 91
+        y: 457
+        width: 42
+        height: 53
+      alignment: 9
+      pivot: {x: 0.4880952380952381, y: 0.6886792452830188}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bf3c943aab0a72c40800000000000000
+      internalID: 1056318953256131570
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-orb_145
+      rect:
+        serializedVersion: 2
+        x: 179
+        y: 512
+        width: 41
+        height: 54
+      alignment: 9
+      pivot: {x: 0.5487804878048781, y: 0.75}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d4940a6613ce49890800000000000000
+      internalID: 176718551273635259
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-orb_146
+      rect:
+        serializedVersion: 2
+        x: 135
+        y: 457
+        width: 38
+        height: 53
+      alignment: 9
+      pivot: {x: 0.5394736842105263, y: 0.8207547169811321}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5b6bfa1bb87032e70800000000000000
+      internalID: 1224301315292728487
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-orb_147
+      rect:
+        serializedVersion: 2
+        x: 222
+        y: 512
+        width: 43
+        height: 54
+      alignment: 9
+      pivot: {x: 0.45348837209302323, y: 0.75}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f5aaaa8bfe6da5330800000000000000
+      internalID: 4491392604730956260
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-orb_148
+      rect:
+        serializedVersion: 2
+        x: 175
+        y: 457
+        width: 42
+        height: 53
+      alignment: 9
+      pivot: {x: 0.4880952380952381, y: 0.6886792452830188}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 126c573b0838489f0800000000000000
+      internalID: 4148751550034564544
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-orb_149
+      rect:
+        serializedVersion: 2
+        x: 267
+        y: 512
+        width: 41
+        height: 54
+      alignment: 9
+      pivot: {x: 0.5487804878048781, y: 0.75}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9d56667923c295030800000000000000
+      internalID: 3584202259296713025
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-orb_150
+      rect:
+        serializedVersion: 2
+        x: 219
+        y: 457
+        width: 39
+        height: 53
+      alignment: 9
+      pivot: {x: 0.5512820512820513, y: 0.8207547169811321}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3d175bd1454f0ae50800000000000000
+      internalID: 2529395846085081924
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-orb_151
+      rect:
+        serializedVersion: 2
+        x: 310
+        y: 512
+        width: 43
+        height: 54
+      alignment: 9
+      pivot: {x: 0.45348837209302323, y: 0.75}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 94d30ab5ab8a262d0800000000000000
+      internalID: 374038775075730125
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-orb_152
+      rect:
+        serializedVersion: 2
+        x: 260
+        y: 457
+        width: 42
+        height: 53
+      alignment: 9
+      pivot: {x: 0.4880952380952381, y: 0.6886792452830188}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c48d63ec7550d6880800000000000000
+      internalID: 4292506924352320515
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-orb_153
+      rect:
+        serializedVersion: 2
+        x: 304
+        y: 457
+        width: 41
+        height: 53
+      alignment: 9
+      pivot: {x: 0.5487804878048781, y: 0.7452830188679245}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: beb8d4a0c10a65d40800000000000000
+      internalID: 2700744497673886878
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-orb_154
+      rect:
+        serializedVersion: 2
+        x: 355
+        y: 512
+        width: 43
+        height: 54
+      alignment: 9
+      pivot: {x: 0.5, y: 0.6759259259259259}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2892030c2a8ea5c10800000000000000
+      internalID: 594312063951260294
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-orb_155
+      rect:
+        serializedVersion: 2
+        x: 400
+        y: 512
+        width: 43
+        height: 54
+      alignment: 9
+      pivot: {x: 0.45348837209302323, y: 0.75}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e8729839033d2ece0800000000000000
+      internalID: 4290223589637240502
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-orb_156
+      rect:
+        serializedVersion: 2
+        x: 267
+        y: 568
+        width: 42
+        height: 55
+      alignment: 9
+      pivot: {x: 0.5595238095238095, y: 0.6636363636363636}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ca4d9979d34c4e8f0800000000000000
+      internalID: 3336841308637657010
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-orb_157
+      rect:
+        serializedVersion: 2
+        x: 553
+        y: 626
+        width: 41
+        height: 56
+      alignment: 9
+      pivot: {x: 0.573170731707317, y: 0.7053571428571428}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9fdb3cd3c44310dd0800000000000000
+      internalID: 389978205907622131
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-orb_158
+      rect:
+        serializedVersion: 2
+        x: 84
+        y: 625
+        width: 40
+        height: 57
+      alignment: 9
+      pivot: {x: 0.6125, y: 0.7631578947368421}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ccb507461c1b017b0800000000000000
+      internalID: 138706566152546620
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-orb_159
+      rect:
+        serializedVersion: 2
+        x: 453
+        y: 218
+        width: 45
+        height: 44
+      alignment: 9
+      pivot: {x: 0.5222222222222223, y: 0.7613636363636364}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 28d86702197c34d70800000000000000
+      internalID: 2230997140751190004
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-orb_160
+      rect:
+        serializedVersion: 2
+        x: 311
+        y: 568
+        width: 42
+        height: 55
+      alignment: 9
+      pivot: {x: 0.5595238095238095, y: 0.6636363636363636}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: addc2c57673da8390800000000000000
+      internalID: 3889148842414609652
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-orb_161
+      rect:
+        serializedVersion: 2
+        x: 596
+        y: 626
+        width: 41
+        height: 56
+      alignment: 9
+      pivot: {x: 0.573170731707317, y: 0.7053571428571428}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: db4352827440f9560800000000000000
+      internalID: 3196109045410956357
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-orb_162
+      rect:
+        serializedVersion: 2
+        x: 126
+        y: 625
+        width: 40
+        height: 57
+      alignment: 9
+      pivot: {x: 0.6125, y: 0.7631578947368421}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 21c47d11315d6a450800000000000000
+      internalID: 283691045425619638
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-orb_163
+      rect:
+        serializedVersion: 2
+        x: 500
+        y: 218
+        width: 45
+        height: 44
+      alignment: 9
+      pivot: {x: 0.5222222222222223, y: 0.7613636363636364}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: caff97d82c53bfe60800000000000000
+      internalID: 1911755518317662145
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-orb_164
+      rect:
+        serializedVersion: 2
+        x: 355
+        y: 568
+        width: 42
+        height: 55
+      alignment: 9
+      pivot: {x: 0.5595238095238095, y: 0.6636363636363636}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9691f0a7480ae3030800000000000000
+      internalID: 4364038478691317425
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-orb_165
+      rect:
+        serializedVersion: 2
+        x: 639
+        y: 626
+        width: 41
+        height: 56
+      alignment: 9
+      pivot: {x: 0.573170731707317, y: 0.7053571428571428}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f96989abad45ee990800000000000000
+      internalID: 3405401798634953554
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-orb_166
+      rect:
+        serializedVersion: 2
+        x: 547
+        y: 218
+        width: 48
+        height: 44
+      alignment: 9
+      pivot: {x: 0.4895833333333333, y: 0.6931818181818181}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d73f12c2d1128b850800000000000000
+      internalID: 1257184903119114079
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-orb_167
+      rect:
+        serializedVersion: 2
+        x: 597
+        y: 218
+        width: 45
+        height: 44
+      alignment: 9
+      pivot: {x: 0.5222222222222223, y: 0.7613636363636364}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ba6eff016ad29c310800000000000000
+      internalID: 2590310448231652750
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-orb_168
+      rect:
+        serializedVersion: 2
+        x: 347
+        y: 457
+        width: 44
+        height: 53
+      alignment: 9
+      pivot: {x: 0.625, y: 0.5943396226415094}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 62c87a3852a798d50800000000000000
+      internalID: 1116687398827422743
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-orb_169
+      rect:
+        serializedVersion: 2
+        x: 93
+        y: 404
+        width: 45
+        height: 51
+      alignment: 9
+      pivot: {x: 0.6777777777777778, y: 0.6372549019607843}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c0a95263341031760800000000000000
+      internalID: 4176420314724110843
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-orb_170
+      rect:
+        serializedVersion: 2
+        x: 399
+        y: 568
+        width: 44
+        height: 55
+      alignment: 9
+      pivot: {x: 0.7159090909090909, y: 0.7}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f55a98ead92a048f0800000000000000
+      internalID: 726698709723569634
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-orb_171
+      rect:
+        serializedVersion: 2
+        x: 644
+        y: 218
+        width: 53
+        height: 44
+      alignment: 9
+      pivot: {x: 0.6509433962264151, y: 0.6704545454545454}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5b3c30a8eb82faed0800000000000000
+      internalID: 443810678926060455
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-orb_172
+      rect:
+        serializedVersion: 2
+        x: 140
+        y: 404
+        width: 44
+        height: 51
+      alignment: 9
+      pivot: {x: 0.625, y: 0.5980392156862745}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f9080d9bd35647600800000000000000
+      internalID: 2751958490134666833
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-orb_173
+      rect:
+        serializedVersion: 2
+        x: 186
+        y: 404
+        width: 45
+        height: 51
+      alignment: 9
+      pivot: {x: 0.6777777777777778, y: 0.6372549019607843}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 62fae5b43c85ec440800000000000000
+      internalID: 1294720938012681009
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-orb_174
+      rect:
+        serializedVersion: 2
+        x: 445
+        y: 568
+        width: 44
+        height: 55
+      alignment: 9
+      pivot: {x: 0.7159090909090909, y: 0.7}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bc903ca2b7a60f560800000000000000
+      internalID: 1043632040965375230
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-orb_175
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 172
+        width: 52
+        height: 44
+      alignment: 9
+      pivot: {x: 0.6442307692307693, y: 0.6704545454545454}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b5c546e1e63c33a40800000000000000
+      internalID: 2133775124759519242
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-orb_176
+      rect:
+        serializedVersion: 2
+        x: 233
+        y: 404
+        width: 45
+        height: 51
+      alignment: 9
+      pivot: {x: 0.6333333333333333, y: 0.5980392156862745}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b2f24436f5d4cede0800000000000000
+      internalID: 889074494406862173
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-orb_177
+      rect:
+        serializedVersion: 2
+        x: 280
+        y: 404
+        width: 44
+        height: 51
+      alignment: 9
+      pivot: {x: 0.6704545454545454, y: 0.6372549019607843}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 90f5132e362f27330800000000000000
+      internalID: 1242122518356131892
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-orb_178
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 127
+        width: 53
+        height: 43
+      alignment: 9
+      pivot: {x: 0.5943396226415094, y: 0.6162790697674418}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9b37aa96a54be4420800000000000000
+      internalID: 1356993501107903174
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-orb_179
+      rect:
+        serializedVersion: 2
+        x: 54
+        y: 172
+        width: 52
+        height: 44
+      alignment: 9
+      pivot: {x: 0.6442307692307693, y: 0.6704545454545454}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 99689d356a8fadd50800000000000000
+      internalID: 129378350052560075
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-orb_180
+      rect:
+        serializedVersion: 2
+        x: 108
+        y: 172
+        width: 44
+        height: 44
+      alignment: 9
+      pivot: {x: 0.6931818181818182, y: 0.5340909090909092}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e3471c639392c24d0800000000000000
+      internalID: 1382534373679683748
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-orb_181
+      rect:
+        serializedVersion: 2
+        x: 249
+        y: 310
+        width: 45
+        height: 45
+      alignment: 9
+      pivot: {x: 0.7666666666666667, y: 0.5444444444444445}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e0444b2987e61c9a0800000000000000
+      internalID: 2416465015676675753
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-orb_182
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 409
+        width: 45
+        height: 46
+      alignment: 9
+      pivot: {x: 0.8333333333333334, y: 0.5978260869565217}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e6f81afd0890bd6b0800000000000000
+      internalID: 3851259294083141544
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-orb_183
+      rect:
+        serializedVersion: 2
+        x: 641
+        y: 42
+        width: 56
+        height: 40
+      alignment: 9
+      pivot: {x: 0.7053571428571429, y: 0.5625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a937266ce7f9720c0800000000000000
+      internalID: 2711426703550750191
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-orb_184
+      rect:
+        serializedVersion: 2
+        x: 296
+        y: 310
+        width: 44
+        height: 45
+      alignment: 9
+      pivot: {x: 0.6931818181818182, y: 0.5222222222222221}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a6872c63ac941b990800000000000000
+      internalID: 1835911181753556927
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-orb_185
+      rect:
+        serializedVersion: 2
+        x: 342
+        y: 310
+        width: 44
+        height: 45
+      alignment: 9
+      pivot: {x: 0.7613636363636364, y: 0.5444444444444445}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b675065d8ac1b6510800000000000000
+      internalID: 4576108119688672538
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-orb_186
+      rect:
+        serializedVersion: 2
+        x: 559
+        y: 409
+        width: 45
+        height: 46
+      alignment: 9
+      pivot: {x: 0.8333333333333334, y: 0.5978260869565217}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3cd789f8a524c5710800000000000000
+      internalID: 2685605139034543585
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-orb_187
+      rect:
+        serializedVersion: 2
+        x: 174
+        y: 41
+        width: 56
+        height: 41
+      alignment: 9
+      pivot: {x: 0.7053571428571429, y: 0.5731707317073171}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fdf265bd3b63008f0800000000000000
+      internalID: 2371526203198070338
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-orb_188
+      rect:
+        serializedVersion: 2
+        x: 388
+        y: 310
+        width: 44
+        height: 45
+      alignment: 9
+      pivot: {x: 0.6931818181818182, y: 0.5222222222222221}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8fb8306592c534d60800000000000000
+      internalID: 1502175484810729776
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-orb_189
+      rect:
+        serializedVersion: 2
+        x: 154
+        y: 172
+        width: 44
+        height: 44
+      alignment: 9
+      pivot: {x: 0.7613636363636364, y: 0.5340909090909092}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: de3492405108c69e0800000000000000
+      internalID: 4040253106680504067
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-orb_190
+      rect:
+        serializedVersion: 2
+        x: 232
+        y: 41
+        width: 55
+        height: 41
+      alignment: 9
+      pivot: {x: 0.6636363636363637, y: 0.5487804878048781}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 257ec636c191786f0800000000000000
+      internalID: 3130468280042426631
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-orb_191
+      rect:
+        serializedVersion: 2
+        x: 289
+        y: 41
+        width: 56
+        height: 41
+      alignment: 9
+      pivot: {x: 0.7053571428571429, y: 0.5731707317073171}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5c9a3e1d20846a2a0800000000000000
+      internalID: 21660599938033018
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      sing-overlay-orb_0: 2670846154977877113
+      sing-overlay-orb_1: 1658589906691749489
+      sing-overlay-orb_2: 2641926033252544535
+      sing-overlay-orb_3: 3030884143373548807
+      sing-overlay-orb_4: 167692110839828824
+      sing-overlay-orb_5: 3612713715148168862
+      sing-overlay-orb_6: 3951266924684908644
+      sing-overlay-orb_7: 1567417605516932090
+      sing-overlay-orb_8: 4286549216658340740
+      sing-overlay-orb_9: 3494916047920863225
+      sing-overlay-orb_10: 2235307023596165631
+      sing-overlay-orb_11: 3900907235389167564
+      sing-overlay-orb_12: 3575912734645218810
+      sing-overlay-orb_13: 459532183910370932
+      sing-overlay-orb_14: 4428010515707157199
+      sing-overlay-orb_15: 170031485266963118
+      sing-overlay-orb_16: 3103203018622388836
+      sing-overlay-orb_17: 2285431058367453800
+      sing-overlay-orb_18: 1758364284103231754
+      sing-overlay-orb_19: 1037194150837982036
+      sing-overlay-orb_20: 2552318079911719007
+      sing-overlay-orb_21: 686814644589390906
+      sing-overlay-orb_22: 3066475017492844491
+      sing-overlay-orb_23: 369945721900513146
+      sing-overlay-orb_24: 502405524886539613
+      sing-overlay-orb_25: 726556213977802064
+      sing-overlay-orb_26: 3751677033157468840
+      sing-overlay-orb_27: 1318254942640934959
+      sing-overlay-orb_28: 3561947449097447864
+      sing-overlay-orb_29: 679876722012132363
+      sing-overlay-orb_30: 1268746330504230388
+      sing-overlay-orb_31: 4036690319786668133
+      sing-overlay-orb_32: 713490282680760893
+      sing-overlay-orb_33: 1885187715497514673
+      sing-overlay-orb_34: 554657886431489840
+      sing-overlay-orb_35: 657537740112609087
+      sing-overlay-orb_36: 649960999464825706
+      sing-overlay-orb_37: 1023412534081796154
+      sing-overlay-orb_38: 740060410459557267
+      sing-overlay-orb_39: 1320522382127254926
+      sing-overlay-orb_40: 613054315679013431
+      sing-overlay-orb_41: 275025682927666114
+      sing-overlay-orb_42: 2905268661699515110
+      sing-overlay-orb_43: 4375627166436345095
+      sing-overlay-orb_44: 944510661699310718
+      sing-overlay-orb_45: 3052121471621789903
+      sing-overlay-orb_46: 1159290106939697690
+      sing-overlay-orb_47: 4263144079667657833
+      sing-overlay-orb_48: 2511921507926215297
+      sing-overlay-orb_49: 4439690404450880692
+      sing-overlay-orb_50: 208197420414840074
+      sing-overlay-orb_51: 4583257054845070931
+      sing-overlay-orb_52: 2288161468122748322
+      sing-overlay-orb_53: 830469661248272555
+      sing-overlay-orb_54: 1578909339396246970
+      sing-overlay-orb_55: 2647590865953103306
+      sing-overlay-orb_56: 439099947587036300
+      sing-overlay-orb_57: 109507356766114117
+      sing-overlay-orb_58: 848029436052362715
+      sing-overlay-orb_59: 3501768517943440650
+      sing-overlay-orb_60: 1516025552286533759
+      sing-overlay-orb_61: 1293600315919698163
+      sing-overlay-orb_62: 1878749511655318988
+      sing-overlay-orb_63: 1812972508560818101
+      sing-overlay-orb_64: 1851125294220483135
+      sing-overlay-orb_65: 1900247513189980271
+      sing-overlay-orb_66: 2782475537609569930
+      sing-overlay-orb_67: 4006082254080177884
+      sing-overlay-orb_68: 1829033349714696527
+      sing-overlay-orb_69: 1103886479866831226
+      sing-overlay-orb_70: 1944970092169884467
+      sing-overlay-orb_71: 2080199099723742270
+      sing-overlay-orb_72: 3288369213258608885
+      sing-overlay-orb_73: 3487878400156451446
+      sing-overlay-orb_74: 3120004349380322432
+      sing-overlay-orb_75: 476970114336441676
+      sing-overlay-orb_76: 3618677897412328346
+      sing-overlay-orb_77: 2728620568916835711
+      sing-overlay-orb_78: 2770577453923392222
+      sing-overlay-orb_79: 1776638267836470279
+      sing-overlay-orb_80: 901629690603774120
+      sing-overlay-orb_81: 1008157036083007078
+      sing-overlay-orb_82: 2214765954666337520
+      sing-overlay-orb_83: 2982773245729351411
+      sing-overlay-orb_84: 921106628900854328
+      sing-overlay-orb_85: 815544286449569018
+      sing-overlay-orb_86: 3666382877670673986
+      sing-overlay-orb_87: 3010421901361986175
+      sing-overlay-orb_88: 2290516530704691736
+      sing-overlay-orb_89: 3025868250360203383
+      sing-overlay-orb_90: 1105578842323095078
+      sing-overlay-orb_91: 1034590183534066587
+      sing-overlay-orb_92: 2067187118460553606
+      sing-overlay-orb_93: 4554719921793216939
+      sing-overlay-orb_94: 2886480522642017229
+      sing-overlay-orb_95: 2674001581038250354
+      sing-overlay-orb_96: 1194637623462787854
+      sing-overlay-orb_97: 4059094073881152971
+      sing-overlay-orb_98: 1166869818044694626
+      sing-overlay-orb_99: 2066498663735009044
+      sing-overlay-orb_100: 1893758608934124781
+      sing-overlay-orb_101: 1283019255504827704
+      sing-overlay-orb_102: 1610409182131718118
+      sing-overlay-orb_103: 778774974915427774
+      sing-overlay-orb_104: 1243274768565269562
+      sing-overlay-orb_105: 376806278543297692
+      sing-overlay-orb_106: 2931666233570082171
+      sing-overlay-orb_107: 2681371696124766447
+      sing-overlay-orb_108: 428236363319441194
+      sing-overlay-orb_109: 1113530845716067831
+      sing-overlay-orb_110: 4545418221853577815
+      sing-overlay-orb_111: 18606625069650800
+      sing-overlay-orb_112: 2286167481259582647
+      sing-overlay-orb_113: 4328629783944603289
+      sing-overlay-orb_114: 592869611853893326
+      sing-overlay-orb_115: 1288948162208824807
+      sing-overlay-orb_116: 2846329628097301192
+      sing-overlay-orb_117: 3926865567614521956
+      sing-overlay-orb_118: 974394762652116457
+      sing-overlay-orb_119: 2874084949027521913
+      sing-overlay-orb_120: 4523714776214482659
+      sing-overlay-orb_121: 4093875249873430822
+      sing-overlay-orb_122: 3302793120305209439
+      sing-overlay-orb_123: 835240562526679814
+      sing-overlay-orb_124: 1456903325200241634
+      sing-overlay-orb_125: 1382612973789493156
+      sing-overlay-orb_126: 2633059115327283315
+      sing-overlay-orb_127: 2380898789704798900
+      sing-overlay-orb_128: 1426621965594734985
+      sing-overlay-orb_129: 3667726131161314192
+      sing-overlay-orb_130: 1854350443110786007
+      sing-overlay-orb_131: 2750109963950836381
+      sing-overlay-orb_132: 57493386962364038
+      sing-overlay-orb_133: 1608578443903166064
+      sing-overlay-orb_134: 1561346160561641697
+      sing-overlay-orb_135: 1281493636243640375
+      sing-overlay-orb_136: 1791697233750764904
+      sing-overlay-orb_137: 2459109628331825949
+      sing-overlay-orb_138: 3414068575157145745
+      sing-overlay-orb_139: 3110174857448863845
+      sing-overlay-orb_140: 1293990554358633454
+      sing-overlay-orb_141: 891750527802100010
+      sing-overlay-orb_142: 3707933362004956449
+      sing-overlay-orb_143: 1002196181129816228
+      sing-overlay-orb_144: 1056318953256131570
+      sing-overlay-orb_145: 176718551273635259
+      sing-overlay-orb_146: 1224301315292728487
+      sing-overlay-orb_147: 4491392604730956260
+      sing-overlay-orb_148: 4148751550034564544
+      sing-overlay-orb_149: 3584202259296713025
+      sing-overlay-orb_150: 2529395846085081924
+      sing-overlay-orb_151: 374038775075730125
+      sing-overlay-orb_152: 4292506924352320515
+      sing-overlay-orb_153: 2700744497673886878
+      sing-overlay-orb_154: 594312063951260294
+      sing-overlay-orb_155: 4290223589637240502
+      sing-overlay-orb_156: 3336841308637657010
+      sing-overlay-orb_157: 389978205907622131
+      sing-overlay-orb_158: 138706566152546620
+      sing-overlay-orb_159: 2230997140751190004
+      sing-overlay-orb_160: 3889148842414609652
+      sing-overlay-orb_161: 3196109045410956357
+      sing-overlay-orb_162: 283691045425619638
+      sing-overlay-orb_163: 1911755518317662145
+      sing-overlay-orb_164: 4364038478691317425
+      sing-overlay-orb_165: 3405401798634953554
+      sing-overlay-orb_166: 1257184903119114079
+      sing-overlay-orb_167: 2590310448231652750
+      sing-overlay-orb_168: 1116687398827422743
+      sing-overlay-orb_169: 4176420314724110843
+      sing-overlay-orb_170: 726698709723569634
+      sing-overlay-orb_171: 443810678926060455
+      sing-overlay-orb_172: 2751958490134666833
+      sing-overlay-orb_173: 1294720938012681009
+      sing-overlay-orb_174: 1043632040965375230
+      sing-overlay-orb_175: 2133775124759519242
+      sing-overlay-orb_176: 889074494406862173
+      sing-overlay-orb_177: 1242122518356131892
+      sing-overlay-orb_178: 1356993501107903174
+      sing-overlay-orb_179: 129378350052560075
+      sing-overlay-orb_180: 1382534373679683748
+      sing-overlay-orb_181: 2416465015676675753
+      sing-overlay-orb_182: 3851259294083141544
+      sing-overlay-orb_183: 2711426703550750191
+      sing-overlay-orb_184: 1835911181753556927
+      sing-overlay-orb_185: 4576108119688672538
+      sing-overlay-orb_186: 2685605139034543585
+      sing-overlay-orb_187: 2371526203198070338
+      sing-overlay-orb_188: 1502175484810729776
+      sing-overlay-orb_189: 4040253106680504067
+      sing-overlay-orb_190: 3130468280042426631
+      sing-overlay-orb_191: 21660599938033018
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

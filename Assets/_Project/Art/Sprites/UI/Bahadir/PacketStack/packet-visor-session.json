@@ -1,0 +1,215 @@
+{
+ "frames": [
+  {
+   "filename": "packet-visor-session 0",
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 128,
+    "h": 28
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 128,
+    "h": 28
+   },
+   "sourceSize": {
+    "w": 128,
+    "h": 28
+   },
+   "duration": 83
+  },
+  {
+   "filename": "packet-visor-session 1",
+   "frame": {
+    "x": 128,
+    "y": 0,
+    "w": 128,
+    "h": 28
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 128,
+    "h": 28
+   },
+   "sourceSize": {
+    "w": 128,
+    "h": 28
+   },
+   "duration": 83
+  },
+  {
+   "filename": "packet-visor-session 2",
+   "frame": {
+    "x": 0,
+    "y": 28,
+    "w": 128,
+    "h": 28
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 128,
+    "h": 28
+   },
+   "sourceSize": {
+    "w": 128,
+    "h": 28
+   },
+   "duration": 83
+  },
+  {
+   "filename": "packet-visor-session 3",
+   "frame": {
+    "x": 128,
+    "y": 28,
+    "w": 128,
+    "h": 28
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 128,
+    "h": 28
+   },
+   "sourceSize": {
+    "w": 128,
+    "h": 28
+   },
+   "duration": 83
+  },
+  {
+   "filename": "packet-visor-session 4",
+   "frame": {
+    "x": 0,
+    "y": 56,
+    "w": 128,
+    "h": 28
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 128,
+    "h": 28
+   },
+   "sourceSize": {
+    "w": 128,
+    "h": 28
+   },
+   "duration": 83
+  },
+  {
+   "filename": "packet-visor-session 5",
+   "frame": {
+    "x": 128,
+    "y": 56,
+    "w": 128,
+    "h": 28
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 128,
+    "h": 28
+   },
+   "sourceSize": {
+    "w": 128,
+    "h": 28
+   },
+   "duration": 83
+  },
+  {
+   "filename": "packet-visor-session 6",
+   "frame": {
+    "x": 0,
+    "y": 84,
+    "w": 128,
+    "h": 28
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 128,
+    "h": 28
+   },
+   "sourceSize": {
+    "w": 128,
+    "h": 28
+   },
+   "duration": 83
+  },
+  {
+   "filename": "packet-visor-session 7",
+   "frame": {
+    "x": 128,
+    "y": 84,
+    "w": 128,
+    "h": 28
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 128,
+    "h": 28
+   },
+   "sourceSize": {
+    "w": 128,
+    "h": 28
+   },
+   "duration": 83
+  }
+ ],
+ "meta": {
+  "app": "https://github.com/patch-gg/pixelfx",
+  "version": "1",
+  "image": "packet-visor-session.png",
+  "format": "RGBA8888",
+  "size": {
+   "w": 256,
+   "h": 112
+  },
+  "scale": "1",
+  "frameTags": [
+   {
+    "name": "packet-visor-session",
+    "from": 0,
+    "to": 7,
+    "direction": "forward"
+   }
+  ],
+  "pixelfx": {
+   "id": "bahadir/packet-visor-session",
+   "name": "Packet visor session",
+   "fps": 12,
+   "loop": true,
+   "frames": 8,
+   "frameSize": [
+    128,
+    28
+   ],
+   "pivot": [
+    64,
+    14
+   ],
+   "columns": 2
+  }
+ }
+}

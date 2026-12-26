@@ -1,0 +1,613 @@
+fileFormatVersion: 2
+guid: ca77f8b77ead40b7b260a385ba2e62d0
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 64
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: sing-impact-ground_0
+      rect:
+        serializedVersion: 2
+        x: 193
+        y: 28
+        width: 129
+        height: 65
+      alignment: 9
+      pivot: {x: 0.4844961240310077, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2dd233a2d8dd77920800000000000000
+      internalID: 2563197219944240396
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-impact-ground_1
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 191
+        height: 93
+      alignment: 9
+      pivot: {x: 0.4790575916230366, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 83d09adedfc629620800000000000000
+      internalID: 3701654896987950401
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-impact-ground_2
+      rect:
+        serializedVersion: 2
+        x: 257
+        y: 336
+        width: 229
+        height: 115
+      alignment: 9
+      pivot: {x: 0.4912663755458515, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7980f99129d8ee6c0800000000000000
+      internalID: 2865588860374676604
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-impact-ground_3
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 320
+        width: 255
+        height: 131
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ba11433c4465adc60800000000000000
+      internalID: 1918161961433654690
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-impact-ground_4
+      rect:
+        serializedVersion: 2
+        x: 289
+        y: 459
+        width: 275
+        height: 141
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 90556c5ada8261a10800000000000000
+      internalID: 4016052475233556298
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-impact-ground_5
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 453
+        width: 287
+        height: 147
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0a10b5e02096ae860800000000000000
+      internalID: 2839214117813796198
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-impact-ground_6
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 602
+        width: 293
+        height: 149
+      alignment: 9
+      pivot: {x: 0.5034129692832765, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ce3ad5cec25bc9400800000000000000
+      internalID: 1408614982636291032
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-impact-ground_7
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 753
+        width: 294
+        height: 151
+      alignment: 9
+      pivot: {x: 0.5017006802721088, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b0e32c69229307210800000000000000
+      internalID: 3301222402665750004
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-impact-ground_8
+      rect:
+        serializedVersion: 2
+        x: 296
+        y: 754
+        width: 294
+        height: 150
+      alignment: 9
+      pivot: {x: 0.5017006802721088, y: 0.4966666666666667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 11b2da63165cd3ef0800000000000000
+      internalID: 1060874529740004333
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-impact-ground_9
+      rect:
+        serializedVersion: 2
+        x: 295
+        y: 602
+        width: 294
+        height: 149
+      alignment: 9
+      pivot: {x: 0.5017006802721088, y: 0.49328859060402686}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6f240998888e9ea70800000000000000
+      internalID: 701157548933855349
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-impact-ground_10
+      rect:
+        serializedVersion: 2
+        x: 231
+        y: 207
+        width: 231
+        height: 111
+      alignment: 9
+      pivot: {x: 0.461038961038961, y: 0.49099099099099097}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dfd74ec919887ae20800000000000000
+      internalID: 2295774389881976836
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-impact-ground_11
+      rect:
+        serializedVersion: 2
+        x: 488
+        y: 339
+        width: 232
+        height: 112
+      alignment: 9
+      pivot: {x: 0.46336206896551724, y: 0.4955357142857143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b961bd10370c85990800000000000000
+      internalID: 1411316284747918949
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-impact-ground_12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 206
+        width: 229
+        height: 112
+      alignment: 9
+      pivot: {x: 0.46943231441048033, y: 0.4955357142857143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 98e2e1042f3beccf0800000000000000
+      internalID: 4037258536117321712
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-impact-ground_13
+      rect:
+        serializedVersion: 2
+        x: 464
+        y: 208
+        width: 217
+        height: 110
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5045454545454545}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d6a9f4ba408f6a960800000000000000
+      internalID: 4179790434651564975
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-impact-ground_14
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 95
+        width: 217
+        height: 109
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5091743119266054}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2d33498e3d0a02cc0800000000000000
+      internalID: 3263984474341836376
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-impact-ground_15
+      rect:
+        serializedVersion: 2
+        x: 219
+        y: 95
+        width: 216
+        height: 109
+      alignment: 9
+      pivot: {x: 0.5023148148148148, y: 0.5091743119266054}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 45da8735dde88e310800000000000000
+      internalID: 4537240666658069021
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-impact-ground_16
+      rect:
+        serializedVersion: 2
+        x: 437
+        y: 95
+        width: 214
+        height: 109
+      alignment: 9
+      pivot: {x: 0.5070093457943925, y: 0.5091743119266054}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0f6f455e704ffe5b0800000000000000
+      internalID: 2333992098236735570
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-impact-ground_17
+      rect:
+        serializedVersion: 2
+        x: 324
+        y: 43
+        width: 99
+        height: 50
+      alignment: 9
+      pivot: {x: 0.4090909090909091, y: 0.41000000000000003}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 46ca82eba022b8f20800000000000000
+      internalID: 1237661321360097439
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-impact-ground_18
+      rect:
+        serializedVersion: 2
+        x: 425
+        y: 51
+        width: 85
+        height: 42
+      alignment: 9
+      pivot: {x: 0.4764705882352941, y: 0.48809523809523814}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d4da03b09ee8e4090800000000000000
+      internalID: 1873498068019786651
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-impact-ground_19
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 54
+        width: 79
+        height: 39
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 118a91bc0d82a5e50800000000000000
+      internalID: 3890303663486957828
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-impact-ground_20
+      rect:
+        serializedVersion: 2
+        x: 593
+        y: 54
+        width: 79
+        height: 39
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d112af5b24486df10800000000000000
+      internalID: 1522660005486308303
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      sing-impact-ground_0: 2563197219944240396
+      sing-impact-ground_1: 3701654896987950401
+      sing-impact-ground_2: 2865588860374676604
+      sing-impact-ground_3: 1918161961433654690
+      sing-impact-ground_4: 4016052475233556298
+      sing-impact-ground_5: 2839214117813796198
+      sing-impact-ground_6: 1408614982636291032
+      sing-impact-ground_7: 3301222402665750004
+      sing-impact-ground_8: 1060874529740004333
+      sing-impact-ground_9: 701157548933855349
+      sing-impact-ground_10: 2295774389881976836
+      sing-impact-ground_11: 1411316284747918949
+      sing-impact-ground_12: 4037258536117321712
+      sing-impact-ground_13: 4179790434651564975
+      sing-impact-ground_14: 3263984474341836376
+      sing-impact-ground_15: 4537240666658069021
+      sing-impact-ground_16: 2333992098236735570
+      sing-impact-ground_17: 1237661321360097439
+      sing-impact-ground_18: 1873498068019786651
+      sing-impact-ground_19: 3890303663486957828
+      sing-impact-ground_20: 1522660005486308303
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

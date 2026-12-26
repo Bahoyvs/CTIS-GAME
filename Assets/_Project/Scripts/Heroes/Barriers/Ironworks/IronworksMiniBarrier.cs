@@ -13,12 +13,17 @@ namespace CBuilding.Heroes.Ironworks
     {
         private float _despawnAt = float.MaxValue;
 
+        /// <summary>Server-only, cosmetic: fires right before it despawns on time.</summary>
+        public event System.Action ServerEnding;
+
         /// <summary>Server-only, before Spawn().</summary>
         public void ServerSetLifetime(float seconds) => _despawnAt = Time.time + seconds;
 
         private void Update()
         {
-            if (IsServer && IsSpawned && Time.time >= _despawnAt) NetworkObject.Despawn(true);
+            if (!IsServer || !IsSpawned || Time.time < _despawnAt) return;
+            ServerEnding?.Invoke();
+            NetworkObject.Despawn(true);
         }
     }
 }

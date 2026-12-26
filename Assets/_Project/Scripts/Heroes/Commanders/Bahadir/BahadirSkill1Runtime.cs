@@ -1,7 +1,6 @@
 using CBuilding.Abilities;
 using CBuilding.Abilities.Delivery;
-using CBuilding.Enemies;
-using CBuilding.StatusEffects;
+using UnityEngine;
 
 namespace CBuilding.Heroes.Bahadir
 {
@@ -10,14 +9,29 @@ namespace CBuilding.Heroes.Bahadir
     {
         private int _currentForm; // 0 = Form0 ("0"), 1 = Form1 ("1")
 
+        // Form 0 ride: until _rideWindowEnd a second press rides the 0 to _rideDestination.
+        private float _rideWindowEnd = -1f;
+        private Vector3 _rideDestination;
+        private float _zeroSpeed;
+
         /// <summary>
-        /// Fires the current form, then flips to the other one for next time — no separate
-        /// toggle input, no timing window, no mount-ride. Simplest possible two-form switch.
+        /// Double-press during Form 0: the controller asks this before the cooldown check, so
+        /// the second press works although Skill 1 is cooling down.
         /// </summary>
+        public override bool TryRecast()
+        {
+            if (Time.time > _rideWindowEnd) return false;
+            _rideWindowEnd = -1f;
+            if (Controller.TryGetComponent(out BahadirZeroRide ride)) ride.ServerRide(_rideDestination, _zeroSpeed);
+            return true;
+        }
+
+        /// <summary>Fires the current form, then flips to the other one for next time.</summary>
         public override void Execute()
         {
             FireCurrentForm((BahadirSkill1DataSO)Data);
             _currentForm = 1 - _currentForm;
+            Controller.ServerSetSlotVariant(Slot, _currentForm); // HUD shows the form the next press fires
         }
 
         private void FireCurrentForm(BahadirSkill1DataSO data)
@@ -25,30 +39,28 @@ namespace CBuilding.Heroes.Bahadir
             if (_currentForm == 0)
             {
                 data.form0Ability?.ExecuteDelivery(Controller, Controller.CurrentAimPoint);
+                OpenRideWindow(data);
                 return;
             }
 
+            // The Spyware chain lives in Form 1's own effect list (SpywareChainStabEffectSO),
+            // so it only fires when the "1" actually stabs a Spyware carrier.
             data.form1Ability?.ExecuteDelivery(Controller, Controller.CurrentAimPoint);
-            ApplySpywareChainBonus(data);
         }
 
-        /// <summary>
-        /// GS-9 §1: "the delivery layer is only needed while acquiring targets — if the
-        /// targets are already known (registry query), apply Effect SO's directly."
-        /// </summary>
-        private void ApplySpywareChainBonus(BahadirSkill1DataSO data)
+        /// <summary>Where the 0 will stop (its full range; walls stop his ride the same way) and when.</summary>
+        private void OpenRideWindow(BahadirSkill1DataSO data)
         {
-            if (data.chainDamageEffect == null && data.chainSlowEffect == null) return;
+            if (data.form0Ability == null || data.form0Ability.delivery is not ProjectileDeliverySO zero) return;
 
-            foreach (BaseEnemy marked in EnemyRegistry.GetAllWithEffect<SpywareMarkStatus>())
-            {
-                var ctx = new EffectContext(
-                    marked.gameObject, Controller.gameObject,
-                    marked.transform.position, Controller.transform.position);
+            Vector3 origin = Controller.transform.position;
+            Vector3 dir = Controller.CurrentAimPoint - origin;
+            dir.y = 0f;
+            dir = dir.sqrMagnitude > 0.01f ? dir.normalized : Controller.transform.forward;
 
-                data.chainDamageEffect?.Apply(in ctx);
-                data.chainSlowEffect?.Apply(in ctx);
-            }
+            _rideDestination = origin + dir * (zero.maxRange + 0.6f); // it spawns 0.6 in front of him
+            _zeroSpeed = zero.speed;
+            _rideWindowEnd = Time.time + zero.maxRange / zero.speed + data.rideRecastGrace;
         }
     }
 }

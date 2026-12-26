@@ -17,6 +17,7 @@ namespace CBuilding.EditorTools
     public static class KeremPrefabBuilder
     {
         private const string Root = "Assets/_Project/Data/Heroes/Gladiators/Kerem/";
+        private const string SheetPath = "Assets/_Project/Art/Sprites/Hero/Kerem/Kerem_rotations_4dir.png";
         private const string SourcePrefab = "Assets/_Project/Data/Heroes/Guardians/Gobluna/Hero_Gobluna.prefab";
         private const string PrefabPath = Root + "Hero_Kerem.prefab";
         private const string StatsPath = Root + "HeroStats_Kerem.asset";
@@ -45,6 +46,7 @@ namespace CBuilding.EditorTools
             {
                 go.name = "Hero_Kerem";
                 RemoveKit(go);
+                ApplyLook(go);
 
                 Wire(go.GetComponent<AbilityController>(),
                     ("feature", null), ("passive", null), ("finalPassive", null),
@@ -62,6 +64,7 @@ namespace CBuilding.EditorTools
                     ("explosionAbility", Load("CA/CA_Kerem_Passive_Explosion")),
                     ("spiritAbility", Load("CA/CA_Kerem_Passive_Spirit")));
                 go.AddComponent<KeremUltimateController>();
+                KeremVfxBuilder.Apply(go);
 
                 PrefabUtility.SaveAsPrefabAsset(go, PrefabPath);
             }
@@ -96,6 +99,49 @@ namespace CBuilding.EditorTools
 
             AssetDatabase.SaveAssets();
             Debug.Log($"[KeremPrefabBuilder] Built {PrefabPath}, HeroId {catalog?.GetHeroId(stats)}.", prefab);
+        }
+
+        /// <summary>
+        /// Kerem's own 4-facing sheet (_0 S, _1 E, _2 N, _3 W; diagonals share the side view) and no
+        /// borrowed gun: he's an enchanter, so the weapon rig stays but draws nothing.
+        /// </summary>
+        [MenuItem("CBuilding/Heroes/Apply Kerem Sprite")]
+        public static void ApplySpriteToPrefab()
+        {
+            GameObject go = PrefabUtility.LoadPrefabContents(PrefabPath);
+            try
+            {
+                ApplyLook(go);
+                PrefabUtility.SaveAsPrefabAsset(go, PrefabPath);
+            }
+            finally
+            {
+                PrefabUtility.UnloadPrefabContents(go);
+            }
+        }
+
+        private static void ApplyLook(GameObject go)
+        {
+            var cells = new Sprite[4];
+            foreach (var asset in AssetDatabase.LoadAllAssetsAtPath(SheetPath))
+                if (asset is Sprite sprite)
+                    cells[sprite.name[sprite.name.Length - 1] - '0'] = sprite;
+            if (System.Array.IndexOf(cells, null) >= 0)
+                throw new System.IO.FileNotFoundException("Kerem sprite sheet is missing a facing: " + SheetPath);
+
+            // N, NE, E, SE, S, SW, W, NW
+            var facings = new[] { cells[2], cells[1], cells[1], cells[1], cells[0], cells[3], cells[3], cells[3] };
+            var rig = go.GetComponentInChildren<CBuilding.Utilities.IsometricSprite8Dir>(true);
+            var so = new SerializedObject(rig);
+            var list = so.FindProperty("directionSprites");
+            list.arraySize = facings.Length;
+            for (int i = 0; i < facings.Length; i++)
+                list.GetArrayElementAtIndex(i).objectReferenceValue = facings[i];
+            so.ApplyModifiedPropertiesWithoutUndo();
+            ((SpriteRenderer)so.FindProperty("spriteRenderer").objectReferenceValue).sprite = cells[0];
+
+            var weapon = go.GetComponentInChildren<WeaponVisualController>(true);
+            if (weapon != null) weapon.GetComponent<SpriteRenderer>().enabled = false;
         }
 
         private static void RemoveKit(GameObject go)

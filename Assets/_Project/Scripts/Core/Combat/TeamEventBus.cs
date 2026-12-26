@@ -10,6 +10,8 @@ namespace CBuilding.Core
     /// killing blow on an enemy, grant the whole roster a CD-reduction + speed pulse."
     /// BaseEnemy.Die() raises this using the last recorded damage instigator.
     /// </summary>
+    public enum HealVfxSize { None, Small, Medium, Large }
+
     public static class TeamEventBus
     {
         /// <summary>(ally who landed the kill, the enemy that died). Server-only.</summary>
@@ -22,17 +24,17 @@ namespace CBuilding.Core
         }
 
         /// <summary>
-        /// (hero instigator, victim root, post-pipeline damage actually dealt). Server-only.
+        /// (hero instigator, victim root, post-pipeline damage actually dealt, its flags). Server-only.
         /// Raised by BaseEnemy.TakeDamage for every hero-sourced hit (including DoT ticks,
         /// whose Instigator is the effect's source). First consumer: Gobluna's Siphoner
         /// passive — "whenever she deals damage, heal allies near the victim".
         /// </summary>
-        public static event Action<GameObject, GameObject, float> OnAllyDealtDamage;
+        public static event Action<GameObject, GameObject, float, DamageFlags> OnAllyDealtDamage;
 
-        public static void RaiseAllyDealtDamage(GameObject ally, GameObject victim, float amount)
+        public static void RaiseAllyDealtDamage(GameObject ally, GameObject victim, float amount, DamageFlags flags = DamageFlags.None)
         {
             if (ally == null || victim == null || amount <= 0f) return;
-            OnAllyDealtDamage?.Invoke(ally, victim, amount);
+            OnAllyDealtDamage?.Invoke(ally, victim, amount, flags);
         }
 
         /// <summary>
@@ -47,6 +49,19 @@ namespace CBuilding.Core
         {
             if (healer == null || target == null || amount <= 0f) return;
             OnAllyHealedAlly?.Invoke(healer, target, amount);
+        }
+
+        /// <summary>
+        /// (caster, healed hero, size). Server-only cosmetic hook: "a heal landed on this ally,
+        /// play the received-heal overlay of this size". Raised by HealEffectSO (when its
+        /// healVfx is set) and by bespoke heal code. Purely presentational.
+        /// </summary>
+        public static event Action<GameObject, GameObject, HealVfxSize> OnHealVfx;
+
+        public static void RaiseHealVfx(GameObject caster, GameObject target, HealVfxSize size)
+        {
+            if (caster == null || target == null || size == HealVfxSize.None) return;
+            OnHealVfx?.Invoke(caster, target, size);
         }
     }
 }

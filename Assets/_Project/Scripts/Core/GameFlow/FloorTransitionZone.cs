@@ -95,6 +95,9 @@ namespace CBuilding.Core
         /// </summary>
         public static event System.Action<FloorTransitionZone> OnLocalZoneChanged;
 
+        /// <summary>SERVER: the team is being moved to the next floor (fired as the teleport goes out).</summary>
+        public static event System.Action OnServerFloorTransition;
+
         // ---- Internals ----
 
         private readonly HashSet<BaseHero> _heroesInZone = new(); // SERVER truth
@@ -278,6 +281,8 @@ namespace CBuilding.Core
             // 1. Everyone fades to black (client-side visual, fire-and-forget).
             FadeOutRpc(fadeOutDuration);
             yield return new WaitForSeconds(fadeOutDuration);
+
+            OnServerFloorTransition?.Invoke();
 
             // 2. Teleport EVERY player — dead ones included, staying dead (GDD floor rule;
             //    revival is SectionManager's job at section boundaries, not ours).

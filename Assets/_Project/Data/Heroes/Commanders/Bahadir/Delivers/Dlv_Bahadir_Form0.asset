@@ -16,8 +16,8 @@ MonoBehaviour:
   count: 1
   spreadAngle: 20
   radialSpread: 0
-  speed: 16
-  maxRange: 14
+  speed: 40
+  maxRange: 8
   pierceCount: 99
   explosionRadius: 0
   hitLayers:

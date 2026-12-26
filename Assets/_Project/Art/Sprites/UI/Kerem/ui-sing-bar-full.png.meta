@@ -1,0 +1,1234 @@
+fileFormatVersion: 2
+guid: a9a3b09bdb9e475c8550bba7a90e4aa5
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 64
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: ui-sing-bar-full_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 40
+        width: 104
+        height: 20
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5b18a829267affaa0800000000000000
+      internalID: 2397032983682932386
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ui-sing-bar-full_1
+      rect:
+        serializedVersion: 2
+        x: 104
+        y: 40
+        width: 104
+        height: 20
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f77da3db2ad5aafd0800000000000000
+      internalID: 4265708983754318339
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ui-sing-bar-full_2
+      rect:
+        serializedVersion: 2
+        x: 208
+        y: 40
+        width: 104
+        height: 20
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e2a7b64f5a2cf5600800000000000000
+      internalID: 430234213228754755
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ui-sing-bar-full_3
+      rect:
+        serializedVersion: 2
+        x: 312
+        y: 40
+        width: 104
+        height: 20
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b54008a0c2be2de30800000000000000
+      internalID: 247978082941946839
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ui-sing-bar-full_4
+      rect:
+        serializedVersion: 2
+        x: 416
+        y: 40
+        width: 104
+        height: 20
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c280662a0d9ffe310800000000000000
+      internalID: 1214473809219085977
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ui-sing-bar-full_5
+      rect:
+        serializedVersion: 2
+        x: 520
+        y: 40
+        width: 104
+        height: 20
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bdef0e5032259fa40800000000000000
+      internalID: 3271098572439651771
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ui-sing-bar-full_6
+      rect:
+        serializedVersion: 2
+        x: 624
+        y: 40
+        width: 104
+        height: 20
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 203043d8a1a592ca0800000000000000
+      internalID: 1019739258209881214
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ui-sing-bar-full_7
+      rect:
+        serializedVersion: 2
+        x: 728
+        y: 40
+        width: 104
+        height: 20
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 15c866534ee7e1c40800000000000000
+      internalID: 1114095140524763573
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ui-sing-bar-full_8
+      rect:
+        serializedVersion: 2
+        x: 832
+        y: 40
+        width: 104
+        height: 20
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 17afee5b97a616cd0800000000000000
+      internalID: 1936754460254622630
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ui-sing-bar-full_9
+      rect:
+        serializedVersion: 2
+        x: 936
+        y: 40
+        width: 104
+        height: 20
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 533ac714975f9e4c0800000000000000
+      internalID: 2422733075306793123
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ui-sing-bar-full_10
+      rect:
+        serializedVersion: 2
+        x: 1040
+        y: 40
+        width: 104
+        height: 20
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e9bfabfc790f5f760800000000000000
+      internalID: 2680862807274915998
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ui-sing-bar-full_11
+      rect:
+        serializedVersion: 2
+        x: 1144
+        y: 40
+        width: 104
+        height: 20
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8b6691f4650833990800000000000000
+      internalID: 2564902211488271888
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ui-sing-bar-full_12
+      rect:
+        serializedVersion: 2
+        x: 1248
+        y: 40
+        width: 104
+        height: 20
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a37f8ad2928472680800000000000000
+      internalID: 2661664763296416605
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ui-sing-bar-full_13
+      rect:
+        serializedVersion: 2
+        x: 1352
+        y: 40
+        width: 104
+        height: 20
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 109798c5931172820800000000000000
+      internalID: 4366199003050024027
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ui-sing-bar-full_14
+      rect:
+        serializedVersion: 2
+        x: 1456
+        y: 40
+        width: 104
+        height: 20
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aeb3b4ef089fbe760800000000000000
+      internalID: 707212225089656070
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ui-sing-bar-full_15
+      rect:
+        serializedVersion: 2
+        x: 1560
+        y: 40
+        width: 104
+        height: 20
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2852b71e4075c2c50800000000000000
+      internalID: 367538327461561608
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ui-sing-bar-full_16
+      rect:
+        serializedVersion: 2
+        x: 1664
+        y: 40
+        width: 104
+        height: 20
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 60c7f4e5c7408ea90800000000000000
+      internalID: 2057244032695913529
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ui-sing-bar-full_17
+      rect:
+        serializedVersion: 2
+        x: 1768
+        y: 40
+        width: 104
+        height: 20
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d86bc04ec2b78cf60800000000000000
+      internalID: 897535220014372503
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ui-sing-bar-full_18
+      rect:
+        serializedVersion: 2
+        x: 1872
+        y: 40
+        width: 104
+        height: 20
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5f41be1977b0b06e0800000000000000
+      internalID: 673392835114799692
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ui-sing-bar-full_19
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 20
+        width: 104
+        height: 20
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c17c47bd22116a5d0800000000000000
+      internalID: 661167766360511014
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ui-sing-bar-full_20
+      rect:
+        serializedVersion: 2
+        x: 104
+        y: 20
+        width: 104
+        height: 20
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 818a30bb7ec6d65f0800000000000000
+      internalID: 4401533735741844321
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ui-sing-bar-full_21
+      rect:
+        serializedVersion: 2
+        x: 208
+        y: 20
+        width: 104
+        height: 20
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e3b50fa376ce62fe0800000000000000
+      internalID: 2843473251892867639
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ui-sing-bar-full_22
+      rect:
+        serializedVersion: 2
+        x: 312
+        y: 20
+        width: 104
+        height: 20
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3f61ebe883f51a3c0800000000000000
+      internalID: 1442788433785181090
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ui-sing-bar-full_23
+      rect:
+        serializedVersion: 2
+        x: 416
+        y: 20
+        width: 104
+        height: 20
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a02b8e0b082d74620800000000000000
+      internalID: 1966118929664909501
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ui-sing-bar-full_24
+      rect:
+        serializedVersion: 2
+        x: 520
+        y: 20
+        width: 104
+        height: 20
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fa5ea2c5a14d1d1e0800000000000000
+      internalID: 1861741951284883793
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ui-sing-bar-full_25
+      rect:
+        serializedVersion: 2
+        x: 624
+        y: 20
+        width: 104
+        height: 20
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 02b99a0a9691b3f20800000000000000
+      internalID: 3423283008892992823
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ui-sing-bar-full_26
+      rect:
+        serializedVersion: 2
+        x: 728
+        y: 20
+        width: 104
+        height: 20
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e8fc66ef347615470800000000000000
+      internalID: 4516750249475504020
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ui-sing-bar-full_27
+      rect:
+        serializedVersion: 2
+        x: 832
+        y: 20
+        width: 104
+        height: 20
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 54045f98d261c15e0800000000000000
+      internalID: 852021596619663885
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ui-sing-bar-full_28
+      rect:
+        serializedVersion: 2
+        x: 936
+        y: 20
+        width: 104
+        height: 20
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 32bcc1233dae2ae10800000000000000
+      internalID: 626088813010387397
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ui-sing-bar-full_29
+      rect:
+        serializedVersion: 2
+        x: 1040
+        y: 20
+        width: 104
+        height: 20
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 735671b071668e490800000000000000
+      internalID: 1149375013775210260
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ui-sing-bar-full_30
+      rect:
+        serializedVersion: 2
+        x: 1144
+        y: 20
+        width: 104
+        height: 20
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d19a2989a61df08f0800000000000000
+      internalID: 3943778484218624877
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ui-sing-bar-full_31
+      rect:
+        serializedVersion: 2
+        x: 1248
+        y: 20
+        width: 104
+        height: 20
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 30aee9eda49c77460800000000000000
+      internalID: 3593441800406331560
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ui-sing-bar-full_32
+      rect:
+        serializedVersion: 2
+        x: 1352
+        y: 20
+        width: 104
+        height: 20
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4d00ae0e98c512f50800000000000000
+      internalID: 1377218466483869723
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ui-sing-bar-full_33
+      rect:
+        serializedVersion: 2
+        x: 1456
+        y: 20
+        width: 104
+        height: 20
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5ce465afe7ad51400800000000000000
+      internalID: 2495043662159867883
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ui-sing-bar-full_34
+      rect:
+        serializedVersion: 2
+        x: 1560
+        y: 20
+        width: 104
+        height: 20
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7263be2577fd7e7d0800000000000000
+      internalID: 3697197449521185679
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ui-sing-bar-full_35
+      rect:
+        serializedVersion: 2
+        x: 1664
+        y: 20
+        width: 104
+        height: 20
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 49846e9ddd3ccf7e0800000000000000
+      internalID: 3133787122513272645
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ui-sing-bar-full_36
+      rect:
+        serializedVersion: 2
+        x: 1768
+        y: 20
+        width: 104
+        height: 20
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 406a0acad16cac980800000000000000
+      internalID: 568898430630613789
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ui-sing-bar-full_37
+      rect:
+        serializedVersion: 2
+        x: 1872
+        y: 20
+        width: 104
+        height: 20
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a440ddce8e1aad5a0800000000000000
+      internalID: 2293888029094716120
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ui-sing-bar-full_38
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 104
+        height: 20
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dfb0cce587056ef40800000000000000
+      internalID: 142055066270000843
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ui-sing-bar-full_39
+      rect:
+        serializedVersion: 2
+        x: 104
+        y: 0
+        width: 104
+        height: 20
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ea404bbaeba3b6320800000000000000
+      internalID: 2016612241262544349
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ui-sing-bar-full_40
+      rect:
+        serializedVersion: 2
+        x: 208
+        y: 0
+        width: 104
+        height: 20
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eb860ce9d89a05010800000000000000
+      internalID: 3066593213855981289
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ui-sing-bar-full_41
+      rect:
+        serializedVersion: 2
+        x: 312
+        y: 0
+        width: 104
+        height: 20
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 91ed4db7e0363c080800000000000000
+      internalID: 3276769043755318404
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ui-sing-bar-full_42
+      rect:
+        serializedVersion: 2
+        x: 416
+        y: 0
+        width: 104
+        height: 20
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bf7855eb2dcaf4360800000000000000
+      internalID: 2130526776440912166
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ui-sing-bar-full_43
+      rect:
+        serializedVersion: 2
+        x: 520
+        y: 0
+        width: 104
+        height: 20
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 04cc52b3aaa747020800000000000000
+      internalID: 2365900388430733846
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ui-sing-bar-full_44
+      rect:
+        serializedVersion: 2
+        x: 624
+        y: 0
+        width: 104
+        height: 20
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cbb557ea6687e1040800000000000000
+      internalID: 693698602474714616
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ui-sing-bar-full_45
+      rect:
+        serializedVersion: 2
+        x: 728
+        y: 0
+        width: 104
+        height: 20
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e67e5562c88382290800000000000000
+      internalID: 4519986609159588198
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ui-sing-bar-full_46
+      rect:
+        serializedVersion: 2
+        x: 832
+        y: 0
+        width: 104
+        height: 20
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 269207082e548fdf0800000000000000
+      internalID: 3397258890846375029
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ui-sing-bar-full_47
+      rect:
+        serializedVersion: 2
+        x: 936
+        y: 0
+        width: 104
+        height: 20
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d4d75b02411f20250800000000000000
+      internalID: 890247347431909651
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      ui-sing-bar-full_0: 2397032983682932386
+      ui-sing-bar-full_1: 4265708983754318339
+      ui-sing-bar-full_2: 430234213228754755
+      ui-sing-bar-full_3: 247978082941946839
+      ui-sing-bar-full_4: 1214473809219085977
+      ui-sing-bar-full_5: 3271098572439651771
+      ui-sing-bar-full_6: 1019739258209881214
+      ui-sing-bar-full_7: 1114095140524763573
+      ui-sing-bar-full_8: 1936754460254622630
+      ui-sing-bar-full_9: 2422733075306793123
+      ui-sing-bar-full_10: 2680862807274915998
+      ui-sing-bar-full_11: 2564902211488271888
+      ui-sing-bar-full_12: 2661664763296416605
+      ui-sing-bar-full_13: 4366199003050024027
+      ui-sing-bar-full_14: 707212225089656070
+      ui-sing-bar-full_15: 367538327461561608
+      ui-sing-bar-full_16: 2057244032695913529
+      ui-sing-bar-full_17: 897535220014372503
+      ui-sing-bar-full_18: 673392835114799692
+      ui-sing-bar-full_19: 661167766360511014
+      ui-sing-bar-full_20: 4401533735741844321
+      ui-sing-bar-full_21: 2843473251892867639
+      ui-sing-bar-full_22: 1442788433785181090
+      ui-sing-bar-full_23: 1966118929664909501
+      ui-sing-bar-full_24: 1861741951284883793
+      ui-sing-bar-full_25: 3423283008892992823
+      ui-sing-bar-full_26: 4516750249475504020
+      ui-sing-bar-full_27: 852021596619663885
+      ui-sing-bar-full_28: 626088813010387397
+      ui-sing-bar-full_29: 1149375013775210260
+      ui-sing-bar-full_30: 3943778484218624877
+      ui-sing-bar-full_31: 3593441800406331560
+      ui-sing-bar-full_32: 1377218466483869723
+      ui-sing-bar-full_33: 2495043662159867883
+      ui-sing-bar-full_34: 3697197449521185679
+      ui-sing-bar-full_35: 3133787122513272645
+      ui-sing-bar-full_36: 568898430630613789
+      ui-sing-bar-full_37: 2293888029094716120
+      ui-sing-bar-full_38: 142055066270000843
+      ui-sing-bar-full_39: 2016612241262544349
+      ui-sing-bar-full_40: 3066593213855981289
+      ui-sing-bar-full_41: 3276769043755318404
+      ui-sing-bar-full_42: 2130526776440912166
+      ui-sing-bar-full_43: 2365900388430733846
+      ui-sing-bar-full_44: 693698602474714616
+      ui-sing-bar-full_45: 4519986609159588198
+      ui-sing-bar-full_46: 3397258890846375029
+      ui-sing-bar-full_47: 890247347431909651
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

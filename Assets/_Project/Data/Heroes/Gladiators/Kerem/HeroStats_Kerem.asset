@@ -16,6 +16,7 @@ MonoBehaviour:
   Description: Gladiator - Ranged/Melee - Fate, CTIS (Enchanter)
   Role: 1
   Icon: {fileID: 0}
+  PassiveIcon: {fileID: 2475260326530433466, guid: 270c2f6aaa4b449ba538200b80ce161e, type: 3}
   LobbyAvatarPrefab: {fileID: 1316581476823750579, guid: 79ed94f45d48dc341bd9ac8afb3b7584, type: 3}
   GameplayPrefab: {fileID: 1316581476823750579, guid: 79ed94f45d48dc341bd9ac8afb3b7584, type: 3}
   MaxHealth: 800

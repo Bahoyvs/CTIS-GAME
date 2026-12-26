@@ -14,4 +14,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CBuilding.Abilities.Delivery.DisplacementEffectSO
   appliesTo: 0
   mode: 0
-  force: 8
+  force: 27

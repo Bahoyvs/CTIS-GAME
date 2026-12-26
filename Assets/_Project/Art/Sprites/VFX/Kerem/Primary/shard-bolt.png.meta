@@ -1,0 +1,3442 @@
+fileFormatVersion: 2
+guid: 818c0352c0d84559b5c703563b7d8aad
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 64
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: shard-bolt_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 168
+        width: 56
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5089285714285714, y: 0.4910714285714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cdf932112ad38d7a0800000000000000
+      internalID: 3036414489217101085
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shard-bolt_1
+      rect:
+        serializedVersion: 2
+        x: 56
+        y: 168
+        width: 56
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5089285714285714, y: 0.4910714285714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 75ea5743b5e8ff0e0800000000000000
+      internalID: 358963189454909696
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shard-bolt_2
+      rect:
+        serializedVersion: 2
+        x: 112
+        y: 168
+        width: 56
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5089285714285714, y: 0.4910714285714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9f94e551d55f2f450800000000000000
+      internalID: 359693415370683516
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shard-bolt_3
+      rect:
+        serializedVersion: 2
+        x: 168
+        y: 168
+        width: 56
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5089285714285714, y: 0.4910714285714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2d886037dda6d2400800000000000000
+      internalID: 3758067408717507853
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shard-bolt_4
+      rect:
+        serializedVersion: 2
+        x: 224
+        y: 168
+        width: 56
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5089285714285714, y: 0.4910714285714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 992129321f7c18530800000000000000
+      internalID: 269384662862989918
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shard-bolt_5
+      rect:
+        serializedVersion: 2
+        x: 280
+        y: 168
+        width: 56
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5089285714285714, y: 0.4910714285714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 17bfb0bc3a67d3630800000000000000
+      internalID: 2497073910501636726
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shard-bolt_6
+      rect:
+        serializedVersion: 2
+        x: 336
+        y: 168
+        width: 56
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5089285714285714, y: 0.4910714285714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0d506ac2344817570800000000000000
+      internalID: 3809428543238768923
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shard-bolt_7
+      rect:
+        serializedVersion: 2
+        x: 392
+        y: 168
+        width: 56
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5089285714285714, y: 0.4910714285714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b93ab45627f9f2240800000000000000
+      internalID: 4448943751935166615
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shard-bolt_8
+      rect:
+        serializedVersion: 2
+        x: 448
+        y: 168
+        width: 56
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5089285714285714, y: 0.4910714285714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c59eebf91e7b7bad0800000000000000
+      internalID: 1332674678629006118
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shard-bolt_9
+      rect:
+        serializedVersion: 2
+        x: 504
+        y: 168
+        width: 56
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5089285714285714, y: 0.4910714285714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 871975212ce683ea0800000000000000
+      internalID: 1949027769696885177
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shard-bolt_10
+      rect:
+        serializedVersion: 2
+        x: 560
+        y: 168
+        width: 56
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5089285714285714, y: 0.4910714285714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7d4f3bbf92caa7150800000000000000
+      internalID: 3047401153535999573
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shard-bolt_11
+      rect:
+        serializedVersion: 2
+        x: 616
+        y: 168
+        width: 56
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5089285714285714, y: 0.4910714285714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a887a624a78350530800000000000000
+      internalID: 4183078974685812413
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shard-bolt_12
+      rect:
+        serializedVersion: 2
+        x: 672
+        y: 168
+        width: 56
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5089285714285714, y: 0.4910714285714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9f0f25817933ee230800000000000000
+      internalID: 859864021447946738
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shard-bolt_13
+      rect:
+        serializedVersion: 2
+        x: 728
+        y: 168
+        width: 56
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5089285714285714, y: 0.4910714285714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5298e271d843e9af0800000000000000
+      internalID: 1428516754692275029
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shard-bolt_14
+      rect:
+        serializedVersion: 2
+        x: 784
+        y: 168
+        width: 56
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5089285714285714, y: 0.4910714285714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0336b7f83b5c3a810800000000000000
+      internalID: 2497635603613319490
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shard-bolt_15
+      rect:
+        serializedVersion: 2
+        x: 840
+        y: 168
+        width: 56
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5089285714285714, y: 0.4910714285714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cb53095e200e1c9c0800000000000000
+      internalID: 628803523779276866
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shard-bolt_16
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 168
+        width: 56
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5089285714285714, y: 0.4910714285714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 07f7f0b303ec32d90800000000000000
+      internalID: 1039275615249317927
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shard-bolt_17
+      rect:
+        serializedVersion: 2
+        x: 952
+        y: 168
+        width: 56
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5089285714285714, y: 0.4910714285714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7f09ee9418d94f5f0800000000000000
+      internalID: 1587030458438166061
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shard-bolt_18
+      rect:
+        serializedVersion: 2
+        x: 1008
+        y: 168
+        width: 56
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5089285714285714, y: 0.4910714285714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: abfcb22e3eed8f1f0800000000000000
+      internalID: 1068965087736332615
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shard-bolt_19
+      rect:
+        serializedVersion: 2
+        x: 1064
+        y: 168
+        width: 56
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5089285714285714, y: 0.4910714285714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eda114b2e1661f520800000000000000
+      internalID: 3060993256048813376
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shard-bolt_20
+      rect:
+        serializedVersion: 2
+        x: 1120
+        y: 168
+        width: 56
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5089285714285714, y: 0.4910714285714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5404119bafbbcc2f0800000000000000
+      internalID: 318556383343079370
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shard-bolt_21
+      rect:
+        serializedVersion: 2
+        x: 1176
+        y: 168
+        width: 56
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5089285714285714, y: 0.4910714285714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f00e013deb6bc0210800000000000000
+      internalID: 3666498118397315217
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shard-bolt_22
+      rect:
+        serializedVersion: 2
+        x: 1232
+        y: 168
+        width: 56
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5089285714285714, y: 0.4910714285714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cfe13a3191688fd80800000000000000
+      internalID: 3313109158117229892
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shard-bolt_23
+      rect:
+        serializedVersion: 2
+        x: 1288
+        y: 168
+        width: 56
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5089285714285714, y: 0.4910714285714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7c98765e6a7fee5d0800000000000000
+      internalID: 2335101616088265822
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shard-bolt_24
+      rect:
+        serializedVersion: 2
+        x: 1344
+        y: 168
+        width: 56
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5089285714285714, y: 0.4910714285714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 94d8af0ebab982670800000000000000
+      internalID: 2378890756502332311
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shard-bolt_25
+      rect:
+        serializedVersion: 2
+        x: 1400
+        y: 168
+        width: 56
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5089285714285714, y: 0.4910714285714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8a9c6e1557f65dd10800000000000000
+      internalID: 37542454394343521
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shard-bolt_26
+      rect:
+        serializedVersion: 2
+        x: 1456
+        y: 168
+        width: 56
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5089285714285714, y: 0.4910714285714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: efd92166c281ce470800000000000000
+      internalID: 2048837054755180425
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shard-bolt_27
+      rect:
+        serializedVersion: 2
+        x: 1512
+        y: 168
+        width: 56
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5089285714285714, y: 0.4910714285714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5ccfad592cf4ddd60800000000000000
+      internalID: 3410962583487047558
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shard-bolt_28
+      rect:
+        serializedVersion: 2
+        x: 1568
+        y: 168
+        width: 56
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5089285714285714, y: 0.4910714285714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1c386e057039bd650800000000000000
+      internalID: 4092291926674452644
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shard-bolt_29
+      rect:
+        serializedVersion: 2
+        x: 1624
+        y: 168
+        width: 56
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5089285714285714, y: 0.4910714285714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: efa4410f0800c8f20800000000000000
+      internalID: 2987760706975931889
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shard-bolt_30
+      rect:
+        serializedVersion: 2
+        x: 1680
+        y: 168
+        width: 56
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5089285714285714, y: 0.4910714285714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 291a41dba67d40af0800000000000000
+      internalID: 257685913468456822
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shard-bolt_31
+      rect:
+        serializedVersion: 2
+        x: 1736
+        y: 168
+        width: 56
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5089285714285714, y: 0.4910714285714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 77b2a71cccab04600800000000000000
+      internalID: 2326580665865822077
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shard-bolt_32
+      rect:
+        serializedVersion: 2
+        x: 1792
+        y: 168
+        width: 56
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5089285714285714, y: 0.4910714285714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3e6085bc1a887ddb0800000000000000
+      internalID: 1438335879383135789
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shard-bolt_33
+      rect:
+        serializedVersion: 2
+        x: 1848
+        y: 168
+        width: 56
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5089285714285714, y: 0.4910714285714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7d6353ddae302ebf0800000000000000
+      internalID: 2112083966764924619
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shard-bolt_34
+      rect:
+        serializedVersion: 2
+        x: 1904
+        y: 168
+        width: 56
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5089285714285714, y: 0.4910714285714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d7137e3eda6be74a0800000000000000
+      internalID: 3559257716931324369
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shard-bolt_35
+      rect:
+        serializedVersion: 2
+        x: 1960
+        y: 168
+        width: 56
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5089285714285714, y: 0.4910714285714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f056f1aa300fc4350800000000000000
+      internalID: 3056656403508273035
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shard-bolt_36
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 112
+        width: 56
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5089285714285714, y: 0.4910714285714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fd4a8112863e4c4f0800000000000000
+      internalID: 3107242768611435612
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shard-bolt_37
+      rect:
+        serializedVersion: 2
+        x: 56
+        y: 112
+        width: 56
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5089285714285714, y: 0.4910714285714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d25afc356373ac2e0800000000000000
+      internalID: 1723233878952815699
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shard-bolt_38
+      rect:
+        serializedVersion: 2
+        x: 112
+        y: 112
+        width: 56
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5089285714285714, y: 0.4910714285714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cb1146745b1110180800000000000000
+      internalID: 995066646573340040
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shard-bolt_39
+      rect:
+        serializedVersion: 2
+        x: 168
+        y: 112
+        width: 56
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5089285714285714, y: 0.4910714285714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5372fab41b9b57fb0800000000000000
+      internalID: 3487128473870203496
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shard-bolt_40
+      rect:
+        serializedVersion: 2
+        x: 224
+        y: 112
+        width: 56
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5089285714285714, y: 0.4910714285714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c71801b9975985820800000000000000
+      internalID: 4292282120259078857
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shard-bolt_41
+      rect:
+        serializedVersion: 2
+        x: 280
+        y: 112
+        width: 56
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5089285714285714, y: 0.4910714285714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5cec69db06701a0c0800000000000000
+      internalID: 3109469009449402223
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shard-bolt_42
+      rect:
+        serializedVersion: 2
+        x: 336
+        y: 112
+        width: 56
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5089285714285714, y: 0.4910714285714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fbe20d73f9f1b7da0800000000000000
+      internalID: 90815524662767485
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shard-bolt_43
+      rect:
+        serializedVersion: 2
+        x: 392
+        y: 112
+        width: 56
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5089285714285714, y: 0.4910714285714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 46f698fe52d1fed90800000000000000
+      internalID: 1343435747467788387
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shard-bolt_44
+      rect:
+        serializedVersion: 2
+        x: 448
+        y: 112
+        width: 56
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5089285714285714, y: 0.4910714285714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 97a8dd7ef274ea050800000000000000
+      internalID: 3703424221747096816
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shard-bolt_45
+      rect:
+        serializedVersion: 2
+        x: 504
+        y: 112
+        width: 56
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5089285714285714, y: 0.4910714285714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 69e2260bd9810c6b0800000000000000
+      internalID: 4399913878862910888
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shard-bolt_46
+      rect:
+        serializedVersion: 2
+        x: 560
+        y: 112
+        width: 56
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5089285714285714, y: 0.4910714285714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 42f25906112c31110800000000000000
+      internalID: 2485698451469659394
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shard-bolt_47
+      rect:
+        serializedVersion: 2
+        x: 616
+        y: 112
+        width: 56
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5089285714285714, y: 0.4910714285714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d103d5e4520fded50800000000000000
+      internalID: 1934300293941826773
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shard-bolt_48
+      rect:
+        serializedVersion: 2
+        x: 672
+        y: 112
+        width: 56
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5089285714285714, y: 0.4910714285714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d5fa74490982d1a80800000000000000
+      internalID: 1229486140879162213
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shard-bolt_49
+      rect:
+        serializedVersion: 2
+        x: 728
+        y: 112
+        width: 56
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5089285714285714, y: 0.4910714285714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cb5616a2fd7be1b70800000000000000
+      internalID: 2531243689709958928
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shard-bolt_50
+      rect:
+        serializedVersion: 2
+        x: 784
+        y: 112
+        width: 56
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5089285714285714, y: 0.4910714285714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 19140876e13a9f260800000000000000
+      internalID: 556152314356614832
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shard-bolt_51
+      rect:
+        serializedVersion: 2
+        x: 840
+        y: 112
+        width: 56
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5089285714285714, y: 0.4910714285714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2f5de7fc000706dd0800000000000000
+      internalID: 938694905544050984
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shard-bolt_52
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 112
+        width: 56
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5089285714285714, y: 0.4910714285714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 48978c9cd1cc19c80800000000000000
+      internalID: 3590212425065280359
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shard-bolt_53
+      rect:
+        serializedVersion: 2
+        x: 952
+        y: 112
+        width: 56
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5089285714285714, y: 0.4910714285714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f4a3e4ebea49b8ef0800000000000000
+      internalID: 668679812490431090
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shard-bolt_54
+      rect:
+        serializedVersion: 2
+        x: 1008
+        y: 112
+        width: 56
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5089285714285714, y: 0.4910714285714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8cfe631c1fe2cfd70800000000000000
+      internalID: 82365636724549506
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shard-bolt_55
+      rect:
+        serializedVersion: 2
+        x: 1064
+        y: 112
+        width: 56
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5089285714285714, y: 0.4910714285714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 554e08b3f081c0ab0800000000000000
+      internalID: 1197847091946200615
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shard-bolt_56
+      rect:
+        serializedVersion: 2
+        x: 1120
+        y: 112
+        width: 56
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5089285714285714, y: 0.4910714285714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aee553c46d0ecb3c0800000000000000
+      internalID: 4593517966986122579
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shard-bolt_57
+      rect:
+        serializedVersion: 2
+        x: 1176
+        y: 112
+        width: 56
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5089285714285714, y: 0.4910714285714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d17cf6b02ee7ad560800000000000000
+      internalID: 4054111424204242982
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shard-bolt_58
+      rect:
+        serializedVersion: 2
+        x: 1232
+        y: 112
+        width: 56
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5089285714285714, y: 0.4910714285714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6f87a1ae546c8f350800000000000000
+      internalID: 1921719044472085207
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shard-bolt_59
+      rect:
+        serializedVersion: 2
+        x: 1288
+        y: 112
+        width: 56
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5089285714285714, y: 0.4910714285714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: de87219d31a0f9540800000000000000
+      internalID: 3314000162278931127
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shard-bolt_60
+      rect:
+        serializedVersion: 2
+        x: 1344
+        y: 112
+        width: 56
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5089285714285714, y: 0.4910714285714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 52605c8c039fa3df0800000000000000
+      internalID: 957177355082403780
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shard-bolt_61
+      rect:
+        serializedVersion: 2
+        x: 1400
+        y: 112
+        width: 56
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5089285714285714, y: 0.4910714285714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1118cd9d46f405450800000000000000
+      internalID: 3602148764954045563
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shard-bolt_62
+      rect:
+        serializedVersion: 2
+        x: 1456
+        y: 112
+        width: 56
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5089285714285714, y: 0.4910714285714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9845e24343ffea150800000000000000
+      internalID: 981327760205209129
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shard-bolt_63
+      rect:
+        serializedVersion: 2
+        x: 1512
+        y: 112
+        width: 56
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5089285714285714, y: 0.4910714285714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9e65d90c76bce9600800000000000000
+      internalID: 4272748316939354006
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shard-bolt_64
+      rect:
+        serializedVersion: 2
+        x: 1568
+        y: 112
+        width: 56
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5089285714285714, y: 0.4910714285714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 109592a6dfd2f0c90800000000000000
+      internalID: 3542666419760540852
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shard-bolt_65
+      rect:
+        serializedVersion: 2
+        x: 1624
+        y: 112
+        width: 56
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5089285714285714, y: 0.4910714285714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 178f57b5ae29b9990800000000000000
+      internalID: 1707392897015134092
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shard-bolt_66
+      rect:
+        serializedVersion: 2
+        x: 1680
+        y: 112
+        width: 56
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5089285714285714, y: 0.4910714285714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5c18b6304a6b312c0800000000000000
+      internalID: 1786126416129674269
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shard-bolt_67
+      rect:
+        serializedVersion: 2
+        x: 1736
+        y: 112
+        width: 56
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5089285714285714, y: 0.4910714285714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 55b19c6fefd482ee0800000000000000
+      internalID: 2043082545692966018
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shard-bolt_68
+      rect:
+        serializedVersion: 2
+        x: 1792
+        y: 112
+        width: 56
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5089285714285714, y: 0.4910714285714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2c97ae61fc862e550800000000000000
+      internalID: 1562192512913777831
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shard-bolt_69
+      rect:
+        serializedVersion: 2
+        x: 1848
+        y: 112
+        width: 56
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5089285714285714, y: 0.4910714285714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0343b7697ac25c470800000000000000
+      internalID: 844652824990982660
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shard-bolt_70
+      rect:
+        serializedVersion: 2
+        x: 1904
+        y: 112
+        width: 56
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5089285714285714, y: 0.4910714285714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7b3fef6ea3f086380800000000000000
+      internalID: 1863734521427596422
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shard-bolt_71
+      rect:
+        serializedVersion: 2
+        x: 1960
+        y: 112
+        width: 56
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5089285714285714, y: 0.4910714285714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 98a29b973c73b8c00800000000000000
+      internalID: 3303759411867896616
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shard-bolt_72
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 56
+        width: 56
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5089285714285714, y: 0.4910714285714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f041b2d199de607a0800000000000000
+      internalID: 4536004615085091155
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shard-bolt_73
+      rect:
+        serializedVersion: 2
+        x: 56
+        y: 56
+        width: 56
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5089285714285714, y: 0.4910714285714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 54e0d82711ddc4590800000000000000
+      internalID: 3534451983826455953
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shard-bolt_74
+      rect:
+        serializedVersion: 2
+        x: 112
+        y: 56
+        width: 56
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5089285714285714, y: 0.4910714285714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3476b2f15d7f3de20800000000000000
+      internalID: 2478457565217943338
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shard-bolt_75
+      rect:
+        serializedVersion: 2
+        x: 168
+        y: 56
+        width: 56
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5089285714285714, y: 0.4910714285714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1d8edc9e0a625dc60800000000000000
+      internalID: 3083158150465528763
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shard-bolt_76
+      rect:
+        serializedVersion: 2
+        x: 224
+        y: 56
+        width: 56
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5089285714285714, y: 0.4910714285714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f1d44984f24caf3d0800000000000000
+      internalID: 3092505993354980577
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shard-bolt_77
+      rect:
+        serializedVersion: 2
+        x: 280
+        y: 56
+        width: 56
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5089285714285714, y: 0.4910714285714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 066381e51a6058b70800000000000000
+      internalID: 20538072545835602
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shard-bolt_78
+      rect:
+        serializedVersion: 2
+        x: 336
+        y: 56
+        width: 56
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5089285714285714, y: 0.4910714285714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e2432b78858050460800000000000000
+      internalID: 1352894971520785587
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shard-bolt_79
+      rect:
+        serializedVersion: 2
+        x: 392
+        y: 56
+        width: 56
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5089285714285714, y: 0.4910714285714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d5817b6392eeaef20800000000000000
+      internalID: 1266332726682942793
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shard-bolt_80
+      rect:
+        serializedVersion: 2
+        x: 448
+        y: 56
+        width: 56
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5089285714285714, y: 0.4910714285714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a41fe55c8202dc730800000000000000
+      internalID: 3684266765758353178
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shard-bolt_81
+      rect:
+        serializedVersion: 2
+        x: 504
+        y: 56
+        width: 56
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5089285714285714, y: 0.4910714285714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dd7088e1b3eb9d360800000000000000
+      internalID: 559469804613962090
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shard-bolt_82
+      rect:
+        serializedVersion: 2
+        x: 560
+        y: 56
+        width: 56
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5089285714285714, y: 0.4910714285714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fc8df30b5cf89f100800000000000000
+      internalID: 783208170246387408
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shard-bolt_83
+      rect:
+        serializedVersion: 2
+        x: 616
+        y: 56
+        width: 56
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5089285714285714, y: 0.4910714285714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8bb704f7a82f98050800000000000000
+      internalID: 2058226333815763617
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shard-bolt_84
+      rect:
+        serializedVersion: 2
+        x: 672
+        y: 56
+        width: 56
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5089285714285714, y: 0.4910714285714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b9ed29098cda35b80800000000000000
+      internalID: 3027391664824454170
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shard-bolt_85
+      rect:
+        serializedVersion: 2
+        x: 728
+        y: 56
+        width: 56
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5089285714285714, y: 0.4910714285714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c9e4392d76d1a9250800000000000000
+      internalID: 4313621471425150828
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shard-bolt_86
+      rect:
+        serializedVersion: 2
+        x: 784
+        y: 56
+        width: 56
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5089285714285714, y: 0.4910714285714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7a888c51c0ff122c0800000000000000
+      internalID: 1342651904295408836
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shard-bolt_87
+      rect:
+        serializedVersion: 2
+        x: 840
+        y: 56
+        width: 56
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5089285714285714, y: 0.4910714285714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b4cd1c335713753d0800000000000000
+      internalID: 2281004083474210226
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shard-bolt_88
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 56
+        width: 56
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5089285714285714, y: 0.4910714285714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cff32c910bab55870800000000000000
+      internalID: 3738310082490839253
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shard-bolt_89
+      rect:
+        serializedVersion: 2
+        x: 952
+        y: 56
+        width: 56
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5089285714285714, y: 0.4910714285714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 26605b968ccc04be0800000000000000
+      internalID: 3428507756442346326
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shard-bolt_90
+      rect:
+        serializedVersion: 2
+        x: 1008
+        y: 56
+        width: 56
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5089285714285714, y: 0.4910714285714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5eb44009d2dc4b210800000000000000
+      internalID: 1201285745118914508
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shard-bolt_91
+      rect:
+        serializedVersion: 2
+        x: 1064
+        y: 56
+        width: 56
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5089285714285714, y: 0.4910714285714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 027fac4bb6b67fc90800000000000000
+      internalID: 2160062581894522844
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shard-bolt_92
+      rect:
+        serializedVersion: 2
+        x: 1120
+        y: 56
+        width: 56
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5089285714285714, y: 0.4910714285714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 35ea0640876928ea0800000000000000
+      internalID: 2729756177906677894
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shard-bolt_93
+      rect:
+        serializedVersion: 2
+        x: 1176
+        y: 56
+        width: 56
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5089285714285714, y: 0.4910714285714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6ef73a68c4ab02250800000000000000
+      internalID: 3436005932446178219
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shard-bolt_94
+      rect:
+        serializedVersion: 2
+        x: 1232
+        y: 56
+        width: 56
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5089285714285714, y: 0.4910714285714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c6b63738e4ef1a6a0800000000000000
+      internalID: 1828296178418436359
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shard-bolt_95
+      rect:
+        serializedVersion: 2
+        x: 1288
+        y: 56
+        width: 56
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5089285714285714, y: 0.4910714285714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e5fcc2632a23337d0800000000000000
+      internalID: 2649207004884277094
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shard-bolt_96
+      rect:
+        serializedVersion: 2
+        x: 1344
+        y: 56
+        width: 56
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5089285714285714, y: 0.4910714285714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6ccc70197dc005f30800000000000000
+      internalID: 1652524528733433741
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shard-bolt_97
+      rect:
+        serializedVersion: 2
+        x: 1400
+        y: 56
+        width: 56
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5089285714285714, y: 0.4910714285714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c5d15bed28e1f5dc0800000000000000
+      internalID: 2233710647427301518
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shard-bolt_98
+      rect:
+        serializedVersion: 2
+        x: 1456
+        y: 56
+        width: 56
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5089285714285714, y: 0.4910714285714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4ac83e0a20efe4240800000000000000
+      internalID: 3326701138369927077
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shard-bolt_99
+      rect:
+        serializedVersion: 2
+        x: 1512
+        y: 56
+        width: 56
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5089285714285714, y: 0.4910714285714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a84e955b6ec0c4f10800000000000000
+      internalID: 2305104410812344401
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shard-bolt_100
+      rect:
+        serializedVersion: 2
+        x: 1568
+        y: 56
+        width: 56
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5089285714285714, y: 0.4910714285714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aa6985cf26731bd60800000000000000
+      internalID: 1108078355532354307
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shard-bolt_101
+      rect:
+        serializedVersion: 2
+        x: 1624
+        y: 56
+        width: 56
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5089285714285714, y: 0.4910714285714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a621df7c6a03bafd0800000000000000
+      internalID: 467379925568395874
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shard-bolt_102
+      rect:
+        serializedVersion: 2
+        x: 1680
+        y: 56
+        width: 56
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5089285714285714, y: 0.4910714285714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9c50b0f6d43b3dd90800000000000000
+      internalID: 578122522609409211
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shard-bolt_103
+      rect:
+        serializedVersion: 2
+        x: 1736
+        y: 56
+        width: 56
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5089285714285714, y: 0.4910714285714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e38f843ab39f40930800000000000000
+      internalID: 4537058597520230702
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shard-bolt_104
+      rect:
+        serializedVersion: 2
+        x: 1792
+        y: 56
+        width: 56
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5089285714285714, y: 0.4910714285714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ed8ccb00c8cfbf570800000000000000
+      internalID: 2091284361447626421
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shard-bolt_105
+      rect:
+        serializedVersion: 2
+        x: 1848
+        y: 56
+        width: 56
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5089285714285714, y: 0.4910714285714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 13d21d70726c048b0800000000000000
+      internalID: 3501705390956639236
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shard-bolt_106
+      rect:
+        serializedVersion: 2
+        x: 1904
+        y: 56
+        width: 56
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5089285714285714, y: 0.4910714285714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ee97d8029f14f6af0800000000000000
+      internalID: 473042863126993164
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shard-bolt_107
+      rect:
+        serializedVersion: 2
+        x: 1960
+        y: 56
+        width: 56
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5089285714285714, y: 0.4910714285714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 15617fc44ad07d470800000000000000
+      internalID: 3702172891722306316
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shard-bolt_108
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 56
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5089285714285714, y: 0.4910714285714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6c0c225544c6b5730800000000000000
+      internalID: 2312262873342963417
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shard-bolt_109
+      rect:
+        serializedVersion: 2
+        x: 56
+        y: 0
+        width: 56
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5089285714285714, y: 0.4910714285714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a5f9d125f48f2a980800000000000000
+      internalID: 4262557912833698809
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shard-bolt_110
+      rect:
+        serializedVersion: 2
+        x: 112
+        y: 0
+        width: 56
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5089285714285714, y: 0.4910714285714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ab43040ac39a1d3e0800000000000000
+      internalID: 704606283128514862
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shard-bolt_111
+      rect:
+        serializedVersion: 2
+        x: 168
+        y: 0
+        width: 56
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5089285714285714, y: 0.4910714285714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3e66a5db61b0f35b0800000000000000
+      internalID: 2806074456017664608
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shard-bolt_112
+      rect:
+        serializedVersion: 2
+        x: 224
+        y: 0
+        width: 56
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5089285714285714, y: 0.4910714285714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8707b010a055276c0800000000000000
+      internalID: 822011122490275946
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shard-bolt_113
+      rect:
+        serializedVersion: 2
+        x: 280
+        y: 0
+        width: 56
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5089285714285714, y: 0.4910714285714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d5b6795ae425eadc0800000000000000
+      internalID: 1137796327326560579
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shard-bolt_114
+      rect:
+        serializedVersion: 2
+        x: 336
+        y: 0
+        width: 56
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5089285714285714, y: 0.4910714285714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0a03629e424ae5fc0800000000000000
+      internalID: 3239844092132085349
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shard-bolt_115
+      rect:
+        serializedVersion: 2
+        x: 392
+        y: 0
+        width: 56
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5089285714285714, y: 0.4910714285714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5394527a9a5fb68c0800000000000000
+      internalID: 252235756807027255
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shard-bolt_116
+      rect:
+        serializedVersion: 2
+        x: 448
+        y: 0
+        width: 56
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5089285714285714, y: 0.4910714285714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 71c4edb26742b8520800000000000000
+      internalID: 3687020922704788925
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shard-bolt_117
+      rect:
+        serializedVersion: 2
+        x: 504
+        y: 0
+        width: 56
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5089285714285714, y: 0.4910714285714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6a4d47971a2828240800000000000000
+      internalID: 2477566450515725580
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shard-bolt_118
+      rect:
+        serializedVersion: 2
+        x: 560
+        y: 0
+        width: 56
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5089285714285714, y: 0.4910714285714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b224b4cc678da1dc0800000000000000
+      internalID: 4370228860617025298
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shard-bolt_119
+      rect:
+        serializedVersion: 2
+        x: 616
+        y: 0
+        width: 56
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5089285714285714, y: 0.4910714285714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e26f5a4ba25902810800000000000000
+      internalID: 1622063692937992374
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shard-bolt_120
+      rect:
+        serializedVersion: 2
+        x: 672
+        y: 0
+        width: 56
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5089285714285714, y: 0.4910714285714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5ac218bbbac4dc190800000000000000
+      internalID: 1937209950493806897
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shard-bolt_121
+      rect:
+        serializedVersion: 2
+        x: 728
+        y: 0
+        width: 56
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5089285714285714, y: 0.4910714285714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d522544ead4bba320800000000000000
+      internalID: 971553037271290751
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shard-bolt_122
+      rect:
+        serializedVersion: 2
+        x: 784
+        y: 0
+        width: 56
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5089285714285714, y: 0.4910714285714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3f2747fc23a4afcc0800000000000000
+      internalID: 1718666368421844211
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shard-bolt_123
+      rect:
+        serializedVersion: 2
+        x: 840
+        y: 0
+        width: 56
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5089285714285714, y: 0.4910714285714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 20ec32a06cc4d2cf0800000000000000
+      internalID: 4035144055484235481
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shard-bolt_124
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 0
+        width: 56
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5089285714285714, y: 0.4910714285714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0337087a273533c30800000000000000
+      internalID: 431702746040831366
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shard-bolt_125
+      rect:
+        serializedVersion: 2
+        x: 952
+        y: 0
+        width: 56
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5089285714285714, y: 0.4910714285714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: edef2a779f7bfe340800000000000000
+      internalID: 3623580808870810613
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shard-bolt_126
+      rect:
+        serializedVersion: 2
+        x: 1008
+        y: 0
+        width: 56
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5089285714285714, y: 0.4910714285714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7fb20cb0da556f430800000000000000
+      internalID: 3560771924999581924
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shard-bolt_127
+      rect:
+        serializedVersion: 2
+        x: 1064
+        y: 0
+        width: 56
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5089285714285714, y: 0.4910714285714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cd1cce16dec082bf0800000000000000
+      internalID: 1045831503962970087
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shard-bolt_128
+      rect:
+        serializedVersion: 2
+        x: 1120
+        y: 0
+        width: 56
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5089285714285714, y: 0.4910714285714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 566cb9bc3a59c0220800000000000000
+      internalID: 4240596696019442250
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shard-bolt_129
+      rect:
+        serializedVersion: 2
+        x: 1176
+        y: 0
+        width: 56
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5089285714285714, y: 0.4910714285714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 456c70a15ac1c3470800000000000000
+      internalID: 3157177995723152831
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shard-bolt_130
+      rect:
+        serializedVersion: 2
+        x: 1232
+        y: 0
+        width: 56
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5089285714285714, y: 0.4910714285714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bc4b2f99002a2d560800000000000000
+      internalID: 4504154423690400868
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shard-bolt_131
+      rect:
+        serializedVersion: 2
+        x: 1288
+        y: 0
+        width: 56
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5089285714285714, y: 0.4910714285714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d66ea875dd2e6dc90800000000000000
+      internalID: 1579936865084882658
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shard-bolt_132
+      rect:
+        serializedVersion: 2
+        x: 1344
+        y: 0
+        width: 56
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5089285714285714, y: 0.4910714285714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e0ec4df8aa5ecf1b0800000000000000
+      internalID: 4556430009687026057
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shard-bolt_133
+      rect:
+        serializedVersion: 2
+        x: 1400
+        y: 0
+        width: 56
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5089285714285714, y: 0.4910714285714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 45e218a025bcc3cb0800000000000000
+      internalID: 532229046478304697
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shard-bolt_134
+      rect:
+        serializedVersion: 2
+        x: 1456
+        y: 0
+        width: 56
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5089285714285714, y: 0.4910714285714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2026def41ef5a4370800000000000000
+      internalID: 669878509090270254
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shard-bolt_135
+      rect:
+        serializedVersion: 2
+        x: 1512
+        y: 0
+        width: 56
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5089285714285714, y: 0.4910714285714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6f35bc43e76be2970800000000000000
+      internalID: 1120639041722782040
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shard-bolt_136
+      rect:
+        serializedVersion: 2
+        x: 1568
+        y: 0
+        width: 56
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5089285714285714, y: 0.4910714285714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d8dfffb0f087fb750800000000000000
+      internalID: 375166141879290735
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shard-bolt_137
+      rect:
+        serializedVersion: 2
+        x: 1624
+        y: 0
+        width: 56
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5089285714285714, y: 0.4910714285714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f75cf2ffa6dc90ae0800000000000000
+      internalID: 4234904316466286042
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shard-bolt_138
+      rect:
+        serializedVersion: 2
+        x: 1680
+        y: 0
+        width: 56
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5089285714285714, y: 0.4910714285714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6a7cc750ae8b7abe0800000000000000
+      internalID: 857976562857921828
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shard-bolt_139
+      rect:
+        serializedVersion: 2
+        x: 1736
+        y: 0
+        width: 56
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5089285714285714, y: 0.4910714285714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f51e5bb5a3221a1b0800000000000000
+      internalID: 1613042476901575070
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shard-bolt_140
+      rect:
+        serializedVersion: 2
+        x: 1792
+        y: 0
+        width: 56
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5089285714285714, y: 0.4910714285714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 99d4bec626eccecf0800000000000000
+      internalID: 2162414960492661528
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shard-bolt_141
+      rect:
+        serializedVersion: 2
+        x: 1848
+        y: 0
+        width: 56
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5089285714285714, y: 0.4910714285714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8bf2ad47f88e8b540800000000000000
+      internalID: 783040876434547047
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shard-bolt_142
+      rect:
+        serializedVersion: 2
+        x: 1904
+        y: 0
+        width: 56
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5089285714285714, y: 0.4910714285714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e22d79dfbe1ba1990800000000000000
+      internalID: 2229398441782997995
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shard-bolt_143
+      rect:
+        serializedVersion: 2
+        x: 1960
+        y: 0
+        width: 56
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5089285714285714, y: 0.4910714285714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ec983d8b7764004e0800000000000000
+      internalID: 1481717450906649867
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      shard-bolt_0: 3036414489217101085
+      shard-bolt_1: 358963189454909696
+      shard-bolt_2: 359693415370683516
+      shard-bolt_3: 3758067408717507853
+      shard-bolt_4: 269384662862989918
+      shard-bolt_5: 2497073910501636726
+      shard-bolt_6: 3809428543238768923
+      shard-bolt_7: 4448943751935166615
+      shard-bolt_8: 1332674678629006118
+      shard-bolt_9: 1949027769696885177
+      shard-bolt_10: 3047401153535999573
+      shard-bolt_11: 4183078974685812413
+      shard-bolt_12: 859864021447946738
+      shard-bolt_13: 1428516754692275029
+      shard-bolt_14: 2497635603613319490
+      shard-bolt_15: 628803523779276866
+      shard-bolt_16: 1039275615249317927
+      shard-bolt_17: 1587030458438166061
+      shard-bolt_18: 1068965087736332615
+      shard-bolt_19: 3060993256048813376
+      shard-bolt_20: 318556383343079370
+      shard-bolt_21: 3666498118397315217
+      shard-bolt_22: 3313109158117229892
+      shard-bolt_23: 2335101616088265822
+      shard-bolt_24: 2378890756502332311
+      shard-bolt_25: 37542454394343521
+      shard-bolt_26: 2048837054755180425
+      shard-bolt_27: 3410962583487047558
+      shard-bolt_28: 4092291926674452644
+      shard-bolt_29: 2987760706975931889
+      shard-bolt_30: 257685913468456822
+      shard-bolt_31: 2326580665865822077
+      shard-bolt_32: 1438335879383135789
+      shard-bolt_33: 2112083966764924619
+      shard-bolt_34: 3559257716931324369
+      shard-bolt_35: 3056656403508273035
+      shard-bolt_36: 3107242768611435612
+      shard-bolt_37: 1723233878952815699
+      shard-bolt_38: 995066646573340040
+      shard-bolt_39: 3487128473870203496
+      shard-bolt_40: 4292282120259078857
+      shard-bolt_41: 3109469009449402223
+      shard-bolt_42: 90815524662767485
+      shard-bolt_43: 1343435747467788387
+      shard-bolt_44: 3703424221747096816
+      shard-bolt_45: 4399913878862910888
+      shard-bolt_46: 2485698451469659394
+      shard-bolt_47: 1934300293941826773
+      shard-bolt_48: 1229486140879162213
+      shard-bolt_49: 2531243689709958928
+      shard-bolt_50: 556152314356614832
+      shard-bolt_51: 938694905544050984
+      shard-bolt_52: 3590212425065280359
+      shard-bolt_53: 668679812490431090
+      shard-bolt_54: 82365636724549506
+      shard-bolt_55: 1197847091946200615
+      shard-bolt_56: 4593517966986122579
+      shard-bolt_57: 4054111424204242982
+      shard-bolt_58: 1921719044472085207
+      shard-bolt_59: 3314000162278931127
+      shard-bolt_60: 957177355082403780
+      shard-bolt_61: 3602148764954045563
+      shard-bolt_62: 981327760205209129
+      shard-bolt_63: 4272748316939354006
+      shard-bolt_64: 3542666419760540852
+      shard-bolt_65: 1707392897015134092
+      shard-bolt_66: 1786126416129674269
+      shard-bolt_67: 2043082545692966018
+      shard-bolt_68: 1562192512913777831
+      shard-bolt_69: 844652824990982660
+      shard-bolt_70: 1863734521427596422
+      shard-bolt_71: 3303759411867896616
+      shard-bolt_72: 4536004615085091155
+      shard-bolt_73: 3534451983826455953
+      shard-bolt_74: 2478457565217943338
+      shard-bolt_75: 3083158150465528763
+      shard-bolt_76: 3092505993354980577
+      shard-bolt_77: 20538072545835602
+      shard-bolt_78: 1352894971520785587
+      shard-bolt_79: 1266332726682942793
+      shard-bolt_80: 3684266765758353178
+      shard-bolt_81: 559469804613962090
+      shard-bolt_82: 783208170246387408
+      shard-bolt_83: 2058226333815763617
+      shard-bolt_84: 3027391664824454170
+      shard-bolt_85: 4313621471425150828
+      shard-bolt_86: 1342651904295408836
+      shard-bolt_87: 2281004083474210226
+      shard-bolt_88: 3738310082490839253
+      shard-bolt_89: 3428507756442346326
+      shard-bolt_90: 1201285745118914508
+      shard-bolt_91: 2160062581894522844
+      shard-bolt_92: 2729756177906677894
+      shard-bolt_93: 3436005932446178219
+      shard-bolt_94: 1828296178418436359
+      shard-bolt_95: 2649207004884277094
+      shard-bolt_96: 1652524528733433741
+      shard-bolt_97: 2233710647427301518
+      shard-bolt_98: 3326701138369927077
+      shard-bolt_99: 2305104410812344401
+      shard-bolt_100: 1108078355532354307
+      shard-bolt_101: 467379925568395874
+      shard-bolt_102: 578122522609409211
+      shard-bolt_103: 4537058597520230702
+      shard-bolt_104: 2091284361447626421
+      shard-bolt_105: 3501705390956639236
+      shard-bolt_106: 473042863126993164
+      shard-bolt_107: 3702172891722306316
+      shard-bolt_108: 2312262873342963417
+      shard-bolt_109: 4262557912833698809
+      shard-bolt_110: 704606283128514862
+      shard-bolt_111: 2806074456017664608
+      shard-bolt_112: 822011122490275946
+      shard-bolt_113: 1137796327326560579
+      shard-bolt_114: 3239844092132085349
+      shard-bolt_115: 252235756807027255
+      shard-bolt_116: 3687020922704788925
+      shard-bolt_117: 2477566450515725580
+      shard-bolt_118: 4370228860617025298
+      shard-bolt_119: 1622063692937992374
+      shard-bolt_120: 1937209950493806897
+      shard-bolt_121: 971553037271290751
+      shard-bolt_122: 1718666368421844211
+      shard-bolt_123: 4035144055484235481
+      shard-bolt_124: 431702746040831366
+      shard-bolt_125: 3623580808870810613
+      shard-bolt_126: 3560771924999581924
+      shard-bolt_127: 1045831503962970087
+      shard-bolt_128: 4240596696019442250
+      shard-bolt_129: 3157177995723152831
+      shard-bolt_130: 4504154423690400868
+      shard-bolt_131: 1579936865084882658
+      shard-bolt_132: 4556430009687026057
+      shard-bolt_133: 532229046478304697
+      shard-bolt_134: 669878509090270254
+      shard-bolt_135: 1120639041722782040
+      shard-bolt_136: 375166141879290735
+      shard-bolt_137: 4234904316466286042
+      shard-bolt_138: 857976562857921828
+      shard-bolt_139: 1613042476901575070
+      shard-bolt_140: 2162414960492661528
+      shard-bolt_141: 783040876434547047
+      shard-bolt_142: 2229398441782997995
+      shard-bolt_143: 1481717450906649867
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

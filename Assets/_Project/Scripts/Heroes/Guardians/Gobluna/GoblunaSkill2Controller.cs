@@ -75,6 +75,17 @@ namespace CBuilding.Heroes.Gobluna
 
         // ---- Server-only working state ----
 
+        // ---- Server-only cosmetic hooks (GoblunaSkill2Vfx turns them into RPCs) ----
+
+        /// <summary>(caster, origin, aim direction on the ground, range, arc degrees) — the Step-1 cone fired.</summary>
+        public static event System.Action<GameObject, Vector3, Vector3, float, float> OnConeCast;
+        /// <summary>(caster, enemy) — her Green Fire newly caught on an enemy.</summary>
+        public static event System.Action<GameObject, BaseEnemy> OnIgnited;
+        /// <summary>(caster, enemies being purged) — Step 2 fired; the list is only valid during the call.</summary>
+        public static event System.Action<GameObject, List<BaseEnemy>> OnPurged;
+        /// <summary>(caster, enemy) — an enemy died while burning with her fire.</summary>
+        public static event System.Action<GameObject, BaseEnemy> OnBurningEnemyDied;
+
         private readonly HashSet<BaseEnemy> _burning = new();
         private readonly List<BaseEnemy> _scratch = new(); // prune/purge iteration without set mutation
         private float _nextPruneTime;
@@ -123,6 +134,15 @@ namespace CBuilding.Heroes.Gobluna
 
             // Fresh cone. If it marks nobody (whiffed into empty space), no mark event
             // arrives and the skill simply stays unlocked — free re-aim, by design.
+            if (coneAbility != null && coneAbility.delivery is ArcDeliverySO arc)
+            {
+                Vector3 origin = transform.position;
+                Vector3 dir = aimPoint - origin;
+                dir.y = 0f;
+                dir = dir.sqrMagnitude > 0.01f ? dir.normalized : transform.forward;
+                if (arc.angleOffset != 0f) dir = Quaternion.Euler(0f, arc.angleOffset, 0f) * dir;
+                OnConeCast?.Invoke(gameObject, origin, dir, arc.range, arc.arcAngle);
+            }
             coneAbility?.ExecuteDelivery(abilities, aimPoint);
         }
 
@@ -137,6 +157,7 @@ namespace CBuilding.Heroes.Gobluna
             if (_burning.Add(enemy))
             {
                 enemy.OnDied += HandleBurningEnemyDied;
+                OnIgnited?.Invoke(gameObject, enemy);
             }
             _netLocked.Value = true;
         }
@@ -144,6 +165,7 @@ namespace CBuilding.Heroes.Gobluna
         private void HandleBurningEnemyDied(BaseEnemy enemy)
         {
             enemy.OnDied -= HandleBurningEnemyDied;
+            OnBurningEnemyDied?.Invoke(gameObject, enemy);
             _burning.Remove(enemy);
             if (_burning.Count == 0) Unlock();
         }
@@ -225,6 +247,7 @@ namespace CBuilding.Heroes.Gobluna
 
             _scratch.Clear();
             _scratch.AddRange(_burning); // ApplyEffect/RemoveEffect below must not mutate mid-iteration
+            OnPurged?.Invoke(gameObject, _scratch);
 
             for (int i = 0; i < _scratch.Count; i++)
             {

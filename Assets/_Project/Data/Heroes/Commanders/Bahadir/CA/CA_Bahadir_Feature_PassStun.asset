@@ -14,8 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CBuilding.Abilities.Delivery.ComposedAbilitySO
   abilityId: CA_Bahadir_Feature_PassStun
   displayName: Feature Pass-Through Stun
-  description:
-  icon: {fileID: 0}
+  description: 
+  icon: {fileID: -2807094085559892232, guid: edd5012095fbc2049831e16cd0b82dd9, type: 3}
   mode: 0
   cooldown: 0
   channelDuration: 0
@@ -24,4 +24,4 @@ MonoBehaviour:
   delivery: {fileID: 11400000, guid: 8a4d1c0e8a4d1c0e8a4d1c0e8a4d0018, type: 2}
   teamFilter: 0
   effects:
-  - {fileID: 11400000, guid: 8a4d1c0e8a4d1c0e8a4d1c0e8a4d000a, type: 2}
+  - {fileID: 11400000, guid: baf2329c6106411897e14c2c6b7873c0, type: 2}

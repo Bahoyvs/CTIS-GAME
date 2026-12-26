@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fcf27588ea6b7b242a0a89da4359d5a1, type: 3}
+  m_Name: Effect_Ironworks_Crush
+  m_EditorClassIdentifier: Assembly-CSharp::CBuilding.StatusEffects.CrushEffectSO
+  effectId: 
+  displayName: Crushed
+  icon: {fileID: 2184639802300959243, guid: 97523aa0d2154cb3baf3aea98ed81d94, type: 3}
+  stackIcons: []
+  iconFrames: []
+  iconFps: 8
+  isDebuff: 1
+  duration: 0.8
+  tickInterval: 0
+  stackingPolicy: 0
+  maxStacks: 1
+  controlFlags: 1
+  moveSpeedMultiplier: 1
+  damagePerTick: 0
+  incomingDamageMultiplier: 1
+  incomingHealMultiplier: 1
+  slowOnEnd: {fileID: 11400000, guid: f18ad2b54d477e14687cb25eec722641, type: 2}

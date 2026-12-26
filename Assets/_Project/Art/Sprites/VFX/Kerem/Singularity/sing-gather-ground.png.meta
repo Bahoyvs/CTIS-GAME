@@ -1,0 +1,383 @@
+fileFormatVersion: 2
+guid: ec927983c736463b81b6bb9e74c3068e
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 64
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: sing-gather-ground_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 362
+        width: 215
+        height: 111
+      alignment: 9
+      pivot: {x: 0.5, y: 0.7792792792792793}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9531a49cd9c23a770800000000000000
+      internalID: 3797388126723223608
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-gather-ground_1
+      rect:
+        serializedVersion: 2
+        x: 217
+        y: 366
+        width: 209
+        height: 107
+      alignment: 9
+      pivot: {x: 0.5, y: 0.7897196261682243}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f1e9ba4d28650fa60800000000000000
+      internalID: 781685603327154588
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-gather-ground_2
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 259
+        width: 197
+        height: 101
+      alignment: 9
+      pivot: {x: 0.5, y: 0.806930693069307}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fee32a10585541220800000000000000
+      internalID: 2096597813335825165
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-gather-ground_3
+      rect:
+        serializedVersion: 2
+        x: 199
+        y: 265
+        width: 187
+        height: 95
+      alignment: 9
+      pivot: {x: 0.5, y: 0.8263157894736842}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ddc3b02b091fbb800800000000000000
+      internalID: 132113413366205868
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-gather-ground_4
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 164
+        width: 181
+        height: 93
+      alignment: 9
+      pivot: {x: 0.5, y: 0.8333333333333334}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9af4989a59e1c8400800000000000000
+      internalID: 2861380737078220857
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-gather-ground_5
+      rect:
+        serializedVersion: 2
+        x: 183
+        y: 168
+        width: 175
+        height: 89
+      alignment: 9
+      pivot: {x: 0.5, y: 0.848314606741573}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dd2e88d6532a889e0800000000000000
+      internalID: 756462034670805394
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-gather-ground_6
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 77
+        width: 167
+        height: 85
+      alignment: 9
+      pivot: {x: 0.5, y: 0.8647058823529412}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 62ba2d49e4fe64ac0800000000000000
+      internalID: 2315715347416692933
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-gather-ground_7
+      rect:
+        serializedVersion: 2
+        x: 169
+        y: 81
+        width: 157
+        height: 81
+      alignment: 9
+      pivot: {x: 0.5, y: 0.8827160493827161}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2fedc478bba58afd0800000000000000
+      internalID: 2755766785781795260
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-gather-ground_8
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 147
+        height: 75
+      alignment: 9
+      pivot: {x: 0.5, y: 0.9133333333333333}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1d73af0131f5a0e00800000000000000
+      internalID: 2167325751923029495
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-gather-ground_9
+      rect:
+        serializedVersion: 2
+        x: 149
+        y: 6
+        width: 135
+        height: 69
+      alignment: 9
+      pivot: {x: 0.5, y: 0.9492753623188406}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 83211cadbcf36c0a0800000000000000
+      internalID: 3588751812867461023
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-gather-ground_10
+      rect:
+        serializedVersion: 2
+        x: 286
+        y: 29
+        width: 87
+        height: 46
+      alignment: 9
+      pivot: {x: 0.5, y: 1.184782608695652}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: da6b947761a592160800000000000000
+      internalID: 199090494365910465
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      sing-gather-ground_0: 3797388126723223608
+      sing-gather-ground_1: 781685603327154588
+      sing-gather-ground_2: 2096597813335825165
+      sing-gather-ground_3: 132113413366205868
+      sing-gather-ground_4: 2861380737078220857
+      sing-gather-ground_5: 756462034670805394
+      sing-gather-ground_6: 2315715347416692933
+      sing-gather-ground_7: 2755766785781795260
+      sing-gather-ground_8: 2167325751923029495
+      sing-gather-ground_9: 3588751812867461023
+      sing-gather-ground_10: 199090494365910465
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -14,11 +14,38 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CBuilding.Heroes.Gobluna.GoblunaSkill2DataSO
   abilityId: Ability_Gobluna_Skill2
   displayName: Green Fire Purge & Stun
-  description: Ignite a half-circle. Locked while enemies burn - full resource bar to purge-stun them.
-  icon: {fileID: 0}
+  description: Ignite a half-circle. Locked while enemies burn - full resource bar
+    to purge-stun them.
+  icon: {fileID: 3248350624643984525, guid: 7f1fd0a4a9354033bfb3f111dbe037f6, type: 3}
+  readyFrames: []
+  readyFps: 10
   mode: 0
   cooldown: 0
   channelDuration: 0
+  stunPausesChannel: 0
+  channelBlocksPrimaryAttack: 0
   maxCharges: 1
   blockedBySilence: 1
   coneAbility: {fileID: 11400000, guid: 60b10a5e000000000000000000000402, type: 2}
+  detonateIcon: {fileID: 3556463437961792630, guid: 7f1fd0a4a9354033bfb3f111dbe037f6, type: 3}
+  fillRingStates:
+  - {fileID: 1047585672000570493, guid: c8427cd63cd74d2d9810cc4c0ad6d58b, type: 3}
+  - {fileID: 544363806629443178, guid: c8427cd63cd74d2d9810cc4c0ad6d58b, type: 3}
+  - {fileID: 2342755449270099594, guid: c8427cd63cd74d2d9810cc4c0ad6d58b, type: 3}
+  - {fileID: 3998053483770218503, guid: c8427cd63cd74d2d9810cc4c0ad6d58b, type: 3}
+  - {fileID: 1329251346774121946, guid: c8427cd63cd74d2d9810cc4c0ad6d58b, type: 3}
+  - {fileID: 1963515910516247219, guid: c8427cd63cd74d2d9810cc4c0ad6d58b, type: 3}
+  - {fileID: 2655207767536892327, guid: c8427cd63cd74d2d9810cc4c0ad6d58b, type: 3}
+  - {fileID: 2254713381586507051, guid: c8427cd63cd74d2d9810cc4c0ad6d58b, type: 3}
+  - {fileID: 755800488391254915, guid: c8427cd63cd74d2d9810cc4c0ad6d58b, type: 3}
+  - {fileID: 3958068162634299961, guid: c8427cd63cd74d2d9810cc4c0ad6d58b, type: 3}
+  - {fileID: 1488674485358741822, guid: c8427cd63cd74d2d9810cc4c0ad6d58b, type: 3}
+  - {fileID: 246273705073365602, guid: c8427cd63cd74d2d9810cc4c0ad6d58b, type: 3}
+  fullRingLoop:
+  - {fileID: 1300991665520464859, guid: 421ccdb3cffc4f8dad91cf3faee16539, type: 3}
+  - {fileID: 4290017193842299171, guid: 421ccdb3cffc4f8dad91cf3faee16539, type: 3}
+  - {fileID: 2018173498554892431, guid: 421ccdb3cffc4f8dad91cf3faee16539, type: 3}
+  - {fileID: 47556514380517735, guid: 421ccdb3cffc4f8dad91cf3faee16539, type: 3}
+  - {fileID: 4575210761197484989, guid: 421ccdb3cffc4f8dad91cf3faee16539, type: 3}
+  - {fileID: 1139656819146581753, guid: 421ccdb3cffc4f8dad91cf3faee16539, type: 3}
+  fullRingFps: 10

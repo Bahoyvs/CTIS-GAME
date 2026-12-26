@@ -14,12 +14,18 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CBuilding.Heroes.KeremSkill1DataSO
   abilityId: Ability_Kerem_Skill1
   displayName: Arcane
-  description: Volatile orb that pierces every enemy in a line, micro-exploding around each.
-  icon: {fileID: 0}
+  description: Volatile orb that pierces every enemy in a line, micro-exploding around
+    each.
+  icon: {fileID: 2653200436587234191, guid: ff2d469ed193438c93c4721d063c272e, type: 3}
+  readyFrames: []
+  readyFps: 10
   mode: 3
   cooldown: 5
   channelDuration: 0
+  stunPausesChannel: 0
+  channelBlocksPrimaryAttack: 0
   maxCharges: 6
   blockedBySilence: 1
+  repeatWhileHeld: 0
   orbAbility: {fileID: 11400000, guid: 4b3e7e00000000000000000000000132, type: 2}
   internalCooldown: 1.5

@@ -26,6 +26,8 @@ namespace CBuilding.EditorTools.Heroes
         private const string GoblunaPrefab = "Assets/_Project/Data/Heroes/Guardians/Gobluna/Hero_Gobluna.prefab";
         private const string GoblunaStats = "Assets/_Project/Data/Heroes/Guardians/Gobluna/HeroStats_Gobluna.asset";
         private const string Catalog = "Assets/_Project/Data/Heroes/HeroCatalog.asset";
+        private const string Icons = "Assets/_Project/Art/Sprites/UI/Icons/Ironworks/ironworks-ability-icons.png";
+        private const string EffectCatalog = "Assets/_Project/Data/UI/EffectIconCatalog.asset";
         private const string NetworkPrefabs = "Assets/DefaultNetworkPrefabs.asset";
 
         [MenuItem("CBuilding/Heroes/Build Ironworks Assets")]
@@ -54,6 +56,34 @@ namespace CBuilding.EditorTools.Heroes
                 e.displayName = "Pylon Surge"; e.isDebuff = false; e.duration = 3f; e.moveSpeedMultiplier = 1.3f;
             });
 
+            // Marker only: shows the Royal Reboot icon while Overdrive's cheat death is still available.
+            var cheatDeathReady = Asset<EffectDataSO>("Effects/Effect_Ironworks_CheatDeathReady", e =>
+            {
+                e.displayName = "Royal Reboot ready"; e.isDebuff = false; e.duration = 8f;
+            });
+            var slamStun = Asset<EffectDataSO>("Effects/Effect_Ironworks_SlamStun", e =>
+            {
+                e.displayName = "Stunned"; e.duration = 0.8f; e.controlFlags = ControlFlags.Stun; // < attack interval (1.2)
+            });
+            var splashSlow = Asset<EffectDataSO>("Effects/Effect_Ironworks_SplashSlow", e =>
+            {
+                e.displayName = "Slowed"; e.duration = 1.5f; e.moveSpeedMultiplier = 0.7f;
+            });
+            var crushSlow = Asset<EffectDataSO>("Effects/Effect_Ironworks_CrushSlow", e =>
+            {
+                e.displayName = "Crush (Slow)"; e.duration = 1.5f; e.moveSpeedMultiplier = 0.6f;
+            });
+            var crush = Asset<CrushEffectSO>("Effects/Effect_Ironworks_Crush", e =>
+            {
+                e.displayName = "Crushed"; e.duration = 0.8f; e.controlFlags = ControlFlags.Stun; e.slowOnEnd = crushSlow;
+            });
+
+            // Status icons, and the catalog that lets the HUD / enemy bars find them.
+            SetIcon(hexDr, "i8-hex-dr"); SetIcon(tetherSlow, "i6-pylon"); SetIcon(pylonSpeed, "i6-pylon");
+            SetIcon(cheatDeathReady, "i9-royal-reboot");
+            foreach (var e in new[] { slamStun, splashSlow, crushSlow, crush }) SetIcon(e, "i1-slam");
+            RegisterEffects(hexDr, tetherSlow, pylonSpeed, cheatDeathReady, slamStun, splashSlow, crushSlow, crush);
+
             // ---- Primary Attack
             var slamHitDmg = Asset<DamageEffectSO>("Effects/Fx_Ironworks_SlamHit", e => { e.damage = 45f; e.knockbackForce = 2f; });
             var slamSplashDmg = Asset<DamageEffectSO>("Effects/Fx_Ironworks_SlamSplash", e => e.damage = 18f); // 40%
@@ -64,6 +94,12 @@ namespace CBuilding.EditorTools.Heroes
             var slamHit = Asset<ComposedAbilitySO>("Abilities/CA_Ironworks_SlamHit", a => { a.displayName = "Impact Slam"; a.effects = new AbilityEffectSO[] { slamHitDmg }; });
             var slamSplash = Asset<ComposedAbilitySO>("Abilities/CA_Ironworks_SlamSplash", a => { a.displayName = "Impact Slam (splash)"; a.effects = new AbilityEffectSO[] { slamSplashDmg }; });
             var beam = Asset<ComposedAbilitySO>("Abilities/CA_Ironworks_Beam", a => { a.displayName = "Pylon Beam"; a.delivery = beamLine; a.effects = new AbilityEffectSO[] { beamDmg, beamPush }; });
+
+            var stunFx = Asset<PrimaryAttackStunEffectSO>("Effects/Fx_Ironworks_Stage2Stun", e => e.stunEffect = slamStun);
+            var crushFx = Asset<PrimaryAttackStunEffectSO>("Effects/Fx_Ironworks_Stage3Crush", e => e.stunEffect = crush);
+            var slowFx = Asset<ApplyStatusEffectSO>("Effects/Fx_Ironworks_Stage3SplashSlow", e => e.statusEffect = splashSlow);
+            foreach (var a in new[] { slamHit, slamSplash }) SetIcon(a, "i1-slam");
+            SetIcon(beam, "i2-beam");
 
             // ---- Deployment prefabs
             var hexPrefab = DeploymentPrefab<IronworksHexBarrier>("Deploy_Ironworks_HexBarrier", PrimitiveType.Cylinder,
@@ -104,6 +140,7 @@ namespace CBuilding.EditorTools.Heroes
             });
             // References are always (re)wired, values above only on first creation.
             hex.prefab = hexPrefab; pylon.prefab = pylonPrefab; ult.miniBarrierPrefab = miniPrefab;
+            ult.cheatDeathReadyEffect = cheatDeathReady;
             EditorUtility.SetDirty(hex); EditorUtility.SetDirty(pylon); EditorUtility.SetDirty(ult);
 
             // ---- Stats + hero prefab
@@ -116,7 +153,8 @@ namespace CBuilding.EditorTools.Heroes
                 if (gob != null) s.Icon = gob.Icon;
             });
 
-            GameObject hero = BuildHeroPrefab(stats, block, hex, pylon, ult, slamHit, slamSplash, beam, enemy);
+            GameObject hero = BuildHeroPrefab(stats, block, hex, pylon, ult, slamHit, slamSplash, beam, enemy,
+                stunFx, crushFx, slowFx);
             stats.GameplayPrefab = hero;
             stats.LobbyAvatarPrefab = hero; // same pattern as Gobluna until Ironworks has lobby art
             EditorUtility.SetDirty(stats);
@@ -143,6 +181,47 @@ namespace CBuilding.EditorTools.Heroes
         {
             var c = go.GetComponent<T>();
             return c != null ? c : go.AddComponent<T>();
+        }
+
+        private static Sprite Icon(string name)
+        {
+            foreach (var o in AssetDatabase.LoadAllAssetsAtPath(Icons))
+                if (o is Sprite s && s.name.EndsWith(name)) return s;
+            Debug.LogError($"[IronworksAssetBuilder] No icon '{name}' in {Icons}");
+            return null;
+        }
+
+        // Only fills empty slots, like every other value here.
+        private static void SetIcon(EffectDataSO e, string icon)
+        {
+            if (e.icon != null) return;
+            e.icon = Icon(icon);
+            EditorUtility.SetDirty(e);
+        }
+
+        private static void SetIcon(AbilityDataSO a, string icon)
+        {
+            if (a.icon != null) return;
+            a.icon = Icon(icon);
+            EditorUtility.SetDirty(a);
+        }
+
+        private static void RegisterEffects(params EffectDataSO[] effects)
+        {
+            var catalog = AssetDatabase.LoadAssetAtPath<CBuilding.UI.EffectIconCatalog>(EffectCatalog);
+            if (catalog == null) { Debug.LogError("[IronworksAssetBuilder] Missing " + EffectCatalog); return; }
+            var so = new SerializedObject(catalog);
+            var list = so.FindProperty("effects");
+            foreach (var e in effects)
+            {
+                bool known = false;
+                for (int i = 0; i < list.arraySize && !known; i++)
+                    known = list.GetArrayElementAtIndex(i).objectReferenceValue == e;
+                if (known) continue;
+                list.arraySize++;
+                list.GetArrayElementAtIndex(list.arraySize - 1).objectReferenceValue = e;
+            }
+            so.ApplyModifiedPropertiesWithoutUndo();
         }
 
         private static T Asset<T>(string relPath, System.Action<T> init) where T : ScriptableObject
@@ -181,6 +260,7 @@ namespace CBuilding.EditorTools.Heroes
             {
                 var obstacle = go.AddComponent<NavMeshObstacle>();
                 obstacle.carving = true;
+                obstacle.carveOnlyStationary = false; // never moves: block enemies at once, not after 0.5 s
                 if (shape == PrimitiveType.Cube)
                 {
                     obstacle.shape = NavMeshObstacleShape.Box;
@@ -206,7 +286,8 @@ namespace CBuilding.EditorTools.Heroes
 
         private static GameObject BuildHeroPrefab(HeroStatsData stats, AbilityDataSO block, AbilityDataSO hex,
             AbilityDataSO pylon, AbilityDataSO ult, ComposedAbilitySO slamHit, ComposedAbilitySO slamSplash,
-            ComposedAbilitySO beam, int enemyMask)
+            ComposedAbilitySO beam, int enemyMask, AbilityEffectSO stage2Primary, AbilityEffectSO stage3Primary,
+            AbilityEffectSO stage3Splash)
         {
             string path = $"{Root}/Hero_Ironworks.prefab";
             if (AssetDatabase.LoadAssetAtPath<GameObject>(path) == null && !AssetDatabase.CopyAsset(GoblunaPrefab, path))
@@ -236,6 +317,7 @@ namespace CBuilding.EditorTools.Heroes
 
             var attack = GetOrAdd<IronworksBasicAttack>(root);
             attack.slamHit = slamHit; attack.slamSplash = slamSplash; attack.beam = beam; attack.hitLayers = enemyMask;
+            attack.stage2PrimaryEffect = stage2Primary; attack.stage3PrimaryEffect = stage3Primary; attack.stage3SplashEffect = stage3Splash;
 
             var ac = new SerializedObject(root.GetComponent<AbilityController>());
             ac.FindProperty("feature").objectReferenceValue = block;

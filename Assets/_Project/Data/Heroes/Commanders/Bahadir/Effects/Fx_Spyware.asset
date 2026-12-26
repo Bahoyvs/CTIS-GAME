@@ -14,14 +14,19 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CBuilding.StatusEffects.SpywareMarkEffectSO
   effectId: Fx_Spyware
   displayName: Spyware Mark
-  icon: {fileID: 21300000, guid: d14868e1abe5f2642b16414c3679001e, type: 3}
+  icon: {fileID: 4071045496677230314, guid: 0818444a514e45a41921b955ad50bd2b, type: 3}
+  stackIcons:
+  - {fileID: 21300000, guid: 9f8f5548a726f2f4d912e892248db74d, type: 3}
+  - {fileID: 21300000, guid: fd353e28b44b062428dd8113a9e8c522, type: 3}
+  - {fileID: 21300000, guid: ccf587922f193944e840e65f29b86ad9, type: 3}
   isDebuff: 1
   duration: 6
   tickInterval: 1
-  stackingPolicy: 0
-  maxStacks: 1
+  stackingPolicy: 2
+  maxStacks: 4
   controlFlags: 0
   moveSpeedMultiplier: 1
   damagePerTick: 3
   incomingDamageMultiplier: 1.25
   incomingHealMultiplier: 1
+  stackFalloff: 0.4

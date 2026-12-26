@@ -15,10 +15,14 @@ MonoBehaviour:
   abilityId: Ability_Gobluna_Feature
   displayName: Leap & Heal Aura
   description: Teleport to an ally (Space) and drop a healing circle around them.
-  icon: {fileID: 0}
+  icon: {fileID: 3958387567589454378, guid: 7f1fd0a4a9354033bfb3f111dbe037f6, type: 3}
+  readyFrames: []
+  readyFps: 10
   mode: 0
   cooldown: 12
   channelDuration: 0
+  stunPausesChannel: 0
+  channelBlocksPrimaryAttack: 0
   maxCharges: 1
   blockedBySilence: 1
   leapRange: 10

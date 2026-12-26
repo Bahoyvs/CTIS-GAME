@@ -36,6 +36,16 @@ namespace CBuilding.Heroes.Ironworks
         public LineRenderer tetherLine;
 
         private readonly NetworkList<ulong> _connected = new(); // hero NetworkObjectIds
+
+        /// <summary>Hero NetworkObjectIds currently tethered (synced to every client; for the tether visuals).</summary>
+        public int ConnectedCount => _connected.Count;
+        public ulong ConnectedAt(int index) => _connected[index];
+        /// <summary>Server-only: the heroes tethered right now (still valid while the pickup bonus is applied).</summary>
+        public IReadOnlyList<BaseHero> ServerConnectedHeroes => _connectedHeroes;
+        /// <summary>Server-only, cosmetic: the periodic tether Shield went out to these heroes.</summary>
+        public event System.Action<IReadOnlyList<BaseHero>> ServerShieldPulsed;
+        /// <summary>Server-only, cosmetic: an enemy was just Slowed by crossing a tether.</summary>
+        public event System.Action<GameObject> ServerSlowed;
         private readonly List<BaseHero> _connectedHeroes = new();
         private float _nextShield;
         private float _nextSlow;
@@ -69,6 +79,7 @@ namespace CBuilding.Heroes.Ironworks
             {
                 _nextShield = Time.time + shieldInterval;
                 foreach (BaseHero hero in _connectedHeroes) hero.ServerAddShield(shieldAmount, shieldDuration);
+                ServerShieldPulsed?.Invoke(_connectedHeroes);
             }
 
             if (tetherSlow != null && Kit != null && Time.time >= _nextSlow)
@@ -83,7 +94,10 @@ namespace CBuilding.Heroes.Ironworks
                     {
                         var status = Buffer[i].GetComponentInParent<StatusEffectController>();
                         if (status != null && status.GetComponent<BaseHero>() == null)
+                        {
                             status.ApplyEffect(tetherSlow, Kit.gameObject);
+                            ServerSlowed?.Invoke(status.gameObject);
+                        }
                     }
                 }
             }

@@ -6,7 +6,10 @@ using UnityEngine;
 namespace CBuilding.Heroes.Bahadir
 {
     /// <summary>
-    /// Skill2: charge-based mark shot. Landing the mark and letting it kill the target
+    /// Skill2: charge-based Spyware upload onto the enemy under the cursor (no projectile, no
+    /// targeting mode: the press itself picks the enemy nearest the cursor inside a small invisible
+    /// circle; with none there, nothing happens and no charge is spent). Several Spyware can sit on
+    /// one enemy (Fx_Spyware's StackIntensity). Letting the mark kill the target
     /// ("virus returns") refunds cooldown and opens a short window in which the NEXT
     /// Bahadır-sourced Stun re-applies the mark for free (no charge spent) — the
     /// "zincirleme" (chaining) mechanic. Both direct-apply hooks (§1 of the plan doc) reuse
@@ -16,9 +19,11 @@ namespace CBuilding.Heroes.Bahadir
     [CreateAssetMenu(menuName = "CBuilding/Abilities/Heroes/Bahadir/Skill2", fileName = "Ability_Bahadir_Skill2")]
     public class BahadirSkill2DataSO : AbilityDataSO
     {
-        [Header("Composable mark shot")]
-        [Tooltip("CA_Bahadir_S2_Mark — Projectile(single), ApplyStatus(Spyware), TeamFilter = Enemies.")]
-        public ComposedAbilitySO markAbility;
+        [Header("Upload (enemy under the cursor)")]
+        [Tooltip("Fx_ApplySpyware_Enemies — applied straight to the picked enemy.")]
+        public ApplyStatusEffectSO markEffect;
+        [Tooltip("Invisible circle around the cursor (ground plane): the nearest enemy inside it gets the Spyware.")]
+        [Min(0.1f)] public float cursorRadius = 1.2f;
 
         [Header("Virus-return (bespoke — charge economy)")]
         [Tooltip("Fx_CooldownReduction — instant status, applied to self via StatusEffectController.")]

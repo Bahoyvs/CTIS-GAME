@@ -1,0 +1,613 @@
+fileFormatVersion: 2
+guid: 4cfa966b9c254c0dad4711222de54568
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 64
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: sing-impact-front_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 189
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.4619565217391305}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 093bdc3c70491b950800000000000000
+      internalID: 378548791959822400
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-impact-front_1
+      rect:
+        serializedVersion: 2
+        x: 372
+        y: 107
+        width: 253
+        height: 109
+      alignment: 9
+      pivot: {x: 0.5, y: 0.38990825688073394}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5ee63fd52b07980e0800000000000000
+      internalID: 83982786572761934
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-impact-front_2
+      rect:
+        serializedVersion: 2
+        x: 207
+        y: 98
+        width: 163
+        height: 118
+      alignment: 9
+      pivot: {x: 0.5, y: 0.35169491525423724}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5731b281e3aacc300800000000000000
+      internalID: 4553217544775676832
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-impact-front_3
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 350
+        width: 185
+        height: 135
+      alignment: 9
+      pivot: {x: 0.5, y: 0.35185185185185186}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2ed63bba44ffb92d0800000000000000
+      internalID: 4024662582065609842
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-impact-front_4
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 487
+        width: 199
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5, y: 0.33223684210526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ae015b389088d5de0800000000000000
+      internalID: 2737184382696902780
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-impact-front_5
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 94
+        width: 205
+        height: 122
+      alignment: 9
+      pivot: {x: 0.5, y: 0.020491803278688492}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4313a123068bf1280800000000000000
+      internalID: 1531888042176215789
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-impact-front_6
+      rect:
+        serializedVersion: 2
+        x: 411
+        y: 502
+        width: 207
+        height: 137
+      alignment: 9
+      pivot: {x: 0.5, y: 0.018248175182481785}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c852e2684d72b73e0800000000000000
+      internalID: 2693241107395472410
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-impact-front_7
+      rect:
+        serializedVersion: 2
+        x: 201
+        y: 493
+        width: 208
+        height: 146
+      alignment: 9
+      pivot: {x: 0.5024038461538461, y: 0.017123287671232834}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0428936560e3daef0800000000000000
+      internalID: 3121010845994958742
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-impact-front_8
+      rect:
+        serializedVersion: 2
+        x: 208
+        y: 646
+        width: 207
+        height: 157
+      alignment: 9
+      pivot: {x: 0.5, y: 0.009554140127388533}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b15061f2d03a0ba40800000000000000
+      internalID: 350119758102614143
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-impact-front_9
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 641
+        width: 206
+        height: 162
+      alignment: 9
+      pivot: {x: 0.4975728155339806, y: 0.0092592592592593}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c159ec17329bd70b0800000000000000
+      internalID: 4607106572164499945
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-impact-front_10
+      rect:
+        serializedVersion: 2
+        x: 417
+        y: 646
+        width: 205
+        height: 157
+      alignment: 9
+      pivot: {x: 0.4951219512195122, y: -0.0031847133757962887}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c5bfddb1672fd0320800000000000000
+      internalID: 1821382034664538685
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-impact-front_11
+      rect:
+        serializedVersion: 2
+        x: 395
+        y: 220
+        width: 185
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5540540540540541, y: -0.21484375}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2430083fea9e85d30800000000000000
+      internalID: 2908876569233419997
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-impact-front_12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 218
+        width: 190
+        height: 130
+      alignment: 9
+      pivot: {x: 0.5605263157894737, y: -0.1807692307692308}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4fb7d6355e3cca7d0800000000000000
+      internalID: 2915854907254370281
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-impact-front_13
+      rect:
+        serializedVersion: 2
+        x: 387
+        y: 354
+        width: 195
+        height: 131
+      alignment: 9
+      pivot: {x: 0.5564102564102564, y: -0.13358778625954204}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 97c58a6d6635fb160800000000000000
+      internalID: 2598207023344509476
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-impact-front_14
+      rect:
+        serializedVersion: 2
+        x: 187
+        y: 353
+        width: 198
+        height: 132
+      alignment: 9
+      pivot: {x: 0.553030303030303, y: -0.07196969696969702}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 31b55c0f0d55b04b0800000000000000
+      internalID: 4259674241467461408
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-impact-front_15
+      rect:
+        serializedVersion: 2
+        x: 584
+        y: 354
+        width: 200
+        height: 131
+      alignment: 9
+      pivot: {x: 0.5525, y: -0.003816793893129722}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cb960d94332809c50800000000000000
+      internalID: 2019501892638206900
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-impact-front_16
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 218
+        width: 201
+        height: 130
+      alignment: 9
+      pivot: {x: 0.5497512437810945, y: 0.08076923076923082}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3129159731b672840800000000000000
+      internalID: 2617775975013052180
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-impact-front_17
+      rect:
+        serializedVersion: 2
+        x: 582
+        y: 221
+        width: 200
+        height: 127
+      alignment: 9
+      pivot: {x: 0.5475, y: 0.17716535433070868}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e37b13fca6e134320800000000000000
+      internalID: 2870843818794478705
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-impact-front_18
+      rect:
+        serializedVersion: 2
+        x: 627
+        y: 121
+        width: 158
+        height: 95
+      alignment: 9
+      pivot: {x: 0.4272151898734177, y: 0.07894736842105265}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0c98c99b79f9c5200800000000000000
+      internalID: 1173376312745853118
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-impact-front_19
+      rect:
+        serializedVersion: 2
+        x: 191
+        y: 3
+        width: 151
+        height: 89
+      alignment: 9
+      pivot: {x: 0.40066225165562913, y: 0.2191011235955056}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bd786152619a6d510800000000000000
+      internalID: 4310188602508787410
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-impact-front_20
+      rect:
+        serializedVersion: 2
+        x: 344
+        y: 22
+        width: 139
+        height: 70
+      alignment: 9
+      pivot: {x: 0.37050359712230213, y: 0.19285714285714284}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: adb2547487e4cca80800000000000000
+      internalID: 2553128519989469500
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      sing-impact-front_0: 378548791959822400
+      sing-impact-front_1: 83982786572761934
+      sing-impact-front_2: 4553217544775676832
+      sing-impact-front_3: 4024662582065609842
+      sing-impact-front_4: 2737184382696902780
+      sing-impact-front_5: 1531888042176215789
+      sing-impact-front_6: 2693241107395472410
+      sing-impact-front_7: 3121010845994958742
+      sing-impact-front_8: 350119758102614143
+      sing-impact-front_9: 4607106572164499945
+      sing-impact-front_10: 1821382034664538685
+      sing-impact-front_11: 2908876569233419997
+      sing-impact-front_12: 2915854907254370281
+      sing-impact-front_13: 2598207023344509476
+      sing-impact-front_14: 4259674241467461408
+      sing-impact-front_15: 2019501892638206900
+      sing-impact-front_16: 2617775975013052180
+      sing-impact-front_17: 2870843818794478705
+      sing-impact-front_18: 1173376312745853118
+      sing-impact-front_19: 4310188602508787410
+      sing-impact-front_20: 2553128519989469500
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -1,0 +1,820 @@
+fileFormatVersion: 2
+guid: eb2a5152fd4c49439ecdeec1eec5ab2a
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 64
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: sing-nova-ground_0
+      rect:
+        serializedVersion: 2
+        x: 879
+        y: 70
+        width: 167
+        height: 85
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: de11933dc97cd0b50800000000000000
+      internalID: 2100672666435869379
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-nova-ground_1
+      rect:
+        serializedVersion: 2
+        x: 608
+        y: 18
+        width: 269
+        height: 137
+      alignment: 9
+      pivot: {x: 0.4851301115241636, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c70bd8b4d60224a30800000000000000
+      internalID: 1719379690582124622
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-nova-ground_2
+      rect:
+        serializedVersion: 2
+        x: 1182
+        y: 515
+        width: 333
+        height: 169
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7bcd76a9990fb16d0800000000000000
+      internalID: 3345067254368579673
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-nova-ground_3
+      rect:
+        serializedVersion: 2
+        x: 858
+        y: 909
+        width: 383
+        height: 195
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8ee976adf719664f0800000000000000
+      internalID: 4585373706138711316
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-nova-ground_4
+      rect:
+        serializedVersion: 2
+        x: 439
+        y: 893
+        width: 417
+        height: 211
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 67f8a8a031a0565a0800000000000000
+      internalID: 3775550641205647617
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-nova-ground_5
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 883
+        width: 437
+        height: 221
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8b5a944020ae1ccc0800000000000000
+      internalID: 3003346551989924822
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-nova-ground_6
+      rect:
+        serializedVersion: 2
+        x: 455
+        y: 1108
+        width: 449
+        height: 227
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3d2051af7a6b16770800000000000000
+      internalID: 4281252320955877927
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-nova-ground_7
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1337
+        width: 453
+        height: 229
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b30f9f5a9d65d31e0800000000000000
+      internalID: 1232967595041457531
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-nova-ground_8
+      rect:
+        serializedVersion: 2
+        x: 455
+        y: 1337
+        width: 453
+        height: 229
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9c13c50aa7862d150800000000000000
+      internalID: 4235665183041644538
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-nova-ground_9
+      rect:
+        serializedVersion: 2
+        x: 910
+        y: 1337
+        width: 453
+        height: 229
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 61e244c7284d67e70800000000000000
+      internalID: 1762497489423929762
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-nova-ground_10
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1106
+        width: 453
+        height: 229
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 23947d4ff01bd6cc0800000000000000
+      internalID: 4073205299218839145
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-nova-ground_11
+      rect:
+        serializedVersion: 2
+        x: 906
+        y: 1108
+        width: 453
+        height: 227
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d60d431d8ef1ed570800000000000000
+      internalID: 3069971406541643796
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-nova-ground_12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 686
+        width: 392
+        height: 195
+      alignment: 9
+      pivot: {x: 0.5089285714285714, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f269830e4d95a4610800000000000000
+      internalID: 3127402400785236293
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-nova-ground_13
+      rect:
+        serializedVersion: 2
+        x: 394
+        y: 686
+        width: 392
+        height: 195
+      alignment: 9
+      pivot: {x: 0.5089285714285714, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d0c72083dd4857c80800000000000000
+      internalID: 1419643930584773395
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-nova-ground_14
+      rect:
+        serializedVersion: 2
+        x: 788
+        y: 686
+        width: 392
+        height: 195
+      alignment: 9
+      pivot: {x: 0.5089285714285714, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b5b5d311ffdca0a50800000000000000
+      internalID: 4522826798031722705
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-nova-ground_15
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 491
+        width: 392
+        height: 193
+      alignment: 9
+      pivot: {x: 0.5089285714285714, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b1cf28efe56dc88e0800000000000000
+      internalID: 4414076395664770441
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-nova-ground_16
+      rect:
+        serializedVersion: 2
+        x: 394
+        y: 491
+        width: 392
+        height: 193
+      alignment: 9
+      pivot: {x: 0.5089285714285714, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d4ae49eb6742381b0800000000000000
+      internalID: 606731673566125425
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-nova-ground_17
+      rect:
+        serializedVersion: 2
+        x: 788
+        y: 493
+        width: 392
+        height: 191
+      alignment: 9
+      pivot: {x: 0.5089285714285714, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 67f0f393a4fc01d00800000000000000
+      internalID: 842388959640807546
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-nova-ground_18
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 324
+        width: 378
+        height: 165
+      alignment: 9
+      pivot: {x: 0.5277777777777778, y: 0.5242424242424242}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 70e2b8aaeaa515490800000000000000
+      internalID: 732347830339651688
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-nova-ground_19
+      rect:
+        serializedVersion: 2
+        x: 380
+        y: 324
+        width: 378
+        height: 165
+      alignment: 9
+      pivot: {x: 0.5277777777777778, y: 0.5242424242424242}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c34930a867414bde0800000000000000
+      internalID: 1026502845906690148
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-nova-ground_20
+      rect:
+        serializedVersion: 2
+        x: 760
+        y: 324
+        width: 378
+        height: 165
+      alignment: 9
+      pivot: {x: 0.5277777777777778, y: 0.5242424242424242}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0d943a78e47ef73e0800000000000000
+      internalID: 3970388605559822423
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-nova-ground_21
+      rect:
+        serializedVersion: 2
+        x: 1140
+        y: 324
+        width: 348
+        height: 165
+      alignment: 9
+      pivot: {x: 0.4870689655172414, y: 0.5242424242424242}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b1bb58b27e39b5940800000000000000
+      internalID: 1559660330554277412
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-nova-ground_22
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 157
+        width: 313
+        height: 165
+      alignment: 9
+      pivot: {x: 0.4936102236421725, y: 0.5242424242424242}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a6279e8cb6a5ce010800000000000000
+      internalID: 596337651629537665
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-nova-ground_23
+      rect:
+        serializedVersion: 2
+        x: 315
+        y: 157
+        width: 311
+        height: 165
+      alignment: 9
+      pivot: {x: 0.4903536977491961, y: 0.5242424242424242}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6aad18095f04c5a90800000000000000
+      internalID: 2173458011094999883
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-nova-ground_24
+      rect:
+        serializedVersion: 2
+        x: 628
+        y: 165
+        width: 305
+        height: 157
+      alignment: 9
+      pivot: {x: 0.48032786885245904, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2036819dd22757890800000000000000
+      internalID: 2899010564196952664
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-nova-ground_25
+      rect:
+        serializedVersion: 2
+        x: 935
+        y: 165
+        width: 305
+        height: 157
+      alignment: 9
+      pivot: {x: 0.48032786885245904, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 37685162433d831b0800000000000000
+      internalID: 2679555943206234392
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-nova-ground_26
+      rect:
+        serializedVersion: 2
+        x: 1242
+        y: 167
+        width: 303
+        height: 155
+      alignment: 9
+      pivot: {x: 0.4801980198019802, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b84108b71558d2da0800000000000000
+      internalID: 874260830310549197
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-nova-ground_27
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 303
+        height: 155
+      alignment: 9
+      pivot: {x: 0.4801980198019802, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7d98cafed77dcfa80800000000000000
+      internalID: 4050635636602654845
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-nova-ground_28
+      rect:
+        serializedVersion: 2
+        x: 305
+        y: 2
+        width: 301
+        height: 153
+      alignment: 9
+      pivot: {x: 0.48006644518272423, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d9295cb867dc3b290800000000000000
+      internalID: 2031796108433118157
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-nova-ground_29
+      rect:
+        serializedVersion: 2
+        x: 1048
+        y: 154
+        width: 1
+        height: 1
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 905f954dca190cb80800000000000000
+      internalID: 2293059684818351091
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      sing-nova-ground_0: 2100672666435869379
+      sing-nova-ground_1: 1719379690582124622
+      sing-nova-ground_2: 3345067254368579673
+      sing-nova-ground_3: 4585373706138711316
+      sing-nova-ground_4: 3775550641205647617
+      sing-nova-ground_5: 3003346551989924822
+      sing-nova-ground_6: 4281252320955877927
+      sing-nova-ground_7: 1232967595041457531
+      sing-nova-ground_8: 4235665183041644538
+      sing-nova-ground_9: 1762497489423929762
+      sing-nova-ground_10: 4073205299218839145
+      sing-nova-ground_11: 3069971406541643796
+      sing-nova-ground_12: 3127402400785236293
+      sing-nova-ground_13: 1419643930584773395
+      sing-nova-ground_14: 4522826798031722705
+      sing-nova-ground_15: 4414076395664770441
+      sing-nova-ground_16: 606731673566125425
+      sing-nova-ground_17: 842388959640807546
+      sing-nova-ground_18: 732347830339651688
+      sing-nova-ground_19: 1026502845906690148
+      sing-nova-ground_20: 3970388605559822423
+      sing-nova-ground_21: 1559660330554277412
+      sing-nova-ground_22: 596337651629537665
+      sing-nova-ground_23: 2173458011094999883
+      sing-nova-ground_24: 2899010564196952664
+      sing-nova-ground_25: 2679555943206234392
+      sing-nova-ground_26: 874260830310549197
+      sing-nova-ground_27: 4050635636602654845
+      sing-nova-ground_28: 2031796108433118157
+      sing-nova-ground_29: 2293059684818351091
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

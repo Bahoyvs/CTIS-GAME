@@ -36,7 +36,7 @@ namespace CBuilding.Heroes
         [Min(1f)] public float modeDuration = 12f;
         [Tooltip("Zone (castRange 0) left as a burning trace by Kerem's hits during the mode.")]
         public ComposedAbilitySO burningTraceAbility;
-        [Tooltip("Min seconds between burning traces (also stops traces from feeding themselves).")]
+        [Tooltip("Min seconds between burning traces (burn ticks never leave one).")]
         [Min(0.05f)] public float traceInterval = 0.3f;
 
         [Header("Singularity bar (0..1)")]
@@ -45,8 +45,15 @@ namespace CBuilding.Heroes
         public float fillPerMeter = 0.02f;
         [Tooltip("Point Area (castRange 0, large radius) + heavy Damage + Displacement Push.")]
         public ComposedAbilitySO explosionAbility;
+        [Tooltip("HUD icon while Ultimate Mode is on: the second press (I07).")]
+        public Sprite explosionIcon;
+        [Tooltip("The breath between the second press and the explosion, while everything is pulled into him (K42). 0 = at once.")]
+        [Min(0f)] public float explosionWindup = 0.35f;
 
         public override AbilityRuntime CreateRuntime() => new Runtime();
+
+        /// <summary>1 = the explosion of the second press.</summary>
+        public override Sprite GetIcon(int variant) => variant == 1 && explosionIcon != null ? explosionIcon : icon;
 
         protected override void OnValidate()
         {

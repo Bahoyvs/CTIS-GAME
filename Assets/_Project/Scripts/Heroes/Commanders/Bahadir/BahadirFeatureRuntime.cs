@@ -1,47 +1,50 @@
+using System.Collections;
 using CBuilding.Abilities;
+using CBuilding.StatusEffects;
 using UnityEngine;
 
 namespace CBuilding.Heroes.Bahadir
 {
     /// <summary>
-    /// Logic half of <see cref="BahadirFeatureDataSO"/>. Casts the self-buff once, then
-    /// re-fires the pass-through-stun delivery at Bahadır's current position on a throttled
-    /// tick for the rest of the channel window. Both deliveries are 100% composable assets —
-    /// this class exists only to drive the repeat-call, per the plan doc's coverage map.
+    /// Logic half of <see cref="BahadirFeatureDataSO"/>. Casts the self-buff once, then re-fires
+    /// the pass-through-stun delivery at Bahadır's position on a throttled tick for as long as
+    /// he stays stealthed (capped at passThroughMaxDuration). Server-side, like every runtime.
     /// </summary>
     public class BahadirFeatureRuntime : AbilityRuntime
     {
-        private float _tickTimer;
+        private Coroutine _tickRoutine;
 
         public override void Execute()
         {
             var data = (BahadirFeatureDataSO)Data;
             data.buffAbility?.ExecuteDelivery(Controller, Controller.transform.position);
 
-            // Fire one pulse immediately instead of waiting a full tick interval — matters
-            // now that Roll (a ~0.25s dash) is what triggers this (BahadirRollController):
-            // anything already inside the radius the instant Stealth turns on must not
-            // have to wait for the first scheduled tick to get caught.
-            data.passThroughStunAbility?.ExecuteDelivery(Controller, Controller.transform.position);
-            _tickTimer = data.passThroughTickInterval;
-        }
-
-        public override void ChannelTick(float deltaTime)
-        {
-            var data = (BahadirFeatureDataSO)Data;
             if (data.passThroughStunAbility == null) return;
 
-            _tickTimer -= deltaTime;
-            while (_tickTimer <= 0f)
-            {
-                data.passThroughStunAbility.ExecuteDelivery(Controller, Controller.transform.position);
-                _tickTimer += data.passThroughTickInterval;
-            }
+            // A new Roll (e.g. Root Access's shorter Roll cooldown) restarts the window.
+            if (_tickRoutine != null) Controller.StopCoroutine(_tickRoutine);
+            _tickRoutine = Controller.StartCoroutine(PassThroughRoutine(data));
         }
 
-        public override void ChannelEnd(bool completed)
+        private IEnumerator PassThroughRoutine(BahadirFeatureDataSO data)
         {
-            _tickTimer = 0f;
+            Controller.TryGetComponent(out StatusEffectController status);
+            float endTime = Time.time + data.passThroughMaxDuration;
+            var wait = new WaitForSeconds(data.passThroughTickInterval);
+
+            // Pulse immediately: anything already inside the radius the instant Stealth turns on
+            // must not wait a full tick. The first pulse fires before the Stealth check because
+            // the buff's flags may only settle on the next status tick.
+            data.passThroughStunAbility.ExecuteDelivery(Controller, Controller.transform.position);
+
+            while (Time.time < endTime)
+            {
+                yield return wait;
+                if (status != null && !status.IsStealthed) break; // stealth broken or expired
+                data.passThroughStunAbility.ExecuteDelivery(Controller, Controller.transform.position);
+            }
+
+            _tickRoutine = null;
         }
     }
 }

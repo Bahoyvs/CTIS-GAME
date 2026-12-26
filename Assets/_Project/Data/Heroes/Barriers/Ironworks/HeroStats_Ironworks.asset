@@ -16,6 +16,7 @@ MonoBehaviour:
   Description: Barrier - Melee - Techno, Royal (Engineer)
   Role: 0
   Icon: {fileID: 1514985620, guid: 48248f6c679cb074f8a8e283d515b061, type: 3}
+  PassiveIcon: {fileID: 3691130942021572040, guid: 97523aa0d2154cb3baf3aea98ed81d94, type: 3}
   LobbyAvatarPrefab: {fileID: 5919461068272317267, guid: 9e39c1a7eba7f4e4db59e4ac6c807efb, type: 3}
   GameplayPrefab: {fileID: 5919461068272317267, guid: 9e39c1a7eba7f4e4db59e4ac6c807efb, type: 3}
   MaxHealth: 1300

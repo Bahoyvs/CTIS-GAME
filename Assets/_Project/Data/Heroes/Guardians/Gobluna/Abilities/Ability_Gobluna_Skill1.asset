@@ -15,14 +15,20 @@ MonoBehaviour:
   abilityId: Ability_Gobluna_Skill1
   displayName: Piercing Darts
   description: Three piercing darts - damage enemies, heal allies.
-  icon: {fileID: 0}
+  icon: {fileID: 4318072649591576428, guid: 7f1fd0a4a9354033bfb3f111dbe037f6, type: 3}
+  readyFrames: []
+  readyFps: 10
   mode: 0
-  cooldown: 1
+  cooldown: 1.5
   channelDuration: 0
+  stunPausesChannel: 0
+  channelBlocksPrimaryAttack: 0
   maxCharges: 1
   blockedBySilence: 1
+  repeatWhileHeld: 1
   delivery: {fileID: 11400000, guid: 60b10a5e000000000000000000000302, type: 2}
   teamFilter: 3
   effects:
   - {fileID: 11400000, guid: 60b10a5e000000000000000000000203, type: 2}
   - {fileID: 11400000, guid: 60b10a5e000000000000000000000204, type: 2}
+  attackInterval: 0

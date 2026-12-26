@@ -13,10 +13,10 @@ namespace CBuilding.Heroes.Bahadir
     /// dashes (HeroController's normal, untouched Roll movement) AND requests Feature
     /// activation on the same button press.
     ///
-    /// Feature's own cooldown (14s, AbilityController's CooldownManager) is what gates
-    /// re-entering Stealth — TryActivate silently no-ops server-side while it's on
-    /// cooldown, so mashing Roll never spam-refreshes Stealth, but the dash itself always
-    /// happens regardless (this component never touches HeroController's roll movement).
+    /// Every Roll is an Infiltration (GDD: the Feature IS his Roll modification), so the
+    /// Feature asset has no cooldown of its own — the Roll cooldown in HeroController paces
+    /// it. The dash itself always happens regardless (this component never touches
+    /// HeroController's roll movement).
     ///
     /// PREFAB SETUP: add next to HeroController + AbilityController on Hero_Bahadır
     /// (root). Discovered automatically via GetComponent&lt;IRollBehaviour&gt;() in
@@ -37,6 +37,11 @@ namespace CBuilding.Heroes.Bahadir
         public void OnRollStart(HeroController hero, Vector3 rollDirection)
         {
             if (!IsOwner || _abilities == null) return;
+
+            // Root Access: the Roll is a teleport through walls. Infiltration still applies below,
+            // at the landing spot.
+            if (TryGetComponent(out BahadirRootAccess rootAccess)) rootAccess.OwnerTryTeleport(hero, rollDirection);
+            if (TryGetComponent(out BahadirPacketStacks stacks)) stacks.OwnerReportRoll();
             if (!_abilities.HasSlotAssigned(AbilitySlot.Feature)) return;
 
             // TryActivate sends the owner->server RPC; ServerTryActivate re-checks the
@@ -48,8 +53,8 @@ namespace CBuilding.Heroes.Bahadir
 
         public void OnRollEnd(HeroController hero)
         {
-            // Activation only needs the press edge — Feature's own 4s channel (ticking
-            // independently via BahadirFeatureRuntime) covers the rest of the dash and beyond.
+            // Activation only needs the press edge — BahadirFeatureRuntime keeps the
+            // pass-through stun ticking while Stealth lasts, past the end of the dash.
         }
     }
 }

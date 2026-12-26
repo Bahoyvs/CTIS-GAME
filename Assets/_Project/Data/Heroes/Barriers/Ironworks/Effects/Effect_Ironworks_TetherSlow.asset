@@ -12,9 +12,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 83db776a7403bad409997791dc19133b, type: 3}
   m_Name: Effect_Ironworks_TetherSlow
   m_EditorClassIdentifier: Assembly-CSharp::CBuilding.StatusEffects.EffectDataSO
-  effectId: 
+  effectId: Effect_Ironworks_TetherSlow
   displayName: Magnetic Tether
-  icon: {fileID: 0}
+  icon: {fileID: 3582120683632606194, guid: 97523aa0d2154cb3baf3aea98ed81d94, type: 3}
+  stackIcons: []
+  iconFrames: []
+  iconFps: 8
   isDebuff: 1
   duration: 0.5
   tickInterval: 0
