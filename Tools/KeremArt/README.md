@@ -1,0 +1,38 @@
+# Kerem art
+
+Kerem: male enchanter, Gladiator hero. Unity isometric horde game, 4 players. Use the `pixelfx` skill
+(checkout at `../../pixelfx`) for every effect. The owner describes each ability; draw it, **show the GIF before
+moving on**, then wire it.
+
+## Sprite specs
+
+| | |
+|---|---|
+| Height **H** | 63 px (hair tip to soles), in a 64x64 cell |
+| Pixel density | 64 px = 1 world unit; 1 effect pixel = 1 sprite pixel |
+| Outline | 1 px near-black `#0B0A10` round the silhouette and between parts; flat 2-3 step ramps, no dithering or AA |
+| Light | from above, slightly top-left (the W facing is a mirror of E) |
+| Facings | sheet `_0` S, `_1` E, `_2` N, `_3` W; diagonals use E / W |
+
+All effect sizes are multiples of H. pixelfx's stock actor is 24x38, so rescale by about 1.66.
+
+## VFX rules
+
+- Palette dark to bright: `#071B2E #0B3F5C #0E6E8C #14A7B5 #36D8D0 #8FF5E6 #EFFFFC`. Violet shadow `#241F52`
+  for orb cores only. Stay cyan-leaning, never pure green.
+- Signature shapes: orbs with a dark core and thin bright rim; sharp triangular shards; a 4-segment diamond sigil;
+  thin counter-rotating rings with small gaps (mood reference: Syndra from LoL, original art only).
+- Light in 3 reads: white-cyan hot point, saturated aquamarine body, deep teal edge. Light buffer for a tight
+  halo, never a wide fog.
+- Crisp: clean silhouettes, solid ramp bands. Dither only on the last frames of a fade. No soft blur, noise clouds
+  or stray single pixels.
+- Smooth: 30 fps, anticipation before big hits, ease-out on bursts, particles shrink before vanishing. Loops
+  seamless, one-shots end empty.
+- Isometric: everything on the floor is a 2:1 ellipse or diamond. Directional effects face right.
+- Enemies and their telegraphs must stay readable through the effects.
+
+## Scripts
+
+- `python Tools/KeremArt/kerem_export.py`: sheet + `.meta` into `Assets/_Project/Art/Sprites/Hero/Kerem/`
+- `python Tools/KeremArt/kerem_preview.py <out_dir>`: contact sheet and turnaround GIF
+- Unity menu **CBuilding/Heroes/Apply Kerem Sprite**: puts the sheet on `Hero_Kerem.prefab`
