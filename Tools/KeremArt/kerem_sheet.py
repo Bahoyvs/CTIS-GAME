@@ -1,6 +1,7 @@
 """One GIF with every exported effect of an ability side by side, looping, drawn from the game's own sheets.
 
-usage: python Tools/KeremArt/kerem_sheet.py primary|passive <out.gif>
+usage: python Tools/KeremArt/kerem_sheet.py primary|passive|skill1|skill2 <out.gif>
+skill2 only has the parts with sheets: the lane, pull, thread and wave are drawn by the game (KeremGroundFx).
 """
 import os
 import re
@@ -24,6 +25,13 @@ CELLS = {'primary': [
     ('K18 birth', ['Passive/spirit-birth'], False, 0), ('K19 idle', ['Passive/spirit-idle'], True, 0),
     ('K20 dash', ['Passive/spirit-dash'], True, 9), ('K20 hit', ['Passive/spirit-hit'], False, 0),
     ('K21 renew', ['Passive/spirit-idle', 'Passive/spirit-renew'], False, 0), ('K18 fade', ['Passive/spirit-fade'], False, 0),
+], 'skill1': [
+    ('K22 cast', ['Arcane/arcane-cast'], False, 8), ('K23 orb', ['Arcane/arcane-wake', 'Arcane/arcane-orb'], True, 24),
+    ('K24 pops, seed 1', ['Arcane/arcane-micro-1'], False, 0), ('K24 pops, seed 2', ['Arcane/arcane-micro-2'], False, 0),
+    ('K24 pops, seed 3', ['Arcane/arcane-micro-3'], False, 0), ('K25 collapse', ['Arcane/arcane-collapse'], False, 0),
+], 'skill2': [
+    ('K27 streak', ['Converge/pull-streak'], True, 6), ('K30 landing', ['Converge/converge-land'], False, 0),
+    ('K30 wall', ['Converge/converge-wall'], False, 0),
 ]}
 K, W, H, COLS, REST, N = 2, 156, 132, 5, 12, 72
 
@@ -41,10 +49,11 @@ def frames(path, limit):
 def main(ability, path):
     font = ImageFont.load_default(size=15)
     cells = [(label, [frames(p, limit) for p in layers], loop) for label, layers, loop, limit in CELLS[ability]]
-    rows = -(-len(cells) // COLS)
+    cols = min(COLS, 3) if len(cells) <= 6 else COLS
+    rows = -(-len(cells) // cols)
     out = []
     for t in range(N):
-        im = Image.new('RGBA', (W * COLS, H * rows), (84, 80, 77, 255))
+        im = Image.new('RGBA', (W * cols, H * rows), (84, 80, 77, 255))
         for i, (_, layers, loop) in enumerate(cells):
             for fs in layers:
                 k = t % len(fs) if loop else t % (len(fs) + REST)
@@ -52,11 +61,11 @@ def main(ability, path):
                     f = fs[k]
                     if f.width > W:
                         f = f.crop(((f.width - W) // 2, 0, (f.width + W) // 2, f.height))
-                    im.alpha_composite(f, (i % COLS * W + (W - f.width) // 2, i // COLS * H + (H - f.height) // 2))
+                    im.alpha_composite(f, (i % cols * W + (W - f.width) // 2, i // cols * H + (H - f.height) // 2))
         im = im.resize((im.width * K, im.height * K), Image.NEAREST)
         d = ImageDraw.Draw(im)
         for i, (label, _, _) in enumerate(cells):
-            d.text((i % COLS * W * K + 8, i // COLS * H * K + 6), label, fill=(235, 232, 228, 255), font=font)
+            d.text((i % cols * W * K + 8, i // cols * H * K + 6), label, fill=(235, 232, 228, 255), font=font)
         out.append(im.convert('RGB'))
     out[0].save(path, save_all=True, append_images=out[1:], duration=33, loop=0)
     print(path)

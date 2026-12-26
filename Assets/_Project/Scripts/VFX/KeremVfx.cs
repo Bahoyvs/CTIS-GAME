@@ -10,6 +10,7 @@ namespace CBuilding.VFX
     ///   - a snap of light for each volley (K01);
     ///   - power gathering while a press turns into a hold (K06);
     ///   - for the player himself, the area around the cursor that Seize grabs (K07).
+    /// Skill 1, Arcane: the orb swelling at his hands and the recoil when it goes (K22).
     /// The seal under marked enemies is <see cref="KeremSigilVfx"/>, seized enemies are <see cref="KeremSeizeVfx"/> and the
     /// bolts are on their own prefab (PF_Kerem_Shard).
     /// </summary>
@@ -20,6 +21,9 @@ namespace CBuilding.VFX
         [SerializeField] private PixelFxSprite castFlickFx;
         [SerializeField] private PixelFxSprite seizeChargeFx;
         [SerializeField] private KeremSeizeArea seizeAreaFx;
+
+        [Header("Skill 1 - Arcane")]
+        [SerializeField] private PixelFxSprite arcaneCastFx;
 
         [Header("Casting hand, in sprite pixels from the sprite's centre")]
         [SerializeField] private Vector2 handSouth = new(-14f, -16f);
@@ -60,6 +64,9 @@ namespace CBuilding.VFX
         }
 
         private void PlayCastFlick(Vector3 direction) => SpawnAtHand(castFlickFx, direction);
+
+        /// <summary>His orb spawned (called by the orb, on every client).</summary>
+        public void PlayArcaneCast(Vector3 direction) => SpawnAtHand(arcaneCastFx, direction);
 
         private void PlayCharge(float seconds)
         {

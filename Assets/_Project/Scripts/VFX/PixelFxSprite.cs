@@ -35,6 +35,7 @@ namespace CBuilding.VFX
         private bool _done;
         private int _angle;       // which pre-drawn direction, when there are several
         private float _speed = 1f;
+        private float _delay;
 
         private int FramesPerAngle => frames.Length / Mathf.Max(1, angles);
 
@@ -56,6 +57,14 @@ namespace CBuilding.VFX
         public void SetDuration(float seconds)
         {
             if (frames != null && frames.Length > 0 && seconds > 0f) _speed = FramesPerAngle / fps / seconds;
+        }
+
+        /// <summary>Stay invisible this long before the first frame.</summary>
+        public void Delay(float seconds)
+        {
+            if (seconds <= 0f) return;
+            _delay = seconds;
+            _renderer.enabled = false;
         }
 
         /// <summary>Jump ahead in the animation, so several copies of a loop don't move in step.</summary>
@@ -107,6 +116,15 @@ namespace CBuilding.VFX
         private void Update()
         {
             if (_done || frames == null || frames.Length == 0) return;
+
+            if (_delay > 0f)
+            {
+                _delay -= Time.deltaTime;
+                if (_delay > 1e-4f) return;
+                _delay = 0f;
+                _renderer.enabled = true;
+                return;
+            }
 
             _time += Time.deltaTime * _speed;
             if (!loop && Mathf.FloorToInt(_time * fps) >= FramesPerAngle)

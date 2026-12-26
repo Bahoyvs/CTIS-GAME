@@ -160,6 +160,7 @@ GameObject:
   - component: {fileID: 8329665880447686467}
   - component: {fileID: 6771830167312231208}
   - component: {fileID: 3369751250954299719}
+  - component: {fileID: 7975321511266000926}
   m_Layer: 7
   m_Name: Hero_Kerem
   m_TagString: Untagged
@@ -500,6 +501,7 @@ MonoBehaviour:
   castFlickFx: {fileID: 3165996677945632689, guid: b460a1d99b3010b499c7ba0fca061fbc, type: 3}
   seizeChargeFx: {fileID: 3165996677945632689, guid: de9b6919cff08584d83b863dd54fcd36, type: 3}
   seizeAreaFx: {fileID: 3075986054847182759, guid: 16f657f9e57200344acd0eb6456b4b9a, type: 3}
+  arcaneCastFx: {fileID: 3165996677945632689, guid: d1e43dd72497e5a45a0dc94286e26e81, type: 3}
   handSouth: {x: -14, y: -16}
   handSide: {x: 8, y: -17}
   handNorth: {x: 17, y: -16}
@@ -577,6 +579,28 @@ MonoBehaviour:
   renewFx: {fileID: 3165996677945632689, guid: acd59c454cbc4de409faa8da56e5ec49, type: 3}
   fadeFx: {fileID: 3165996677945632689, guid: cb6c3d3c9b92f9d45acdc447aca8a24b, type: 3}
   dashSpeed: 26
+--- !u!114 &7975321511266000926
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1316581476823750579}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2089b6ddc178c1d48b1e485f28447b05, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CBuilding.VFX.KeremConvergeVfx
+  ShowTopMostFoldoutHeaderGroup: 1
+  previewFx: {fileID: 6157931574144047061, guid: 23113734b1c934546b6fa556fe0c15de, type: 3}
+  pullFx: {fileID: 6976812482755305856, guid: a5460e9b7789c134bb94b827f2949954, type: 3}
+  lineFx: {fileID: 4725496857051247932, guid: c85e5a839d786384abddb217d9f79215, type: 3}
+  pushFx: {fileID: 6771147387958692453, guid: ca8e6457c70ece14b8be8b2c6c1b5468, type: 3}
+  streakFx: {fileID: 3165996677945632689, guid: 73e9f553d9013b942b39adb9bf3827f7, type: 3}
+  landFx: {fileID: 3165996677945632689, guid: a1e214243b3742d4d99bda065be4a93f, type: 3}
+  wallFx: {fileID: 3165996677945632689, guid: 047ad2f2e28d22c43a373e1869d0e1ac, type: 3}
+  lineLead: 0.1
+  lineSeconds: 0.14
 --- !u!1 &3364202125415428840
 GameObject:
   m_ObjectHideFlags: 0

@@ -6,6 +6,7 @@ using CBuilding.Core;
 using CBuilding.Data;
 using CBuilding.Enemies;
 using CBuilding.StatusEffects;
+using CBuilding.VFX;
 using UnityEngine;
 using UnityEngine.AI;
 
@@ -71,7 +72,11 @@ namespace CBuilding.Heroes
                     if (!root.TryGetComponent<BaseEnemy>(out var enemy) || enemy.Tier == EnemyTier.Boss) continue;
                     if (!targets.Contains(enemy)) targets.Add(enemy);
                 }
-                if (targets.Count == 0) return;
+                if (targets.Count == 0)
+                {
+                    if (Controller.TryGetComponent(out KeremConvergeVfx empty)) empty.ServerPlay(origin, dir, System.Array.Empty<KeremConvergeVfx.Landing>());
+                    return;
+                }
 
                 targets.Sort((a, b) =>
                     (a.transform.position - origin).sqrMagnitude.CompareTo((b.transform.position - origin).sqrMagnitude));
@@ -87,6 +92,7 @@ namespace CBuilding.Heroes
                 var slots = new Vector3[n];
                 var landings = new Vector3[n];
                 var hitWall = new bool[n];
+                var visual = new KeremConvergeVfx.Landing[n]; // what the clients need to draw it
 
                 for (int i = 0; i < n; i++)
                 {
@@ -100,10 +106,15 @@ namespace CBuilding.Heroes
                     {
                         hitWall[i] = true;
                         landings[i] = slots[i] + dir * Mathf.Max(0f, hit.distance - 0.5f);
+                        visual[i].WallNormal = hit.normal;
                     }
+                    visual[i].EnemyId = targets[i].NetworkObjectId;
+                    visual[i].Position = landings[i];
 
                     if (targets[i].TryGetComponent<NavMeshAgent>(out var agent)) agent.enabled = false;
                 }
+
+                if (Controller.TryGetComponent(out KeremConvergeVfx vfx)) vfx.ServerPlay(origin, dir, visual);
 
                 yield return Move(targets, starts, slots, data.pullDuration);
                 yield return Move(targets, slots, landings, data.pushDuration);

@@ -20,7 +20,11 @@ namespace CBuilding.VFX
         [Tooltip("The looping in-flight sprite: a child of this prefab.")]
         [SerializeField] private PixelFxSprite flightVisual;
         [SerializeField] private PixelFxSprite hit;
+        [Tooltip("Other versions of the hit: each one played picks at random among these and Hit, so a crowd doesn't pop in step.")]
+        [SerializeField] private PixelFxSprite[] hitVariants = System.Array.Empty<PixelFxSprite>();
         [SerializeField] private PixelFxSprite end;
+        [Tooltip("The hit is shown this much later: for a big hit radius, when the visible projectile arrives.")]
+        [Min(0f)] [SerializeField] private float hitDelay;
         [Tooltip("Play the hit on the target's body (its sprite's centre) instead of where the projectile touched it.")]
         [SerializeField] private bool hitOnTargetBody;
         [Tooltip("Play the hit where the projectile's path crosses the target's body, and the end at the front of the last " +
@@ -84,7 +88,9 @@ namespace CBuilding.VFX
         [ClientRpc]
         private void PlayHitClientRpc(Vector3 position, Vector3 direction)
         {
-            PixelFxSprite.Spawn(hit, position, direction);
+            int pick = Random.Range(0, hitVariants.Length + 1);
+            PixelFxSprite fx = PixelFxSprite.Spawn(pick == 0 ? hit : hitVariants[pick - 1], position, direction);
+            if (fx != null) fx.Delay(hitDelay);
         }
 
         [ClientRpc]

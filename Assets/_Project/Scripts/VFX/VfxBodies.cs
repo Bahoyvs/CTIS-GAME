@@ -52,6 +52,14 @@ namespace CBuilding.VFX
             top *= body.transform.lossyScale.y;
         }
 
+        /// <summary>From the object's position to where its drawn feet touch the floor, on screen.</summary>
+        public static Vector3 ToDrawnFeet(SpriteRenderer body, Transform root)
+        {
+            if (body == null || body.sprite == null) return Vector3.zero;
+            DrawnExtent(body, out float bottom, out _);
+            return body.transform.position + body.transform.up * bottom - root.position;
+        }
+
         /// <summary>Pull a point towards the camera so a camera-facing ground quad isn't cut by the floor.</summary>
         public static Vector3 Lift(Vector3 p, float amount)
         {

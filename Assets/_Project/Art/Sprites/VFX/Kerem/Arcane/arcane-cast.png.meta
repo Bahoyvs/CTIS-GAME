@@ -1,0 +1,3074 @@
+fileFormatVersion: 2
+guid: 5978274f7698476087a5af79ed419a66
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 64
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: arcane-cast_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 624
+        width: 104
+        height: 104
+      alignment: 9
+      pivot: {x: 0.5048076923076923, y: 0.4951923076923077}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 683421e9ae5b913f0800000000000000
+      internalID: 132167819490234472
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: arcane-cast_1
+      rect:
+        serializedVersion: 2
+        x: 104
+        y: 624
+        width: 104
+        height: 104
+      alignment: 9
+      pivot: {x: 0.5048076923076923, y: 0.4951923076923077}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f84e38eae41329140800000000000000
+      internalID: 2213423362524728557
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: arcane-cast_2
+      rect:
+        serializedVersion: 2
+        x: 208
+        y: 624
+        width: 104
+        height: 104
+      alignment: 9
+      pivot: {x: 0.5048076923076923, y: 0.4951923076923077}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 668865b6785df7840800000000000000
+      internalID: 2441406233865684674
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: arcane-cast_3
+      rect:
+        serializedVersion: 2
+        x: 312
+        y: 624
+        width: 104
+        height: 104
+      alignment: 9
+      pivot: {x: 0.5048076923076923, y: 0.4951923076923077}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4f5f4298ead431720800000000000000
+      internalID: 2995026624364567039
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: arcane-cast_4
+      rect:
+        serializedVersion: 2
+        x: 416
+        y: 624
+        width: 104
+        height: 104
+      alignment: 9
+      pivot: {x: 0.5048076923076923, y: 0.4951923076923077}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: db3317eef2c7f3780800000000000000
+      internalID: 400778843970525413
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: arcane-cast_5
+      rect:
+        serializedVersion: 2
+        x: 520
+        y: 624
+        width: 104
+        height: 104
+      alignment: 9
+      pivot: {x: 0.5048076923076923, y: 0.4951923076923077}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7a9b80ce065381900800000000000000
+      internalID: 2628165096031639848
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: arcane-cast_6
+      rect:
+        serializedVersion: 2
+        x: 624
+        y: 624
+        width: 104
+        height: 104
+      alignment: 9
+      pivot: {x: 0.5048076923076923, y: 0.4951923076923077}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0e5b4c986bed09ea0800000000000000
+      internalID: 1848518601545848288
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: arcane-cast_7
+      rect:
+        serializedVersion: 2
+        x: 728
+        y: 624
+        width: 104
+        height: 104
+      alignment: 9
+      pivot: {x: 0.5048076923076923, y: 0.4951923076923077}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 41b66b9877ed0b3f0800000000000000
+      internalID: 4099500311251870924
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: arcane-cast_8
+      rect:
+        serializedVersion: 2
+        x: 832
+        y: 624
+        width: 104
+        height: 104
+      alignment: 9
+      pivot: {x: 0.5048076923076923, y: 0.4951923076923077}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 44ff259d8bf33fc00800000000000000
+      internalID: 3525379734069573055
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: arcane-cast_9
+      rect:
+        serializedVersion: 2
+        x: 936
+        y: 624
+        width: 104
+        height: 104
+      alignment: 9
+      pivot: {x: 0.5048076923076923, y: 0.4951923076923077}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f53cc137e94c23300800000000000000
+      internalID: 862460897263147064
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: arcane-cast_10
+      rect:
+        serializedVersion: 2
+        x: 1040
+        y: 624
+        width: 104
+        height: 104
+      alignment: 9
+      pivot: {x: 0.5048076923076923, y: 0.4951923076923077}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 302d0868ab26ab540800000000000000
+      internalID: 3171172093430341177
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: arcane-cast_11
+      rect:
+        serializedVersion: 2
+        x: 1144
+        y: 624
+        width: 104
+        height: 104
+      alignment: 9
+      pivot: {x: 0.5048076923076923, y: 0.4951923076923077}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 51a6b45112d406500800000000000000
+      internalID: 4201058883342592323
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: arcane-cast_12
+      rect:
+        serializedVersion: 2
+        x: 1248
+        y: 624
+        width: 104
+        height: 104
+      alignment: 9
+      pivot: {x: 0.5048076923076923, y: 0.4951923076923077}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b2d9069fff0ec2920800000000000000
+      internalID: 3999070413507233876
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: arcane-cast_13
+      rect:
+        serializedVersion: 2
+        x: 1352
+        y: 624
+        width: 104
+        height: 104
+      alignment: 9
+      pivot: {x: 0.5048076923076923, y: 0.4951923076923077}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 87f4f896db415af20800000000000000
+      internalID: 1357867571441586888
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: arcane-cast_14
+      rect:
+        serializedVersion: 2
+        x: 1456
+        y: 624
+        width: 104
+        height: 104
+      alignment: 9
+      pivot: {x: 0.5048076923076923, y: 0.4951923076923077}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5fc73a6d76a50f560800000000000000
+      internalID: 3636119197403539287
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: arcane-cast_15
+      rect:
+        serializedVersion: 2
+        x: 1560
+        y: 624
+        width: 104
+        height: 104
+      alignment: 9
+      pivot: {x: 0.5048076923076923, y: 0.4951923076923077}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2e812277baa9560e0800000000000000
+      internalID: 733922033179896664
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: arcane-cast_16
+      rect:
+        serializedVersion: 2
+        x: 1664
+        y: 624
+        width: 104
+        height: 104
+      alignment: 9
+      pivot: {x: 0.5048076923076923, y: 0.4951923076923077}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6956cd12cfced45b0800000000000000
+      internalID: 2236357648471255090
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: arcane-cast_17
+      rect:
+        serializedVersion: 2
+        x: 1768
+        y: 624
+        width: 104
+        height: 104
+      alignment: 9
+      pivot: {x: 0.5048076923076923, y: 0.4951923076923077}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7902ed757b3d9f3a0800000000000000
+      internalID: 519354898494477283
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: arcane-cast_18
+      rect:
+        serializedVersion: 2
+        x: 1872
+        y: 624
+        width: 104
+        height: 104
+      alignment: 9
+      pivot: {x: 0.5048076923076923, y: 0.4951923076923077}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f6cb36b7fdf78f4e0800000000000000
+      internalID: 691515824730992883
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: arcane-cast_19
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 520
+        width: 104
+        height: 104
+      alignment: 9
+      pivot: {x: 0.5048076923076923, y: 0.4951923076923077}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7da41537ecc447360800000000000000
+      internalID: 4006967358253757324
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: arcane-cast_20
+      rect:
+        serializedVersion: 2
+        x: 104
+        y: 520
+        width: 104
+        height: 104
+      alignment: 9
+      pivot: {x: 0.5048076923076923, y: 0.4951923076923077}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 98073557ef21352a0800000000000000
+      internalID: 1121089817106840738
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: arcane-cast_21
+      rect:
+        serializedVersion: 2
+        x: 208
+        y: 520
+        width: 104
+        height: 104
+      alignment: 9
+      pivot: {x: 0.5048076923076923, y: 0.4951923076923077}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d805517631d358780800000000000000
+      internalID: 1015031487915584394
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: arcane-cast_22
+      rect:
+        serializedVersion: 2
+        x: 312
+        y: 520
+        width: 104
+        height: 104
+      alignment: 9
+      pivot: {x: 0.5048076923076923, y: 0.4951923076923077}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ec26d08383e1a0e50800000000000000
+      internalID: 870647297024967396
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: arcane-cast_23
+      rect:
+        serializedVersion: 2
+        x: 416
+        y: 520
+        width: 104
+        height: 104
+      alignment: 9
+      pivot: {x: 0.5048076923076923, y: 0.4951923076923077}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9f77eee949faa0980800000000000000
+      internalID: 1699624367891114734
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: arcane-cast_24
+      rect:
+        serializedVersion: 2
+        x: 520
+        y: 520
+        width: 104
+        height: 104
+      alignment: 9
+      pivot: {x: 0.5048076923076923, y: 0.4951923076923077}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 114f73f833ae660c0800000000000000
+      internalID: 4161858949134775058
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: arcane-cast_25
+      rect:
+        serializedVersion: 2
+        x: 624
+        y: 520
+        width: 104
+        height: 104
+      alignment: 9
+      pivot: {x: 0.5048076923076923, y: 0.4951923076923077}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3710ee7d15e561960800000000000000
+      internalID: 937963642996262108
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: arcane-cast_26
+      rect:
+        serializedVersion: 2
+        x: 728
+        y: 520
+        width: 104
+        height: 104
+      alignment: 9
+      pivot: {x: 0.5048076923076923, y: 0.4951923076923077}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fb2bc38abed2e17d0800000000000000
+      internalID: 1733179620152006363
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: arcane-cast_27
+      rect:
+        serializedVersion: 2
+        x: 832
+        y: 520
+        width: 104
+        height: 104
+      alignment: 9
+      pivot: {x: 0.5048076923076923, y: 0.4951923076923077}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ecd889fd0f6a535a0800000000000000
+      internalID: 3475039274699978958
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: arcane-cast_28
+      rect:
+        serializedVersion: 2
+        x: 936
+        y: 520
+        width: 104
+        height: 104
+      alignment: 9
+      pivot: {x: 0.5048076923076923, y: 0.4951923076923077}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7c37441bbcfe54bf0800000000000000
+      internalID: 4316361623939308250
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: arcane-cast_29
+      rect:
+        serializedVersion: 2
+        x: 1040
+        y: 520
+        width: 104
+        height: 104
+      alignment: 9
+      pivot: {x: 0.5048076923076923, y: 0.4951923076923077}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fe7d348fdb3d08ed0800000000000000
+      internalID: 984498056210774890
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: arcane-cast_30
+      rect:
+        serializedVersion: 2
+        x: 1144
+        y: 520
+        width: 104
+        height: 104
+      alignment: 9
+      pivot: {x: 0.5048076923076923, y: 0.4951923076923077}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f88a163244e349a10800000000000000
+      internalID: 1239286628703842618
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: arcane-cast_31
+      rect:
+        serializedVersion: 2
+        x: 1248
+        y: 520
+        width: 104
+        height: 104
+      alignment: 9
+      pivot: {x: 0.5048076923076923, y: 0.4951923076923077}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 398c221b666a423d0800000000000000
+      internalID: 90178212762851692
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: arcane-cast_32
+      rect:
+        serializedVersion: 2
+        x: 1352
+        y: 520
+        width: 104
+        height: 104
+      alignment: 9
+      pivot: {x: 0.5048076923076923, y: 0.4951923076923077}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f330a0019ae5e0310800000000000000
+      internalID: 3291664833668644361
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: arcane-cast_33
+      rect:
+        serializedVersion: 2
+        x: 1456
+        y: 520
+        width: 104
+        height: 104
+      alignment: 9
+      pivot: {x: 0.5048076923076923, y: 0.4951923076923077}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3b3f74d2f8a7290f0800000000000000
+      internalID: 3988881406136567380
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: arcane-cast_34
+      rect:
+        serializedVersion: 2
+        x: 1560
+        y: 520
+        width: 104
+        height: 104
+      alignment: 9
+      pivot: {x: 0.5048076923076923, y: 0.4951923076923077}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aaa0141e817eb8990800000000000000
+      internalID: 3710338626765177035
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: arcane-cast_35
+      rect:
+        serializedVersion: 2
+        x: 1664
+        y: 520
+        width: 104
+        height: 104
+      alignment: 9
+      pivot: {x: 0.5048076923076923, y: 0.4951923076923077}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e0b3cc082738628c0800000000000000
+      internalID: 2073833326956032640
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: arcane-cast_36
+      rect:
+        serializedVersion: 2
+        x: 1768
+        y: 520
+        width: 104
+        height: 104
+      alignment: 9
+      pivot: {x: 0.5048076923076923, y: 0.4951923076923077}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aa8a7d4cbd79e64e0800000000000000
+      internalID: 1697687440985174051
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: arcane-cast_37
+      rect:
+        serializedVersion: 2
+        x: 1872
+        y: 520
+        width: 104
+        height: 104
+      alignment: 9
+      pivot: {x: 0.5048076923076923, y: 0.4951923076923077}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1dc08026f0cd33240800000000000000
+      internalID: 2596401763103262414
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: arcane-cast_38
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 416
+        width: 104
+        height: 104
+      alignment: 9
+      pivot: {x: 0.5048076923076923, y: 0.4951923076923077}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7ca2db191f6d44010800000000000000
+      internalID: 1100074068066069110
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: arcane-cast_39
+      rect:
+        serializedVersion: 2
+        x: 104
+        y: 416
+        width: 104
+        height: 104
+      alignment: 9
+      pivot: {x: 0.5048076923076923, y: 0.4951923076923077}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2fcc53a743a486830800000000000000
+      internalID: 4555206539245929399
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: arcane-cast_40
+      rect:
+        serializedVersion: 2
+        x: 208
+        y: 416
+        width: 104
+        height: 104
+      alignment: 9
+      pivot: {x: 0.5048076923076923, y: 0.4951923076923077}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d29a1d4897ca89070800000000000000
+      internalID: 1881306638539693846
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: arcane-cast_41
+      rect:
+        serializedVersion: 2
+        x: 312
+        y: 416
+        width: 104
+        height: 104
+      alignment: 9
+      pivot: {x: 0.5048076923076923, y: 0.4951923076923077}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6ce3dbe91b340ffc0800000000000000
+      internalID: 566876950071960537
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: arcane-cast_42
+      rect:
+        serializedVersion: 2
+        x: 416
+        y: 416
+        width: 104
+        height: 104
+      alignment: 9
+      pivot: {x: 0.5048076923076923, y: 0.4951923076923077}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b4ef6b3f08cfb91c0800000000000000
+      internalID: 2947133306363625724
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: arcane-cast_43
+      rect:
+        serializedVersion: 2
+        x: 520
+        y: 416
+        width: 104
+        height: 104
+      alignment: 9
+      pivot: {x: 0.5048076923076923, y: 0.4951923076923077}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9ca25bceb34a1b430800000000000000
+      internalID: 436113507166952811
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: arcane-cast_44
+      rect:
+        serializedVersion: 2
+        x: 624
+        y: 416
+        width: 104
+        height: 104
+      alignment: 9
+      pivot: {x: 0.5048076923076923, y: 0.4951923076923077}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ec7d87d9bcbd4f280800000000000000
+      internalID: 1828811257826604484
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: arcane-cast_45
+      rect:
+        serializedVersion: 2
+        x: 728
+        y: 416
+        width: 104
+        height: 104
+      alignment: 9
+      pivot: {x: 0.5048076923076923, y: 0.4951923076923077}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 63361af38fb93e8b0800000000000000
+      internalID: 1621815546899854981
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: arcane-cast_46
+      rect:
+        serializedVersion: 2
+        x: 832
+        y: 416
+        width: 104
+        height: 104
+      alignment: 9
+      pivot: {x: 0.5048076923076923, y: 0.4951923076923077}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ed53ba405fd09b7b0800000000000000
+      internalID: 1912046876061739319
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: arcane-cast_47
+      rect:
+        serializedVersion: 2
+        x: 936
+        y: 416
+        width: 104
+        height: 104
+      alignment: 9
+      pivot: {x: 0.5048076923076923, y: 0.4951923076923077}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9c9c63da14d149480800000000000000
+      internalID: 1611797941562930215
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: arcane-cast_48
+      rect:
+        serializedVersion: 2
+        x: 1040
+        y: 416
+        width: 104
+        height: 104
+      alignment: 9
+      pivot: {x: 0.5048076923076923, y: 0.4951923076923077}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aed9129a122002cd0800000000000000
+      internalID: 2150993304589705991
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: arcane-cast_49
+      rect:
+        serializedVersion: 2
+        x: 1144
+        y: 416
+        width: 104
+        height: 104
+      alignment: 9
+      pivot: {x: 0.5048076923076923, y: 0.4951923076923077}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4ff70d6f59467ec00800000000000000
+      internalID: 2251789520152278657
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: arcane-cast_50
+      rect:
+        serializedVersion: 2
+        x: 1248
+        y: 416
+        width: 104
+        height: 104
+      alignment: 9
+      pivot: {x: 0.5048076923076923, y: 0.4951923076923077}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d85f3f22e4831a3d0800000000000000
+      internalID: 1852230522275506132
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: arcane-cast_51
+      rect:
+        serializedVersion: 2
+        x: 1352
+        y: 416
+        width: 104
+        height: 104
+      alignment: 9
+      pivot: {x: 0.5048076923076923, y: 0.4951923076923077}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: db6a8c6927c413ce0800000000000000
+      internalID: 696512359808931786
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: arcane-cast_52
+      rect:
+        serializedVersion: 2
+        x: 1456
+        y: 416
+        width: 104
+        height: 104
+      alignment: 9
+      pivot: {x: 0.5048076923076923, y: 0.4951923076923077}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 27b996860b770e930800000000000000
+      internalID: 510951688499471147
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: arcane-cast_53
+      rect:
+        serializedVersion: 2
+        x: 1560
+        y: 416
+        width: 104
+        height: 104
+      alignment: 9
+      pivot: {x: 0.5048076923076923, y: 0.4951923076923077}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b8f93c02b7effbf20800000000000000
+      internalID: 3264850100162986650
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: arcane-cast_54
+      rect:
+        serializedVersion: 2
+        x: 1664
+        y: 416
+        width: 104
+        height: 104
+      alignment: 9
+      pivot: {x: 0.5048076923076923, y: 0.4951923076923077}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1e4177e7396f2f0c0800000000000000
+      internalID: 868744435833091857
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: arcane-cast_55
+      rect:
+        serializedVersion: 2
+        x: 1768
+        y: 416
+        width: 104
+        height: 104
+      alignment: 9
+      pivot: {x: 0.5048076923076923, y: 0.4951923076923077}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 25c8c992e991a7010800000000000000
+      internalID: 975377651720076146
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: arcane-cast_56
+      rect:
+        serializedVersion: 2
+        x: 1872
+        y: 416
+        width: 104
+        height: 104
+      alignment: 9
+      pivot: {x: 0.5048076923076923, y: 0.4951923076923077}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c1bceea5b0bee3630800000000000000
+      internalID: 1239459464856655807
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: arcane-cast_57
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 312
+        width: 104
+        height: 104
+      alignment: 9
+      pivot: {x: 0.5048076923076923, y: 0.4951923076923077}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8645f1dbed9ae1b50800000000000000
+      internalID: 52973611354267442
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: arcane-cast_58
+      rect:
+        serializedVersion: 2
+        x: 104
+        y: 312
+        width: 104
+        height: 104
+      alignment: 9
+      pivot: {x: 0.5048076923076923, y: 0.4951923076923077}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 282ddec9c9554fff0800000000000000
+      internalID: 2003562403624482021
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: arcane-cast_59
+      rect:
+        serializedVersion: 2
+        x: 208
+        y: 312
+        width: 104
+        height: 104
+      alignment: 9
+      pivot: {x: 0.5048076923076923, y: 0.4951923076923077}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b9f8b98cf30f08c20800000000000000
+      internalID: 1501530293119490853
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: arcane-cast_60
+      rect:
+        serializedVersion: 2
+        x: 312
+        y: 312
+        width: 104
+        height: 104
+      alignment: 9
+      pivot: {x: 0.5048076923076923, y: 0.4951923076923077}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 10498fcf1059eca60800000000000000
+      internalID: 1958795825423957456
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: arcane-cast_61
+      rect:
+        serializedVersion: 2
+        x: 416
+        y: 312
+        width: 104
+        height: 104
+      alignment: 9
+      pivot: {x: 0.5048076923076923, y: 0.4951923076923077}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b010281d6753bc9c0800000000000000
+      internalID: 4150428609612286952
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: arcane-cast_62
+      rect:
+        serializedVersion: 2
+        x: 520
+        y: 312
+        width: 104
+        height: 104
+      alignment: 9
+      pivot: {x: 0.5048076923076923, y: 0.4951923076923077}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c23e76fe496b57690800000000000000
+      internalID: 1224103839973414929
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: arcane-cast_63
+      rect:
+        serializedVersion: 2
+        x: 624
+        y: 312
+        width: 104
+        height: 104
+      alignment: 9
+      pivot: {x: 0.5048076923076923, y: 0.4951923076923077}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 97ae765c34f90c920800000000000000
+      internalID: 447903995503126089
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: arcane-cast_64
+      rect:
+        serializedVersion: 2
+        x: 728
+        y: 312
+        width: 104
+        height: 104
+      alignment: 9
+      pivot: {x: 0.5048076923076923, y: 0.4951923076923077}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1f97cc9025f1f53e0800000000000000
+      internalID: 1556978812019727949
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: arcane-cast_65
+      rect:
+        serializedVersion: 2
+        x: 832
+        y: 312
+        width: 104
+        height: 104
+      alignment: 9
+      pivot: {x: 0.5048076923076923, y: 0.4951923076923077}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0d313b8edf29ba290800000000000000
+      internalID: 504344592535666116
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: arcane-cast_66
+      rect:
+        serializedVersion: 2
+        x: 936
+        y: 312
+        width: 104
+        height: 104
+      alignment: 9
+      pivot: {x: 0.5048076923076923, y: 0.4951923076923077}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3cd0e597c26477580800000000000000
+      internalID: 4217315663634956560
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: arcane-cast_67
+      rect:
+        serializedVersion: 2
+        x: 1040
+        y: 312
+        width: 104
+        height: 104
+      alignment: 9
+      pivot: {x: 0.5048076923076923, y: 0.4951923076923077}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1e9bfe2327f436660800000000000000
+      internalID: 2406708178535394077
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: arcane-cast_68
+      rect:
+        serializedVersion: 2
+        x: 1144
+        y: 312
+        width: 104
+        height: 104
+      alignment: 9
+      pivot: {x: 0.5048076923076923, y: 0.4951923076923077}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: df34c08bb02a29110800000000000000
+      internalID: 386290478934854939
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: arcane-cast_69
+      rect:
+        serializedVersion: 2
+        x: 1248
+        y: 312
+        width: 104
+        height: 104
+      alignment: 9
+      pivot: {x: 0.5048076923076923, y: 0.4951923076923077}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 831bebc3bc81bbfb0800000000000000
+      internalID: 2640381395205189000
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: arcane-cast_70
+      rect:
+        serializedVersion: 2
+        x: 1352
+        y: 312
+        width: 104
+        height: 104
+      alignment: 9
+      pivot: {x: 0.5048076923076923, y: 0.4951923076923077}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 81670aeadd43f2d80800000000000000
+      internalID: 4235200136660810696
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: arcane-cast_71
+      rect:
+        serializedVersion: 2
+        x: 1456
+        y: 312
+        width: 104
+        height: 104
+      alignment: 9
+      pivot: {x: 0.5048076923076923, y: 0.4951923076923077}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2884a010ade23b690800000000000000
+      internalID: 1194973505610837388
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: arcane-cast_72
+      rect:
+        serializedVersion: 2
+        x: 1560
+        y: 312
+        width: 104
+        height: 104
+      alignment: 9
+      pivot: {x: 0.5048076923076923, y: 0.4951923076923077}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bfcd6ee23965117d0800000000000000
+      internalID: 2915157147465899176
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: arcane-cast_73
+      rect:
+        serializedVersion: 2
+        x: 1664
+        y: 312
+        width: 104
+        height: 104
+      alignment: 9
+      pivot: {x: 0.5048076923076923, y: 0.4951923076923077}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8b3f9bff914ce4120800000000000000
+      internalID: 1365345393323323225
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: arcane-cast_74
+      rect:
+        serializedVersion: 2
+        x: 1768
+        y: 312
+        width: 104
+        height: 104
+      alignment: 9
+      pivot: {x: 0.5048076923076923, y: 0.4951923076923077}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 549d01a54115fbeb0800000000000000
+      internalID: 3871946504193635046
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: arcane-cast_75
+      rect:
+        serializedVersion: 2
+        x: 1872
+        y: 312
+        width: 104
+        height: 104
+      alignment: 9
+      pivot: {x: 0.5048076923076923, y: 0.4951923076923077}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 20376d11040e62320800000000000000
+      internalID: 369792337569508431
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: arcane-cast_76
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 208
+        width: 104
+        height: 104
+      alignment: 9
+      pivot: {x: 0.5048076923076923, y: 0.4951923076923077}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3bf0e8f2acfa68560800000000000000
+      internalID: 419892868767142383
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: arcane-cast_77
+      rect:
+        serializedVersion: 2
+        x: 104
+        y: 208
+        width: 104
+        height: 104
+      alignment: 9
+      pivot: {x: 0.5048076923076923, y: 0.4951923076923077}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2932810a233bb3880800000000000000
+      internalID: 4314558483705403344
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: arcane-cast_78
+      rect:
+        serializedVersion: 2
+        x: 208
+        y: 208
+        width: 104
+        height: 104
+      alignment: 9
+      pivot: {x: 0.5048076923076923, y: 0.4951923076923077}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f29652d257fe97810800000000000000
+      internalID: 197699616931760329
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: arcane-cast_79
+      rect:
+        serializedVersion: 2
+        x: 312
+        y: 208
+        width: 104
+        height: 104
+      alignment: 9
+      pivot: {x: 0.5048076923076923, y: 0.4951923076923077}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f042028c895bb5430800000000000000
+      internalID: 2865758461950906401
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: arcane-cast_80
+      rect:
+        serializedVersion: 2
+        x: 416
+        y: 208
+        width: 104
+        height: 104
+      alignment: 9
+      pivot: {x: 0.5048076923076923, y: 0.4951923076923077}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2241c8dcba721c540800000000000000
+      internalID: 3994661774694263773
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: arcane-cast_81
+      rect:
+        serializedVersion: 2
+        x: 520
+        y: 208
+        width: 104
+        height: 104
+      alignment: 9
+      pivot: {x: 0.5048076923076923, y: 0.4951923076923077}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1961577e2c2726760800000000000000
+      internalID: 2984245251991306230
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: arcane-cast_82
+      rect:
+        serializedVersion: 2
+        x: 624
+        y: 208
+        width: 104
+        height: 104
+      alignment: 9
+      pivot: {x: 0.5048076923076923, y: 0.4951923076923077}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9653e39bfb8fce180800000000000000
+      internalID: 2770647840294401794
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: arcane-cast_83
+      rect:
+        serializedVersion: 2
+        x: 728
+        y: 208
+        width: 104
+        height: 104
+      alignment: 9
+      pivot: {x: 0.5048076923076923, y: 0.4951923076923077}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: adc79c8045cb6be80800000000000000
+      internalID: 3068652370018006511
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: arcane-cast_84
+      rect:
+        serializedVersion: 2
+        x: 832
+        y: 208
+        width: 104
+        height: 104
+      alignment: 9
+      pivot: {x: 0.5048076923076923, y: 0.4951923076923077}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dd5b4e4618f2bdc10800000000000000
+      internalID: 2948807134499857913
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: arcane-cast_85
+      rect:
+        serializedVersion: 2
+        x: 936
+        y: 208
+        width: 104
+        height: 104
+      alignment: 9
+      pivot: {x: 0.5048076923076923, y: 0.4951923076923077}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8b6167fd419036770800000000000000
+      internalID: 2432422476288062199
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: arcane-cast_86
+      rect:
+        serializedVersion: 2
+        x: 1040
+        y: 208
+        width: 104
+        height: 104
+      alignment: 9
+      pivot: {x: 0.5048076923076923, y: 0.4951923076923077}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bb384ff8dc9c84e20800000000000000
+      internalID: 87125611974555209
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: arcane-cast_87
+      rect:
+        serializedVersion: 2
+        x: 1144
+        y: 208
+        width: 104
+        height: 104
+      alignment: 9
+      pivot: {x: 0.5048076923076923, y: 0.4951923076923077}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cb1f97dc422958a10800000000000000
+      internalID: 4158879710830139624
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: arcane-cast_88
+      rect:
+        serializedVersion: 2
+        x: 1248
+        y: 208
+        width: 104
+        height: 104
+      alignment: 9
+      pivot: {x: 0.5048076923076923, y: 0.4951923076923077}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 107c71932e8a74150800000000000000
+      internalID: 3607858872487696921
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: arcane-cast_89
+      rect:
+        serializedVersion: 2
+        x: 1352
+        y: 208
+        width: 104
+        height: 104
+      alignment: 9
+      pivot: {x: 0.5048076923076923, y: 0.4951923076923077}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5f719dc3c4238d060800000000000000
+      internalID: 4233813935730961143
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: arcane-cast_90
+      rect:
+        serializedVersion: 2
+        x: 1456
+        y: 208
+        width: 104
+        height: 104
+      alignment: 9
+      pivot: {x: 0.5048076923076923, y: 0.4951923076923077}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 508ad863dbca65270800000000000000
+      internalID: 996136437654076390
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: arcane-cast_91
+      rect:
+        serializedVersion: 2
+        x: 1560
+        y: 208
+        width: 104
+        height: 104
+      alignment: 9
+      pivot: {x: 0.5048076923076923, y: 0.4951923076923077}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ed88d60ac2b24a4e0800000000000000
+      internalID: 4579717488710981374
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: arcane-cast_92
+      rect:
+        serializedVersion: 2
+        x: 1664
+        y: 208
+        width: 104
+        height: 104
+      alignment: 9
+      pivot: {x: 0.5048076923076923, y: 0.4951923076923077}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 76e7b0eb9cef30d40800000000000000
+      internalID: 2645218827863118264
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: arcane-cast_93
+      rect:
+        serializedVersion: 2
+        x: 1768
+        y: 208
+        width: 104
+        height: 104
+      alignment: 9
+      pivot: {x: 0.5048076923076923, y: 0.4951923076923077}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 820ccb0a281af0970800000000000000
+      internalID: 1015319022964919893
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: arcane-cast_94
+      rect:
+        serializedVersion: 2
+        x: 1872
+        y: 208
+        width: 104
+        height: 104
+      alignment: 9
+      pivot: {x: 0.5048076923076923, y: 0.4951923076923077}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2aa7f1f0493e51c70800000000000000
+      internalID: 20453947268608819
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: arcane-cast_95
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 104
+        width: 104
+        height: 104
+      alignment: 9
+      pivot: {x: 0.5048076923076923, y: 0.4951923076923077}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 82615365bad9cf990800000000000000
+      internalID: 3786041862457610209
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: arcane-cast_96
+      rect:
+        serializedVersion: 2
+        x: 104
+        y: 104
+        width: 104
+        height: 104
+      alignment: 9
+      pivot: {x: 0.5048076923076923, y: 0.4951923076923077}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: df3e7241b5a6fd2c0800000000000000
+      internalID: 1510175031904028233
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: arcane-cast_97
+      rect:
+        serializedVersion: 2
+        x: 208
+        y: 104
+        width: 104
+        height: 104
+      alignment: 9
+      pivot: {x: 0.5048076923076923, y: 0.4951923076923077}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 232ab28f9d5ab78c0800000000000000
+      internalID: 312016682492094359
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: arcane-cast_98
+      rect:
+        serializedVersion: 2
+        x: 312
+        y: 104
+        width: 104
+        height: 104
+      alignment: 9
+      pivot: {x: 0.5048076923076923, y: 0.4951923076923077}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 39ea0e74d29f92540800000000000000
+      internalID: 4039088408987262436
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: arcane-cast_99
+      rect:
+        serializedVersion: 2
+        x: 416
+        y: 104
+        width: 104
+        height: 104
+      alignment: 9
+      pivot: {x: 0.5048076923076923, y: 0.4951923076923077}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ce2061879fa517a20800000000000000
+      internalID: 3345750281605117530
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: arcane-cast_100
+      rect:
+        serializedVersion: 2
+        x: 520
+        y: 104
+        width: 104
+        height: 104
+      alignment: 9
+      pivot: {x: 0.5048076923076923, y: 0.4951923076923077}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 964bf001a43910510800000000000000
+      internalID: 4289715952649407746
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: arcane-cast_101
+      rect:
+        serializedVersion: 2
+        x: 624
+        y: 104
+        width: 104
+        height: 104
+      alignment: 9
+      pivot: {x: 0.5048076923076923, y: 0.4951923076923077}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4f46da285134a5270800000000000000
+      internalID: 2794683196717335143
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: arcane-cast_102
+      rect:
+        serializedVersion: 2
+        x: 728
+        y: 104
+        width: 104
+        height: 104
+      alignment: 9
+      pivot: {x: 0.5048076923076923, y: 0.4951923076923077}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 515c7c3e3d61483b0800000000000000
+      internalID: 1401635239538574128
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: arcane-cast_103
+      rect:
+        serializedVersion: 2
+        x: 832
+        y: 104
+        width: 104
+        height: 104
+      alignment: 9
+      pivot: {x: 0.5048076923076923, y: 0.4951923076923077}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5447bfe1468a49e40800000000000000
+      internalID: 1904155248582752387
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: arcane-cast_104
+      rect:
+        serializedVersion: 2
+        x: 936
+        y: 104
+        width: 104
+        height: 104
+      alignment: 9
+      pivot: {x: 0.5048076923076923, y: 0.4951923076923077}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 01e0d278c1e34bb50800000000000000
+      internalID: 4096061940205635635
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: arcane-cast_105
+      rect:
+        serializedVersion: 2
+        x: 1040
+        y: 104
+        width: 104
+        height: 104
+      alignment: 9
+      pivot: {x: 0.5048076923076923, y: 0.4951923076923077}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 12fc58c2d0409dec0800000000000000
+      internalID: 3539975062123391638
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: arcane-cast_106
+      rect:
+        serializedVersion: 2
+        x: 1144
+        y: 104
+        width: 104
+        height: 104
+      alignment: 9
+      pivot: {x: 0.5048076923076923, y: 0.4951923076923077}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9e14ee38af9a28f00800000000000000
+      internalID: 1815145116023467890
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: arcane-cast_107
+      rect:
+        serializedVersion: 2
+        x: 1248
+        y: 104
+        width: 104
+        height: 104
+      alignment: 9
+      pivot: {x: 0.5048076923076923, y: 0.4951923076923077}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d15b26e78708d5000800000000000000
+      internalID: 4152495196631371222
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: arcane-cast_108
+      rect:
+        serializedVersion: 2
+        x: 1352
+        y: 104
+        width: 104
+        height: 104
+      alignment: 9
+      pivot: {x: 0.5048076923076923, y: 0.4951923076923077}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5d10eaed194358b70800000000000000
+      internalID: 3807531100734870959
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: arcane-cast_109
+      rect:
+        serializedVersion: 2
+        x: 1456
+        y: 104
+        width: 104
+        height: 104
+      alignment: 9
+      pivot: {x: 0.5048076923076923, y: 0.4951923076923077}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ab612e76a9b2b9180800000000000000
+      internalID: 1517562875471454515
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: arcane-cast_110
+      rect:
+        serializedVersion: 2
+        x: 1560
+        y: 104
+        width: 104
+        height: 104
+      alignment: 9
+      pivot: {x: 0.5048076923076923, y: 0.4951923076923077}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6d1e04a7b47ce0de0800000000000000
+      internalID: 4534934291180116090
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: arcane-cast_111
+      rect:
+        serializedVersion: 2
+        x: 1664
+        y: 104
+        width: 104
+        height: 104
+      alignment: 9
+      pivot: {x: 0.5048076923076923, y: 0.4951923076923077}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5d343354f87cadb40800000000000000
+      internalID: 485107917914245943
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: arcane-cast_112
+      rect:
+        serializedVersion: 2
+        x: 1768
+        y: 104
+        width: 104
+        height: 104
+      alignment: 9
+      pivot: {x: 0.5048076923076923, y: 0.4951923076923077}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6b055e4f6838e9320800000000000000
+      internalID: 1985095832113976312
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: arcane-cast_113
+      rect:
+        serializedVersion: 2
+        x: 1872
+        y: 104
+        width: 104
+        height: 104
+      alignment: 9
+      pivot: {x: 0.5048076923076923, y: 0.4951923076923077}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1b2e12e987a666330800000000000000
+      internalID: 1288636589914748931
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: arcane-cast_114
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 104
+        height: 104
+      alignment: 9
+      pivot: {x: 0.5048076923076923, y: 0.4951923076923077}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 78d42e83c5d3e5500800000000000000
+      internalID: 1291717383882398188
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: arcane-cast_115
+      rect:
+        serializedVersion: 2
+        x: 104
+        y: 0
+        width: 104
+        height: 104
+      alignment: 9
+      pivot: {x: 0.5048076923076923, y: 0.4951923076923077}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f26517036b0a4a960800000000000000
+      internalID: 4067380879900907796
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: arcane-cast_116
+      rect:
+        serializedVersion: 2
+        x: 208
+        y: 0
+        width: 104
+        height: 104
+      alignment: 9
+      pivot: {x: 0.5048076923076923, y: 0.4951923076923077}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 600cb0fb41f48e4b0800000000000000
+      internalID: 1333502638592502852
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: arcane-cast_117
+      rect:
+        serializedVersion: 2
+        x: 312
+        y: 0
+        width: 104
+        height: 104
+      alignment: 9
+      pivot: {x: 0.5048076923076923, y: 0.4951923076923077}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f49ac949c24b1aea0800000000000000
+      internalID: 1476198584150651031
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: arcane-cast_118
+      rect:
+        serializedVersion: 2
+        x: 416
+        y: 0
+        width: 104
+        height: 104
+      alignment: 9
+      pivot: {x: 0.5048076923076923, y: 0.4951923076923077}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8ee48699590ed36f0800000000000000
+      internalID: 1019292173171604239
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: arcane-cast_119
+      rect:
+        serializedVersion: 2
+        x: 520
+        y: 0
+        width: 104
+        height: 104
+      alignment: 9
+      pivot: {x: 0.5048076923076923, y: 0.4951923076923077}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dd8efad75ce9f0f10800000000000000
+      internalID: 1084448562540855506
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: arcane-cast_120
+      rect:
+        serializedVersion: 2
+        x: 624
+        y: 0
+        width: 104
+        height: 104
+      alignment: 9
+      pivot: {x: 0.5048076923076923, y: 0.4951923076923077}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 304114ed7fe569080800000000000000
+      internalID: 2959731666376750325
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: arcane-cast_121
+      rect:
+        serializedVersion: 2
+        x: 728
+        y: 0
+        width: 104
+        height: 104
+      alignment: 9
+      pivot: {x: 0.5048076923076923, y: 0.4951923076923077}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3aba6fcbc92864ba0800000000000000
+      internalID: 640987131917411808
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: arcane-cast_122
+      rect:
+        serializedVersion: 2
+        x: 832
+        y: 0
+        width: 104
+        height: 104
+      alignment: 9
+      pivot: {x: 0.5048076923076923, y: 0.4951923076923077}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c889eb3631ef472f0800000000000000
+      internalID: 1258214878455970001
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: arcane-cast_123
+      rect:
+        serializedVersion: 2
+        x: 936
+        y: 0
+        width: 104
+        height: 104
+      alignment: 9
+      pivot: {x: 0.5048076923076923, y: 0.4951923076923077}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5ec00170b080f0bc0800000000000000
+      internalID: 245171001544162189
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: arcane-cast_124
+      rect:
+        serializedVersion: 2
+        x: 1040
+        y: 0
+        width: 104
+        height: 104
+      alignment: 9
+      pivot: {x: 0.5048076923076923, y: 0.4951923076923077}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 43d786bc43106d720800000000000000
+      internalID: 3854113372720130499
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: arcane-cast_125
+      rect:
+        serializedVersion: 2
+        x: 1144
+        y: 0
+        width: 104
+        height: 104
+      alignment: 9
+      pivot: {x: 0.5048076923076923, y: 0.4951923076923077}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e03a03edc2e8ad530800000000000000
+      internalID: 2864797084644231300
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: arcane-cast_126
+      rect:
+        serializedVersion: 2
+        x: 1248
+        y: 0
+        width: 104
+        height: 104
+      alignment: 9
+      pivot: {x: 0.5048076923076923, y: 0.4951923076923077}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ea91034627edd6520800000000000000
+      internalID: 3279422714926447991
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: arcane-cast_127
+      rect:
+        serializedVersion: 2
+        x: 1352
+        y: 0
+        width: 104
+        height: 104
+      alignment: 9
+      pivot: {x: 0.5048076923076923, y: 0.4951923076923077}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5e67f4e0dd5050770800000000000000
+      internalID: 4420260863624720189
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      arcane-cast_0: 132167819490234472
+      arcane-cast_1: 2213423362524728557
+      arcane-cast_2: 2441406233865684674
+      arcane-cast_3: 2995026624364567039
+      arcane-cast_4: 400778843970525413
+      arcane-cast_5: 2628165096031639848
+      arcane-cast_6: 1848518601545848288
+      arcane-cast_7: 4099500311251870924
+      arcane-cast_8: 3525379734069573055
+      arcane-cast_9: 862460897263147064
+      arcane-cast_10: 3171172093430341177
+      arcane-cast_11: 4201058883342592323
+      arcane-cast_12: 3999070413507233876
+      arcane-cast_13: 1357867571441586888
+      arcane-cast_14: 3636119197403539287
+      arcane-cast_15: 733922033179896664
+      arcane-cast_16: 2236357648471255090
+      arcane-cast_17: 519354898494477283
+      arcane-cast_18: 691515824730992883
+      arcane-cast_19: 4006967358253757324
+      arcane-cast_20: 1121089817106840738
+      arcane-cast_21: 1015031487915584394
+      arcane-cast_22: 870647297024967396
+      arcane-cast_23: 1699624367891114734
+      arcane-cast_24: 4161858949134775058
+      arcane-cast_25: 937963642996262108
+      arcane-cast_26: 1733179620152006363
+      arcane-cast_27: 3475039274699978958
+      arcane-cast_28: 4316361623939308250
+      arcane-cast_29: 984498056210774890
+      arcane-cast_30: 1239286628703842618
+      arcane-cast_31: 90178212762851692
+      arcane-cast_32: 3291664833668644361
+      arcane-cast_33: 3988881406136567380
+      arcane-cast_34: 3710338626765177035
+      arcane-cast_35: 2073833326956032640
+      arcane-cast_36: 1697687440985174051
+      arcane-cast_37: 2596401763103262414
+      arcane-cast_38: 1100074068066069110
+      arcane-cast_39: 4555206539245929399
+      arcane-cast_40: 1881306638539693846
+      arcane-cast_41: 566876950071960537
+      arcane-cast_42: 2947133306363625724
+      arcane-cast_43: 436113507166952811
+      arcane-cast_44: 1828811257826604484
+      arcane-cast_45: 1621815546899854981
+      arcane-cast_46: 1912046876061739319
+      arcane-cast_47: 1611797941562930215
+      arcane-cast_48: 2150993304589705991
+      arcane-cast_49: 2251789520152278657
+      arcane-cast_50: 1852230522275506132
+      arcane-cast_51: 696512359808931786
+      arcane-cast_52: 510951688499471147
+      arcane-cast_53: 3264850100162986650
+      arcane-cast_54: 868744435833091857
+      arcane-cast_55: 975377651720076146
+      arcane-cast_56: 1239459464856655807
+      arcane-cast_57: 52973611354267442
+      arcane-cast_58: 2003562403624482021
+      arcane-cast_59: 1501530293119490853
+      arcane-cast_60: 1958795825423957456
+      arcane-cast_61: 4150428609612286952
+      arcane-cast_62: 1224103839973414929
+      arcane-cast_63: 447903995503126089
+      arcane-cast_64: 1556978812019727949
+      arcane-cast_65: 504344592535666116
+      arcane-cast_66: 4217315663634956560
+      arcane-cast_67: 2406708178535394077
+      arcane-cast_68: 386290478934854939
+      arcane-cast_69: 2640381395205189000
+      arcane-cast_70: 4235200136660810696
+      arcane-cast_71: 1194973505610837388
+      arcane-cast_72: 2915157147465899176
+      arcane-cast_73: 1365345393323323225
+      arcane-cast_74: 3871946504193635046
+      arcane-cast_75: 369792337569508431
+      arcane-cast_76: 419892868767142383
+      arcane-cast_77: 4314558483705403344
+      arcane-cast_78: 197699616931760329
+      arcane-cast_79: 2865758461950906401
+      arcane-cast_80: 3994661774694263773
+      arcane-cast_81: 2984245251991306230
+      arcane-cast_82: 2770647840294401794
+      arcane-cast_83: 3068652370018006511
+      arcane-cast_84: 2948807134499857913
+      arcane-cast_85: 2432422476288062199
+      arcane-cast_86: 87125611974555209
+      arcane-cast_87: 4158879710830139624
+      arcane-cast_88: 3607858872487696921
+      arcane-cast_89: 4233813935730961143
+      arcane-cast_90: 996136437654076390
+      arcane-cast_91: 4579717488710981374
+      arcane-cast_92: 2645218827863118264
+      arcane-cast_93: 1015319022964919893
+      arcane-cast_94: 20453947268608819
+      arcane-cast_95: 3786041862457610209
+      arcane-cast_96: 1510175031904028233
+      arcane-cast_97: 312016682492094359
+      arcane-cast_98: 4039088408987262436
+      arcane-cast_99: 3345750281605117530
+      arcane-cast_100: 4289715952649407746
+      arcane-cast_101: 2794683196717335143
+      arcane-cast_102: 1401635239538574128
+      arcane-cast_103: 1904155248582752387
+      arcane-cast_104: 4096061940205635635
+      arcane-cast_105: 3539975062123391638
+      arcane-cast_106: 1815145116023467890
+      arcane-cast_107: 4152495196631371222
+      arcane-cast_108: 3807531100734870959
+      arcane-cast_109: 1517562875471454515
+      arcane-cast_110: 4534934291180116090
+      arcane-cast_111: 485107917914245943
+      arcane-cast_112: 1985095832113976312
+      arcane-cast_113: 1288636589914748931
+      arcane-cast_114: 1291717383882398188
+      arcane-cast_115: 4067380879900907796
+      arcane-cast_116: 1333502638592502852
+      arcane-cast_117: 1476198584150651031
+      arcane-cast_118: 1019292173171604239
+      arcane-cast_119: 1084448562540855506
+      arcane-cast_120: 2959731666376750325
+      arcane-cast_121: 640987131917411808
+      arcane-cast_122: 1258214878455970001
+      arcane-cast_123: 245171001544162189
+      arcane-cast_124: 3854113372720130499
+      arcane-cast_125: 2864797084644231300
+      arcane-cast_126: 3279422714926447991
+      arcane-cast_127: 4420260863624720189
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -35,7 +35,7 @@ Transform:
   m_LocalScale: {x: 0.2, y: 0.2, z: 0.2}
   m_ConstrainProportionsScale: 1
   m_Children:
-  - {fileID: 200182296189064261}
+  - {fileID: 2407750111646623826}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &-4486280381636799712
@@ -162,9 +162,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CBuilding.VFX.AbilityProjectileVfx
   ShowTopMostFoldoutHeaderGroup: 1
   muzzle: {fileID: 0}
-  flightVisual: {fileID: 1016267178645374410}
+  flightVisual: {fileID: 3294307097008323037}
   hit: {fileID: 3165996677945632689, guid: 37dcb6659f245fa418dd6c68fc98b252, type: 3}
+  hitVariants: []
   end: {fileID: 3165996677945632689, guid: 9a3f5bc8debcda3469ecca77b43991ed, type: 3}
+  hitDelay: 0
   hitOnTargetBody: 0
   hitOnPath: 1
   hitOnlyWhenPiercing: 1
@@ -182,10 +184,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f8bd3161b85bd7647b0ee568318d9347, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CBuilding.VFX.KeremShardVisual
-  visual: {fileID: 200182296189064261}
+  visual: {fileID: 2407750111646623826}
   joinSeconds: 0.14
   searchRadius: 3
---- !u!1001 &2735198627681002107
+  holdSeconds: 0
+  playsArcaneCast: 0
+--- !u!1001 &457216438315163244
 PrefabInstance:
   m_ObjectHideFlags: 0
   serializedVersion: 2
@@ -254,15 +258,15 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: c1d72f37ca78748429df7c344500fa7c, type: 3}
---- !u!4 &200182296189064261 stripped
+--- !u!4 &2407750111646623826 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 2824407971191338558, guid: c1d72f37ca78748429df7c344500fa7c, type: 3}
-  m_PrefabInstance: {fileID: 2735198627681002107}
+  m_PrefabInstance: {fileID: 457216438315163244}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &1016267178645374410 stripped
+--- !u!114 &3294307097008323037 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 3165996677945632689, guid: c1d72f37ca78748429df7c344500fa7c, type: 3}
-  m_PrefabInstance: {fileID: 2735198627681002107}
+  m_PrefabInstance: {fileID: 457216438315163244}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 0}
   m_Enabled: 1

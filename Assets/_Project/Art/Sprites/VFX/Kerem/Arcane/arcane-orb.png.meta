@@ -1,0 +1,682 @@
+fileFormatVersion: 2
+guid: 67ac0923f3674148933173a6ab27fd19
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 64
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: arcane-orb_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 88
+        width: 88
+        height: 88
+      alignment: 9
+      pivot: {x: 0.5056818181818182, y: 0.49431818181818177}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a1bcc4453caf501a0800000000000000
+      internalID: 1520867366736546436
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: arcane-orb_1
+      rect:
+        serializedVersion: 2
+        x: 88
+        y: 88
+        width: 88
+        height: 88
+      alignment: 9
+      pivot: {x: 0.5056818181818182, y: 0.49431818181818177}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fa49d743f05751770800000000000000
+      internalID: 1122193835866070095
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: arcane-orb_2
+      rect:
+        serializedVersion: 2
+        x: 176
+        y: 88
+        width: 88
+        height: 88
+      alignment: 9
+      pivot: {x: 0.5056818181818182, y: 0.49431818181818177}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6aa1503f452d11470800000000000000
+      internalID: 2910671569079878733
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: arcane-orb_3
+      rect:
+        serializedVersion: 2
+        x: 264
+        y: 88
+        width: 88
+        height: 88
+      alignment: 9
+      pivot: {x: 0.5056818181818182, y: 0.49431818181818177}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6831913ddc2b0c260800000000000000
+      internalID: 1398072423898531284
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: arcane-orb_4
+      rect:
+        serializedVersion: 2
+        x: 352
+        y: 88
+        width: 88
+        height: 88
+      alignment: 9
+      pivot: {x: 0.5056818181818182, y: 0.49431818181818177}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6f3ce48a0c08f4a20800000000000000
+      internalID: 2094771226490870998
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: arcane-orb_5
+      rect:
+        serializedVersion: 2
+        x: 440
+        y: 88
+        width: 88
+        height: 88
+      alignment: 9
+      pivot: {x: 0.5056818181818182, y: 0.49431818181818177}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 67ec3bc5987a31200800000000000000
+      internalID: 525589136698514046
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: arcane-orb_6
+      rect:
+        serializedVersion: 2
+        x: 528
+        y: 88
+        width: 88
+        height: 88
+      alignment: 9
+      pivot: {x: 0.5056818181818182, y: 0.49431818181818177}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9b5e0d70df3276480800000000000000
+      internalID: 3518021185310432590
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: arcane-orb_7
+      rect:
+        serializedVersion: 2
+        x: 616
+        y: 88
+        width: 88
+        height: 88
+      alignment: 9
+      pivot: {x: 0.5056818181818182, y: 0.49431818181818177}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 059548df916299120800000000000000
+      internalID: 277406739905032693
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: arcane-orb_8
+      rect:
+        serializedVersion: 2
+        x: 704
+        y: 88
+        width: 88
+        height: 88
+      alignment: 9
+      pivot: {x: 0.5056818181818182, y: 0.49431818181818177}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9b6ef76947dc5fe50800000000000000
+      internalID: 3295595352318923847
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: arcane-orb_9
+      rect:
+        serializedVersion: 2
+        x: 792
+        y: 88
+        width: 88
+        height: 88
+      alignment: 9
+      pivot: {x: 0.5056818181818182, y: 0.49431818181818177}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 66be333c05b974d10800000000000000
+      internalID: 3092131821306917997
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: arcane-orb_10
+      rect:
+        serializedVersion: 2
+        x: 880
+        y: 88
+        width: 88
+        height: 88
+      alignment: 9
+      pivot: {x: 0.5056818181818182, y: 0.49431818181818177}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8a4180112f4783b50800000000000000
+      internalID: 1982021094420081583
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: arcane-orb_11
+      rect:
+        serializedVersion: 2
+        x: 968
+        y: 88
+        width: 88
+        height: 88
+      alignment: 9
+      pivot: {x: 0.5056818181818182, y: 0.49431818181818177}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 468f58a5edf4be9e0800000000000000
+      internalID: 1262822303170928964
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: arcane-orb_12
+      rect:
+        serializedVersion: 2
+        x: 1056
+        y: 88
+        width: 88
+        height: 88
+      alignment: 9
+      pivot: {x: 0.5056818181818182, y: 0.49431818181818177}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5df0032eb31d20250800000000000000
+      internalID: 3331324244303836640
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: arcane-orb_13
+      rect:
+        serializedVersion: 2
+        x: 1144
+        y: 88
+        width: 88
+        height: 88
+      alignment: 9
+      pivot: {x: 0.5056818181818182, y: 0.49431818181818177}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f8fd6652f659b9280800000000000000
+      internalID: 3948012956463493504
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: arcane-orb_14
+      rect:
+        serializedVersion: 2
+        x: 1232
+        y: 88
+        width: 88
+        height: 88
+      alignment: 9
+      pivot: {x: 0.5056818181818182, y: 0.49431818181818177}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 44f54df6d291837d0800000000000000
+      internalID: 439344638314290306
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: arcane-orb_15
+      rect:
+        serializedVersion: 2
+        x: 1320
+        y: 88
+        width: 88
+        height: 88
+      alignment: 9
+      pivot: {x: 0.5056818181818182, y: 0.49431818181818177}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3cde4dd422912e320800000000000000
+      internalID: 4062636815083189757
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: arcane-orb_16
+      rect:
+        serializedVersion: 2
+        x: 1408
+        y: 88
+        width: 88
+        height: 88
+      alignment: 9
+      pivot: {x: 0.5056818181818182, y: 0.49431818181818177}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c901c639534fde320800000000000000
+      internalID: 999199431384262696
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: arcane-orb_17
+      rect:
+        serializedVersion: 2
+        x: 1496
+        y: 88
+        width: 88
+        height: 88
+      alignment: 9
+      pivot: {x: 0.5056818181818182, y: 0.49431818181818177}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a750fe623920a8fc0800000000000000
+      internalID: 2726312982934384935
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: arcane-orb_18
+      rect:
+        serializedVersion: 2
+        x: 1584
+        y: 88
+        width: 88
+        height: 88
+      alignment: 9
+      pivot: {x: 0.5056818181818182, y: 0.49431818181818177}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a122b5e07da76f740800000000000000
+      internalID: 3529775159329162598
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: arcane-orb_19
+      rect:
+        serializedVersion: 2
+        x: 1672
+        y: 88
+        width: 88
+        height: 88
+      alignment: 9
+      pivot: {x: 0.5056818181818182, y: 0.49431818181818177}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 11b49b55eb8a55c20800000000000000
+      internalID: 349280938155143456
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: arcane-orb_20
+      rect:
+        serializedVersion: 2
+        x: 1760
+        y: 88
+        width: 88
+        height: 88
+      alignment: 9
+      pivot: {x: 0.5056818181818182, y: 0.49431818181818177}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 872b45bab7d8bf710800000000000000
+      internalID: 770868723777523186
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: arcane-orb_21
+      rect:
+        serializedVersion: 2
+        x: 1848
+        y: 88
+        width: 88
+        height: 88
+      alignment: 9
+      pivot: {x: 0.5056818181818182, y: 0.49431818181818177}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7421fceec74602890800000000000000
+      internalID: 3162440636232964662
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: arcane-orb_22
+      rect:
+        serializedVersion: 2
+        x: 1936
+        y: 88
+        width: 88
+        height: 88
+      alignment: 9
+      pivot: {x: 0.5056818181818182, y: 0.49431818181818177}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3dab5cb4a79b07220800000000000000
+      internalID: 1514399337137962417
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: arcane-orb_23
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 88
+        height: 88
+      alignment: 9
+      pivot: {x: 0.5056818181818182, y: 0.49431818181818177}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c5a35311e0c918540800000000000000
+      internalID: 2766684593921593900
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      arcane-orb_0: 1520867366736546436
+      arcane-orb_1: 1122193835866070095
+      arcane-orb_2: 2910671569079878733
+      arcane-orb_3: 1398072423898531284
+      arcane-orb_4: 2094771226490870998
+      arcane-orb_5: 525589136698514046
+      arcane-orb_6: 3518021185310432590
+      arcane-orb_7: 277406739905032693
+      arcane-orb_8: 3295595352318923847
+      arcane-orb_9: 3092131821306917997
+      arcane-orb_10: 1982021094420081583
+      arcane-orb_11: 1262822303170928964
+      arcane-orb_12: 3331324244303836640
+      arcane-orb_13: 3948012956463493504
+      arcane-orb_14: 439344638314290306
+      arcane-orb_15: 4062636815083189757
+      arcane-orb_16: 999199431384262696
+      arcane-orb_17: 2726312982934384935
+      arcane-orb_18: 3529775159329162598
+      arcane-orb_19: 349280938155143456
+      arcane-orb_20: 770868723777523186
+      arcane-orb_21: 3162440636232964662
+      arcane-orb_22: 1514399337137962417
+      arcane-orb_23: 2766684593921593900
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

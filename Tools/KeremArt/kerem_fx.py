@@ -13,6 +13,7 @@ import re
 import shutil
 import subprocess
 import sys
+from concurrent.futures import ThreadPoolExecutor
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, '../..'))
@@ -27,7 +28,9 @@ MAX = 2048
 
 # effect: group; angles = that many pre-drawn directions in one sheet (option `dir`); variants = one sheet each,
 # {file name: options}; tiled = full-rect sprites, for SpriteRenderer's Tiled mode.
-# seize-area is not here: the game draws it at the real grab radius (Scripts/VFX/KeremSeizeArea.cs).
+# of = the source file when it isn't the effect's own name; opts = options for every render.
+# Not here, because the game draws them itself at the real size and angle: seize-area (Scripts/VFX/KeremSeizeArea.cs)
+# and converge-preview, -pull, -line and -push (Scripts/VFX/KeremGroundFx.cs).
 EFFECTS = {
     'cast-flick': dict(group='Primary'),
     'shard-bolt': dict(group='Primary', angles=16),
@@ -51,6 +54,14 @@ EFFECTS = {
     'spirit-dash': dict(group='Passive', angles=16),
     'spirit-hit': dict(group='Passive'),
     'spirit-renew': dict(group='Passive'),
+    'arcane-cast': dict(group='Arcane', angles=16),
+    'arcane-orb': dict(group='Arcane', opts={'part': 'orb'}),
+    'arcane-wake': dict(group='Arcane', of='arcane-orb', opts={'part': 'wake'}, angles=16),
+    'arcane-micro': dict(group='Arcane', variants={'arcane-micro-%d' % n: {'seed': n} for n in (1, 2, 3)}),
+    'arcane-collapse': dict(group='Arcane'),
+    'pull-streak': dict(group='Converge', angles=16),
+    'converge-land': dict(group='Converge'),
+    'converge-wall': dict(group='Converge'),
 }
 
 
@@ -63,7 +74,7 @@ def sync():
 
 def render(name, opts=None):
     """The effect's frames as RGBA images, plus its pixelfx metadata."""
-    out = os.path.join('records', '_kerem')
+    out = os.path.join('records', '_kerem', name + ''.join('-%s' % v for v in (opts or {}).values())) # own folder: renders run side by side
     subprocess.run(['node', 'tools/render.mjs', 'kerem/' + name, '--sheet', '--max', '2', '--zoom', '1', '--out', out,
                     '--opts', json.dumps(opts or {})], cwd=PIXELFX, check=True, stdout=subprocess.DEVNULL)
     base = os.path.join(PIXELFX, out, 'kerem', name, name)
@@ -111,21 +122,22 @@ def write(name, group, frames, meta, tiled=False):
 
 def export(name):
     e = EFFECTS[name]
-    subprocess.run(['node', 'tools/check.mjs', 'kerem/' + name], cwd=PIXELFX, check=True, stdout=subprocess.DEVNULL)
+    src, base = e.get('of', name), e.get('opts', {})
+    subprocess.run(['node', 'tools/check.mjs', 'kerem/' + src], cwd=PIXELFX, check=True, stdout=subprocess.DEVNULL)
     if 'angles' in e:
         frames = []
         for d in range(e['angles']):
-            f, meta = render(name, {'dir': d})
+            f, meta = render(src, dict(base, dir=d))
             frames += f
         write(name, e['group'], frames, meta)
     else:
-        for out, opts in e.get('variants', {name: {}}).items():
-            frames, meta = render(name, opts)
+        for out, opts in e.get('variants', {name: base}).items():
+            frames, meta = render(src, opts)
             write(out, e['group'], frames, meta, e.get('tiled', False))
 
 
 if __name__ == '__main__':
     sync()
-    for n in (EFFECTS if sys.argv[1:] == ['all'] else sys.argv[1:]):
-        export(n)
+    with ThreadPoolExecutor(4) as pool:
+        list(pool.map(export, EFFECTS if sys.argv[1:] == ['all'] else sys.argv[1:]))
     shutil.rmtree(os.path.join(PIXELFX, 'records', '_kerem'), ignore_errors=True)

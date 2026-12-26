@@ -40,9 +40,9 @@ All effect sizes are multiples of H. pixelfx's stock actor is 24x38, so rescale 
   writes the sheet + `.meta` into `Assets/_Project/Art/Sprites/VFX/Kerem/<group>/`. New effects go in `EFFECTS`, which also
   says whether one has pre-drawn `angles`, `variants` or is `tiled`
 - `python Tools/KeremArt/kerem_fx_preview.py cast-flick <out.gif>`: a hand effect on Kerem, real speed then slowed
-- `python Tools/KeremArt/kerem_sheet.py primary|passive <out.gif>`: every effect of an ability side by side
-- Unity menu **CBuilding/Heroes/Apply Kerem VFX**: builds the prefabs, his bolt (`PF_Kerem_Shard`, also registered as a
-  network prefab) and wires everything on `Hero_Kerem` (add new effects to `KeremVfxBuilder.Effects`)
+- `python Tools/KeremArt/kerem_sheet.py primary|passive|skill1|skill2 <out.gif>`: every effect of an ability side by side
+- Unity menu **CBuilding/Heroes/Apply Kerem VFX**: builds the prefabs, his bolt and orb (`PF_Kerem_Shard`,
+  `PF_Kerem_Orb`, also registered as network prefabs) and wires everything on `Hero_Kerem` (add new effects to `KeremVfxBuilder.Effects`)
 
 ## Primary: Show Your Weakness
 
@@ -69,3 +69,27 @@ All in `KeremPassiveVfx`, from `KeremPassiveController`'s replicated `SpiritStat
 | K19 | `spirit-idle` | waiting beside its enemy, fanned out when several share one |
 | K20 | `spirit-dash` (16 angles), `spirit-hit` | `Jumps` went up. The damage is dealt when the jump starts, the hit is drawn when it lands |
 | K21 | `spirit-renew` | `Renewals` went up; it waits for the ring before jumping on |
+
+## Skill 1: Arcane
+
+| | Effect | Where it is played |
+|---|---|---|
+| K22 | `arcane-cast`, 16 angles | `KeremVfx.PlayArcaneCast`, called by the orb when it spawns. It fires on frame 3, so `KeremShardVisual` keeps the orb hidden for 0.1 s and then lets it leave his hand |
+| K23 | `arcane-orb` over `arcane-wake` (16 angles) | `PF_Kerem_Orb`; one drawing, exported in two parts because only the wake has a direction |
+| K24 | `arcane-micro`, 3 seeds | `AbilityProjectileVfx` on the orb: a random seed per pierced enemy, 0.07 s late, when the visible orb gets there |
+| K25 | `arcane-collapse` | `AbilityProjectileVfx`, at max range or on a wall |
+
+## Skill 2: Convergence
+
+`KeremConvergeVfx`: the server sends one message per cast (where, which enemies, where each lands), and every client plays
+the sequence with the skill's own `pullDuration` and `pushDuration`. K26-K29 have no sheets: he can aim anywhere, so
+`KeremGroundFx` draws them at the real angle, line length and distance to the wall. It is a port of `fx/converge-*.js`:
+change the drawing there first, then in the port.
+
+| | Effect | When |
+|---|---|---|
+| K26 | `converge-preview` | only his own player: a charge is ready and somebody is within pull range |
+| K27 | `converge-pull`, `pull-streak` (16 angles) | the pull closes as the enemies arrive; a streak on each one until it lands. With nobody in range only this and the thread play |
+| K28 | `converge-line` | 0.1 s before the push |
+| K29 | `converge-push` | the push; the wave runs 3/4 of `pushDistance` past the line and stops at a wall |
+| K30 | `converge-land`, `converge-wall` | where each enemy lands; at most 3 wall bursts per cast, spread along the wall |
