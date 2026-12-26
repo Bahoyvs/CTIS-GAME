@@ -1,8 +1,8 @@
 # Kerem art
 
 Kerem: male enchanter, Gladiator hero. Unity isometric horde game, 4 players. Use the `pixelfx` skill
-(checkout at `../../pixelfx`) for every effect. The owner describes each ability; draw it, **show the GIF before
-moving on**, then wire it.
+(checkout at `../../pixelfx`) for every effect. The owner describes each ability; draw and wire the whole
+batch, sending GIFs along the way.
 
 ## Sprite specs
 
@@ -36,8 +36,23 @@ All effect sizes are multiples of H. pixelfx's stock actor is 24x38, so rescale 
 - `python Tools/KeremArt/kerem_export.py`: sheet + `.meta` into `Assets/_Project/Art/Sprites/Hero/Kerem/`
 - `python Tools/KeremArt/kerem_preview.py <out_dir>`: contact sheet and turnaround GIF
 - Unity menu **CBuilding/Heroes/Apply Kerem Sprite**: puts the sheet on `Hero_Kerem.prefab`
-- `python Tools/KeremArt/kerem_fx.py <effect>`: renders `fx/<effect>.js` in the pixelfx checkout, checks it and writes the
-  strip + `.meta` into `Assets/_Project/Art/Sprites/VFX/Kerem/<group>/` (add new effects to `GROUPS`)
-- `python Tools/KeremArt/kerem_fx_preview.py <effect> <out.gif>`: the effect at his casting hand, real speed then slowed
-- Unity menu **CBuilding/Heroes/Apply Kerem VFX**: builds the prefabs and wires them into `KeremVfx` (add new effects to
-  `KeremVfxBuilder.Effects`)
+- `python Tools/KeremArt/kerem_fx.py <effect> [...] | all`: renders `fx/<effect>.js` in the pixelfx checkout, checks it and
+  writes the sheet + `.meta` into `Assets/_Project/Art/Sprites/VFX/Kerem/<group>/`. New effects go in `EFFECTS`, which also
+  says whether one has pre-drawn `angles`, `variants` or is `tiled`
+- `python Tools/KeremArt/kerem_fx_preview.py cast-flick <out.gif>`: a hand effect on Kerem, real speed then slowed
+- `python Tools/KeremArt/kerem_primary_sheet.py <out.gif>`: every effect of the primary side by side
+- Unity menu **CBuilding/Heroes/Apply Kerem VFX**: builds the prefabs, his bolt (`PF_Kerem_Shard`, also registered as a
+  network prefab) and wires everything on `Hero_Kerem` (add new effects to `KeremVfxBuilder.Effects`)
+
+## Primary: Show Your Weakness
+
+| | Effect | Where it is played |
+|---|---|---|
+| K01 | `cast-flick` | `KeremVfx`, once per volley |
+| K02 | `shard-bolt`, 16 angles | `PF_Kerem_Shard`; `KeremShardVisual` makes it leave his hand |
+| K03, K04 | `shard-pierce`, `shard-shatter` | `AbilityProjectileVfx` on the bolt: pierce if it goes on, shatter where it ends |
+| K05 | `sigil`, `sigil-full`, `sigil-tick`, `sigil-complete` | `KeremSigilVfx`, from the replicated mark stacks |
+| K06 | `seize-charge` | `KeremVfx`; starts 0.08 s into a press so taps don't show it, ends when the hold begins |
+| K07 | `seize-area` | `KeremSeizeArea`, drawn at runtime at the attack's `grabRadius`; only its own player sees it |
+| K08, K09 | `tether`, `seize-grip`, `seize-drag` | `KeremSeizeVfx`, from the replicated `GrabbedIds`; sized to the enemy's body |
+| K10, K11 | `seize-slam`, `seize-break` | `KeremSeizeVfx`, from `OnSeizeEnded` (released / broke free) |

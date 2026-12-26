@@ -24,12 +24,19 @@ namespace CBuilding.VFX
                  "mirror the sprite and only tilt it, up to Max Tilt degrees.")]
         [SerializeField] private bool keepUpright;
         [Range(0f, 90f)] [SerializeField] private float maxTilt = 35f;
+        [Tooltip("More than 1: the art is drawn in this many directions instead of being turned, so its pixels stay " +
+                 "square. Frames hold every direction's animation one after another, clockwise from pointing right.")]
+        [Min(1)] [SerializeField] private int angles = 1;
 
         private SpriteRenderer _renderer;
         private Transform _cam;
         private float _time;
         private float _screenAngle;
         private bool _done;
+        private int _angle;       // which pre-drawn direction, when there are several
+        private float _speed = 1f;
+
+        private int FramesPerAngle => frames.Length / Mathf.Max(1, angles);
 
         public bool IsDone => _done;
 
@@ -45,6 +52,12 @@ namespace CBuilding.VFX
             if (frames != null && frames.Length > 0) _renderer.sprite = frames[0];
         }
 
+        /// <summary>Play faster or slower so that one run through the frames takes this long.</summary>
+        public void SetDuration(float seconds)
+        {
+            if (frames != null && frames.Length > 0 && seconds > 0f) _speed = FramesPerAngle / fps / seconds;
+        }
+
         /// <summary>Point the effect along a world direction (the XZ plane is enough).</summary>
         public void SetDirection(Vector3 worldDirection)
         {
@@ -53,6 +66,15 @@ namespace CBuilding.VFX
             float x = Vector3.Dot(worldDirection, cam.right);
             float y = Vector3.Dot(worldDirection, cam.up);
             _screenAngle = Mathf.Atan2(y, x) * Mathf.Rad2Deg;
+            if (angles > 1 && frames != null && frames.Length > 0)
+            {
+                int angle = (Mathf.RoundToInt(-_screenAngle * angles / 360f) % angles + angles) % angles;
+                _screenAngle = 0f;
+                if (angle == _angle) return;
+                _angle = angle;
+                if (!_done) _renderer.sprite = frames[_angle * FramesPerAngle + FrameIndex()];
+                return;
+            }
             if (keepUpright)
             {
                 bool left = x < 0f;
@@ -69,30 +91,34 @@ namespace CBuilding.VFX
             if (prefab == null) return null;
             PixelFxSprite fx = Instantiate(prefab, position, Quaternion.identity);
             fx.SetDirection(worldDirection);
+            fx.Orient(); // now, not in its first LateUpdate: spawned from another LateUpdate it would show one skewed frame
             return fx;
+        }
+
+        private int FrameIndex()
+        {
+            int index = Mathf.FloorToInt(_time * fps);
+            return loop ? index % FramesPerAngle : Mathf.Min(index, FramesPerAngle - 1);
         }
 
         private void Update()
         {
             if (_done || frames == null || frames.Length == 0) return;
 
-            _time += Time.deltaTime;
-            int index = Mathf.FloorToInt(_time * fps);
-            if (loop)
-            {
-                index %= frames.Length;
-            }
-            else if (index >= frames.Length)
+            _time += Time.deltaTime * _speed;
+            if (!loop && Mathf.FloorToInt(_time * fps) >= FramesPerAngle)
             {
                 _done = true;
                 if (destroyOnEnd) Destroy(gameObject);
                 else _renderer.sprite = null;
                 return;
             }
-            _renderer.sprite = frames[index];
+            _renderer.sprite = frames[_angle * FramesPerAngle + FrameIndex()];
         }
 
-        private void LateUpdate()
+        private void LateUpdate() => Orient();
+
+        private void Orient()
         {
             Transform cam = CameraTransform();
             if (cam == null) return;

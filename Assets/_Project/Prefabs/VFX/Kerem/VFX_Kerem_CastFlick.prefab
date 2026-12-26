@@ -117,3 +117,4 @@ MonoBehaviour:
   faceCamera: 1
   keepUpright: 0
   maxTilt: 35
+  angles: 1

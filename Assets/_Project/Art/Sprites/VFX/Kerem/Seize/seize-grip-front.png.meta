@@ -1,0 +1,682 @@
+fileFormatVersion: 2
+guid: 192364bf79ae4d5e89b876e6b3aaf504
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 64
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: seize-grip-front_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 112
+        width: 96
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5052083333333334, y: 0.6026785714285714}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4e07e2f8533a0af80800000000000000
+      internalID: 3558765462678716629
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: seize-grip-front_1
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 112
+        width: 96
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5052083333333334, y: 0.6026785714285714}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 85a4e0fd8ae877740800000000000000
+      internalID: 2811404564591435429
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: seize-grip-front_2
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 112
+        width: 96
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5052083333333334, y: 0.6026785714285714}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f3ab99d68ae8c1080800000000000000
+      internalID: 3019021517714900373
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: seize-grip-front_3
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 112
+        width: 96
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5052083333333334, y: 0.6026785714285714}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 834690beb1d7ba920800000000000000
+      internalID: 3544878388241859176
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: seize-grip-front_4
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 112
+        width: 96
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5052083333333334, y: 0.6026785714285714}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4ee64401d0ad416c0800000000000000
+      internalID: 2062029127423604563
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: seize-grip-front_5
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 112
+        width: 96
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5052083333333334, y: 0.6026785714285714}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1ea9fdd9122417100800000000000000
+      internalID: 1371499778375047876
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: seize-grip-front_6
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 112
+        width: 96
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5052083333333334, y: 0.6026785714285714}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8f8d3388ef16abd30800000000000000
+      internalID: 1364756619823578736
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: seize-grip-front_7
+      rect:
+        serializedVersion: 2
+        x: 672
+        y: 112
+        width: 96
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5052083333333334, y: 0.6026785714285714}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: addc8385e5df16230800000000000000
+      internalID: 2022916058164499014
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: seize-grip-front_8
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 112
+        width: 96
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5052083333333334, y: 0.6026785714285714}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b87364686d41df290800000000000000
+      internalID: 1791224814882217234
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: seize-grip-front_9
+      rect:
+        serializedVersion: 2
+        x: 864
+        y: 112
+        width: 96
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5052083333333334, y: 0.6026785714285714}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 25e3b08cab30f00c0800000000000000
+      internalID: 2131336780789132555
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: seize-grip-front_10
+      rect:
+        serializedVersion: 2
+        x: 960
+        y: 112
+        width: 96
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5052083333333334, y: 0.6026785714285714}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 85372eb561bf45e60800000000000000
+      internalID: 1303856466428604301
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: seize-grip-front_11
+      rect:
+        serializedVersion: 2
+        x: 1056
+        y: 112
+        width: 96
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5052083333333334, y: 0.6026785714285714}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b69cb5cd14cf738a0800000000000000
+      internalID: 3996210840657670776
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: seize-grip-front_12
+      rect:
+        serializedVersion: 2
+        x: 1152
+        y: 112
+        width: 96
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5052083333333334, y: 0.6026785714285714}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7c6a88c1672db4610800000000000000
+      internalID: 1177170136580631746
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: seize-grip-front_13
+      rect:
+        serializedVersion: 2
+        x: 1248
+        y: 112
+        width: 96
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5052083333333334, y: 0.6026785714285714}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 68b1e04ef5751a0b0800000000000000
+      internalID: 3235666170593124281
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: seize-grip-front_14
+      rect:
+        serializedVersion: 2
+        x: 1344
+        y: 112
+        width: 96
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5052083333333334, y: 0.6026785714285714}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0de7843861c54c020800000000000000
+      internalID: 2855228298097026112
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: seize-grip-front_15
+      rect:
+        serializedVersion: 2
+        x: 1440
+        y: 112
+        width: 96
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5052083333333334, y: 0.6026785714285714}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f2d2e5dc4d8d0fe40800000000000000
+      internalID: 2081161868794307385
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: seize-grip-front_16
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 112
+        width: 96
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5052083333333334, y: 0.6026785714285714}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7e9aab9bb7cb046b0800000000000000
+      internalID: 1835342225822125816
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: seize-grip-front_17
+      rect:
+        serializedVersion: 2
+        x: 1632
+        y: 112
+        width: 96
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5052083333333334, y: 0.6026785714285714}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e1a60e073d06047f0800000000000000
+      internalID: 2949201879215172973
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: seize-grip-front_18
+      rect:
+        serializedVersion: 2
+        x: 1728
+        y: 112
+        width: 96
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5052083333333334, y: 0.6026785714285714}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b7c6914bd3b08f570800000000000000
+      internalID: 4095082562042095387
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: seize-grip-front_19
+      rect:
+        serializedVersion: 2
+        x: 1824
+        y: 112
+        width: 96
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5052083333333334, y: 0.6026785714285714}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: db3428b34cd7ee9f0800000000000000
+      internalID: 4110151902343205312
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: seize-grip-front_20
+      rect:
+        serializedVersion: 2
+        x: 1920
+        y: 112
+        width: 96
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5052083333333334, y: 0.6026785714285714}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b3c220a4be6b91c80800000000000000
+      internalID: 4033464820838159302
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: seize-grip-front_21
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 96
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5052083333333334, y: 0.6026785714285714}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d4faf0593237b67b0800000000000000
+      internalID: 1455629313915943818
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: seize-grip-front_22
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 0
+        width: 96
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5052083333333334, y: 0.6026785714285714}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 105c23370ce932fc0800000000000000
+      internalID: 4602600422901968428
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: seize-grip-front_23
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 0
+        width: 96
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5052083333333334, y: 0.6026785714285714}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e91f7584d4cede530800000000000000
+      internalID: 116816071098859176
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      seize-grip-front_0: 3558765462678716629
+      seize-grip-front_1: 2811404564591435429
+      seize-grip-front_2: 3019021517714900373
+      seize-grip-front_3: 3544878388241859176
+      seize-grip-front_4: 2062029127423604563
+      seize-grip-front_5: 1371499778375047876
+      seize-grip-front_6: 1364756619823578736
+      seize-grip-front_7: 2022916058164499014
+      seize-grip-front_8: 1791224814882217234
+      seize-grip-front_9: 2131336780789132555
+      seize-grip-front_10: 1303856466428604301
+      seize-grip-front_11: 3996210840657670776
+      seize-grip-front_12: 1177170136580631746
+      seize-grip-front_13: 3235666170593124281
+      seize-grip-front_14: 2855228298097026112
+      seize-grip-front_15: 2081161868794307385
+      seize-grip-front_16: 1835342225822125816
+      seize-grip-front_17: 2949201879215172973
+      seize-grip-front_18: 4095082562042095387
+      seize-grip-front_19: 4110151902343205312
+      seize-grip-front_20: 4033464820838159302
+      seize-grip-front_21: 1455629313915943818
+      seize-grip-front_22: 4602600422901968428
+      seize-grip-front_23: 116816071098859176
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

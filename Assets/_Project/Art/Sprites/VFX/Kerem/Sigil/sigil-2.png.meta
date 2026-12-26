@@ -1,0 +1,958 @@
+fileFormatVersion: 2
+guid: a5a6c7129ccd4f7199a848c10a9480ca
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 64
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: sigil-2_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 48
+        width: 80
+        height: 48
+      alignment: 9
+      pivot: {x: 0.50625, y: 0.48958333333333337}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5e3e8210af7197a60800000000000000
+      internalID: 2539572137435374402
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sigil-2_1
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 48
+        width: 80
+        height: 48
+      alignment: 9
+      pivot: {x: 0.50625, y: 0.48958333333333337}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3ec56df77a42e7ef0800000000000000
+      internalID: 1996844384548546416
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sigil-2_2
+      rect:
+        serializedVersion: 2
+        x: 160
+        y: 48
+        width: 80
+        height: 48
+      alignment: 9
+      pivot: {x: 0.50625, y: 0.48958333333333337}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7372aac8782ae1750800000000000000
+      internalID: 3478719464483694649
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sigil-2_3
+      rect:
+        serializedVersion: 2
+        x: 240
+        y: 48
+        width: 80
+        height: 48
+      alignment: 9
+      pivot: {x: 0.50625, y: 0.48958333333333337}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fdda1301506512da0800000000000000
+      internalID: 3458729774708690916
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sigil-2_4
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 48
+        width: 80
+        height: 48
+      alignment: 9
+      pivot: {x: 0.50625, y: 0.48958333333333337}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bd6b1393650f2afe0800000000000000
+      internalID: 2842555915626556295
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sigil-2_5
+      rect:
+        serializedVersion: 2
+        x: 400
+        y: 48
+        width: 80
+        height: 48
+      alignment: 9
+      pivot: {x: 0.50625, y: 0.48958333333333337}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e6984bfde9573b6d0800000000000000
+      internalID: 1720822697872231567
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sigil-2_6
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 48
+        width: 80
+        height: 48
+      alignment: 9
+      pivot: {x: 0.50625, y: 0.48958333333333337}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c9c17c03698487e60800000000000000
+      internalID: 4342824554408427227
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sigil-2_7
+      rect:
+        serializedVersion: 2
+        x: 560
+        y: 48
+        width: 80
+        height: 48
+      alignment: 9
+      pivot: {x: 0.50625, y: 0.48958333333333337}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a3e75e210ab8329f0800000000000000
+      internalID: 1606546113464761837
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sigil-2_8
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 48
+        width: 80
+        height: 48
+      alignment: 9
+      pivot: {x: 0.50625, y: 0.48958333333333337}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a2b361a94ca3efcd0800000000000000
+      internalID: 3182973472332012565
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sigil-2_9
+      rect:
+        serializedVersion: 2
+        x: 720
+        y: 48
+        width: 80
+        height: 48
+      alignment: 9
+      pivot: {x: 0.50625, y: 0.48958333333333337}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3c292a1b0b842dc20800000000000000
+      internalID: 692527322026240194
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sigil-2_10
+      rect:
+        serializedVersion: 2
+        x: 800
+        y: 48
+        width: 80
+        height: 48
+      alignment: 9
+      pivot: {x: 0.50625, y: 0.48958333333333337}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 67fc7ea91cdc86f30800000000000000
+      internalID: 4260574012513837554
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sigil-2_11
+      rect:
+        serializedVersion: 2
+        x: 880
+        y: 48
+        width: 80
+        height: 48
+      alignment: 9
+      pivot: {x: 0.50625, y: 0.48958333333333337}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 38a6dd3e76f96b3b0800000000000000
+      internalID: 1184843237331837112
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sigil-2_12
+      rect:
+        serializedVersion: 2
+        x: 960
+        y: 48
+        width: 80
+        height: 48
+      alignment: 9
+      pivot: {x: 0.50625, y: 0.48958333333333337}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 704c4cb9ec3c0cf80800000000000000
+      internalID: 1165460473829210700
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sigil-2_13
+      rect:
+        serializedVersion: 2
+        x: 1040
+        y: 48
+        width: 80
+        height: 48
+      alignment: 9
+      pivot: {x: 0.50625, y: 0.48958333333333337}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 78c1cfd40428ac180800000000000000
+      internalID: 123112079058374732
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sigil-2_14
+      rect:
+        serializedVersion: 2
+        x: 1120
+        y: 48
+        width: 80
+        height: 48
+      alignment: 9
+      pivot: {x: 0.50625, y: 0.48958333333333337}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 43b995c8234fa8f70800000000000000
+      internalID: 4436486503075850688
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sigil-2_15
+      rect:
+        serializedVersion: 2
+        x: 1200
+        y: 48
+        width: 80
+        height: 48
+      alignment: 9
+      pivot: {x: 0.50625, y: 0.48958333333333337}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 417b8e2bd1f952940800000000000000
+      internalID: 1139291434876235969
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sigil-2_16
+      rect:
+        serializedVersion: 2
+        x: 1280
+        y: 48
+        width: 80
+        height: 48
+      alignment: 9
+      pivot: {x: 0.50625, y: 0.48958333333333337}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5af18788e0a51b550800000000000000
+      internalID: 1118465871392426595
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sigil-2_17
+      rect:
+        serializedVersion: 2
+        x: 1360
+        y: 48
+        width: 80
+        height: 48
+      alignment: 9
+      pivot: {x: 0.50625, y: 0.48958333333333337}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f70818b11e8bae080800000000000000
+      internalID: 2882875703620250842
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sigil-2_18
+      rect:
+        serializedVersion: 2
+        x: 1440
+        y: 48
+        width: 80
+        height: 48
+      alignment: 9
+      pivot: {x: 0.50625, y: 0.48958333333333337}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e6608cbd8cf7d9e20800000000000000
+      internalID: 3070821111636970907
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sigil-2_19
+      rect:
+        serializedVersion: 2
+        x: 1520
+        y: 48
+        width: 80
+        height: 48
+      alignment: 9
+      pivot: {x: 0.50625, y: 0.48958333333333337}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 357acf26d097678a0800000000000000
+      internalID: 405721487812343198
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sigil-2_20
+      rect:
+        serializedVersion: 2
+        x: 1600
+        y: 48
+        width: 80
+        height: 48
+      alignment: 9
+      pivot: {x: 0.50625, y: 0.48958333333333337}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a73c8344223fe77a0800000000000000
+      internalID: 3046424502181775285
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sigil-2_21
+      rect:
+        serializedVersion: 2
+        x: 1680
+        y: 48
+        width: 80
+        height: 48
+      alignment: 9
+      pivot: {x: 0.50625, y: 0.48958333333333337}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 05445b6b390dc1170800000000000000
+      internalID: 4479819451759542530
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sigil-2_22
+      rect:
+        serializedVersion: 2
+        x: 1760
+        y: 48
+        width: 80
+        height: 48
+      alignment: 9
+      pivot: {x: 0.50625, y: 0.48958333333333337}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c4ff518613688a7b0800000000000000
+      internalID: 1769182545514805199
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sigil-2_23
+      rect:
+        serializedVersion: 2
+        x: 1840
+        y: 48
+        width: 80
+        height: 48
+      alignment: 9
+      pivot: {x: 0.50625, y: 0.48958333333333337}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 442eb64ac20b78270800000000000000
+      internalID: 2367018747000598869
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sigil-2_24
+      rect:
+        serializedVersion: 2
+        x: 1920
+        y: 48
+        width: 80
+        height: 48
+      alignment: 9
+      pivot: {x: 0.50625, y: 0.48958333333333337}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f02a7828563e27770800000000000000
+      internalID: 649088421174876198
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sigil-2_25
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 80
+        height: 48
+      alignment: 9
+      pivot: {x: 0.50625, y: 0.48958333333333337}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 615754c7e1824a440800000000000000
+      internalID: 3344228267719897180
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sigil-2_26
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 0
+        width: 80
+        height: 48
+      alignment: 9
+      pivot: {x: 0.50625, y: 0.48958333333333337}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dd80ca29e764ea250800000000000000
+      internalID: 1884948584728875136
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sigil-2_27
+      rect:
+        serializedVersion: 2
+        x: 160
+        y: 0
+        width: 80
+        height: 48
+      alignment: 9
+      pivot: {x: 0.50625, y: 0.48958333333333337}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5b20bc8c6c3e357e0800000000000000
+      internalID: 4548625790884956169
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sigil-2_28
+      rect:
+        serializedVersion: 2
+        x: 240
+        y: 0
+        width: 80
+        height: 48
+      alignment: 9
+      pivot: {x: 0.50625, y: 0.48958333333333337}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 27bc8c204c98c40e0800000000000000
+      internalID: 2450306306402345808
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sigil-2_29
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 0
+        width: 80
+        height: 48
+      alignment: 9
+      pivot: {x: 0.50625, y: 0.48958333333333337}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4d96750db61194990800000000000000
+      internalID: 101366218037260688
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sigil-2_30
+      rect:
+        serializedVersion: 2
+        x: 400
+        y: 0
+        width: 80
+        height: 48
+      alignment: 9
+      pivot: {x: 0.50625, y: 0.48958333333333337}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 88ba000f5919670f0800000000000000
+      internalID: 3111249131921917081
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sigil-2_31
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 0
+        width: 80
+        height: 48
+      alignment: 9
+      pivot: {x: 0.50625, y: 0.48958333333333337}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 543b1433abd907750800000000000000
+      internalID: 3610288045070436619
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sigil-2_32
+      rect:
+        serializedVersion: 2
+        x: 560
+        y: 0
+        width: 80
+        height: 48
+      alignment: 9
+      pivot: {x: 0.50625, y: 0.48958333333333337}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e4473638c81d924b0800000000000000
+      internalID: 2390442320602226734
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sigil-2_33
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 0
+        width: 80
+        height: 48
+      alignment: 9
+      pivot: {x: 0.50625, y: 0.48958333333333337}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1a93354797e712210800000000000000
+      internalID: 2032343743364199729
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sigil-2_34
+      rect:
+        serializedVersion: 2
+        x: 720
+        y: 0
+        width: 80
+        height: 48
+      alignment: 9
+      pivot: {x: 0.50625, y: 0.48958333333333337}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 781776fbcee850640800000000000000
+      internalID: 3045328837741905359
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sigil-2_35
+      rect:
+        serializedVersion: 2
+        x: 800
+        y: 0
+        width: 80
+        height: 48
+      alignment: 9
+      pivot: {x: 0.50625, y: 0.48958333333333337}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dbe92aeb8cf8cb350800000000000000
+      internalID: 2387888760041669688
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      sigil-2_0: 2539572137435374402
+      sigil-2_1: 1996844384548546416
+      sigil-2_2: 3478719464483694649
+      sigil-2_3: 3458729774708690916
+      sigil-2_4: 2842555915626556295
+      sigil-2_5: 1720822697872231567
+      sigil-2_6: 4342824554408427227
+      sigil-2_7: 1606546113464761837
+      sigil-2_8: 3182973472332012565
+      sigil-2_9: 692527322026240194
+      sigil-2_10: 4260574012513837554
+      sigil-2_11: 1184843237331837112
+      sigil-2_12: 1165460473829210700
+      sigil-2_13: 123112079058374732
+      sigil-2_14: 4436486503075850688
+      sigil-2_15: 1139291434876235969
+      sigil-2_16: 1118465871392426595
+      sigil-2_17: 2882875703620250842
+      sigil-2_18: 3070821111636970907
+      sigil-2_19: 405721487812343198
+      sigil-2_20: 3046424502181775285
+      sigil-2_21: 4479819451759542530
+      sigil-2_22: 1769182545514805199
+      sigil-2_23: 2367018747000598869
+      sigil-2_24: 649088421174876198
+      sigil-2_25: 3344228267719897180
+      sigil-2_26: 1884948584728875136
+      sigil-2_27: 4548625790884956169
+      sigil-2_28: 2450306306402345808
+      sigil-2_29: 101366218037260688
+      sigil-2_30: 3111249131921917081
+      sigil-2_31: 3610288045070436619
+      sigil-2_32: 2390442320602226734
+      sigil-2_33: 2032343743364199729
+      sigil-2_34: 3045328837741905359
+      sigil-2_35: 2387888760041669688
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

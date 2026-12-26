@@ -157,6 +157,8 @@ GameObject:
   - component: {fileID: 7315643633890879352}
   - component: {fileID: 7250009883951480652}
   - component: {fileID: 6250828647193802794}
+  - component: {fileID: 8329665880447686467}
+  - component: {fileID: 6771830167312231208}
   m_Layer: 7
   m_Name: Hero_Kerem
   m_TagString: Untagged
@@ -448,6 +450,7 @@ MonoBehaviour:
   slamKnockback: 8
   slamConsumesMark: 1
   stackingMarkEffect: {fileID: 11400000, guid: 4b3e7e00000000000000000000000101, type: 2}
+  chargeVisualDelay: 0.08
 --- !u!114 &7315643633890879352
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -494,10 +497,59 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CBuilding.VFX.KeremVfx
   castFlickFx: {fileID: 3165996677945632689, guid: b460a1d99b3010b499c7ba0fca061fbc, type: 3}
+  seizeChargeFx: {fileID: 3165996677945632689, guid: de9b6919cff08584d83b863dd54fcd36, type: 3}
+  seizeAreaFx: {fileID: 3075986054847182759, guid: 16f657f9e57200344acd0eb6456b4b9a, type: 3}
   handSouth: {x: -14, y: -16}
   handSide: {x: 8, y: -17}
   handNorth: {x: 17, y: -16}
   lift: 0.6
+--- !u!114 &8329665880447686467
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1316581476823750579}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3dc256e281e1fff4da07e3db4a1549f0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CBuilding.VFX.KeremSigilVfx
+  loops:
+  - {fileID: 3165996677945632689, guid: 183ed54254816334dba6b6cfb1232320, type: 3}
+  - {fileID: 3165996677945632689, guid: 4642c4c1f136e554cbc6b1b8ca3dc5fc, type: 3}
+  - {fileID: 3165996677945632689, guid: 20634e3e54f125f4c8423936884932b5, type: 3}
+  - {fileID: 3165996677945632689, guid: 34958546002734f42bec5a87a6b3bec4, type: 3}
+  ticks:
+  - {fileID: 3165996677945632689, guid: f9101bbb4958cb746bab3890b3da6ac8, type: 3}
+  - {fileID: 3165996677945632689, guid: a54f605d8a0966c45b90511d09fa1d72, type: 3}
+  - {fileID: 3165996677945632689, guid: 182457447703bd347868e81864a1dfd0, type: 3}
+  - {fileID: 3165996677945632689, guid: e357cd2484615ff4d994c172b1ea991f, type: 3}
+  completeFx: {fileID: 3165996677945632689, guid: a8b3ea8a119e3b94f9d283086f84bdbf, type: 3}
+  sortingOrder: -1
+  scanInterval: 0.07
+--- !u!114 &6771830167312231208
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1316581476823750579}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e75cc7563d4d9fb42a8563f2d303da3b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CBuilding.VFX.KeremSeizeVfx
+  gripBackFx: {fileID: 3165996677945632689, guid: 621dd8d63ff5b0a4ba859945c2d24841, type: 3}
+  gripFrontFx: {fileID: 3165996677945632689, guid: b2ae0f5d15fc8244590a6094d19ced78, type: 3}
+  gripShadowFx: {fileID: 3165996677945632689, guid: 515d29736c996a345a5c13e1dca8e5b9, type: 3}
+  tetherFx: {fileID: 3165996677945632689, guid: 67cf1917c6b03ca49bf4b9eb7316d1b1, type: 3}
+  dragFx: {fileID: 3165996677945632689, guid: f224497a3cfac144fbc340c2e070cfc9, type: 3}
+  dragSpacing: 0.8
+  slamGroundFx: {fileID: 3165996677945632689, guid: 0379942d0336a494db5094bac52356b1, type: 3}
+  slamFrontFx: {fileID: 3165996677945632689, guid: d63fd6f2d3f8abe47a385235ed0addf1, type: 3}
+  breakFx: {fileID: 3165996677945632689, guid: 8aabf3899ae0bbd498d5d41006b018bc, type: 3}
+  slamShake: 0.6
 --- !u!1 &3364202125415428840
 GameObject:
   m_ObjectHideFlags: 0

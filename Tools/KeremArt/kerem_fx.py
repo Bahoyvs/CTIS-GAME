@@ -1,9 +1,10 @@
-"""Renders Kerem's pixelfx effects (Tools/KeremArt/fx/*.js) and puts them in the game as sprite strips.
+"""Renders Kerem's pixelfx effects (Tools/KeremArt/fx/*.js) and puts them in the game as sprite sheets.
 
-usage: python Tools/KeremArt/kerem_fx.py <effect> [...]      e.g. cast-flick
+usage: python Tools/KeremArt/kerem_fx.py <effect> [...] | all      e.g. cast-flick
 Needs Node and a pixelfx checkout next to the CTIS_GAME folder (or set PIXELFX). For each effect it copies the
-sources into the checkout, runs its checks, and writes <group>/<effect>.png + .meta (64 PPU, point filter,
-uncompressed). The empty last frame of a one-shot is dropped: PixelFxSprite ends by itself.
+sources into the checkout, runs its checks, and writes <group>/<name>.png + .meta (64 PPU, point filter,
+uncompressed, wrapped into rows so it stays within Unity's 2048 px limit). The empty last frame of a one-shot is
+dropped: PixelFxSprite ends by itself.
 """
 import glob
 import json
@@ -22,19 +23,42 @@ from gob_meta import write_meta
 PIXELFX = os.environ.get('PIXELFX') or os.path.abspath(os.path.join(ROOT, '../../pixelfx'))
 OUT = os.path.join(ROOT, 'Assets/_Project/Art/Sprites/VFX/Kerem')
 TEMPLATE = os.path.join(ROOT, 'Assets/_Project/Art/Sprites/VFX/Bahadir/InsecurePayload/infection-burst.png.meta')
-GROUPS = {'cast-flick': 'Primary'}
+MAX = 2048
+
+# effect: group; angles = that many pre-drawn directions in one sheet (option `dir`); variants = one sheet each,
+# {file name: options}; tiled = full-rect sprites, for SpriteRenderer's Tiled mode.
+# seize-area is not here: the game draws it at the real grab radius (Scripts/VFX/KeremSeizeArea.cs).
+EFFECTS = {
+    'cast-flick': dict(group='Primary'),
+    'shard-bolt': dict(group='Primary', angles=16),
+    'shard-pierce': dict(group='Primary', angles=16),
+    'shard-shatter': dict(group='Primary'),
+    'sigil': dict(group='Sigil', variants={'sigil-%d' % n: {'lit': n} for n in (1, 2, 3)}),
+    'sigil-full': dict(group='Sigil'),
+    'sigil-tick': dict(group='Sigil', variants={'sigil-tick-%d' % n: {'lit': n} for n in (1, 2, 3, 4)}),
+    'sigil-complete': dict(group='Sigil'),
+    'seize-charge': dict(group='Seize'),
+    'tether': dict(group='Seize', tiled=True),
+    'seize-grip': dict(group='Seize', variants={'seize-grip-' + p: {'part': p} for p in ('back', 'front', 'shadow')}),
+    'seize-drag': dict(group='Seize'),
+    'seize-slam': dict(group='Seize', variants={'seize-slam-' + p: {'part': p} for p in ('ground', 'front')}),
+    'seize-break': dict(group='Seize'),
+}
 
 
-def render(name):
-    """The effect's frames as RGBA images, plus its pixelfx metadata."""
+def sync():
     dst = os.path.join(PIXELFX, 'src/fx/kerem')
     os.makedirs(dst, exist_ok=True)
     for f in glob.glob(os.path.join(HERE, 'fx', '*.js')):
         shutil.copy(f, dst)
-    fx = 'kerem/' + name
-    subprocess.run(['node', 'tools/check.mjs', fx], cwd=PIXELFX, check=True)
-    subprocess.run(['node', 'tools/render.mjs', fx, '--sheet', '--all', '--zoom', '6'], cwd=PIXELFX, check=True)
-    base = os.path.join(PIXELFX, 'records/kerem', name, name)
+
+
+def render(name, opts=None):
+    """The effect's frames as RGBA images, plus its pixelfx metadata."""
+    out = os.path.join('records', '_kerem')
+    subprocess.run(['node', 'tools/render.mjs', 'kerem/' + name, '--sheet', '--max', '2', '--zoom', '1', '--out', out,
+                    '--opts', json.dumps(opts or {})], cwd=PIXELFX, check=True, stdout=subprocess.DEVNULL)
+    base = os.path.join(PIXELFX, out, 'kerem', name, name)
     data = json.load(open(base + '.json', encoding='utf8'))
     sheet = Image.open(base + '.png').convert('RGBA')
     frames = []
@@ -47,26 +71,53 @@ def render(name):
     return frames, data['meta']['pixelfx']
 
 
-def export(name):
-    frames, meta = render(name)
+def write(name, group, frames, meta, tiled=False):
     w, h = frames[0].size
-    folder = os.path.join(OUT, GROUPS[name])
+    cols = min(len(frames), MAX // w)
+    rows = -(-len(frames) // cols)
+    assert rows * h <= MAX, name + ' is too big for one sheet'
+    folder = os.path.join(OUT, group)
     os.makedirs(folder, exist_ok=True)
-    strip = Image.new('RGBA', (w * len(frames), h), (0, 0, 0, 0))
+    sheet = Image.new('RGBA', (w * cols, h * rows), (0, 0, 0, 0))
     for i, f in enumerate(frames):
-        strip.paste(f, (i * w, 0))
+        sheet.paste(f, (i % cols * w, i // cols * h))
     png = os.path.join(folder, name + '.png')
-    strip.save(png)
+    sheet.save(png)
     ox, oy = meta['pivot']
+    # the middle of the origin pixel; a tile starts exactly at its left edge
     write_meta(png, ['%s_%d' % (name, i) for i in range(len(frames))], w, h, 64, TEMPLATE,
-               pivot=((ox + 0.5) / w, 1 - (oy + 0.5) / h))   # the middle of the origin pixel
+               pivot=(0 if tiled else (ox + 0.5) / w, 1 - (oy + 0.5) / h))
     text = open(png + '.meta', encoding='utf8').read()
+
+    def place(m):   # write_meta lays out one row; wrap it (Unity counts y from the bottom)
+        i = int(m.group(1)) // w
+        return 'x: %d\n        y: %d\n        width' % (i % cols * w, (rows - 1 - i // cols) * h)
+    text = re.sub(r'x: (\d+)\n        y: 0\n        width', place, text)
     text = re.sub(r'filterMode: \d', 'filterMode: 0', text)
     text = re.sub(r'textureCompression: \d', 'textureCompression: 0', text)
+    if tiled:
+        text = re.sub(r'spriteMeshType: \d', 'spriteMeshType: 0', text)
     open(png + '.meta', 'w', encoding='utf8', newline='\n').write(text)
-    print('%s: %d frames of %dx%d at %s fps -> %s' % (name, len(frames), w, h, meta['fps'], png))
+    print('%s: %d frames of %dx%d, %dx%d sheet, %s fps' % (name, len(frames), w, h, w * cols, h * rows, meta['fps']))
+
+
+def export(name):
+    e = EFFECTS[name]
+    subprocess.run(['node', 'tools/check.mjs', 'kerem/' + name], cwd=PIXELFX, check=True, stdout=subprocess.DEVNULL)
+    if 'angles' in e:
+        frames = []
+        for d in range(e['angles']):
+            f, meta = render(name, {'dir': d})
+            frames += f
+        write(name, e['group'], frames, meta)
+    else:
+        for out, opts in e.get('variants', {name: {}}).items():
+            frames, meta = render(name, opts)
+            write(out, e['group'], frames, meta, e.get('tiled', False))
 
 
 if __name__ == '__main__':
-    for n in sys.argv[1:]:
+    sync()
+    for n in (EFFECTS if sys.argv[1:] == ['all'] else sys.argv[1:]):
         export(n)
+    shutil.rmtree(os.path.join(PIXELFX, 'records', '_kerem'), ignore_errors=True)

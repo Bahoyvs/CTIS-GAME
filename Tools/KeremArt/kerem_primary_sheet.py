@@ -1,0 +1,60 @@
+"""One GIF with every exported effect of Kerem's primary side by side, looping, drawn from the game's own sheets.
+
+usage: python Tools/KeremArt/kerem_primary_sheet.py <out.gif>
+"""
+import os
+import re
+import sys
+from PIL import Image, ImageDraw, ImageFont
+from kerem_fx import OUT
+
+# label, layers (back to front), loops?, first frame of the direction shown, frames per direction
+CELLS = [
+    ('K02 bolt', ['Primary/shard-bolt'], True, 9), ('K03 pierce', ['Primary/shard-pierce'], False, 6),
+    ('K04 shatter', ['Primary/shard-shatter'], False, 0), ('K06 charge', ['Seize/seize-charge'], False, 0),
+    ('K05 seal 1', ['Sigil/sigil-1'], True, 0), ('K05 seal 2', ['Sigil/sigil-2'], True, 0),
+    ('K05 seal 3', ['Sigil/sigil-3'], True, 0), ('K05 seal 4', ['Sigil/sigil-full'], True, 0),
+    ('K05 fill', ['Sigil/sigil-tick-3'], False, 0), ('K05 complete', ['Sigil/sigil-complete'], False, 0),
+    ('K08 tether', ['Seize/tether'], True, 0), ('K09 cage', ['Seize/seize-grip-back', 'Seize/seize-grip-front'], True, 0),
+    ('K09 drag', ['Seize/seize-drag'], False, 0), ('K10 slam', ['Seize/seize-slam-ground', 'Seize/seize-slam-front'], False, 0),
+    ('K11 break', ['Seize/seize-break'], False, 0),
+]
+K, W, H, COLS, REST, N = 2, 156, 132, 5, 12, 72
+
+
+def frames(path, limit):
+    png = os.path.join(OUT, path + '.png')
+    im = Image.open(png).convert('RGBA')
+    rects = re.findall(r'x: (\d+)\n        y: (\d+)\n        width: (\d+)\n        height: (\d+)', open(png + '.meta', encoding='utf8').read())
+    out = []
+    for x, y, w, h in (map(int, r) for r in rects):
+        out.append(im.crop((x, im.height - y - h, x + w, im.height - y)))
+    return out[:limit] if limit else out
+
+
+def main(path):
+    font = ImageFont.load_default(size=15)
+    cells = [(label, [frames(p, limit) for p in layers], loop) for label, layers, loop, limit in CELLS]
+    rows = -(-len(cells) // COLS)
+    out = []
+    for t in range(N):
+        im = Image.new('RGBA', (W * COLS, H * rows), (84, 80, 77, 255))
+        for i, (_, layers, loop) in enumerate(cells):
+            for fs in layers:
+                k = t % len(fs) if loop else t % (len(fs) + REST)
+                if k < len(fs):
+                    f = fs[k]
+                    if f.width > W:
+                        f = f.crop(((f.width - W) // 2, 0, (f.width + W) // 2, f.height))
+                    im.alpha_composite(f, (i % COLS * W + (W - f.width) // 2, i // COLS * H + (H - f.height) // 2))
+        im = im.resize((im.width * K, im.height * K), Image.NEAREST)
+        d = ImageDraw.Draw(im)
+        for i, (label, _, _) in enumerate(cells):
+            d.text((i % COLS * W * K + 8, i // COLS * H * K + 6), label, fill=(235, 232, 228, 255), font=font)
+        out.append(im.convert('RGB'))
+    out[0].save(path, save_all=True, append_images=out[1:], duration=33, loop=0)
+    print(path)
+
+
+if __name__ == '__main__':
+    main(sys.argv[1])

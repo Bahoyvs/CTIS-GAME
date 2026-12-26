@@ -99,6 +99,11 @@ namespace CBuilding.Heroes
         private bool _holdBegan;
         private float _pressStartTime;
 
+        /// <summary>OWNER-side: how long the attack has been pressed without the hold having begun yet (0 = not pressed). For charge visuals.</summary>
+        public float AttackPressTime => _attackPressed && !_holdBegan ? Time.time - _pressStartTime : 0f;
+        /// <summary>Seconds of pressing before a hold begins.</summary>
+        public float HoldThreshold => holdThreshold;
+
         private CharacterController _controller;
         private AbilityController _abilities; // Optional sibling (GS-9); null-safe everywhere.
         private StatusEffectController _status; // Optional sibling (GS-5); null-safe everywhere.

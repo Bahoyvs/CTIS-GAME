@@ -38,6 +38,20 @@ namespace CBuilding.VFX
         public static float Height(SpriteRenderer body)
             => body != null && body.sprite != null ? body.sprite.bounds.size.y * body.transform.lossyScale.y : 1f;
 
+        /// <summary>
+        /// The drawn part of the body, without the empty space round it in the sprite's cell: bottom and top
+        /// from its origin along the screen's up, in world units.
+        /// </summary>
+        public static void DrawnExtent(SpriteRenderer body, out float bottom, out float top)
+        {
+            bottom = -0.5f; top = 0.5f;
+            if (body == null || body.sprite == null) return;
+            bottom = float.MaxValue; top = float.MinValue;
+            foreach (Vector2 v in body.sprite.vertices) { bottom = Mathf.Min(bottom, v.y); top = Mathf.Max(top, v.y); }
+            bottom *= body.transform.lossyScale.y;
+            top *= body.transform.lossyScale.y;
+        }
+
         /// <summary>Pull a point towards the camera so a camera-facing ground quad isn't cut by the floor.</summary>
         public static Vector3 Lift(Vector3 p, float amount)
         {

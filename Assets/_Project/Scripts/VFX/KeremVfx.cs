@@ -5,15 +5,21 @@ using UnityEngine;
 namespace CBuilding.VFX
 {
     /// <summary>
-    /// Kerem's visuals (art in Art/Sprites/VFX/Kerem, drawn by Tools/KeremArt). All cosmetic, on every client.
-    ///   - Primary, Show Your Weakness: a snap of light at his casting hand for each volley (K01).
-    /// Effects are authored facing east; <see cref="PixelFxSprite.SetDirection"/> aims them.
+    /// Kerem's own visuals, at his casting hand (art in Art/Sprites/VFX/Kerem, drawn by Tools/KeremArt). All cosmetic, on
+    /// every client. The primary, Show Your Weakness:
+    ///   - a snap of light for each volley (K01);
+    ///   - power gathering while a press turns into a hold (K06);
+    ///   - for the player himself, the area around the cursor that Seize grabs (K07).
+    /// The seal under marked enemies is <see cref="KeremSigilVfx"/>, seized enemies are <see cref="KeremSeizeVfx"/> and the
+    /// bolts are on their own prefab (PF_Kerem_Shard).
     /// </summary>
-    [RequireComponent(typeof(HeroController))]
+    [RequireComponent(typeof(HeroController), typeof(KeremBasicAttackController))]
     public class KeremVfx : MonoBehaviour
     {
         [Header("Primary - Show Your Weakness")]
         [SerializeField] private PixelFxSprite castFlickFx;
+        [SerializeField] private PixelFxSprite seizeChargeFx;
+        [SerializeField] private KeremSeizeArea seizeAreaFx;
 
         [Header("Casting hand, in sprite pixels from the sprite's centre")]
         [SerializeField] private Vector2 handSouth = new(-14f, -16f);
@@ -26,31 +32,70 @@ namespace CBuilding.VFX
         [SerializeField] private float lift = 0.6f;
 
         private HeroController _hero;
+        private KeremBasicAttackController _attack;
         private IsometricSprite8Dir _facing;
         private SpriteRenderer _body;
+        private PixelFxSprite _charge;
+        private KeremSeizeArea _area;
 
         private void Awake()
         {
             _hero = GetComponent<HeroController>();
+            _attack = GetComponent<KeremBasicAttackController>();
             _facing = GetComponentInChildren<IsometricSprite8Dir>();
             _body = VfxBodies.BodyOf(gameObject);
         }
 
-        private void OnEnable() => _hero.OnAttackSwing += PlayCastFlick;
-        private void OnDisable() => _hero.OnAttackSwing -= PlayCastFlick;
-
-        private void PlayCastFlick(Vector3 direction)
+        private void OnEnable()
         {
-            PixelFxSprite fx = PixelFxSprite.Spawn(castFlickFx, VfxBodies.Lift(HandPoint(), lift), direction);
-            if (fx == null) return;
-            // Casting away from the camera, his hand is on the far side of his body.
-            bool behind = _facing != null && _facing.CurrentDirection == FacingDirection8.N && _body != null;
-            VfxBodies.SetOrder(fx, behind ? _body.sortingOrder - 1 : 104);
-            fx.transform.SetParent(transform, true); // stays on the hand if he is running
+            _hero.OnAttackSwing += PlayCastFlick;
+            _attack.OnChargeBegan += PlayCharge;
         }
 
+        private void OnDisable()
+        {
+            _hero.OnAttackSwing -= PlayCastFlick;
+            _attack.OnChargeBegan -= PlayCharge;
+            if (_area != null) Destroy(_area.gameObject);
+        }
+
+        private void PlayCastFlick(Vector3 direction) => SpawnAtHand(castFlickFx, direction);
+
+        private void PlayCharge(float seconds)
+        {
+            if (_charge != null) Destroy(_charge.gameObject);
+            _charge = SpawnAtHand(seizeChargeFx, Vector3.zero);
+            if (_charge != null) _charge.SetDuration(seconds);
+        }
+
+        private void LateUpdate()
+        {
+            if (!_attack.IsSpawned || !_attack.IsOwner) return;
+
+            // Let go before the hold began: it was a tap after all.
+            float held = _attack.LocalHoldTime;
+            if (_charge != null && !_attack.IsCharging && held < 0f) Destroy(_charge.gameObject);
+
+            // Once the hold begins the grabbed set is locked, so with nothing seized the ring has nothing left to say.
+            bool show = _hero.IsAlive && (_attack.IsCharging || (held >= 0f && (held < 0.25f || _attack.GrabbedIds.Count > 0)));
+            if (show && _area == null && seizeAreaFx != null) _area = Instantiate(seizeAreaFx);
+            if (_area != null) _area.Show(show, _hero.AimPoint, _attack.GrabRadius);
+        }
+
+        private PixelFxSprite SpawnAtHand(PixelFxSprite prefab, Vector3 direction)
+        {
+            PixelFxSprite fx = PixelFxSprite.Spawn(prefab, VfxBodies.Lift(HandPoint(), lift), direction);
+            if (fx == null) return null;
+            VfxBodies.SetOrder(fx, HandIsBehind && _body != null ? _body.sortingOrder - 1 : 104);
+            fx.transform.SetParent(transform, true); // stays on the hand if he is running
+            return fx;
+        }
+
+        /// <summary>Casting away from the camera, his hand is on the far side of his body.</summary>
+        public bool HandIsBehind => _facing != null && _facing.CurrentDirection == FacingDirection8.N;
+
         /// <summary>Where his casting hand is drawn on the current facing.</summary>
-        private Vector3 HandPoint()
+        public Vector3 HandPoint()
         {
             if (_body == null || _body.sprite == null) return transform.position;
 

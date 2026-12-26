@@ -23,6 +23,11 @@ namespace CBuilding.VFX
         [SerializeField] private PixelFxSprite end;
         [Tooltip("Play the hit on the target's body (its sprite's centre) instead of where the projectile touched it.")]
         [SerializeField] private bool hitOnTargetBody;
+        [Tooltip("Play the hit where the projectile's path crosses the target's body, and the end at the front of the last " +
+                 "target's body. For projectiles whose hit radius is much bigger than they look.")]
+        [SerializeField] private bool hitOnPath;
+        [Tooltip("Skip the hit effect on the last target, where only the end effect should play (Kerem: pierce, then shatter).")]
+        [SerializeField] private bool hitOnlyWhenPiercing;
         [Tooltip("Screen shake on every client near the throw (Bahadır's Form 0). 0 = none.")]
         [Min(0f)] [SerializeField] private float spawnShake;
         [Tooltip("Only cameras within this distance of the throw shake.")]
@@ -47,21 +52,31 @@ namespace CBuilding.VFX
             if (flightVisual != null) flightVisual.SetDirection(transform.forward);
         }
 
-        /// <summary>Server: the projectile went through an enemy at this point.</summary>
-        public void ServerPlayHit(Vector3 position, GameObject target = null)
+        /// <summary>Server: the projectile hit an enemy at this point. last: it ends here instead of going through.</summary>
+        public void ServerPlayHit(Vector3 position, GameObject target = null, bool last = false)
         {
-            if (hit == null) return;
+            if (hit == null || (last && hitOnlyWhenPiercing)) return;
             if (hitOnTargetBody && target != null)
             {
                 var body = target.GetComponentInChildren<SpriteRenderer>();
                 if (body != null) position = body.transform.position;
             }
+            if (hitOnPath) position = OnPath(target, 0f);
             PlayHitClientRpc(position, transform.forward);
         }
 
-        /// <summary>Server: the projectile is about to despawn at this point.</summary>
-        public void ServerPlayEnd(Vector3 position)
+        /// <summary>Where the flight path passes the target, stopping this far before its middle.</summary>
+        private Vector3 OnPath(GameObject target, float before)
         {
+            if (target == null) return transform.position;
+            Vector3 dir = transform.forward;
+            return transform.position + dir * Mathf.Max(0f, Vector3.Dot(target.transform.position - transform.position, dir) - before);
+        }
+
+        /// <summary>Server: the projectile is about to despawn at this point (lastTarget: because it hit this one).</summary>
+        public void ServerPlayEnd(Vector3 position, GameObject lastTarget = null)
+        {
+            if (hitOnPath && lastTarget != null) position = OnPath(lastTarget, 0.2f);
             if (flightVisual != null) flightVisual.gameObject.SetActive(false);
             if (end != null) PlayEndClientRpc(position, transform.forward);
         }

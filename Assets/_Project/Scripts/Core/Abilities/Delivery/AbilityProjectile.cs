@@ -157,10 +157,10 @@ namespace CBuilding.Abilities.Delivery
                 if (hostile)
                 {
                     _enemiesPierced++;
-                    if (_vfx != null) _vfx.ServerPlayHit(hitPoint, root);
+                    if (_vfx != null) _vfx.ServerPlayHit(hitPoint, root, _hitsLeft <= 1);
                     if (--_hitsLeft <= 0)
                     {
-                        Detonate();
+                        Detonate(lastTarget: root);
                         return;
                     }
                 }
@@ -168,7 +168,7 @@ namespace CBuilding.Abilities.Delivery
         }
 
         /// <summary>Optional AoE (explosionRadius) around the current position, then despawn.</summary>
-        private void Detonate(bool explode = true)
+        private void Detonate(bool explode = true, GameObject lastTarget = null)
         {
             if (explode && _settings != null && _settings.explosionRadius > 0f)
             {
@@ -190,7 +190,7 @@ namespace CBuilding.Abilities.Delivery
                 // Hook: explosion VFX ClientRpc here.
             }
 
-            if (_vfx != null) _vfx.ServerPlayEnd(transform.position);
+            if (_vfx != null) _vfx.ServerPlayEnd(transform.position, lastTarget);
             _settings = null; // stop simulating even if despawn is deferred a frame
             if (NetworkObject.IsSpawned) NetworkObject.Despawn(true);
         }
