@@ -41,6 +41,18 @@ namespace CBuilding.VFX
         private SpriteRenderer _body;
         private PixelFxSprite _charge;
         private KeremSeizeArea _area;
+        private KeremUltimateController _ultimate;
+        private Vector3 _toFeet;
+        private bool _measured;
+
+        /// <summary>His trails: smoke and burning floor.</summary>
+        public KeremStamps Stamps { get; private set; }
+
+        /// <summary>Ultimate Mode: his bolts, orb, thread and explosions burn (K39, K40).</summary>
+        public bool InUltimateMode => _ultimate != null && _ultimate.IsSpawned && _ultimate.NetInMode.Value;
+
+        /// <summary>The floor, as drawn, under a point at his height (his position is in the middle of his body).</summary>
+        public Vector3 OnFloor(Vector3 point) => new Vector3(point.x, transform.position.y, point.z) + _toFeet;
 
         private void Awake()
         {
@@ -48,6 +60,8 @@ namespace CBuilding.VFX
             _attack = GetComponent<KeremBasicAttackController>();
             _facing = GetComponentInChildren<IsometricSprite8Dir>();
             _body = VfxBodies.BodyOf(gameObject);
+            _ultimate = GetComponent<KeremUltimateController>();
+            Stamps = GetComponent<KeremStamps>();
         }
 
         private void OnEnable()
@@ -77,6 +91,11 @@ namespace CBuilding.VFX
 
         private void LateUpdate()
         {
+            if (!_measured) // once, standing: the sprite hops during his ultimate
+            {
+                _toFeet = VfxBodies.ToDrawnFeet(_body, transform);
+                _measured = _toFeet != Vector3.zero;
+            }
             if (!_attack.IsSpawned || !_attack.IsOwner) return;
 
             // Let go before the hold began: it was a tap after all.

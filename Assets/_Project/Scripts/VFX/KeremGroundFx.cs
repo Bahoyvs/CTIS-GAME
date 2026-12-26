@@ -9,12 +9,14 @@ namespace CBuilding.VFX
     /// thread (K28) and the crystal wave of the push (K29). He can aim anywhere, so they are drawn into a texture at the
     /// real angle, line length and distance to the wall instead of being turned: pixels stay square and floor art stays
     /// flat on the floor. A port of Tools/KeremArt/fx/converge-*.js; change the drawing there first, then here.
+    /// Also round Kerem himself, at the skills' real reach: Convergence's sweep of arcs and streams, and the ring that runs out
+    /// to the edge of the ultimate's landing and explosion; and the ribbon of fire along his leap (K34), which follows him.
     /// Coordinates are pixels (64 = 1 unit): a = along the aim from the middle of the line, s = to its left, h = height.
     /// </summary>
     [RequireComponent(typeof(SpriteRenderer))]
     public class KeremGroundFx : MonoBehaviour
     {
-        public enum Shape { Preview, Pull, Line, Push }
+        public enum Shape { Preview, Pull, Line, Push, Sweep, Shock, Streak }
 
         private const float PixelsPerUnit = 64f, Fps = 30f, Tau = Mathf.PI * 2f, Body = 48f;
 
@@ -41,8 +43,12 @@ namespace CBuilding.VFX
         private float _len, _travel = 56f, _stop = float.PositiveInfinity, _cos = 1f, _sin, _tiltFloor, _tiltHeight;
         private float _time, _speed = 1f, _alpha;
         private bool _shown;
+        private float[] _passed; // the leap: the frame he passed each pixel of the way
+        private int _head = -1;
+        private float _hop, _headTime;
 
-        private int Frames => shape switch { Shape.Preview => 24, Shape.Pull => 11, Shape.Line => 6, _ => 14 };
+        private int Frames => shape switch { Shape.Preview => 24, Shape.Pull => 11, Shape.Line => 6, Shape.Sweep => 18, Shape.Shock => 13, Shape.Streak => int.MaxValue, _ => 14 };
+        private bool AroundHim => shape is Shape.Sweep or Shape.Shock;
 
         private void Awake()
         {
@@ -74,6 +80,35 @@ namespace CBuilding.VFX
             fx.Place(middle, dir, length, wall);
             fx.Redraw(0);
             return fx;
+        }
+
+        /// <summary>A one-shot round a point, as big as it really reaches.</summary>
+        public static KeremGroundFx PlayRound(KeremGroundFx prefab, Vector3 centre, float radius, Vector3 dir = default)
+            => radius <= 0f ? null : Play(prefab, centre, dir == default ? Vector3.right : dir, radius * 2f, float.PositiveInfinity);
+
+        /// <summary>The ribbon of fire along a leap over the floor. It only burns as far as SetHead says he has come.</summary>
+        public static KeremGroundFx PlayStreak(KeremGroundFx prefab, Vector3 from, Vector3 to, float hop)
+        {
+            if (prefab == null) return null;
+            KeremGroundFx fx = Instantiate(prefab);
+            fx._alpha = 1f;
+            fx._hop = hop * PixelsPerUnit;
+            fx.Place((from + to) * 0.5f, (to - from).normalized, (to - from).magnitude, float.PositiveInfinity);
+            fx._passed = new float[Mathf.CeilToInt(fx._len) + 1];
+            for (int i = 0; i < fx._passed.Length; i++) fx._passed[i] = float.PositiveInfinity;
+            return fx;
+        }
+
+        /// <summary>The leap: how far he has come, 0..1 of the way.</summary>
+        public void SetHead(float progress)
+        {
+            if (_passed == null) return;
+            int to = Mathf.Min(_passed.Length - 1, Mathf.FloorToInt(progress * _len));
+            if (to <= _head) return;
+            float now = _time * Fps;
+            for (int i = _head + 1; i <= to; i++) _passed[i] = Mathf.Lerp(_headTime, now, (i - _head) / (float)(to - _head));
+            _head = to;
+            _headTime = now;
         }
 
         /// <summary>The lane guide: call every frame.</summary>
@@ -113,7 +148,7 @@ namespace CBuilding.VFX
                 if (!_renderer.enabled) return;
                 frame %= Frames;
             }
-            else if (frame >= Frames)
+            else if (frame >= Frames || (_passed != null && frame > _headTime + StreakLife + 2f))
             {
                 Destroy(gameObject);
                 return;
@@ -134,6 +169,9 @@ namespace CBuilding.VFX
                 case Shape.Preview: DrawPreview(frame); break;
                 case Shape.Pull: DrawPull(frame); break;
                 case Shape.Line: DrawLine(frame); break;
+                case Shape.Sweep: DrawSweep(frame); break;
+                case Shape.Shock: DrawShock(frame); break;
+                case Shape.Streak: DrawStreak(frame); break;
                 default: DrawPush(frame); break;
             }
             _texture.SetPixels32(_out);
@@ -151,6 +189,12 @@ namespace CBuilding.VFX
             float c = turns ? 1f : Mathf.Abs(_cos), n = turns ? 1f : Mathf.Abs(_sin);
             _cx = Mathf.CeilToInt(along * c + side * n) + 4;
             _cy = Mathf.CeilToInt((along * n + side * c) * _tiltFloor) + (turns ? 4 : 64);
+            if (AroundHim) { _cx = Mathf.CeilToInt(len * 0.5f) + 12; _cy = Mathf.CeilToInt(len * 0.5f * _tiltFloor) + 12; }
+            else if (shape == Shape.Streak)
+            {
+                _cx = Mathf.CeilToInt(len * 0.5f * c) + 80;
+                _cy = Mathf.CeilToInt(len * 0.5f * n * _tiltFloor + (40f + _hop) * _tiltHeight) + 80;
+            }
             _w = _cx * 2 + 1;
             _h = _cy * 2 + 1;
             _ink = new Color32[_w * _h];
@@ -359,6 +403,113 @@ namespace CBuilding.VFX
             Flush(PushGlow[f]);
         }
 
+        private void DrawSweep(int f)
+        {
+            const float open = 0.62f, turn = Mathf.PI - open;
+            float reach = _len * 0.5f, fold = Mathf.Pow(Mathf.Clamp01((f + 1) / 8.5f), 1.6f), on = OutCubic((f + 1) / 6f), off = Smooth((f - 6) / 11f);
+            int late = Mathf.Max(0, f - 7);
+            foreach (int s in Sides)
+            {
+                Vector2 P(float r, float v) { float a = Mathf.PI - v * turn; return G(Mathf.Cos(a) * r, s * Mathf.Sin(a) * r); }
+                for (int k = 0; k < 3; k++)
+                {
+                    float r = reach * Mathf.Lerp(SweepArcs[k].from, SweepArcs[k].to, fold);
+                    int c = Mathf.Max(2, SweepArcs[k].color + (f > 1 && f < 8 ? 1 : 0) - (late > 6 ? 1 : 0)), wide = SweepArcs[k].wide;
+                    for (int d = 0; d < wide; d++)
+                        Path(v => P(r - d * 1.3f, v), Mathf.CeilToInt(r * 3.2f), v => v < off * 1.04f || v > on ? -1 : v > on - 0.05f && on < 1f ? 6 : d == wide - 1 ? c - 1 : c, SweepArcs[k].alpha);
+                }
+                for (int lane = 0; lane < 2; lane++)
+                {
+                    float r = reach * (lane == 0 ? Mathf.Lerp(0.82f, 0.71f, fold) : Mathf.Lerp(0.49f, 0.42f, fold)), at = r + 0.6f;
+                    for (int i = 0; i < 4; i++)
+                    {
+                        float q = (f + 1.5f) / 15f * 1.25f - i * 0.27f + 0.36f - lane * 0.13f, head = 1.02f * Smooth(q), tail = Mathf.Max(0f, head - 0.2f - 0.06f * i);
+                        if (q <= 0.02f || q >= 1.12f) continue;
+                        float gone = Mathf.Clamp01((q - 0.94f) / 0.18f), from = tail + (head - tail) * gone;
+                        for (int d = 0; d < 2; d++) Path(v => P(r + d * 1.3f, from + (head - from) * v), Mathf.CeilToInt(r), v => v > 0.86f ? 6 : v > 0.6f ? 5 : v > 0.3f ? 4 : 3, 0.9f);
+                        if (gone >= 0.6f) continue;
+                        float px = 1f / (at * turn);
+                        Vector2 tip = P(at, head + 15f * px), back = P(at, head - 3f * px);
+                        Tri(tip, back, P(at + 7f, head - 9f * px), 6, 1f);
+                        Tri(tip, back, P(at - 7f, head - 9f * px), 4, 1f);
+                    }
+                }
+            }
+            Flush(SweepGlow[f]);
+        }
+
+        private void DrawShock(int f)
+        {
+            float full = _len * 0.5f, r = full * (0.25f + 0.75f * OutCubic((f + 1) / 8f)), torn = f < 6 ? 0f : (f - 5) / 8f;
+            int col = f < 3 ? 6 : f < 6 ? 5 : f < 9 ? 4 : 3;
+            Vector2 On(float d, float a) => G(Mathf.Cos(a) * d, Mathf.Sin(a) * d);
+            for (int d = 0; d < (f < 4 ? 3 : f < 8 ? 2 : 1); d++)
+                Path(v => On(r - d * 1.4f, v * Tau), Mathf.CeilToInt(r * 8f), v => v * 24f % 1f < torn ? -1 : Mathf.Max(1, col - d));
+            for (int i = 0; i < 48 && f < 10; i++)
+            {
+                float a = (i + 0.5f) / 48f * Tau, l = (i % 2 == 1 ? 0.05f : 0.1f) * full * (1f - f / 13f);
+                Path(v => On(r - 7f - l * v, a), Mathf.CeilToInt(l) + 2, v => Mathf.Max(1, col - (v < 0.4f ? 1 : 2)), 0.8f);
+            }
+            Flush(0.36f * (1f - f / 13f));
+        }
+
+        private const float StreakLife = 18f;
+
+        private void DrawStreak(int f)
+        {
+            if (_head < 0) return;
+            Vector2 At(float s) { float v = s / _len; return G(s - _len * 0.5f, 0f, 40f + _hop * 4f * v * (1f - v)); }
+            float Age(float s) => f + 1 - _passed[Mathf.Clamp(Mathf.FloorToInt(s), 0, _passed.Length - 1)];
+            Vector2 back = -Direction().normalized;
+            int n = Mathf.FloorToInt(_len / 9f);
+            for (int i = 0; i < n; i++)
+            {
+                var r = new Rnd((uint)(194 + i));
+                float s = (i + 0.5f) * 9f, a = Age(s), big = i % 3 != 0 ? r.Next(0.45f, 0.8f) : r.Next(1f, 1.4f), ph = r.Next(0f, 1f), late = r.Next(0f, 4f), side = r.Next(-0.35f, 1f), curl = r.Next(-0.5f, 0.5f);
+                if (s > _head || a < 1f || a > StreakLife) continue;
+                float u = a / StreakLife, sweep = 1.15f * (1f - Mathf.Clamp01((a - 2f) / 9f)) + 0.12f;
+                float l = (a < 4f ? 20f + 9f * a : 56f * Mathf.Pow(1f - Mathf.Clamp01((u - 0.2f) / 0.7f), 0.75f)) * big, w = (8.5f * Mathf.Pow(1f - u, 0.7f) + 0.6f) * (0.6f + 0.4f * big);
+                if (l < 4f) continue;
+                Vector2 root = At(s), d = (back * sweep - new Vector2(0f, a < 6f ? side * 0.62f : 0.62f + 0.3f * u)).normalized;
+                float torn = Mathf.Clamp01((a - 5f - late) / 7f) * 0.6f, rise = a > 6f ? (a - 6f) * 1.1f : 0f;
+                for (float t = torn * l; t <= l; t += 0.7f)
+                {
+                    float v = t / l, half = w * Mathf.Min(1f, (v - torn) * 6f + 0.35f) * Mathf.Pow(1f - v, 0.75f), off = (curl * v * v + Mathf.Sin((v * 0.9f - a * 0.12f + ph) * Tau) * 0.1f * v) * l * 0.5f;
+                    float cx = root.x + d.x * t - d.y * off, cy = root.y + d.y * t + d.x * off - rise;
+                    for (float q = -half; q <= half; q += 0.7f)
+                    {
+                        float e = Mathf.Abs(q) / Mathf.Max(1f, half);
+                        int c = a < 4f ? (e < 0.6f && v < 0.55f ? 6 : e < 0.85f && v < 0.8f ? 5 : 4)
+                            : a < 7f ? (e < 0.4f && v < 0.3f ? 6 : e < 0.65f && v < 0.6f ? 5 : e < 0.88f ? 4 : 3)
+                            : a < 11f ? (e < 0.5f && v < 0.6f ? 4 : e < 0.85f ? 3 : 2) : e < 0.5f ? 3 : 2;
+                        Px(cx - d.y * q, cy + d.x * q, c, a > 12f ? 0.85f : 1f);
+                    }
+                }
+            }
+            for (int d = -4; d <= 4; d++) // the white core, three frames, then a thin line for three more
+            {
+                int wide = Mathf.Abs(d);
+                Path(v => At(v * _head) + new Vector2(0f, d), Mathf.CeilToInt(_len * 1.4f), v =>
+                {
+                    float a = Age(v * _head), w = Mathf.Min(4.5f, 1f + a * 1.5f);
+                    return a < 4f ? (wide > w ? -1 : wide > w - 1.2f ? 5 : 6) : a < 7f && wide < (a < 5.5f ? 2 : 1) ? 5 : -1;
+                });
+            }
+            for (int i = 0; i < _len / 9f; i++) // embers
+            {
+                var r = new Rnd((uint)(62 + i * 5));
+                float s = r.Next(0f, _len), a = Age(s) - r.Next(3f, 8f), dx = r.Next(-9f, 9f), up = r.Next(14f, 38f), dy = r.Next(-8f, 8f), q = a / 9f;
+                if (a < 0f || a > 9f || s > _head) continue;
+                Vector2 p = At(s) + new Vector2(dx * q, dy - up * q);
+                int c = q < 0.35f ? 5 : q < 0.65f ? 4 : 3;
+                Px(p.x, p.y, c);
+                if (q < 0.55f) { Px(p.x + 1f, p.y, c); Px(p.x, p.y + 1f, 3); }
+            }
+            Flush(0.4f * (1f - Mathf.Clamp01((f - _headTime) / StreakLife)));
+        }
+
+        private static readonly (float from, float to, int color, int wide, float alpha)[] SweepArcs = { (0.985f, 0.86f, 4, 3, 0.9f), (0.66f, 0.57f, 3, 2, 0.75f), (0.32f, 0.27f, 4, 2, 0.85f) };
+        private static readonly float[] SweepGlow = { 0.16f, 0.24f, 0.3f, 0.32f, 0.32f, 0.32f, 0.3f, 0.28f, 0.25f, 0.22f, 0.19f, 0.16f, 0.13f, 0.1f, 0.08f, 0.06f, 0.04f, 0.02f };
         private static readonly int[] Sides = { -1, 1 };
         private static readonly float[] GridLines = { 34f, 74f, 118f, 160f };
         private static readonly float[] PullGlow = { 0.1f, 0.16f, 0.2f, 0.24f, 0.26f, 0.28f, 0.3f, 0.3f, 0.2f, 0.12f, 0.05f };

@@ -1,0 +1,475 @@
+fileFormatVersion: 2
+guid: 9e9d1e9bd8244e0ab27fcda1037f4fa9
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 64
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: sing-pyre-out_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 118
+        width: 180
+        height: 118
+      alignment: 9
+      pivot: {x: 0.5027777777777778, y: 0.43644067796610164}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f3e461ddcb8b91d20800000000000000
+      internalID: 2829180522998906693
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-pyre-out_1
+      rect:
+        serializedVersion: 2
+        x: 180
+        y: 118
+        width: 180
+        height: 118
+      alignment: 9
+      pivot: {x: 0.5027777777777778, y: 0.43644067796610164}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0dce64f8b9dfc1ed0800000000000000
+      internalID: 1880215532870510190
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-pyre-out_2
+      rect:
+        serializedVersion: 2
+        x: 360
+        y: 118
+        width: 180
+        height: 118
+      alignment: 9
+      pivot: {x: 0.5027777777777778, y: 0.43644067796610164}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 22ef90f10ec1ccc10800000000000000
+      internalID: 1220882561100370318
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-pyre-out_3
+      rect:
+        serializedVersion: 2
+        x: 540
+        y: 118
+        width: 180
+        height: 118
+      alignment: 9
+      pivot: {x: 0.5027777777777778, y: 0.43644067796610164}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dbeea6b067ca39250800000000000000
+      internalID: 497101291408049648
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-pyre-out_4
+      rect:
+        serializedVersion: 2
+        x: 720
+        y: 118
+        width: 180
+        height: 118
+      alignment: 9
+      pivot: {x: 0.5027777777777778, y: 0.43644067796610164}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9cbfa913b8d6bbe10800000000000000
+      internalID: 2942289150224888119
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-pyre-out_5
+      rect:
+        serializedVersion: 2
+        x: 900
+        y: 118
+        width: 180
+        height: 118
+      alignment: 9
+      pivot: {x: 0.5027777777777778, y: 0.43644067796610164}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3bab53255bebca830800000000000000
+      internalID: 4340193332659781948
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-pyre-out_6
+      rect:
+        serializedVersion: 2
+        x: 1080
+        y: 118
+        width: 180
+        height: 118
+      alignment: 9
+      pivot: {x: 0.5027777777777778, y: 0.43644067796610164}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ae21d49897e2af840800000000000000
+      internalID: 3727889652669007774
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-pyre-out_7
+      rect:
+        serializedVersion: 2
+        x: 1260
+        y: 118
+        width: 180
+        height: 118
+      alignment: 9
+      pivot: {x: 0.5027777777777778, y: 0.43644067796610164}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 664ed5afbc36f74b0800000000000000
+      internalID: 1417950854253743148
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-pyre-out_8
+      rect:
+        serializedVersion: 2
+        x: 1440
+        y: 118
+        width: 180
+        height: 118
+      alignment: 9
+      pivot: {x: 0.5027777777777778, y: 0.43644067796610164}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 43f4e16a4c583ed40800000000000000
+      internalID: 4353564370767399230
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-pyre-out_9
+      rect:
+        serializedVersion: 2
+        x: 1620
+        y: 118
+        width: 180
+        height: 118
+      alignment: 9
+      pivot: {x: 0.5027777777777778, y: 0.43644067796610164}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 791536cc9444cb530800000000000000
+      internalID: 463920537560991693
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-pyre-out_10
+      rect:
+        serializedVersion: 2
+        x: 1800
+        y: 118
+        width: 180
+        height: 118
+      alignment: 9
+      pivot: {x: 0.5027777777777778, y: 0.43644067796610164}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ac6fb66da6e32b430800000000000000
+      internalID: 4090077741238269984
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-pyre-out_11
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 180
+        height: 118
+      alignment: 9
+      pivot: {x: 0.5027777777777778, y: 0.43644067796610164}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 93a98663d1e5e5ad0800000000000000
+      internalID: 3867110360071129120
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-pyre-out_12
+      rect:
+        serializedVersion: 2
+        x: 180
+        y: 0
+        width: 180
+        height: 118
+      alignment: 9
+      pivot: {x: 0.5027777777777778, y: 0.43644067796610164}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e5e0be2020584c540800000000000000
+      internalID: 4492488794289035591
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-pyre-out_13
+      rect:
+        serializedVersion: 2
+        x: 360
+        y: 0
+        width: 180
+        height: 118
+      alignment: 9
+      pivot: {x: 0.5027777777777778, y: 0.43644067796610164}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bed6130a5b9a5d340800000000000000
+      internalID: 4102436160350066354
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-pyre-out_14
+      rect:
+        serializedVersion: 2
+        x: 540
+        y: 0
+        width: 180
+        height: 118
+      alignment: 9
+      pivot: {x: 0.5027777777777778, y: 0.43644067796610164}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 170781c373e71e370800000000000000
+      internalID: 2636819003040753540
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      sing-pyre-out_0: 2829180522998906693
+      sing-pyre-out_1: 1880215532870510190
+      sing-pyre-out_2: 1220882561100370318
+      sing-pyre-out_3: 497101291408049648
+      sing-pyre-out_4: 2942289150224888119
+      sing-pyre-out_5: 4340193332659781948
+      sing-pyre-out_6: 3727889652669007774
+      sing-pyre-out_7: 1417950854253743148
+      sing-pyre-out_8: 4353564370767399230
+      sing-pyre-out_9: 463920537560991693
+      sing-pyre-out_10: 4090077741238269984
+      sing-pyre-out_11: 3867110360071129120
+      sing-pyre-out_12: 4492488794289035591
+      sing-pyre-out_13: 4102436160350066354
+      sing-pyre-out_14: 2636819003040753540
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

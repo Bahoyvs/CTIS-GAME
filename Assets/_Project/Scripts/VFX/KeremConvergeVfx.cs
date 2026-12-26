@@ -45,6 +45,8 @@ namespace CBuilding.VFX
 
         [SerializeField] private KeremGroundFx previewFx;
         [SerializeField] private KeremGroundFx pullFx;
+        [Tooltip("The arcs on the floor round him that show what he sweeps together.")]
+        [SerializeField] private KeremGroundFx sweepFx;
         [SerializeField] private KeremGroundFx lineFx;
         [SerializeField] private KeremGroundFx pushFx;
         [SerializeField] private PixelFxSprite streakFx;
@@ -162,6 +164,7 @@ namespace CBuilding.VFX
             Vector3 middle = Middle(data, origin, dir);
             _quietUntil = start + pull + push;
 
+            KeremGroundFx.PlayRound(sweepFx, origin + _toFeet, data.pullRadius, dir);
             KeremGroundFx.Play(pullFx, middle, dir, data.lineLength, wall, pull / PullShut);
             int n = landings.Length;
             float spacing = n > 1 ? Mathf.Min(data.maxSpacing, data.lineLength / (n - 1)) : 0f;
@@ -180,6 +183,12 @@ namespace CBuilding.VFX
 
             yield return Until(start + pull - lineLead);
             KeremGroundFx.Play(lineFx, middle, dir, data.lineLength, wall, lineSeconds);
+            if (TryGetComponent(out KeremVfx kerem) && kerem.InUltimateMode) // K39: the thread burns the floor under it
+            {
+                Vector3 half = dir * (data.lineLength * 0.5f);
+                Vector3? last = middle - half;
+                kerem.Stamps.Along(KeremStamps.Kind.Medium, ref last, middle + dir * Mathf.Min(data.lineLength * 0.5f, wall));
+            }
             if (n == 0) yield break;
 
             yield return Until(start + pull);

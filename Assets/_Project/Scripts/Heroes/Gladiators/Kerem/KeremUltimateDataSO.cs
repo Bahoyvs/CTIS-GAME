@@ -45,6 +45,8 @@ namespace CBuilding.Heroes
         public float fillPerMeter = 0.02f;
         [Tooltip("Point Area (castRange 0, large radius) + heavy Damage + Displacement Push.")]
         public ComposedAbilitySO explosionAbility;
+        [Tooltip("The breath between the second press and the explosion, while everything is pulled into him (K42). 0 = at once.")]
+        [Min(0f)] public float explosionWindup = 0.35f;
 
         public override AbilityRuntime CreateRuntime() => new Runtime();
 

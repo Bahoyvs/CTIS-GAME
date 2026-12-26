@@ -62,10 +62,15 @@ namespace CBuilding.VFX
         private readonly List<Wisp> _wisps = new();
         private readonly List<(float time, ulong id, Vector3 at)> _bursts = new();
         private KeremPassiveController _passive;
+        private KeremVfx _kerem;
         private PixelFxSprite _recharge;
         private int _lastBurst;
 
-        private void Awake() => _passive = GetComponent<KeremPassiveController>();
+        private void Awake()
+        {
+            _passive = GetComponent<KeremPassiveController>();
+            _kerem = GetComponent<KeremVfx>();
+        }
 
         private void OnEnable()
         {
@@ -106,6 +111,7 @@ namespace CBuilding.VFX
             fx.transform.localScale = Vector3.one * scale;
             VfxBodies.SetOrder(fx, 100);
             VfxBodies.LiftClear(fx);
+            if (_kerem != null && _kerem.InUltimateMode) _kerem.Stamps.Drop(KeremStamps.Kind.Patch, feet); // K39
         }
 
         private void PlayRecharge()

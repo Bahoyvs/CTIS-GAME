@@ -70,8 +70,8 @@ namespace CBuilding.VFX
         /// <summary>Lift an effect as far as its art reaches below its pivot (at its current scale), so a big ground effect never sinks into the floor.</summary>
         public static void LiftClear(PixelFxSprite fx)
         {
-            if (fx == null || !fx.TryGetComponent(out SpriteRenderer r) || r.sprite == null) return;
-            fx.transform.position = Lift(fx.transform.position, Mathf.Max(0f, -r.sprite.bounds.min.y * fx.transform.lossyScale.y));
+            if (fx == null) return;
+            fx.transform.position = Lift(fx.transform.position, fx.Below * fx.transform.lossyScale.y);
         }
 
         /// <summary>On-screen length of a world-space segment (for sizing tiled beams).</summary>

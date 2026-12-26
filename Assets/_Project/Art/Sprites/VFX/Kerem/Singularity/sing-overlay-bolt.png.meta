@@ -1,0 +1,4546 @@
+fileFormatVersion: 2
+guid: a75bfe1b5f7d4a4eb69d126f8b5742c5
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 64
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: sing-overlay-bolt_0
+      rect:
+        serializedVersion: 2
+        x: 156
+        y: 371
+        width: 26
+        height: 31
+      alignment: 9
+      pivot: {x: 0.5192307692307693, y: 0.532258064516129}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cd121fdd35235e240800000000000000
+      internalID: 2872411755823078212
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-bolt_1
+      rect:
+        serializedVersion: 2
+        x: 54
+        y: 338
+        width: 25
+        height: 30
+      alignment: 9
+      pivot: {x: 0.58, y: 0.5166666666666666}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 78ee1bc7ccc93ddd0800000000000000
+      internalID: 631464431824816823
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-bolt_2
+      rect:
+        serializedVersion: 2
+        x: 81
+        y: 338
+        width: 26
+        height: 30
+      alignment: 9
+      pivot: {x: 0.6346153846153846, y: 0.55}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cb63d9a07cf994030800000000000000
+      internalID: 4314958615120002810
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-bolt_3
+      rect:
+        serializedVersion: 2
+        x: 322
+        y: 214
+        width: 25
+        height: 27
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fe13ecd2872e9b3b0800000000000000
+      internalID: 278210495496335400
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-bolt_4
+      rect:
+        serializedVersion: 2
+        x: 378
+        y: 306
+        width: 25
+        height: 29
+      alignment: 9
+      pivot: {x: 0.58, y: 0.4655172413793104}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fa628f1365aebeaf0800000000000000
+      internalID: 3553326253829702088
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-bolt_5
+      rect:
+        serializedVersion: 2
+        x: 405
+        y: 306
+        width: 24
+        height: 29
+      alignment: 9
+      pivot: {x: 0.6041666666666666, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 353408e35ac0a5170800000000000000
+      internalID: 355595192651958882
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-bolt_6
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 274
+        width: 26
+        height: 29
+      alignment: 9
+      pivot: {x: 0.5192307692307693, y: 0.5344827586206897}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ffc64da815df5ccd0800000000000000
+      internalID: 3462433375164819908
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-bolt_7
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 213
+        width: 25
+        height: 28
+      alignment: 9
+      pivot: {x: 0.58, y: 0.5178571428571428}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6ab1baa72489077e0800000000000000
+      internalID: 2922798573263143054
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-bolt_8
+      rect:
+        serializedVersion: 2
+        x: 28
+        y: 274
+        width: 25
+        height: 29
+      alignment: 9
+      pivot: {x: 0.62, y: 0.5344827586206897}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6ce8400eb0b672f70800000000000000
+      internalID: 1837550585765677446
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-bolt_9
+      rect:
+        serializedVersion: 2
+        x: 27
+        y: 213
+        width: 26
+        height: 28
+      alignment: 9
+      pivot: {x: 0.5192307692307693, y: 0.4464285714285714}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5b9be65f3f4dd9580800000000000000
+      internalID: 525120255875464667
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-bolt_10
+      rect:
+        serializedVersion: 2
+        x: 109
+        y: 338
+        width: 25
+        height: 30
+      alignment: 9
+      pivot: {x: 0.58, y: 0.44999999999999996}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e438456922e167530800000000000000
+      internalID: 703279136135544669
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-bolt_11
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 370
+        width: 26
+        height: 32
+      alignment: 9
+      pivot: {x: 0.6346153846153846, y: 0.453125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 54650681a850b8920800000000000000
+      internalID: 531530783776372611
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-bolt_12
+      rect:
+        serializedVersion: 2
+        x: 349
+        y: 214
+        width: 28
+        height: 27
+      alignment: 9
+      pivot: {x: 0.5535714285714286, y: 0.38888888888888884}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3d1a3d422e6bf7740800000000000000
+      internalID: 267706466061889217
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-bolt_13
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 50
+        width: 28
+        height: 23
+      alignment: 9
+      pivot: {x: 0.625, y: 0.4130434782608695}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0fee61cf437b78f90800000000000000
+      internalID: 2979125286762098863
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-bolt_14
+      rect:
+        serializedVersion: 2
+        x: 273
+        y: 185
+        width: 28
+        height: 26
+      alignment: 9
+      pivot: {x: 0.6607142857142857, y: 0.3653846153846154}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c54e99613c5d7fd90800000000000000
+      internalID: 2110295874055826975
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-bolt_15
+      rect:
+        serializedVersion: 2
+        x: 379
+        y: 214
+        width: 24
+        height: 27
+      alignment: 9
+      pivot: {x: 0.5625, y: 0.38888888888888884}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8ce6215c32c4a19f0800000000000000
+      internalID: 1865738610174473262
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-bolt_16
+      rect:
+        serializedVersion: 2
+        x: 55
+        y: 274
+        width: 23
+        height: 29
+      alignment: 9
+      pivot: {x: 0.5869565217391305, y: 0.3620689655172413}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 128aaf14bfa919390800000000000000
+      internalID: 3651567802606019985
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-bolt_17
+      rect:
+        serializedVersion: 2
+        x: 184
+        y: 371
+        width: 23
+        height: 31
+      alignment: 9
+      pivot: {x: 0.6739130434782609, y: 0.33870967741935487}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1d503e69fd828c4e0800000000000000
+      internalID: 3386300333005963308
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-bolt_18
+      rect:
+        serializedVersion: 2
+        x: 303
+        y: 185
+        width: 29
+        height: 26
+      alignment: 9
+      pivot: {x: 0.5689655172413793, y: 0.4423076923076923}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ae248a31d7e29a5a0800000000000000
+      internalID: 282591484247997560
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-bolt_19
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 129
+        width: 29
+        height: 25
+      alignment: 9
+      pivot: {x: 0.6379310344827587, y: 0.38}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7f15ab52bd6d1d2f0800000000000000
+      internalID: 864630545310408584
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-bolt_20
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 184
+        width: 30
+        height: 27
+      alignment: 9
+      pivot: {x: 0.6833333333333333, y: 0.38888888888888884}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ecac7e8af8086a570800000000000000
+      internalID: 777047449051543977
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-bolt_21
+      rect:
+        serializedVersion: 2
+        x: 136
+        y: 338
+        width: 24
+        height: 30
+      alignment: 9
+      pivot: {x: 0.5625, y: 0.3833333333333333}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 01557018d154c7a40800000000000000
+      internalID: 44936574470629374
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-bolt_22
+      rect:
+        serializedVersion: 2
+        x: 28
+        y: 370
+        width: 23
+        height: 32
+      alignment: 9
+      pivot: {x: 0.5869565217391305, y: 0.359375}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e44707bcf17f14e90800000000000000
+      internalID: 4112607067466412376
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-bolt_23
+      rect:
+        serializedVersion: 2
+        x: 53
+        y: 370
+        width: 23
+        height: 32
+      alignment: 9
+      pivot: {x: 0.6739130434782609, y: 0.359375}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eb9886d785486a6a0800000000000000
+      internalID: 2174642105948000452
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-bolt_24
+      rect:
+        serializedVersion: 2
+        x: 126
+        y: 50
+        width: 31
+        height: 23
+      alignment: 9
+      pivot: {x: 0.6290322580645161, y: 0.3695652173913043}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b45741aad2aee4790800000000000000
+      internalID: 3313883424927788880
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-bolt_25
+      rect:
+        serializedVersion: 2
+        x: 31
+        y: 129
+        width: 31
+        height: 25
+      alignment: 9
+      pivot: {x: 0.6612903225806451, y: 0.33999999999999997}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 845f676fe88194d70800000000000000
+      internalID: 4162165997246897528
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-bolt_26
+      rect:
+        serializedVersion: 2
+        x: 321
+        y: 25
+        width: 28
+        height: 22
+      alignment: 9
+      pivot: {x: 0.6607142857142857, y: 0.34090909090909094}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5322641dcf639c590800000000000000
+      internalID: 2145566405920099996
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-bolt_27
+      rect:
+        serializedVersion: 2
+        x: 162
+        y: 338
+        width: 25
+        height: 30
+      alignment: 9
+      pivot: {x: 0.66, y: 0.3833333333333333}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1a759ec6f3dd6d590800000000000000
+      internalID: 3085458332479610277
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-bolt_28
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 274
+        width: 25
+        height: 29
+      alignment: 9
+      pivot: {x: 0.66, y: 0.3620689655172413}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ed22e518e5efd7ad0800000000000000
+      internalID: 1167888095406393095
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-bolt_29
+      rect:
+        serializedVersion: 2
+        x: 189
+        y: 338
+        width: 24
+        height: 30
+      alignment: 9
+      pivot: {x: 0.6875, y: 0.31666666666666665}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fac6c7e5ac499b240800000000000000
+      internalID: 2339858137820685415
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-bolt_30
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 129
+        width: 30
+        height: 25
+      alignment: 9
+      pivot: {x: 0.6166666666666667, y: 0.33999999999999997}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bce6e4edefd250cf0800000000000000
+      internalID: 4321315577258168105
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-bolt_31
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 76
+        width: 30
+        height: 24
+      alignment: 9
+      pivot: {x: 0.65, y: 0.35416666666666663}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6056b2d5d1dbd3e10800000000000000
+      internalID: 2752555499920231011
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-bolt_32
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 76
+        width: 30
+        height: 24
+      alignment: 9
+      pivot: {x: 0.6833333333333333, y: 0.3125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 562a5f6ca34731fe0800000000000000
+      internalID: 2800024990320204959
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-bolt_33
+      rect:
+        serializedVersion: 2
+        x: 107
+        y: 274
+        width: 22
+        height: 29
+      alignment: 9
+      pivot: {x: 0.6136363636363636, y: 0.39655172413793105}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 21d4bebf7c97f58c0800000000000000
+      internalID: 4011901761505609926
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-bolt_34
+      rect:
+        serializedVersion: 2
+        x: 209
+        y: 371
+        width: 23
+        height: 31
+      alignment: 9
+      pivot: {x: 0.6304347826086957, y: 0.33870967741935487}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b588a4e5ae8706a40800000000000000
+      internalID: 1167523822874739703
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-bolt_35
+      rect:
+        serializedVersion: 2
+        x: 215
+        y: 338
+        width: 24
+        height: 30
+      alignment: 9
+      pivot: {x: 0.6875, y: 0.31666666666666665}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 12acecb274f962b00800000000000000
+      internalID: 1906632321795485105
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-bolt_36
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 129
+        width: 31
+        height: 25
+      alignment: 9
+      pivot: {x: 0.6290322580645161, y: 0.42000000000000004}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 27b80d93b6861fef0800000000000000
+      internalID: 1396795992374448035
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-bolt_37
+      rect:
+        serializedVersion: 2
+        x: 351
+        y: 25
+        width: 29
+        height: 22
+      alignment: 9
+      pivot: {x: 0.6724137931034483, y: 0.43181818181818177}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ac12b3fa164452ea0800000000000000
+      internalID: 2734028063395216246
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-bolt_38
+      rect:
+        serializedVersion: 2
+        x: 92
+        y: 1
+        width: 29
+        height: 21
+      alignment: 9
+      pivot: {x: 0.6379310344827587, y: 0.3571428571428571}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aa4946dbbbcd71de0800000000000000
+      internalID: 4198783141936865038
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-bolt_39
+      rect:
+        serializedVersion: 2
+        x: 131
+        y: 274
+        width: 26
+        height: 29
+      alignment: 9
+      pivot: {x: 0.5961538461538461, y: 0.43103448275862066}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f250542a48d43fdc0800000000000000
+      internalID: 2031766698958886137
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-bolt_40
+      rect:
+        serializedVersion: 2
+        x: 159
+        y: 274
+        width: 26
+        height: 29
+      alignment: 9
+      pivot: {x: 0.5961538461538461, y: 0.3620689655172413}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 26e1802a05bbe4af0800000000000000
+      internalID: 1037735276864473888
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-bolt_41
+      rect:
+        serializedVersion: 2
+        x: 241
+        y: 338
+        width: 25
+        height: 30
+      alignment: 9
+      pivot: {x: 0.58, y: 0.31666666666666665}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 87bae8b0c9f41f2b0800000000000000
+      internalID: 381105871056748621
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-bolt_42
+      rect:
+        serializedVersion: 2
+        x: 159
+        y: 50
+        width: 29
+        height: 23
+      alignment: 9
+      pivot: {x: 0.603448275862069, y: 0.4565217391304348}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 85ae65252c8bc1270800000000000000
+      internalID: 3500390516551583115
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-bolt_43
+      rect:
+        serializedVersion: 2
+        x: 190
+        y: 50
+        width: 29
+        height: 23
+      alignment: 9
+      pivot: {x: 0.603448275862069, y: 0.4130434782608695}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f475615cd3dbde680800000000000000
+      internalID: 2725386978880555694
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-bolt_44
+      rect:
+        serializedVersion: 2
+        x: 221
+        y: 50
+        width: 29
+        height: 23
+      alignment: 9
+      pivot: {x: 0.6724137931034483, y: 0.32608695652173914}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e9ab066b88c556c50800000000000000
+      internalID: 588909966456475475
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-bolt_45
+      rect:
+        serializedVersion: 2
+        x: 268
+        y: 338
+        width: 25
+        height: 30
+      alignment: 9
+      pivot: {x: 0.58, y: 0.41666666666666663}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 00a57291a403fbe10800000000000000
+      internalID: 539638978102292823
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-bolt_46
+      rect:
+        serializedVersion: 2
+        x: 187
+        y: 274
+        width: 27
+        height: 29
+      alignment: 9
+      pivot: {x: 0.6111111111111112, y: 0.3620689655172413}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b9815442236e37240800000000000000
+      internalID: 169893205837484750
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-bolt_47
+      rect:
+        serializedVersion: 2
+        x: 295
+        y: 338
+        width: 27
+        height: 30
+      alignment: 9
+      pivot: {x: 0.6111111111111112, y: 0.31666666666666665}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bc472afc71c227820800000000000000
+      internalID: 488889545618684256
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-bolt_48
+      rect:
+        serializedVersion: 2
+        x: 334
+        y: 185
+        width: 31
+        height: 26
+      alignment: 9
+      pivot: {x: 0.532258064516129, y: 0.4807692307692307}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 543431c16fddf2cd0800000000000000
+      internalID: 649858240310438469
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-bolt_49
+      rect:
+        serializedVersion: 2
+        x: 129
+        y: 129
+        width: 30
+        height: 25
+      alignment: 9
+      pivot: {x: 0.5166666666666667, y: 0.42000000000000004}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 865efffab176f7f60800000000000000
+      internalID: 3103870336944139405
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-bolt_50
+      rect:
+        serializedVersion: 2
+        x: 367
+        y: 185
+        width: 30
+        height: 26
+      alignment: 9
+      pivot: {x: 0.55, y: 0.3653846153846154}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b08d3e583e6421a20800000000000000
+      internalID: 357513147276736662
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-bolt_51
+      rect:
+        serializedVersion: 2
+        x: 161
+        y: 129
+        width: 27
+        height: 25
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 08627705db497d870800000000000000
+      internalID: 4405928571867248952
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-bolt_52
+      rect:
+        serializedVersion: 2
+        x: 190
+        y: 129
+        width: 29
+        height: 25
+      alignment: 9
+      pivot: {x: 0.46551724137931033, y: 0.42000000000000004}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0b5a3a9bfadb347e0800000000000000
+      internalID: 53500944147856335
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-bolt_53
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 76
+        width: 29
+        height: 24
+      alignment: 9
+      pivot: {x: 0.5, y: 0.39583333333333337}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1eecaf2bb6b0135c0800000000000000
+      internalID: 3936887186776640997
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-bolt_54
+      rect:
+        serializedVersion: 2
+        x: 399
+        y: 185
+        width: 29
+        height: 26
+      alignment: 9
+      pivot: {x: 0.5344827586206896, y: 0.4807692307692307}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 23d8abbbe0c6979d0800000000000000
+      internalID: 854143775478861374
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-bolt_55
+      rect:
+        serializedVersion: 2
+        x: 221
+        y: 129
+        width: 28
+        height: 25
+      alignment: 9
+      pivot: {x: 0.5178571428571429, y: 0.42000000000000004}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1f373c2df965cb590800000000000000
+      internalID: 1057508238130010342
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-bolt_56
+      rect:
+        serializedVersion: 2
+        x: 251
+        y: 129
+        width: 29
+        height: 25
+      alignment: 9
+      pivot: {x: 0.5344827586206896, y: 0.38}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 99e24c93ea377e5f0800000000000000
+      internalID: 1688629933987817557
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-bolt_57
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 156
+        width: 28
+        height: 26
+      alignment: 9
+      pivot: {x: 0.44642857142857145, y: 0.4807692307692307}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 724b96cbf69a697a0800000000000000
+      internalID: 1514343993479365030
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-bolt_58
+      rect:
+        serializedVersion: 2
+        x: 282
+        y: 129
+        width: 30
+        height: 25
+      alignment: 9
+      pivot: {x: 0.45, y: 0.42000000000000004}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 72e10bf3d4db429a0800000000000000
+      internalID: 2741128865753626442
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-bolt_59
+      rect:
+        serializedVersion: 2
+        x: 30
+        y: 156
+        width: 32
+        height: 26
+      alignment: 9
+      pivot: {x: 0.453125, y: 0.3653846153846154}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4546059c971b31400800000000000000
+      internalID: 192466483141692288
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-bolt_60
+      rect:
+        serializedVersion: 2
+        x: 55
+        y: 213
+        width: 27
+        height: 28
+      alignment: 9
+      pivot: {x: 0.3888888888888889, y: 0.4464285714285714}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 043f3e76d45c65ec0800000000000000
+      internalID: 3134304540280523640
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-bolt_61
+      rect:
+        serializedVersion: 2
+        x: 84
+        y: 213
+        width: 23
+        height: 28
+      alignment: 9
+      pivot: {x: 0.41304347826086957, y: 0.375}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 16a06dfc8545b5450800000000000000
+      internalID: 2232355484159094292
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-bolt_62
+      rect:
+        serializedVersion: 2
+        x: 109
+        y: 213
+        width: 26
+        height: 28
+      alignment: 9
+      pivot: {x: 0.36538461538461536, y: 0.3392857142857143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0b29f121de5e7a820800000000000000
+      internalID: 903716059482142852
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-bolt_63
+      rect:
+        serializedVersion: 2
+        x: 159
+        y: 76
+        width: 27
+        height: 24
+      alignment: 9
+      pivot: {x: 0.3888888888888889, y: 0.4375}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fb34a19c8ef0f2d40800000000000000
+      internalID: 3871480116190376911
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-bolt_64
+      rect:
+        serializedVersion: 2
+        x: 252
+        y: 50
+        width: 29
+        height: 23
+      alignment: 9
+      pivot: {x: 0.3620689655172414, y: 0.4130434782608695}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 55dd7e6a66dfdfe40800000000000000
+      internalID: 1460620362464357104
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-bolt_65
+      rect:
+        serializedVersion: 2
+        x: 283
+        y: 50
+        width: 31
+        height: 23
+      alignment: 9
+      pivot: {x: 0.3387096774193548, y: 0.32608695652173914}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eee1a749c2144bc00800000000000000
+      internalID: 3303819771156893995
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-bolt_66
+      rect:
+        serializedVersion: 2
+        x: 216
+        y: 274
+        width: 26
+        height: 29
+      alignment: 9
+      pivot: {x: 0.4423076923076923, y: 0.43103448275862066}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bf039eb432079a9a0800000000000000
+      internalID: 3216747866089566877
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-bolt_67
+      rect:
+        serializedVersion: 2
+        x: 244
+        y: 274
+        width: 25
+        height: 29
+      alignment: 9
+      pivot: {x: 0.38, y: 0.3620689655172413}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d983b5b66d50726b0800000000000000
+      internalID: 4579909104374067909
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-bolt_68
+      rect:
+        serializedVersion: 2
+        x: 324
+        y: 338
+        width: 27
+        height: 30
+      alignment: 9
+      pivot: {x: 0.3888888888888889, y: 0.31666666666666665}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4d5664d152aac6ab0800000000000000
+      internalID: 3466973165506353966
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-bolt_69
+      rect:
+        serializedVersion: 2
+        x: 188
+        y: 76
+        width: 30
+        height: 24
+      alignment: 9
+      pivot: {x: 0.38333333333333336, y: 0.4375}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6774235bb8708fc40800000000000000
+      internalID: 2252420667886644200
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-bolt_70
+      rect:
+        serializedVersion: 2
+        x: 316
+        y: 50
+        width: 32
+        height: 23
+      alignment: 9
+      pivot: {x: 0.359375, y: 0.4130434782608695}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 83d73bf91672a0ed0800000000000000
+      internalID: 2346391198017945938
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-bolt_71
+      rect:
+        serializedVersion: 2
+        x: 350
+        y: 50
+        width: 32
+        height: 23
+      alignment: 9
+      pivot: {x: 0.359375, y: 0.32608695652173914}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4505ce52dca82a230800000000000000
+      internalID: 4446311225596921423
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-bolt_72
+      rect:
+        serializedVersion: 2
+        x: 234
+        y: 371
+        width: 23
+        height: 31
+      alignment: 9
+      pivot: {x: 0.3695652173913043, y: 0.3709677419354839}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 626d36bd0848a40a0800000000000000
+      internalID: 2738806664524963884
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-bolt_73
+      rect:
+        serializedVersion: 2
+        x: 259
+        y: 371
+        width: 25
+        height: 31
+      alignment: 9
+      pivot: {x: 0.34, y: 0.33870967741935487}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 636d061b49fc0c8b0800000000000000
+      internalID: 899459607339938255
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-bolt_74
+      rect:
+        serializedVersion: 2
+        x: 137
+        y: 213
+        width: 22
+        height: 28
+      alignment: 9
+      pivot: {x: 0.3409090909090909, y: 0.3392857142857143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5ba85fdcd65af5270800000000000000
+      internalID: 4357104323427680676
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-bolt_75
+      rect:
+        serializedVersion: 2
+        x: 314
+        y: 129
+        width: 30
+        height: 25
+      alignment: 9
+      pivot: {x: 0.38333333333333336, y: 0.33999999999999997}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6d9d27b645556f970800000000000000
+      internalID: 475870899354117822
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-bolt_76
+      rect:
+        serializedVersion: 2
+        x: 346
+        y: 129
+        width: 29
+        height: 25
+      alignment: 9
+      pivot: {x: 0.3620689655172414, y: 0.33999999999999997}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bd7b0b11dcc985610800000000000000
+      internalID: 1823895618066545370
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-bolt_77
+      rect:
+        serializedVersion: 2
+        x: 220
+        y: 76
+        width: 30
+        height: 24
+      alignment: 9
+      pivot: {x: 0.31666666666666665, y: 0.3125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 999317ee961400010800000000000000
+      internalID: 1385619819118299270
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-bolt_78
+      rect:
+        serializedVersion: 2
+        x: 353
+        y: 338
+        width: 25
+        height: 30
+      alignment: 9
+      pivot: {x: 0.34, y: 0.3833333333333333}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2371fea7ec97224f0800000000000000
+      internalID: 3146660773822764760
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-bolt_79
+      rect:
+        serializedVersion: 2
+        x: 380
+        y: 338
+        width: 24
+        height: 30
+      alignment: 9
+      pivot: {x: 0.3541666666666667, y: 0.35}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8e4b425e29bacfbf0800000000000000
+      internalID: 2006348611537153873
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-bolt_80
+      rect:
+        serializedVersion: 2
+        x: 406
+        y: 338
+        width: 24
+        height: 30
+      alignment: 9
+      pivot: {x: 0.3125, y: 0.31666666666666665}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2ebe837bcf86375b0800000000000000
+      internalID: 1848769799258605634
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-bolt_81
+      rect:
+        serializedVersion: 2
+        x: 382
+        y: 25
+        width: 29
+        height: 22
+      alignment: 9
+      pivot: {x: 0.39655172413793105, y: 0.38636363636363635}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2e81da65bcce0f3f0800000000000000
+      internalID: 3088777111950955915
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-bolt_82
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 50
+        width: 31
+        height: 23
+      alignment: 9
+      pivot: {x: 0.3387096774193548, y: 0.3695652173913043}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5fc2abcb5e19cd590800000000000000
+      internalID: 599682495285521571
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-bolt_83
+      rect:
+        serializedVersion: 2
+        x: 252
+        y: 76
+        width: 30
+        height: 24
+      alignment: 9
+      pivot: {x: 0.31666666666666665, y: 0.3125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3f03232c233c77840800000000000000
+      internalID: 3357518978975911607
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-bolt_84
+      rect:
+        serializedVersion: 2
+        x: 286
+        y: 371
+        width: 25
+        height: 31
+      alignment: 9
+      pivot: {x: 0.42, y: 0.3709677419354839}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3b6f59c58f4dddc40800000000000000
+      internalID: 2327606914258589691
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-bolt_85
+      rect:
+        serializedVersion: 2
+        x: 271
+        y: 274
+        width: 22
+        height: 29
+      alignment: 9
+      pivot: {x: 0.4318181818181818, y: 0.3275862068965517}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5a25f736ff0c4ec50800000000000000
+      internalID: 2580061398177004206
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-bolt_86
+      rect:
+        serializedVersion: 2
+        x: 295
+        y: 274
+        width: 21
+        height: 29
+      alignment: 9
+      pivot: {x: 0.35714285714285715, y: 0.3620689655172413}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6cb18a88a218ff730800000000000000
+      internalID: 3235350761343739069
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-bolt_87
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 156
+        width: 29
+        height: 26
+      alignment: 9
+      pivot: {x: 0.43103448275862066, y: 0.40384615384615385}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d8a1c9f6ecf9ab3e0800000000000000
+      internalID: 2941581689517816969
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-bolt_88
+      rect:
+        serializedVersion: 2
+        x: 95
+        y: 156
+        width: 29
+        height: 26
+      alignment: 9
+      pivot: {x: 0.3620689655172414, y: 0.40384615384615385}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b0fe4f3a1eb5b4870800000000000000
+      internalID: 2902130924451590323
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-bolt_89
+      rect:
+        serializedVersion: 2
+        x: 377
+        y: 129
+        width: 30
+        height: 25
+      alignment: 9
+      pivot: {x: 0.31666666666666665, y: 0.42000000000000004}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ba7ecbb01a24f9aa0800000000000000
+      internalID: 1657154666980802549
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-bolt_90
+      rect:
+        serializedVersion: 2
+        x: 318
+        y: 274
+        width: 23
+        height: 29
+      alignment: 9
+      pivot: {x: 0.45652173913043476, y: 0.39655172413793105}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d0c0581caa02111b0800000000000000
+      internalID: 3162830166864017251
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-bolt_91
+      rect:
+        serializedVersion: 2
+        x: 343
+        y: 274
+        width: 23
+        height: 29
+      alignment: 9
+      pivot: {x: 0.41304347826086957, y: 0.39655172413793105}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9894c0ec4c877db80800000000000000
+      internalID: 2604403347404814332
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-bolt_92
+      rect:
+        serializedVersion: 2
+        x: 368
+        y: 274
+        width: 23
+        height: 29
+      alignment: 9
+      pivot: {x: 0.32608695652173914, y: 0.3275862068965517}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6d2f8f2dec4a7f6d0800000000000000
+      internalID: 1026503583141731357
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-bolt_93
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 102
+        width: 30
+        height: 25
+      alignment: 9
+      pivot: {x: 0.4166666666666667, y: 0.42000000000000004}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 413d3d6e1d6f58a70800000000000000
+      internalID: 4578237265322916342
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-bolt_94
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 184
+        width: 29
+        height: 27
+      alignment: 9
+      pivot: {x: 0.3620689655172414, y: 0.38888888888888884}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bf060cd42a97018e0800000000000000
+      internalID: 2295012654362749818
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-bolt_95
+      rect:
+        serializedVersion: 2
+        x: 63
+        y: 184
+        width: 30
+        height: 27
+      alignment: 9
+      pivot: {x: 0.31666666666666665, y: 0.38888888888888884}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 97ce2dcc1849c1d30800000000000000
+      internalID: 1067011119177347582
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-bolt_96
+      rect:
+        serializedVersion: 2
+        x: 313
+        y: 371
+        width: 26
+        height: 31
+      alignment: 9
+      pivot: {x: 0.4807692307692308, y: 0.467741935483871}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2bad796858a8b7ea0800000000000000
+      internalID: 1664663259798628445
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-bolt_97
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 305
+        width: 25
+        height: 30
+      alignment: 9
+      pivot: {x: 0.42, y: 0.4833333333333333}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 14d6bbbf39c1585c0800000000000000
+      internalID: 4385999201252993295
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-bolt_98
+      rect:
+        serializedVersion: 2
+        x: 27
+        y: 305
+        width: 26
+        height: 30
+      alignment: 9
+      pivot: {x: 0.36538461538461536, y: 0.44999999999999996}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 20a8c029469ebeb40800000000000000
+      internalID: 259778039162630707
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-bolt_99
+      rect:
+        serializedVersion: 2
+        x: 95
+        y: 184
+        width: 25
+        height: 27
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e993c97b456a98920800000000000000
+      internalID: 58441220272798839
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-bolt_100
+      rect:
+        serializedVersion: 2
+        x: 393
+        y: 274
+        width: 25
+        height: 29
+      alignment: 9
+      pivot: {x: 0.42, y: 0.5344827586206897}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 208aa2364a2083f40800000000000000
+      internalID: 951550512421359614
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-bolt_101
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 243
+        width: 24
+        height: 29
+      alignment: 9
+      pivot: {x: 0.3958333333333333, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d73e6069992a6ed30800000000000000
+      internalID: 638044666606849094
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-bolt_102
+      rect:
+        serializedVersion: 2
+        x: 26
+        y: 243
+        width: 26
+        height: 29
+      alignment: 9
+      pivot: {x: 0.4807692307692308, y: 0.4655172413793104}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 36e55d222857fe4b0800000000000000
+      internalID: 4229473025082017830
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-bolt_103
+      rect:
+        serializedVersion: 2
+        x: 161
+        y: 213
+        width: 25
+        height: 28
+      alignment: 9
+      pivot: {x: 0.42, y: 0.4821428571428571}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1d5d25910ec398510800000000000000
+      internalID: 3095957319318974847
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-bolt_104
+      rect:
+        serializedVersion: 2
+        x: 54
+        y: 243
+        width: 25
+        height: 29
+      alignment: 9
+      pivot: {x: 0.38, y: 0.4655172413793104}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0dc3152a1fb417410800000000000000
+      internalID: 4249170658665435629
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-bolt_105
+      rect:
+        serializedVersion: 2
+        x: 188
+        y: 213
+        width: 26
+        height: 28
+      alignment: 9
+      pivot: {x: 0.4807692307692308, y: 0.5535714285714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ba20e20add2f24470800000000000000
+      internalID: 1487469612635552071
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-bolt_106
+      rect:
+        serializedVersion: 2
+        x: 55
+        y: 305
+        width: 25
+        height: 30
+      alignment: 9
+      pivot: {x: 0.42, y: 0.55}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 39da19a25e23f4500800000000000000
+      internalID: 2180587782751541109
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-bolt_107
+      rect:
+        serializedVersion: 2
+        x: 78
+        y: 370
+        width: 26
+        height: 32
+      alignment: 9
+      pivot: {x: 0.36538461538461536, y: 0.546875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 477fa3ac31f81ffa0800000000000000
+      internalID: 2390496132659377549
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-bolt_108
+      rect:
+        serializedVersion: 2
+        x: 122
+        y: 184
+        width: 28
+        height: 27
+      alignment: 9
+      pivot: {x: 0.44642857142857145, y: 0.6111111111111112}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7d0264515dfae4940800000000000000
+      internalID: 3992221272324041798
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-bolt_109
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 24
+        width: 28
+        height: 23
+      alignment: 9
+      pivot: {x: 0.375, y: 0.5869565217391304}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 61aae05c26e7282e0800000000000000
+      internalID: 2830131811315682591
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-bolt_110
+      rect:
+        serializedVersion: 2
+        x: 126
+        y: 156
+        width: 28
+        height: 26
+      alignment: 9
+      pivot: {x: 0.3392857142857143, y: 0.6346153846153846}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f2afc1c5dec819d00800000000000000
+      internalID: 3518079657515777766
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-bolt_111
+      rect:
+        serializedVersion: 2
+        x: 152
+        y: 184
+        width: 24
+        height: 27
+      alignment: 9
+      pivot: {x: 0.4375, y: 0.6111111111111112}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d0efbdcfcccb0fee0800000000000000
+      internalID: 1469432640072031115
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-bolt_112
+      rect:
+        serializedVersion: 2
+        x: 81
+        y: 243
+        width: 23
+        height: 29
+      alignment: 9
+      pivot: {x: 0.41304347826086957, y: 0.6379310344827587}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 69e1ce71c35430bd0800000000000000
+      internalID: 3414592186262272832
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-bolt_113
+      rect:
+        serializedVersion: 2
+        x: 341
+        y: 371
+        width: 23
+        height: 31
+      alignment: 9
+      pivot: {x: 0.32608695652173914, y: 0.6612903225806452}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 12c55960cf3851370800000000000000
+      internalID: 2708717268513300616
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-bolt_114
+      rect:
+        serializedVersion: 2
+        x: 156
+        y: 156
+        width: 29
+        height: 26
+      alignment: 9
+      pivot: {x: 0.43103448275862066, y: 0.5576923076923077}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 260f5a7ff82f16940800000000000000
+      internalID: 4361058035407336716
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-bolt_115
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 102
+        width: 29
+        height: 25
+      alignment: 9
+      pivot: {x: 0.3620689655172414, y: 0.62}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 879f6596b889a31e0800000000000000
+      internalID: 1396627665258574684
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-bolt_116
+      rect:
+        serializedVersion: 2
+        x: 178
+        y: 184
+        width: 30
+        height: 27
+      alignment: 9
+      pivot: {x: 0.31666666666666665, y: 0.6111111111111112}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 19859c898e35d79d0800000000000000
+      internalID: 1459050129141063344
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-bolt_117
+      rect:
+        serializedVersion: 2
+        x: 82
+        y: 305
+        width: 24
+        height: 30
+      alignment: 9
+      pivot: {x: 0.4375, y: 0.6166666666666667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1fff2d5aa90a49e50800000000000000
+      internalID: 3771460496994589818
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-bolt_118
+      rect:
+        serializedVersion: 2
+        x: 106
+        y: 370
+        width: 23
+        height: 32
+      alignment: 9
+      pivot: {x: 0.41304347826086957, y: 0.640625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6b365814195b9d480800000000000000
+      internalID: 1634241622624500335
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-bolt_119
+      rect:
+        serializedVersion: 2
+        x: 131
+        y: 370
+        width: 23
+        height: 32
+      alignment: 9
+      pivot: {x: 0.32608695652173914, y: 0.640625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bb385ddb190d94cb0800000000000000
+      internalID: 2839333724499843584
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-bolt_120
+      rect:
+        serializedVersion: 2
+        x: 30
+        y: 24
+        width: 31
+        height: 23
+      alignment: 9
+      pivot: {x: 0.3709677419354839, y: 0.6304347826086957}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2dd597ea43ed50080800000000000000
+      internalID: 993070714768250496
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-bolt_121
+      rect:
+        serializedVersion: 2
+        x: 63
+        y: 102
+        width: 31
+        height: 25
+      alignment: 9
+      pivot: {x: 0.3387096774193548, y: 0.6599999999999999}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a9361e447918523d0800000000000000
+      internalID: 3391260689989568946
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-bolt_122
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 28
+        height: 22
+      alignment: 9
+      pivot: {x: 0.3392857142857143, y: 0.6590909090909092}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 98f6937e76bcc31c0800000000000000
+      internalID: 3280927395241181095
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-bolt_123
+      rect:
+        serializedVersion: 2
+        x: 108
+        y: 305
+        width: 25
+        height: 30
+      alignment: 9
+      pivot: {x: 0.34, y: 0.6166666666666667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 35a78d096ae6daaa0800000000000000
+      internalID: 253709890629714075
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-bolt_124
+      rect:
+        serializedVersion: 2
+        x: 106
+        y: 243
+        width: 25
+        height: 29
+      alignment: 9
+      pivot: {x: 0.34, y: 0.6379310344827587}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5a70e6cf94c44c680800000000000000
+      internalID: 1489538158340288709
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-bolt_125
+      rect:
+        serializedVersion: 2
+        x: 135
+        y: 305
+        width: 24
+        height: 30
+      alignment: 9
+      pivot: {x: 0.3125, y: 0.6833333333333333}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a046d38bd4d902c20800000000000000
+      internalID: 38580607009697477
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-bolt_126
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 102
+        width: 30
+        height: 25
+      alignment: 9
+      pivot: {x: 0.38333333333333336, y: 0.6599999999999999}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0e991461808b89950800000000000000
+      internalID: 829416453866325672
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-bolt_127
+      rect:
+        serializedVersion: 2
+        x: 284
+        y: 76
+        width: 30
+        height: 24
+      alignment: 9
+      pivot: {x: 0.35, y: 0.6458333333333333}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 128359c3da9d30d50800000000000000
+      internalID: 2171677580088065150
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-bolt_128
+      rect:
+        serializedVersion: 2
+        x: 316
+        y: 76
+        width: 30
+        height: 24
+      alignment: 9
+      pivot: {x: 0.31666666666666665, y: 0.6875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d0262846388675ee0800000000000000
+      internalID: 1634955062329864410
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-bolt_129
+      rect:
+        serializedVersion: 2
+        x: 133
+        y: 243
+        width: 22
+        height: 29
+      alignment: 9
+      pivot: {x: 0.38636363636363635, y: 0.603448275862069}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 89efc69c7b658d6e0800000000000000
+      internalID: 3461626538183238225
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-bolt_130
+      rect:
+        serializedVersion: 2
+        x: 366
+        y: 371
+        width: 23
+        height: 31
+      alignment: 9
+      pivot: {x: 0.3695652173913043, y: 0.6612903225806452}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5dfe3db497ae5d440800000000000000
+      internalID: 3969812034217313529
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-bolt_131
+      rect:
+        serializedVersion: 2
+        x: 161
+        y: 305
+        width: 24
+        height: 30
+      alignment: 9
+      pivot: {x: 0.3125, y: 0.6833333333333333}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a9e487cdf1c597aa0800000000000000
+      internalID: 2535337639196280389
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-bolt_132
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 102
+        width: 31
+        height: 25
+      alignment: 9
+      pivot: {x: 0.3709677419354839, y: 0.5800000000000001}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 42835b39e52d357f0800000000000000
+      internalID: 2684024012625226323
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-bolt_133
+      rect:
+        serializedVersion: 2
+        x: 30
+        y: 0
+        width: 29
+        height: 22
+      alignment: 9
+      pivot: {x: 0.3275862068965517, y: 0.5681818181818181}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0c3c7bc21a07bd4d0800000000000000
+      internalID: 1293037259483712663
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-bolt_134
+      rect:
+        serializedVersion: 2
+        x: 123
+        y: 1
+        width: 29
+        height: 21
+      alignment: 9
+      pivot: {x: 0.3620689655172414, y: 0.6428571428571428}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 74d920a86ea23eef0800000000000000
+      internalID: 128952253104578073
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-bolt_135
+      rect:
+        serializedVersion: 2
+        x: 157
+        y: 243
+        width: 26
+        height: 29
+      alignment: 9
+      pivot: {x: 0.40384615384615385, y: 0.5689655172413793}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c9bbff265569fed90800000000000000
+      internalID: 2569848195631901340
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-bolt_136
+      rect:
+        serializedVersion: 2
+        x: 185
+        y: 243
+        width: 26
+        height: 29
+      alignment: 9
+      pivot: {x: 0.40384615384615385, y: 0.6379310344827587}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a38d10162040c8100800000000000000
+      internalID: 4483092496802433198
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-bolt_137
+      rect:
+        serializedVersion: 2
+        x: 187
+        y: 305
+        width: 25
+        height: 30
+      alignment: 9
+      pivot: {x: 0.42, y: 0.6833333333333333}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 767df13abcb61c440800000000000000
+      internalID: 2302455028912195888
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-bolt_138
+      rect:
+        serializedVersion: 2
+        x: 63
+        y: 24
+        width: 29
+        height: 23
+      alignment: 9
+      pivot: {x: 0.39655172413793105, y: 0.5434782608695652}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4eb6c94afead89fb0800000000000000
+      internalID: 143850029148458873
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-bolt_139
+      rect:
+        serializedVersion: 2
+        x: 94
+        y: 24
+        width: 29
+        height: 23
+      alignment: 9
+      pivot: {x: 0.39655172413793105, y: 0.5869565217391304}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cf1fc4ad6a8626cb0800000000000000
+      internalID: 4067911800188695643
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-bolt_140
+      rect:
+        serializedVersion: 2
+        x: 125
+        y: 24
+        width: 29
+        height: 23
+      alignment: 9
+      pivot: {x: 0.3275862068965517, y: 0.6739130434782609}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b4ffd43fc93aa1bf0800000000000000
+      internalID: 3546009193497701306
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-bolt_141
+      rect:
+        serializedVersion: 2
+        x: 214
+        y: 305
+        width: 25
+        height: 30
+      alignment: 9
+      pivot: {x: 0.42, y: 0.5833333333333333}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 14783cb8f618a21a0800000000000000
+      internalID: 2732517237454529270
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-bolt_142
+      rect:
+        serializedVersion: 2
+        x: 213
+        y: 243
+        width: 27
+        height: 29
+      alignment: 9
+      pivot: {x: 0.3888888888888889, y: 0.6379310344827587}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3c9101e14c389a890800000000000000
+      internalID: 1952262234268122039
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-bolt_143
+      rect:
+        serializedVersion: 2
+        x: 241
+        y: 305
+        width: 27
+        height: 30
+      alignment: 9
+      pivot: {x: 0.3888888888888889, y: 0.6833333333333333}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a185f71780eb20340800000000000000
+      internalID: 4377977347858966911
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-bolt_144
+      rect:
+        serializedVersion: 2
+        x: 187
+        y: 156
+        width: 31
+        height: 26
+      alignment: 9
+      pivot: {x: 0.46774193548387094, y: 0.5192307692307692}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 04eef08c6ac9fea80800000000000000
+      internalID: 1564840674320885568
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-bolt_145
+      rect:
+        serializedVersion: 2
+        x: 161
+        y: 102
+        width: 30
+        height: 25
+      alignment: 9
+      pivot: {x: 0.48333333333333334, y: 0.5800000000000001}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 667a8d776e33e9760800000000000000
+      internalID: 3366970236628525219
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-bolt_146
+      rect:
+        serializedVersion: 2
+        x: 220
+        y: 156
+        width: 30
+        height: 26
+      alignment: 9
+      pivot: {x: 0.45, y: 0.6346153846153846}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ce5a3ad58d3d93ef0800000000000000
+      internalID: 1791143186178217793
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-bolt_147
+      rect:
+        serializedVersion: 2
+        x: 193
+        y: 102
+        width: 27
+        height: 25
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8d3e65ba37c28b500800000000000000
+      internalID: 943748016791895979
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-bolt_148
+      rect:
+        serializedVersion: 2
+        x: 222
+        y: 102
+        width: 29
+        height: 25
+      alignment: 9
+      pivot: {x: 0.5344827586206896, y: 0.5800000000000001}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 82ac5832a7edf44c0800000000000000
+      internalID: 1211887752183512858
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-bolt_149
+      rect:
+        serializedVersion: 2
+        x: 348
+        y: 76
+        width: 29
+        height: 24
+      alignment: 9
+      pivot: {x: 0.5, y: 0.6041666666666667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0f198d873b75ff970800000000000000
+      internalID: 3401921356221008322
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-bolt_150
+      rect:
+        serializedVersion: 2
+        x: 252
+        y: 156
+        width: 29
+        height: 26
+      alignment: 9
+      pivot: {x: 0.46551724137931033, y: 0.5192307692307692}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1a7dfb129f30794f0800000000000000
+      internalID: 635904529168738396
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-bolt_151
+      rect:
+        serializedVersion: 2
+        x: 253
+        y: 102
+        width: 28
+        height: 25
+      alignment: 9
+      pivot: {x: 0.48214285714285715, y: 0.5800000000000001}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a9f31f12a53213540800000000000000
+      internalID: 3298222006948858180
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-bolt_152
+      rect:
+        serializedVersion: 2
+        x: 283
+        y: 102
+        width: 29
+        height: 25
+      alignment: 9
+      pivot: {x: 0.46551724137931033, y: 0.62}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b832300168330d390800000000000000
+      internalID: 688872348930824904
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-bolt_153
+      rect:
+        serializedVersion: 2
+        x: 283
+        y: 156
+        width: 28
+        height: 26
+      alignment: 9
+      pivot: {x: 0.5535714285714286, y: 0.5192307692307692}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ed1ff5f39eed498d0800000000000000
+      internalID: 4457675065163988537
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-bolt_154
+      rect:
+        serializedVersion: 2
+        x: 314
+        y: 102
+        width: 30
+        height: 25
+      alignment: 9
+      pivot: {x: 0.55, y: 0.5800000000000001}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 95dcf907afd00c260800000000000000
+      internalID: 2339879834603238291
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-bolt_155
+      rect:
+        serializedVersion: 2
+        x: 313
+        y: 156
+        width: 32
+        height: 26
+      alignment: 9
+      pivot: {x: 0.546875, y: 0.6346153846153846}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 89542ae1b14673b60800000000000000
+      internalID: 1777496153356865729
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-bolt_156
+      rect:
+        serializedVersion: 2
+        x: 216
+        y: 213
+        width: 27
+        height: 28
+      alignment: 9
+      pivot: {x: 0.6111111111111112, y: 0.5535714285714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 17c20a27adf47a2b0800000000000000
+      internalID: 3014295611768160983
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-bolt_157
+      rect:
+        serializedVersion: 2
+        x: 245
+        y: 213
+        width: 23
+        height: 28
+      alignment: 9
+      pivot: {x: 0.5869565217391305, y: 0.625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9ca1ab4f44ea77700800000000000000
+      internalID: 2628593865366977830
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-bolt_158
+      rect:
+        serializedVersion: 2
+        x: 270
+        y: 213
+        width: 26
+        height: 28
+      alignment: 9
+      pivot: {x: 0.6346153846153846, y: 0.6607142857142857}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 91f23b7e6f96757b0800000000000000
+      internalID: 44789909538830228
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-bolt_159
+      rect:
+        serializedVersion: 2
+        x: 379
+        y: 76
+        width: 27
+        height: 24
+      alignment: 9
+      pivot: {x: 0.6111111111111112, y: 0.5625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 38c883fa889c71b60800000000000000
+      internalID: 2750968683830788765
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-bolt_160
+      rect:
+        serializedVersion: 2
+        x: 156
+        y: 24
+        width: 29
+        height: 23
+      alignment: 9
+      pivot: {x: 0.6379310344827587, y: 0.5869565217391304}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 077e28153db1d7fd0800000000000000
+      internalID: 728130798649073478
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-bolt_161
+      rect:
+        serializedVersion: 2
+        x: 187
+        y: 24
+        width: 31
+        height: 23
+      alignment: 9
+      pivot: {x: 0.6612903225806451, y: 0.6739130434782609}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4c843a6a536197a60800000000000000
+      internalID: 843017020916958889
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-bolt_162
+      rect:
+        serializedVersion: 2
+        x: 242
+        y: 243
+        width: 26
+        height: 29
+      alignment: 9
+      pivot: {x: 0.5576923076923077, y: 0.5689655172413793}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4ea59dc57a59ddb80800000000000000
+      internalID: 138665521719195683
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-bolt_163
+      rect:
+        serializedVersion: 2
+        x: 270
+        y: 243
+        width: 25
+        height: 29
+      alignment: 9
+      pivot: {x: 0.62, y: 0.6379310344827587}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b3515550d9690ca10800000000000000
+      internalID: 3856186959094196379
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-bolt_164
+      rect:
+        serializedVersion: 2
+        x: 270
+        y: 305
+        width: 27
+        height: 30
+      alignment: 9
+      pivot: {x: 0.6111111111111112, y: 0.6833333333333333}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0cc9e38f0facfec50800000000000000
+      internalID: 4122474735070263627
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-bolt_165
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 49
+        width: 30
+        height: 24
+      alignment: 9
+      pivot: {x: 0.6166666666666667, y: 0.5625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fc4e6f5fb3d966ce0800000000000000
+      internalID: 835751532238765034
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-bolt_166
+      rect:
+        serializedVersion: 2
+        x: 220
+        y: 24
+        width: 32
+        height: 23
+      alignment: 9
+      pivot: {x: 0.640625, y: 0.5869565217391304}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6aefa1578090920c0800000000000000
+      internalID: 309947738717989603
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-bolt_167
+      rect:
+        serializedVersion: 2
+        x: 254
+        y: 24
+        width: 32
+        height: 23
+      alignment: 9
+      pivot: {x: 0.640625, y: 0.6739130434782609}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e1f1850969d941170800000000000000
+      internalID: 3605220248057397788
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-bolt_168
+      rect:
+        serializedVersion: 2
+        x: 391
+        y: 371
+        width: 23
+        height: 31
+      alignment: 9
+      pivot: {x: 0.6304347826086957, y: 0.6290322580645161}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 07c5d5fbc57e797a0800000000000000
+      internalID: 971067720822739817
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-bolt_169
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 337
+        width: 25
+        height: 31
+      alignment: 9
+      pivot: {x: 0.66, y: 0.6612903225806452}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6913c243e5fe1a2b0800000000000000
+      internalID: 280482265913005352
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-bolt_170
+      rect:
+        serializedVersion: 2
+        x: 298
+        y: 213
+        width: 22
+        height: 28
+      alignment: 9
+      pivot: {x: 0.6590909090909091, y: 0.6607142857142857}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 911ce9cb3334d3480800000000000000
+      internalID: 1700930405778246740
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-bolt_171
+      rect:
+        serializedVersion: 2
+        x: 346
+        y: 102
+        width: 30
+        height: 25
+      alignment: 9
+      pivot: {x: 0.6166666666666667, y: 0.6599999999999999}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 01d7950925e16aa20800000000000000
+      internalID: 2380738688195037105
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-bolt_172
+      rect:
+        serializedVersion: 2
+        x: 378
+        y: 102
+        width: 29
+        height: 25
+      alignment: 9
+      pivot: {x: 0.6379310344827587, y: 0.6599999999999999}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f5736f32797a8c5f0800000000000000
+      internalID: 2533051274963585012
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-bolt_173
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 49
+        width: 30
+        height: 24
+      alignment: 9
+      pivot: {x: 0.6833333333333333, y: 0.6875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 35655508b5d3ef4a0800000000000000
+      internalID: 1321574641028929722
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-bolt_174
+      rect:
+        serializedVersion: 2
+        x: 299
+        y: 305
+        width: 25
+        height: 30
+      alignment: 9
+      pivot: {x: 0.66, y: 0.6166666666666667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9582ba1e03be9c9f0800000000000000
+      internalID: 1554560685993907502
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-bolt_175
+      rect:
+        serializedVersion: 2
+        x: 326
+        y: 305
+        width: 24
+        height: 30
+      alignment: 9
+      pivot: {x: 0.6458333333333334, y: 0.65}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 017af4ee6e35e0c30800000000000000
+      internalID: 3316306950973658360
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-bolt_176
+      rect:
+        serializedVersion: 2
+        x: 352
+        y: 305
+        width: 24
+        height: 30
+      alignment: 9
+      pivot: {x: 0.6875, y: 0.6833333333333333}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 226ef74996c8ff0c0800000000000000
+      internalID: 3297729722423254848
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-bolt_177
+      rect:
+        serializedVersion: 2
+        x: 61
+        y: 0
+        width: 29
+        height: 22
+      alignment: 9
+      pivot: {x: 0.603448275862069, y: 0.6136363636363636}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cd21fd37d64af4450800000000000000
+      internalID: 2877122473740829324
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-bolt_178
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 24
+        width: 31
+        height: 23
+      alignment: 9
+      pivot: {x: 0.6612903225806451, y: 0.6304347826086957}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9761bc12407d68ef0800000000000000
+      internalID: 1776175175910140979
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-bolt_179
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 49
+        width: 30
+        height: 24
+      alignment: 9
+      pivot: {x: 0.6833333333333333, y: 0.6875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 69a386a29fdb7fd50800000000000000
+      internalID: 2161945076568089684
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-bolt_180
+      rect:
+        serializedVersion: 2
+        x: 27
+        y: 337
+        width: 25
+        height: 31
+      alignment: 9
+      pivot: {x: 0.58, y: 0.6290322580645161}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f3d857cd689709c30800000000000000
+      internalID: 2839591210445387221
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-bolt_181
+      rect:
+        serializedVersion: 2
+        x: 297
+        y: 243
+        width: 22
+        height: 29
+      alignment: 9
+      pivot: {x: 0.5681818181818182, y: 0.6724137931034483}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aaa597513fb65d050800000000000000
+      internalID: 1416500360084491829
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-bolt_182
+      rect:
+        serializedVersion: 2
+        x: 321
+        y: 243
+        width: 21
+        height: 29
+      alignment: 9
+      pivot: {x: 0.6428571428571429, y: 0.6379310344827587}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dac15328329e2aa50800000000000000
+      internalID: 143926186469599692
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-bolt_183
+      rect:
+        serializedVersion: 2
+        x: 347
+        y: 156
+        width: 29
+        height: 26
+      alignment: 9
+      pivot: {x: 0.5689655172413793, y: 0.5961538461538461}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 17ec8aec2d7e194a0800000000000000
+      internalID: 1534512548904651919
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-bolt_184
+      rect:
+        serializedVersion: 2
+        x: 378
+        y: 156
+        width: 29
+        height: 26
+      alignment: 9
+      pivot: {x: 0.6379310344827587, y: 0.5961538461538461}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f3975adf856f436e0800000000000000
+      internalID: 801126373806430298
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-bolt_185
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 75
+        width: 30
+        height: 25
+      alignment: 9
+      pivot: {x: 0.6833333333333333, y: 0.5800000000000001}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f720026f33a900330800000000000000
+      internalID: 267510965270925037
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-bolt_186
+      rect:
+        serializedVersion: 2
+        x: 344
+        y: 243
+        width: 23
+        height: 29
+      alignment: 9
+      pivot: {x: 0.5434782608695652, y: 0.603448275862069}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 78f4e1e6dec08e980800000000000000
+      internalID: 996442463786634218
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-bolt_187
+      rect:
+        serializedVersion: 2
+        x: 369
+        y: 243
+        width: 23
+        height: 29
+      alignment: 9
+      pivot: {x: 0.5869565217391305, y: 0.603448275862069}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d6d09e6a00fdc3a40800000000000000
+      internalID: 1633216649314757086
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-bolt_188
+      rect:
+        serializedVersion: 2
+        x: 394
+        y: 243
+        width: 23
+        height: 29
+      alignment: 9
+      pivot: {x: 0.6739130434782609, y: 0.6724137931034483}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b6f1217e448b32670800000000000000
+      internalID: 2218293088039058286
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-bolt_189
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 75
+        width: 30
+        height: 25
+      alignment: 9
+      pivot: {x: 0.5833333333333334, y: 0.5800000000000001}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8b1663032f21e8280800000000000000
+      internalID: 4184815255646140700
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-bolt_190
+      rect:
+        serializedVersion: 2
+        x: 210
+        y: 184
+        width: 29
+        height: 27
+      alignment: 9
+      pivot: {x: 0.6379310344827587, y: 0.6111111111111112}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a77ad7ddfdbfc3e90800000000000000
+      internalID: 1628435918420202891
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-overlay-bolt_191
+      rect:
+        serializedVersion: 2
+        x: 241
+        y: 184
+        width: 30
+        height: 27
+      alignment: 9
+      pivot: {x: 0.6833333333333333, y: 0.6111111111111112}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 76c298815ce9d4850800000000000000
+      internalID: 1829511481178540620
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      sing-overlay-bolt_0: 2872411755823078212
+      sing-overlay-bolt_1: 631464431824816823
+      sing-overlay-bolt_2: 4314958615120002810
+      sing-overlay-bolt_3: 278210495496335400
+      sing-overlay-bolt_4: 3553326253829702088
+      sing-overlay-bolt_5: 355595192651958882
+      sing-overlay-bolt_6: 3462433375164819908
+      sing-overlay-bolt_7: 2922798573263143054
+      sing-overlay-bolt_8: 1837550585765677446
+      sing-overlay-bolt_9: 525120255875464667
+      sing-overlay-bolt_10: 703279136135544669
+      sing-overlay-bolt_11: 531530783776372611
+      sing-overlay-bolt_12: 267706466061889217
+      sing-overlay-bolt_13: 2979125286762098863
+      sing-overlay-bolt_14: 2110295874055826975
+      sing-overlay-bolt_15: 1865738610174473262
+      sing-overlay-bolt_16: 3651567802606019985
+      sing-overlay-bolt_17: 3386300333005963308
+      sing-overlay-bolt_18: 282591484247997560
+      sing-overlay-bolt_19: 864630545310408584
+      sing-overlay-bolt_20: 777047449051543977
+      sing-overlay-bolt_21: 44936574470629374
+      sing-overlay-bolt_22: 4112607067466412376
+      sing-overlay-bolt_23: 2174642105948000452
+      sing-overlay-bolt_24: 3313883424927788880
+      sing-overlay-bolt_25: 4162165997246897528
+      sing-overlay-bolt_26: 2145566405920099996
+      sing-overlay-bolt_27: 3085458332479610277
+      sing-overlay-bolt_28: 1167888095406393095
+      sing-overlay-bolt_29: 2339858137820685415
+      sing-overlay-bolt_30: 4321315577258168105
+      sing-overlay-bolt_31: 2752555499920231011
+      sing-overlay-bolt_32: 2800024990320204959
+      sing-overlay-bolt_33: 4011901761505609926
+      sing-overlay-bolt_34: 1167523822874739703
+      sing-overlay-bolt_35: 1906632321795485105
+      sing-overlay-bolt_36: 1396795992374448035
+      sing-overlay-bolt_37: 2734028063395216246
+      sing-overlay-bolt_38: 4198783141936865038
+      sing-overlay-bolt_39: 2031766698958886137
+      sing-overlay-bolt_40: 1037735276864473888
+      sing-overlay-bolt_41: 381105871056748621
+      sing-overlay-bolt_42: 3500390516551583115
+      sing-overlay-bolt_43: 2725386978880555694
+      sing-overlay-bolt_44: 588909966456475475
+      sing-overlay-bolt_45: 539638978102292823
+      sing-overlay-bolt_46: 169893205837484750
+      sing-overlay-bolt_47: 488889545618684256
+      sing-overlay-bolt_48: 649858240310438469
+      sing-overlay-bolt_49: 3103870336944139405
+      sing-overlay-bolt_50: 357513147276736662
+      sing-overlay-bolt_51: 4405928571867248952
+      sing-overlay-bolt_52: 53500944147856335
+      sing-overlay-bolt_53: 3936887186776640997
+      sing-overlay-bolt_54: 854143775478861374
+      sing-overlay-bolt_55: 1057508238130010342
+      sing-overlay-bolt_56: 1688629933987817557
+      sing-overlay-bolt_57: 1514343993479365030
+      sing-overlay-bolt_58: 2741128865753626442
+      sing-overlay-bolt_59: 192466483141692288
+      sing-overlay-bolt_60: 3134304540280523640
+      sing-overlay-bolt_61: 2232355484159094292
+      sing-overlay-bolt_62: 903716059482142852
+      sing-overlay-bolt_63: 3871480116190376911
+      sing-overlay-bolt_64: 1460620362464357104
+      sing-overlay-bolt_65: 3303819771156893995
+      sing-overlay-bolt_66: 3216747866089566877
+      sing-overlay-bolt_67: 4579909104374067909
+      sing-overlay-bolt_68: 3466973165506353966
+      sing-overlay-bolt_69: 2252420667886644200
+      sing-overlay-bolt_70: 2346391198017945938
+      sing-overlay-bolt_71: 4446311225596921423
+      sing-overlay-bolt_72: 2738806664524963884
+      sing-overlay-bolt_73: 899459607339938255
+      sing-overlay-bolt_74: 4357104323427680676
+      sing-overlay-bolt_75: 475870899354117822
+      sing-overlay-bolt_76: 1823895618066545370
+      sing-overlay-bolt_77: 1385619819118299270
+      sing-overlay-bolt_78: 3146660773822764760
+      sing-overlay-bolt_79: 2006348611537153873
+      sing-overlay-bolt_80: 1848769799258605634
+      sing-overlay-bolt_81: 3088777111950955915
+      sing-overlay-bolt_82: 599682495285521571
+      sing-overlay-bolt_83: 3357518978975911607
+      sing-overlay-bolt_84: 2327606914258589691
+      sing-overlay-bolt_85: 2580061398177004206
+      sing-overlay-bolt_86: 3235350761343739069
+      sing-overlay-bolt_87: 2941581689517816969
+      sing-overlay-bolt_88: 2902130924451590323
+      sing-overlay-bolt_89: 1657154666980802549
+      sing-overlay-bolt_90: 3162830166864017251
+      sing-overlay-bolt_91: 2604403347404814332
+      sing-overlay-bolt_92: 1026503583141731357
+      sing-overlay-bolt_93: 4578237265322916342
+      sing-overlay-bolt_94: 2295012654362749818
+      sing-overlay-bolt_95: 1067011119177347582
+      sing-overlay-bolt_96: 1664663259798628445
+      sing-overlay-bolt_97: 4385999201252993295
+      sing-overlay-bolt_98: 259778039162630707
+      sing-overlay-bolt_99: 58441220272798839
+      sing-overlay-bolt_100: 951550512421359614
+      sing-overlay-bolt_101: 638044666606849094
+      sing-overlay-bolt_102: 4229473025082017830
+      sing-overlay-bolt_103: 3095957319318974847
+      sing-overlay-bolt_104: 4249170658665435629
+      sing-overlay-bolt_105: 1487469612635552071
+      sing-overlay-bolt_106: 2180587782751541109
+      sing-overlay-bolt_107: 2390496132659377549
+      sing-overlay-bolt_108: 3992221272324041798
+      sing-overlay-bolt_109: 2830131811315682591
+      sing-overlay-bolt_110: 3518079657515777766
+      sing-overlay-bolt_111: 1469432640072031115
+      sing-overlay-bolt_112: 3414592186262272832
+      sing-overlay-bolt_113: 2708717268513300616
+      sing-overlay-bolt_114: 4361058035407336716
+      sing-overlay-bolt_115: 1396627665258574684
+      sing-overlay-bolt_116: 1459050129141063344
+      sing-overlay-bolt_117: 3771460496994589818
+      sing-overlay-bolt_118: 1634241622624500335
+      sing-overlay-bolt_119: 2839333724499843584
+      sing-overlay-bolt_120: 993070714768250496
+      sing-overlay-bolt_121: 3391260689989568946
+      sing-overlay-bolt_122: 3280927395241181095
+      sing-overlay-bolt_123: 253709890629714075
+      sing-overlay-bolt_124: 1489538158340288709
+      sing-overlay-bolt_125: 38580607009697477
+      sing-overlay-bolt_126: 829416453866325672
+      sing-overlay-bolt_127: 2171677580088065150
+      sing-overlay-bolt_128: 1634955062329864410
+      sing-overlay-bolt_129: 3461626538183238225
+      sing-overlay-bolt_130: 3969812034217313529
+      sing-overlay-bolt_131: 2535337639196280389
+      sing-overlay-bolt_132: 2684024012625226323
+      sing-overlay-bolt_133: 1293037259483712663
+      sing-overlay-bolt_134: 128952253104578073
+      sing-overlay-bolt_135: 2569848195631901340
+      sing-overlay-bolt_136: 4483092496802433198
+      sing-overlay-bolt_137: 2302455028912195888
+      sing-overlay-bolt_138: 143850029148458873
+      sing-overlay-bolt_139: 4067911800188695643
+      sing-overlay-bolt_140: 3546009193497701306
+      sing-overlay-bolt_141: 2732517237454529270
+      sing-overlay-bolt_142: 1952262234268122039
+      sing-overlay-bolt_143: 4377977347858966911
+      sing-overlay-bolt_144: 1564840674320885568
+      sing-overlay-bolt_145: 3366970236628525219
+      sing-overlay-bolt_146: 1791143186178217793
+      sing-overlay-bolt_147: 943748016791895979
+      sing-overlay-bolt_148: 1211887752183512858
+      sing-overlay-bolt_149: 3401921356221008322
+      sing-overlay-bolt_150: 635904529168738396
+      sing-overlay-bolt_151: 3298222006948858180
+      sing-overlay-bolt_152: 688872348930824904
+      sing-overlay-bolt_153: 4457675065163988537
+      sing-overlay-bolt_154: 2339879834603238291
+      sing-overlay-bolt_155: 1777496153356865729
+      sing-overlay-bolt_156: 3014295611768160983
+      sing-overlay-bolt_157: 2628593865366977830
+      sing-overlay-bolt_158: 44789909538830228
+      sing-overlay-bolt_159: 2750968683830788765
+      sing-overlay-bolt_160: 728130798649073478
+      sing-overlay-bolt_161: 843017020916958889
+      sing-overlay-bolt_162: 138665521719195683
+      sing-overlay-bolt_163: 3856186959094196379
+      sing-overlay-bolt_164: 4122474735070263627
+      sing-overlay-bolt_165: 835751532238765034
+      sing-overlay-bolt_166: 309947738717989603
+      sing-overlay-bolt_167: 3605220248057397788
+      sing-overlay-bolt_168: 971067720822739817
+      sing-overlay-bolt_169: 280482265913005352
+      sing-overlay-bolt_170: 1700930405778246740
+      sing-overlay-bolt_171: 2380738688195037105
+      sing-overlay-bolt_172: 2533051274963585012
+      sing-overlay-bolt_173: 1321574641028929722
+      sing-overlay-bolt_174: 1554560685993907502
+      sing-overlay-bolt_175: 3316306950973658360
+      sing-overlay-bolt_176: 3297729722423254848
+      sing-overlay-bolt_177: 2877122473740829324
+      sing-overlay-bolt_178: 1776175175910140979
+      sing-overlay-bolt_179: 2161945076568089684
+      sing-overlay-bolt_180: 2839591210445387221
+      sing-overlay-bolt_181: 1416500360084491829
+      sing-overlay-bolt_182: 143926186469599692
+      sing-overlay-bolt_183: 1534512548904651919
+      sing-overlay-bolt_184: 801126373806430298
+      sing-overlay-bolt_185: 267510965270925037
+      sing-overlay-bolt_186: 996442463786634218
+      sing-overlay-bolt_187: 1633216649314757086
+      sing-overlay-bolt_188: 2218293088039058286
+      sing-overlay-bolt_189: 4184815255646140700
+      sing-overlay-bolt_190: 1628435918420202891
+      sing-overlay-bolt_191: 1829511481178540620
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

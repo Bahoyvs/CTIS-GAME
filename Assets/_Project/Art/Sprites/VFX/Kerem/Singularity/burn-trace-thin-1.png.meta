@@ -1,0 +1,1165 @@
+fileFormatVersion: 2
+guid: 501150de73a8429b8313469f5a87713c
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 64
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: burn-trace-thin-1_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 30
+        height: 28
+      alignment: 9
+      pivot: {x: 0.5166666666666667, y: 0.3392857142857143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 54d2c11ba6cc1a200800000000000000
+      internalID: 3514985104460393156
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: burn-trace-thin-1_1
+      rect:
+        serializedVersion: 2
+        x: 30
+        y: 0
+        width: 30
+        height: 28
+      alignment: 9
+      pivot: {x: 0.5166666666666667, y: 0.3392857142857143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f7cf8e6cd03d70c90800000000000000
+      internalID: 148745238343827711
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: burn-trace-thin-1_2
+      rect:
+        serializedVersion: 2
+        x: 60
+        y: 0
+        width: 30
+        height: 28
+      alignment: 9
+      pivot: {x: 0.5166666666666667, y: 0.3392857142857143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fa8ebcb6373ccb700800000000000000
+      internalID: 2573541383167709952
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: burn-trace-thin-1_3
+      rect:
+        serializedVersion: 2
+        x: 90
+        y: 0
+        width: 30
+        height: 28
+      alignment: 9
+      pivot: {x: 0.5166666666666667, y: 0.3392857142857143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d33d663b6a48e1090800000000000000
+      internalID: 1580753901778732382
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: burn-trace-thin-1_4
+      rect:
+        serializedVersion: 2
+        x: 120
+        y: 0
+        width: 30
+        height: 28
+      alignment: 9
+      pivot: {x: 0.5166666666666667, y: 0.3392857142857143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c9bf79114f5bf59b0800000000000000
+      internalID: 1215793928936980070
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: burn-trace-thin-1_5
+      rect:
+        serializedVersion: 2
+        x: 150
+        y: 0
+        width: 30
+        height: 28
+      alignment: 9
+      pivot: {x: 0.5166666666666667, y: 0.3392857142857143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a99e87245135bc130800000000000000
+      internalID: 1923011289736033978
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: burn-trace-thin-1_6
+      rect:
+        serializedVersion: 2
+        x: 180
+        y: 0
+        width: 30
+        height: 28
+      alignment: 9
+      pivot: {x: 0.5166666666666667, y: 0.3392857142857143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 46b759bef62a56840800000000000000
+      internalID: 4523633355959398783
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: burn-trace-thin-1_7
+      rect:
+        serializedVersion: 2
+        x: 210
+        y: 0
+        width: 30
+        height: 28
+      alignment: 9
+      pivot: {x: 0.5166666666666667, y: 0.3392857142857143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 11d4d6797233399b0800000000000000
+      internalID: 661021091233252085
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: burn-trace-thin-1_8
+      rect:
+        serializedVersion: 2
+        x: 240
+        y: 0
+        width: 30
+        height: 28
+      alignment: 9
+      pivot: {x: 0.5166666666666667, y: 0.3392857142857143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9b85fb16ace352b80800000000000000
+      internalID: 3914145389628687780
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: burn-trace-thin-1_9
+      rect:
+        serializedVersion: 2
+        x: 270
+        y: 0
+        width: 30
+        height: 28
+      alignment: 9
+      pivot: {x: 0.5166666666666667, y: 0.3392857142857143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b4d81b86df176ff40800000000000000
+      internalID: 3404273400308741631
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: burn-trace-thin-1_10
+      rect:
+        serializedVersion: 2
+        x: 300
+        y: 0
+        width: 30
+        height: 28
+      alignment: 9
+      pivot: {x: 0.5166666666666667, y: 0.3392857142857143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c06a968960678dc20800000000000000
+      internalID: 3523082432565024932
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: burn-trace-thin-1_11
+      rect:
+        serializedVersion: 2
+        x: 330
+        y: 0
+        width: 30
+        height: 28
+      alignment: 9
+      pivot: {x: 0.5166666666666667, y: 0.3392857142857143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 710af53e419419a20800000000000000
+      internalID: 4553383523544450514
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: burn-trace-thin-1_12
+      rect:
+        serializedVersion: 2
+        x: 360
+        y: 0
+        width: 30
+        height: 28
+      alignment: 9
+      pivot: {x: 0.5166666666666667, y: 0.3392857142857143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 50f1ced1414e2d0e0800000000000000
+      internalID: 2792704955097456869
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: burn-trace-thin-1_13
+      rect:
+        serializedVersion: 2
+        x: 390
+        y: 0
+        width: 30
+        height: 28
+      alignment: 9
+      pivot: {x: 0.5166666666666667, y: 0.3392857142857143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5d6081476a2124590800000000000000
+      internalID: 1700552443389460662
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: burn-trace-thin-1_14
+      rect:
+        serializedVersion: 2
+        x: 420
+        y: 0
+        width: 30
+        height: 28
+      alignment: 9
+      pivot: {x: 0.5166666666666667, y: 0.3392857142857143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 64d8226e7af7d0be0800000000000000
+      internalID: 3677853217641755153
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: burn-trace-thin-1_15
+      rect:
+        serializedVersion: 2
+        x: 450
+        y: 0
+        width: 30
+        height: 28
+      alignment: 9
+      pivot: {x: 0.5166666666666667, y: 0.3392857142857143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: de4bf21f2a0613180800000000000000
+      internalID: 1149903676399683302
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: burn-trace-thin-1_16
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 0
+        width: 30
+        height: 28
+      alignment: 9
+      pivot: {x: 0.5166666666666667, y: 0.3392857142857143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8213bed24d3739490800000000000000
+      internalID: 2854845563947013054
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: burn-trace-thin-1_17
+      rect:
+        serializedVersion: 2
+        x: 510
+        y: 0
+        width: 30
+        height: 28
+      alignment: 9
+      pivot: {x: 0.5166666666666667, y: 0.3392857142857143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e2d9230fb1b7120f0800000000000000
+      internalID: 3197305528137443044
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: burn-trace-thin-1_18
+      rect:
+        serializedVersion: 2
+        x: 540
+        y: 0
+        width: 30
+        height: 28
+      alignment: 9
+      pivot: {x: 0.5166666666666667, y: 0.3392857142857143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 197fb21c56fde9e00800000000000000
+      internalID: 3793490327731351528
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: burn-trace-thin-1_19
+      rect:
+        serializedVersion: 2
+        x: 570
+        y: 0
+        width: 30
+        height: 28
+      alignment: 9
+      pivot: {x: 0.5166666666666667, y: 0.3392857142857143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 79c76d14f1bfd1f20800000000000000
+      internalID: 90542838452881514
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: burn-trace-thin-1_20
+      rect:
+        serializedVersion: 2
+        x: 600
+        y: 0
+        width: 30
+        height: 28
+      alignment: 9
+      pivot: {x: 0.5166666666666667, y: 0.3392857142857143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8999c2b3390f58ca0800000000000000
+      internalID: 848517258827317493
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: burn-trace-thin-1_21
+      rect:
+        serializedVersion: 2
+        x: 630
+        y: 0
+        width: 30
+        height: 28
+      alignment: 9
+      pivot: {x: 0.5166666666666667, y: 0.3392857142857143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4dc39cf89368f4860800000000000000
+      internalID: 2297499718156480345
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: burn-trace-thin-1_22
+      rect:
+        serializedVersion: 2
+        x: 660
+        y: 0
+        width: 30
+        height: 28
+      alignment: 9
+      pivot: {x: 0.5166666666666667, y: 0.3392857142857143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 792ef0c5ecc1daed0800000000000000
+      internalID: 3399542314790723632
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: burn-trace-thin-1_23
+      rect:
+        serializedVersion: 2
+        x: 690
+        y: 0
+        width: 30
+        height: 28
+      alignment: 9
+      pivot: {x: 0.5166666666666667, y: 0.3392857142857143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 02e130f2cf017ee60800000000000000
+      internalID: 277020786879041726
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: burn-trace-thin-1_24
+      rect:
+        serializedVersion: 2
+        x: 720
+        y: 0
+        width: 30
+        height: 28
+      alignment: 9
+      pivot: {x: 0.5166666666666667, y: 0.3392857142857143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2b0e52a8fd6944eb0800000000000000
+      internalID: 1423946363562522571
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: burn-trace-thin-1_25
+      rect:
+        serializedVersion: 2
+        x: 750
+        y: 0
+        width: 30
+        height: 28
+      alignment: 9
+      pivot: {x: 0.5166666666666667, y: 0.3392857142857143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 756af3e8244774040800000000000000
+      internalID: 2765549038285585648
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: burn-trace-thin-1_26
+      rect:
+        serializedVersion: 2
+        x: 780
+        y: 0
+        width: 30
+        height: 28
+      alignment: 9
+      pivot: {x: 0.5166666666666667, y: 0.3392857142857143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 58cc739300d49aeb0800000000000000
+      internalID: 3618069931453499696
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: burn-trace-thin-1_27
+      rect:
+        serializedVersion: 2
+        x: 810
+        y: 0
+        width: 30
+        height: 28
+      alignment: 9
+      pivot: {x: 0.5166666666666667, y: 0.3392857142857143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8da7cbf1a635c4b80800000000000000
+      internalID: 2814901459538522787
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: burn-trace-thin-1_28
+      rect:
+        serializedVersion: 2
+        x: 840
+        y: 0
+        width: 30
+        height: 28
+      alignment: 9
+      pivot: {x: 0.5166666666666667, y: 0.3392857142857143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4b1eccc72d70da660800000000000000
+      internalID: 438399857888270872
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: burn-trace-thin-1_29
+      rect:
+        serializedVersion: 2
+        x: 870
+        y: 0
+        width: 30
+        height: 28
+      alignment: 9
+      pivot: {x: 0.5166666666666667, y: 0.3392857142857143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4108a13b2302c63d0800000000000000
+      internalID: 1450886605744853905
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: burn-trace-thin-1_30
+      rect:
+        serializedVersion: 2
+        x: 900
+        y: 0
+        width: 30
+        height: 28
+      alignment: 9
+      pivot: {x: 0.5166666666666667, y: 0.3392857142857143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bbb7ab5c607dc46b0800000000000000
+      internalID: 1322717227451273199
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: burn-trace-thin-1_31
+      rect:
+        serializedVersion: 2
+        x: 930
+        y: 0
+        width: 30
+        height: 28
+      alignment: 9
+      pivot: {x: 0.5166666666666667, y: 0.3392857142857143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7e9b6e6e3afa23d10800000000000000
+      internalID: 2592443803005105337
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: burn-trace-thin-1_32
+      rect:
+        serializedVersion: 2
+        x: 960
+        y: 0
+        width: 30
+        height: 28
+      alignment: 9
+      pivot: {x: 0.5166666666666667, y: 0.3392857142857143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 94059a6be9fb71f50800000000000000
+      internalID: 2182236387887033782
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: burn-trace-thin-1_33
+      rect:
+        serializedVersion: 2
+        x: 990
+        y: 0
+        width: 30
+        height: 28
+      alignment: 9
+      pivot: {x: 0.5166666666666667, y: 0.3392857142857143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 012aead1a064499a0800000000000000
+      internalID: 2572350373329271027
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: burn-trace-thin-1_34
+      rect:
+        serializedVersion: 2
+        x: 1020
+        y: 0
+        width: 30
+        height: 28
+      alignment: 9
+      pivot: {x: 0.5166666666666667, y: 0.3392857142857143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f9a34246b5a0b1470800000000000000
+      internalID: 2066335995911917977
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: burn-trace-thin-1_35
+      rect:
+        serializedVersion: 2
+        x: 1050
+        y: 0
+        width: 30
+        height: 28
+      alignment: 9
+      pivot: {x: 0.5166666666666667, y: 0.3392857142857143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2a4b8732edae7bde0800000000000000
+      internalID: 2841083560107726503
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: burn-trace-thin-1_36
+      rect:
+        serializedVersion: 2
+        x: 1080
+        y: 0
+        width: 30
+        height: 28
+      alignment: 9
+      pivot: {x: 0.5166666666666667, y: 0.3392857142857143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d4407868516d36840800000000000000
+      internalID: 3112153741974863531
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: burn-trace-thin-1_37
+      rect:
+        serializedVersion: 2
+        x: 1110
+        y: 0
+        width: 30
+        height: 28
+      alignment: 9
+      pivot: {x: 0.5166666666666667, y: 0.3392857142857143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4b25c725be0aa9c90800000000000000
+      internalID: 1459934499571834739
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: burn-trace-thin-1_38
+      rect:
+        serializedVersion: 2
+        x: 1140
+        y: 0
+        width: 30
+        height: 28
+      alignment: 9
+      pivot: {x: 0.5166666666666667, y: 0.3392857142857143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6375e269c12633070800000000000000
+      internalID: 1182951462172652259
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: burn-trace-thin-1_39
+      rect:
+        serializedVersion: 2
+        x: 1170
+        y: 0
+        width: 30
+        height: 28
+      alignment: 9
+      pivot: {x: 0.5166666666666667, y: 0.3392857142857143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8c2906bb672747710800000000000000
+      internalID: 1409841159959735382
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: burn-trace-thin-1_40
+      rect:
+        serializedVersion: 2
+        x: 1200
+        y: 0
+        width: 30
+        height: 28
+      alignment: 9
+      pivot: {x: 0.5166666666666667, y: 0.3392857142857143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 102e7e6913cc891a0800000000000000
+      internalID: 2719825333366744900
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: burn-trace-thin-1_41
+      rect:
+        serializedVersion: 2
+        x: 1230
+        y: 0
+        width: 30
+        height: 28
+      alignment: 9
+      pivot: {x: 0.5166666666666667, y: 0.3392857142857143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 88ab14ca2a0445710800000000000000
+      internalID: 2152674635762643160
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: burn-trace-thin-1_42
+      rect:
+        serializedVersion: 2
+        x: 1260
+        y: 0
+        width: 30
+        height: 28
+      alignment: 9
+      pivot: {x: 0.5166666666666667, y: 0.3392857142857143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 37208b47c3b8c66c0800000000000000
+      internalID: 1503950764066134750
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: burn-trace-thin-1_43
+      rect:
+        serializedVersion: 2
+        x: 1290
+        y: 0
+        width: 30
+        height: 28
+      alignment: 9
+      pivot: {x: 0.5166666666666667, y: 0.3392857142857143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 938f0203b00ef4820800000000000000
+      internalID: 2693035871944946799
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: burn-trace-thin-1_44
+      rect:
+        serializedVersion: 2
+        x: 1320
+        y: 0
+        width: 30
+        height: 28
+      alignment: 9
+      pivot: {x: 0.5166666666666667, y: 0.3392857142857143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9a274b02d6988e1c0800000000000000
+      internalID: 1923911928860341012
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      burn-trace-thin-1_0: 3514985104460393156
+      burn-trace-thin-1_1: 148745238343827711
+      burn-trace-thin-1_2: 2573541383167709952
+      burn-trace-thin-1_3: 1580753901778732382
+      burn-trace-thin-1_4: 1215793928936980070
+      burn-trace-thin-1_5: 1923011289736033978
+      burn-trace-thin-1_6: 4523633355959398783
+      burn-trace-thin-1_7: 661021091233252085
+      burn-trace-thin-1_8: 3914145389628687780
+      burn-trace-thin-1_9: 3404273400308741631
+      burn-trace-thin-1_10: 3523082432565024932
+      burn-trace-thin-1_11: 4553383523544450514
+      burn-trace-thin-1_12: 2792704955097456869
+      burn-trace-thin-1_13: 1700552443389460662
+      burn-trace-thin-1_14: 3677853217641755153
+      burn-trace-thin-1_15: 1149903676399683302
+      burn-trace-thin-1_16: 2854845563947013054
+      burn-trace-thin-1_17: 3197305528137443044
+      burn-trace-thin-1_18: 3793490327731351528
+      burn-trace-thin-1_19: 90542838452881514
+      burn-trace-thin-1_20: 848517258827317493
+      burn-trace-thin-1_21: 2297499718156480345
+      burn-trace-thin-1_22: 3399542314790723632
+      burn-trace-thin-1_23: 277020786879041726
+      burn-trace-thin-1_24: 1423946363562522571
+      burn-trace-thin-1_25: 2765549038285585648
+      burn-trace-thin-1_26: 3618069931453499696
+      burn-trace-thin-1_27: 2814901459538522787
+      burn-trace-thin-1_28: 438399857888270872
+      burn-trace-thin-1_29: 1450886605744853905
+      burn-trace-thin-1_30: 1322717227451273199
+      burn-trace-thin-1_31: 2592443803005105337
+      burn-trace-thin-1_32: 2182236387887033782
+      burn-trace-thin-1_33: 2572350373329271027
+      burn-trace-thin-1_34: 2066335995911917977
+      burn-trace-thin-1_35: 2841083560107726503
+      burn-trace-thin-1_36: 3112153741974863531
+      burn-trace-thin-1_37: 1459934499571834739
+      burn-trace-thin-1_38: 1182951462172652259
+      burn-trace-thin-1_39: 1409841159959735382
+      burn-trace-thin-1_40: 2719825333366744900
+      burn-trace-thin-1_41: 2152674635762643160
+      burn-trace-thin-1_42: 1503950764066134750
+      burn-trace-thin-1_43: 2693035871944946799
+      burn-trace-thin-1_44: 1923911928860341012
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

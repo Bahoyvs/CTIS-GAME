@@ -38,11 +38,11 @@ All effect sizes are multiples of H. pixelfx's stock actor is 24x38, so rescale 
 - Unity menu **CBuilding/Heroes/Apply Kerem Sprite**: puts the sheet on `Hero_Kerem.prefab`
 - `python Tools/KeremArt/kerem_fx.py <effect> [...] | all`: renders `fx/<effect>.js` in the pixelfx checkout, checks it and
   writes the sheet + `.meta` into `Assets/_Project/Art/Sprites/VFX/Kerem/<group>/`. New effects go in `EFFECTS`, which also
-  says whether one has pre-drawn `angles`, `variants` or is `tiled`
+  says whether one has pre-drawn `angles`, `variants`, is `tiled`, or `packed` (each frame cut to its pixels, for the big ones)
 - `python Tools/KeremArt/kerem_fx_preview.py cast-flick <out.gif>`: a hand effect on Kerem, real speed then slowed
-- `python Tools/KeremArt/kerem_sheet.py primary|passive|skill1|skill2 <out.gif>`: every effect of an ability side by side
+- `python Tools/KeremArt/kerem_sheet.py primary|passive|skill1|skill2|ultimate <out.gif>`: every effect of an ability side by side
 - Unity menu **CBuilding/Heroes/Apply Kerem VFX**: builds the prefabs, his bolt and orb (`PF_Kerem_Shard`,
-  `PF_Kerem_Orb`, also registered as network prefabs) and wires everything on `Hero_Kerem` (add new effects to `KeremVfxBuilder.Effects`)
+  `PF_Kerem_Orb`), the burning zones (`PF_Kerem_Burn_*`), all registered as network prefabs, and wires everything on `Hero_Kerem` (add new effects to `KeremVfxBuilder.Effects`)
 
 ## Primary: Show Your Weakness
 
@@ -75,14 +75,14 @@ All in `KeremPassiveVfx`, from `KeremPassiveController`'s replicated `SpiritStat
 | | Effect | Where it is played |
 |---|---|---|
 | K22 | `arcane-cast`, 16 angles | `KeremVfx.PlayArcaneCast`, called by the orb when it spawns. It fires on frame 3, so `KeremShardVisual` keeps the orb hidden for 0.1 s and then lets it leave his hand |
-| K23 | `arcane-orb` over `arcane-wake` (16 angles) | `PF_Kerem_Orb`; one drawing, exported in two parts because only the wake has a direction |
+| K23 | `arcane-orb` (16 angles), `arcane-smoke` (5 seeds, big to small) | `PF_Kerem_Orb`: a stretched comet. The smoke stays in the world: `KeremStamps` scatters a puff every 0.17 units |
 | K24 | `arcane-micro`, 3 seeds | `AbilityProjectileVfx` on the orb: a random seed per pierced enemy, 0.07 s late, when the visible orb gets there |
 | K25 | `arcane-collapse` | `AbilityProjectileVfx`, at max range or on a wall |
 
 ## Skill 2: Convergence
 
 `KeremConvergeVfx`: the server sends one message per cast (where, which enemies, where each lands), and every client plays
-the sequence with the skill's own `pullDuration` and `pushDuration`. K26-K29 have no sheets: he can aim anywhere, so
+the sequence with the skill's own `pullDuration` and `pushDuration`. K26-K29 and the sweep have no sheets: he can aim anywhere, so
 `KeremGroundFx` draws them at the real angle, line length and distance to the wall. It is a port of `fx/converge-*.js`:
 change the drawing there first, then in the port.
 
@@ -90,6 +90,29 @@ change the drawing there first, then in the port.
 |---|---|---|
 | K26 | `converge-preview` | only his own player: a charge is ready and somebody is within pull range |
 | K27 | `converge-pull`, `pull-streak` (16 angles) | the pull closes as the enemies arrive; a streak on each one until it lands. With nobody in range only this and the thread play |
+| | `converge-sweep` | with the pull: arcs round him at the real `pullRadius`, open towards the aim, streams racing along them to the front |
 | K28 | `converge-line` | 0.1 s before the push |
 | K29 | `converge-push` | the push; the wave runs 3/4 of `pushDistance` past the line and stops at a wall |
 | K30 | `converge-land`, `converge-wall` | where each enemy lands; at most 3 wall bursts per cast, spread along the wall |
+
+## Ultimate: Singularity
+
+`KeremUltimateController` tells every client about the leap, the wind-up and the explosion; the mode and the bar are replicated.
+`KeremUltimateVfx` plays it all, except where noted.
+
+| | Effect | When |
+|---|---|---|
+| K31 | `sing-target` | at the destination, from take-off until he lands (the skill has no aiming state) |
+| K32 | `sing-takeoff` | where he takes off; his sprite hops in an arc, cosmetic only |
+| K33 | `sing-pyre`, `sing-pyre-out` | `KeremBurnZone` on `PF_Kerem_Burn_Pyre`, with a ring of K39 patches out to the zone's real radius |
+| K34 | `sing-streak` | `KeremGroundFx`: follows his real progress along the leap, so it stops where he is stopped |
+| K35 | `ignite` | `KeremIgniteVfx`, on every enemy with the replicated burn status; sized to the body |
+| K36 | `sing-impact` (ground, front), `sing-shock` | he lands; the shock ring runs out to the landing push's real radius |
+| K37 | `sing-ascend` | 0.2 s after the landing; its burst hands over to the aura |
+| K38 | `sing-aura` (back, front) | the whole mode, while he is alive |
+| K39 | `burn-trace-thin`, `-medium`, `-patch` | `KeremStamps`, in the mode: thin under bolts, medium under the orb, Convergence's thread and the leap, a patch under passive explosions and on `PF_Kerem_Burn_Trace`. Only the pyre, the leap and the traces where he hits somebody really burn |
+| K40 | `sing-overlay` on bolt and orb (16 angles) | `KeremShardVisual`, while he is in the mode |
+| K41 | `sing-ready`, `sing-ready-glint` | the bar is full; only his own player sees it |
+| K42 | `sing-gather` (ground, front) | the second press: `explosionWindup` (0.35 s) in the ultimate's data; 0 = explode at once |
+| K43 | `sing-nova` (ground, front), `sing-shock` | the explosion, with the ring out to its real radius |
+| K44 | `sing-end` | the mode ends |

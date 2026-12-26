@@ -5,7 +5,8 @@ namespace CBuilding.VFX
     /// <summary>
     /// On Kerem's bolt and orb prefabs, next to AbilityProjectileVfx. The projectile itself starts in front of his body;
     /// this makes the visible one leave his casting hand and join the real path a moment later. The orb is also held back
-    /// while it swells in his hands (K22 plays there). Cosmetic only.
+    /// while it swells in his hands (K22 plays there) and leaves smoke behind it. In Ultimate Mode both are wrapped in flame
+    /// (K40) and leave a burning trace on the floor under them (K39). Cosmetic only.
     /// </summary>
     public class KeremShardVisual : MonoBehaviour
     {
@@ -18,6 +19,14 @@ namespace CBuilding.VFX
         [Tooltip("The orb: Kerem plays his Arcane cast at his hands.")]
         [SerializeField] private bool playsArcaneCast;
 
+        [Tooltip("The orb: it leaves a trail of smoke.")]
+        [SerializeField] private bool smokes;
+        [Tooltip("Ultimate Mode: laid over it, turned with it.")]
+        [SerializeField] private PixelFxSprite flameWrap;
+        [SerializeField] private KeremStamps.Kind trace = KeremStamps.Kind.Thin;
+
+        private PixelFxSprite _wrap;
+        private Vector3? _lastSmoke, _lastTrace;
         private Vector3 _offset;
         private float _age;
         private KeremVfx _caster;
@@ -57,6 +66,23 @@ namespace CBuilding.VFX
             float u = Mathf.Clamp01((_age - holdSeconds) / joinSeconds);
             visual.position = transform.position + _offset * ((1f - u) * (1f - u));
             _age += Time.deltaTime;
+            if (_released && _caster != null && visual.gameObject.activeInHierarchy) Trail();
+        }
+
+        private void Trail()
+        {
+            KeremStamps stamps = _caster.Stamps;
+            if (stamps == null) return;
+            if (smokes) stamps.Along(KeremStamps.Kind.Smoke, ref _lastSmoke, visual.position - transform.forward * 0.3f);
+            if (!_caster.InUltimateMode) return;
+            stamps.Along(trace, ref _lastTrace, _caster.OnFloor(transform.position));
+            if (_wrap == null && flameWrap != null)
+            {
+                _wrap = PixelFxSprite.Spawn(flameWrap, visual.position, transform.forward);
+                _wrap.transform.SetParent(visual, true);
+                if (visual.TryGetComponent(out SpriteRenderer under)) VfxBodies.SetOrder(_wrap, under.sortingOrder + 1);
+            }
+            if (_wrap != null) _wrap.SetDirection(transform.forward);
         }
     }
 }

@@ -19,6 +19,7 @@ namespace CBuilding.EditorTools
         private const string HeroPath = "Assets/_Project/Data/Heroes/Gladiators/Kerem/Hero_Kerem.prefab";
         private const string TemplatePrefab = "Assets/_Project/Prefabs/VFX/Bahadir/VFX_Bahadir_PierceMuzzle.prefab";
 
+        private const string KeremData = "Assets/_Project/Data/Heroes/Gladiators/Kerem/";
         private const string OrbDeliveryPath = "Assets/_Project/Data/Heroes/Gladiators/Kerem/Delivers/Del_Kerem_S1_Orb.asset";
         private const string OrbPath = "Assets/_Project/Data/Heroes/Gladiators/Kerem/Prefabs/PF_Kerem_Orb.prefab";
         private const string DeliveryPath = "Assets/_Project/Data/Heroes/Gladiators/Kerem/Delivers/Del_Kerem_Primary.asset";
@@ -70,8 +71,7 @@ namespace CBuilding.EditorTools
             new() { Strip = "Passive/spirit-hit", Prefab = "SpiritHit", On = typeof(KeremPassiveVfx), Field = "hitFx" },
             new() { Strip = "Passive/spirit-renew", Prefab = "SpiritRenew", On = typeof(KeremPassiveVfx), Field = "renewFx" },                                  // K21
             new() { Strip = "Arcane/arcane-cast", Prefab = "ArcaneCast", Field = "arcaneCastFx", Angles = 16 }, // K22
-            new() { Strip = "Arcane/arcane-orb", Prefab = "ArcaneOrb", On = null, Loop = true }, // K23
-            new() { Strip = "Arcane/arcane-wake", Prefab = "ArcaneWake", On = null, Loop = true, Angles = 16 },
+            new() { Strip = "Arcane/arcane-orb", Prefab = "ArcaneOrb", On = null, Loop = true, Angles = 16 }, // K23
             new() { Strip = "Arcane/arcane-micro-1", Prefab = "ArcaneMicro1", On = null }, // K24
             new() { Strip = "Arcane/arcane-micro-2", Prefab = "ArcaneMicro2", On = null },
             new() { Strip = "Arcane/arcane-micro-3", Prefab = "ArcaneMicro3", On = null },
@@ -79,6 +79,25 @@ namespace CBuilding.EditorTools
             new() { Strip = "Converge/pull-streak", Prefab = "PullStreak", On = typeof(KeremConvergeVfx), Field = "streakFx", Loop = true, Angles = 16 }, // K27
             new() { Strip = "Converge/converge-land", Prefab = "ConvergeLand", On = typeof(KeremConvergeVfx), Field = "landFx" }, // K30
             new() { Strip = "Converge/converge-wall", Prefab = "ConvergeWall", On = typeof(KeremConvergeVfx), Field = "wallFx" },
+            new() { Strip = "Singularity/sing-target", Prefab = "SingTarget", On = typeof(KeremUltimateVfx), Field = "targetFx", Loop = true }, // K31
+            new() { Strip = "Singularity/sing-takeoff", Prefab = "SingTakeoff", On = typeof(KeremUltimateVfx), Field = "takeoffFx" }, // K32
+            new() { Strip = "Singularity/sing-pyre", Prefab = "SingPyre", On = null, Loop = true }, // K33
+            new() { Strip = "Singularity/sing-pyre-out", Prefab = "SingPyreOut", On = null },
+            new() { Strip = "Singularity/ignite", Prefab = "Ignite", On = typeof(KeremIgniteVfx), Field = "igniteFx", Loop = true }, // K35
+            new() { Strip = "Singularity/sing-impact-ground", Prefab = "SingImpactGround", On = typeof(KeremUltimateVfx), Field = "impactGroundFx" }, // K36
+            new() { Strip = "Singularity/sing-impact-front", Prefab = "SingImpactFront", On = typeof(KeremUltimateVfx), Field = "impactFrontFx" },
+            new() { Strip = "Singularity/sing-ascend", Prefab = "SingAscend", On = typeof(KeremUltimateVfx), Field = "ascendFx" }, // K37
+            new() { Strip = "Singularity/sing-aura-back", Prefab = "SingAuraBack", On = typeof(KeremUltimateVfx), Field = "auraBackFx", Loop = true }, // K38
+            new() { Strip = "Singularity/sing-aura-front", Prefab = "SingAuraFront", On = typeof(KeremUltimateVfx), Field = "auraFrontFx", Loop = true },
+            new() { Strip = "Singularity/sing-overlay-bolt", Prefab = "SingOverlayBolt", On = null, Loop = true, Angles = 16 }, // K40
+            new() { Strip = "Singularity/sing-overlay-orb", Prefab = "SingOverlayOrb", On = null, Loop = true, Angles = 16 },
+            new() { Strip = "Singularity/sing-ready", Prefab = "SingReady", On = typeof(KeremUltimateVfx), Field = "readyFx", Loop = true }, // K41
+            new() { Strip = "Singularity/sing-ready-glint", Prefab = "SingReadyGlint", On = typeof(KeremUltimateVfx), Field = "readyGlintFx", Loop = true },
+            new() { Strip = "Singularity/sing-gather-ground", Prefab = "SingGatherGround", On = typeof(KeremUltimateVfx), Field = "gatherGroundFx" }, // K42
+            new() { Strip = "Singularity/sing-gather-front", Prefab = "SingGatherFront", On = typeof(KeremUltimateVfx), Field = "gatherFrontFx" },
+            new() { Strip = "Singularity/sing-nova-ground", Prefab = "SingNovaGround", On = typeof(KeremUltimateVfx), Field = "novaGroundFx" }, // K43
+            new() { Strip = "Singularity/sing-nova-front", Prefab = "SingNovaFront", On = typeof(KeremUltimateVfx), Field = "novaFrontFx" },
+            new() { Strip = "Singularity/sing-end", Prefab = "SingEnd", On = typeof(KeremUltimateVfx), Field = "endFx" }, // K44
         };
 
         [MenuItem("CBuilding/Heroes/Apply Kerem VFX")]
@@ -119,10 +138,23 @@ namespace CBuilding.EditorTools
             converge.FindProperty("pullFx").objectReferenceValue = BuildGround("ConvergePull", KeremGroundFx.Shape.Pull, -1);          // K27
             converge.FindProperty("lineFx").objectReferenceValue = BuildGround("ConvergeLine", KeremGroundFx.Shape.Line, 103);         // K28
             converge.FindProperty("pushFx").objectReferenceValue = BuildGround("ConvergePush", KeremGroundFx.Shape.Push, 102);         // K29
+            converge.FindProperty("sweepFx").objectReferenceValue = BuildGround("ConvergeSweep", KeremGroundFx.Shape.Sweep, -1);
             converge.ApplyModifiedPropertiesWithoutUndo();
 
-            BuildProjectile(BoltPath, DeliveryPath, "Shard", built["ShardBolt"], null, built["ShardShatter"], false, built["ShardPierce"]);
-            BuildProjectile(OrbPath, OrbDeliveryPath, "Orb", built["ArcaneWake"], built["ArcaneOrb"], built["ArcaneCollapse"], true,
+            var ult = new SerializedObject(hero.GetComponent<KeremUltimateVfx>());
+            ult.FindProperty("streakFx").objectReferenceValue = BuildGround("SingStreak", KeremGroundFx.Shape.Streak, 102); // K34
+            ult.FindProperty("shockFx").objectReferenceValue = BuildGround("SingShock", KeremGroundFx.Shape.Shock, -1);
+            ult.ApplyModifiedPropertiesWithoutUndo();
+            var ignite = new SerializedObject(hero.GetComponent<KeremIgniteVfx>());
+            ignite.FindProperty("burnEffect").objectReferenceValue = AssetDatabase.LoadMainAssetAtPath(KeremData + "Effects/Fx_Kerem_Burn.asset");
+            ignite.ApplyModifiedPropertiesWithoutUndo();
+            BuildStamps(hero);
+            BuildZone("PF_Kerem_Burn_Pyre", "Del_Kerem_OriginBurn", KeremBurnZone.Look.Pyre, built["SingPyre"], built["SingPyreOut"]); // K33
+            BuildZone("PF_Kerem_Burn_Trace", "Del_Kerem_Trace", KeremBurnZone.Look.Patch, null, null);                                // K39
+            BuildZone("PF_Kerem_Burn_Trail", "Del_Kerem_TrailBurn", KeremBurnZone.Look.None, null, null);                             // under K34
+
+            BuildProjectile(BoltPath, DeliveryPath, "Shard", built["ShardBolt"], built["SingOverlayBolt"], built["ShardShatter"], false, built["ShardPierce"]);
+            BuildProjectile(OrbPath, OrbDeliveryPath, "Orb", built["ArcaneOrb"], built["SingOverlayOrb"], built["ArcaneCollapse"], true,
                 built["ArcaneMicro1"], built["ArcaneMicro2"], built["ArcaneMicro3"]);
         }
 
@@ -215,9 +247,8 @@ namespace CBuilding.EditorTools
         /// Kerem's own networked bolt and orb. Copies of the shared needle he used before (same hit radius and behaviour),
         /// with his art; registered as network prefabs and set on his skills, so the other heroes' needle doesn't change.
         /// </summary>
-        /// <param name="flight">The part that follows the flight direction.</param>
-        /// <param name="body">The orb: a part without a direction, drawn over it. The bolt has none.</param>
-        private static void BuildProjectile(string prefabPath, string deliveryPath, string visualName, PixelFxSprite flight, PixelFxSprite body, PixelFxSprite end,
+        /// <param name="wrap">Laid over it in Ultimate Mode (K40).</param>
+        private static void BuildProjectile(string prefabPath, string deliveryPath, string visualName, PixelFxSprite flight, PixelFxSprite wrap, PixelFxSprite end,
             bool isOrb, params PixelFxSprite[] hits)
         {
             string folder = Path.GetDirectoryName(prefabPath).Replace('\\', '/');
@@ -231,21 +262,13 @@ namespace CBuilding.EditorTools
                 if (go.TryGetComponent(out CBuilding.Utilities.SpriteBillboard board)) Object.DestroyImmediate(board);
                 if (go.TryGetComponent(out SpriteRenderer sr)) Object.DestroyImmediate(sr);
 
-                Transform old = go.transform.Find(visualName);
-                if (old != null) Object.DestroyImmediate(old.gameObject);
+                // the visual is all it has for children (a renamed or missing one must go too)
+                for (int i = go.transform.childCount - 1; i >= 0; i--) Object.DestroyImmediate(go.transform.GetChild(i).gameObject);
                 var shard = (GameObject)PrefabUtility.InstantiatePrefab(flight.gameObject, go.transform);
                 shard.name = visualName;
                 shard.transform.localPosition = Vector3.zero;
                 Vector3 s = go.transform.localScale;
                 shard.transform.localScale = new Vector3(1f / s.x, 1f / s.y, 1f / s.z);
-
-                if (body != null)
-                {
-                    var core = (GameObject)PrefabUtility.InstantiatePrefab(body.gameObject, shard.transform);
-                    core.name = "Body";
-                    core.transform.localPosition = Vector3.zero;
-                    core.GetComponent<SpriteRenderer>().sortingOrder = shard.GetComponent<SpriteRenderer>().sortingOrder + 1;
-                }
 
                 if (!go.TryGetComponent(out AbilityProjectileVfx vfx)) vfx = go.AddComponent<AbilityProjectileVfx>();
                 var so = new SerializedObject(vfx);
@@ -268,6 +291,9 @@ namespace CBuilding.EditorTools
                 so.FindProperty("holdSeconds").floatValue = isOrb ? 0.1f : 0f; // arcane-cast.js fires on frame 3
                 so.FindProperty("joinSeconds").floatValue = isOrb ? 0.09f : 0.14f;
                 so.FindProperty("playsArcaneCast").boolValue = isOrb;
+                so.FindProperty("smokes").boolValue = isOrb;
+                so.FindProperty("flameWrap").objectReferenceValue = wrap;
+                so.FindProperty("trace").intValue = (int)(isOrb ? KeremStamps.Kind.Medium : KeremStamps.Kind.Thin);
                 so.ApplyModifiedPropertiesWithoutUndo();
                 PrefabUtility.SaveAsPrefabAsset(go, prefabPath);
             }
@@ -276,6 +302,75 @@ namespace CBuilding.EditorTools
                 PrefabUtility.UnloadPrefabContents(go);
             }
 
+            Register(prefabPath, deliveryPath, "projectilePrefab");
+        }
+
+        /// <summary>Kerem's trails (K23 smoke, K39 burning floor): a few drawings of each, so they don't repeat.</summary>
+        private static void BuildStamps(GameObject hero)
+        {
+            var so = new SerializedObject(hero.GetComponent<KeremStamps>());
+            so.FindProperty("material").objectReferenceValue = AssetDatabase.LoadAssetAtPath<GameObject>(TemplatePrefab).GetComponent<SpriteRenderer>().sharedMaterial;
+            SerializedProperty sheets = so.FindProperty("sheets");
+            sheets.arraySize = 4;
+            Fill(KeremStamps.Kind.Smoke, "Arcane/arcane-smoke", 5, 0.17f, 0.12f, 99);
+            Fill(KeremStamps.Kind.Thin, "Singularity/burn-trace-thin", 3, 0.2f, 0.04f, -1);
+            Fill(KeremStamps.Kind.Medium, "Singularity/burn-trace-medium", 3, 0.42f, 0.06f, -1);
+            Fill(KeremStamps.Kind.Patch, "Singularity/burn-trace-patch", 2, 1.4f, 0f, -1);
+            so.ApplyModifiedPropertiesWithoutUndo();
+
+            void Fill(KeremStamps.Kind kind, string strip, int variants, float spacing, float scatter, int order)
+            {
+                SerializedProperty sheet = sheets.GetArrayElementAtIndex((int)kind), frames = sheet.FindPropertyRelative("textures");
+                frames.arraySize = variants;
+                for (int v = 0; v < variants; v++) LoadFrames(frames.GetArrayElementAtIndex(v).FindPropertyRelative("frames"), Art + strip + "-" + (v + 1) + ".png");
+                sheet.FindPropertyRelative("spacing").floatValue = spacing;
+                sheet.FindPropertyRelative("scatter").floatValue = scatter;
+                sheet.FindPropertyRelative("sortingOrder").intValue = order;
+            }
+        }
+
+        private static void LoadFrames(SerializedProperty list, string png)
+        {
+            Sprite[] sprites = AssetDatabase.LoadAllAssetsAtPath(png).OfType<Sprite>().OrderBy(s => int.Parse(s.name.Substring(s.name.LastIndexOf('_') + 1))).ToArray();
+            if (sprites.Length == 0) throw new FileNotFoundException(png);
+            list.arraySize = sprites.Length;
+            for (int i = 0; i < sprites.Length; i++) list.GetArrayElementAtIndex(i).objectReferenceValue = sprites[i];
+        }
+
+        /// <summary>
+        /// A burning zone of the ultimate. They used to borrow Test_Skill_Poison, which is saved switched off, so its
+        /// AbilityZone never ran; Kerem's own are on, and look like his fire.
+        /// </summary>
+        private static void BuildZone(string name, string delivery, KeremBurnZone.Look look, PixelFxSprite pyre, PixelFxSprite pyreOut)
+        {
+            string path = KeremData + "Prefabs/" + name + ".prefab";
+            if (AssetDatabase.LoadAssetAtPath<GameObject>(path) == null)
+            {
+                var fresh = new GameObject(name, typeof(NetworkObject), typeof(CBuilding.Abilities.Delivery.AbilityZone), typeof(KeremBurnZone));
+                PrefabUtility.SaveAsPrefabAsset(fresh, path);
+                Object.DestroyImmediate(fresh);
+                AssetDatabase.ImportAsset(path, ImportAssetOptions.ForceUpdate);
+            }
+            GameObject go = PrefabUtility.LoadPrefabContents(path);
+            try
+            {
+                var so = new SerializedObject(go.GetComponent<KeremBurnZone>());
+                so.FindProperty("look").intValue = (int)look;
+                so.FindProperty("pyreFx").objectReferenceValue = pyre;
+                so.FindProperty("pyreOutFx").objectReferenceValue = pyreOut;
+                so.ApplyModifiedPropertiesWithoutUndo();
+                PrefabUtility.SaveAsPrefabAsset(go, path);
+            }
+            finally
+            {
+                PrefabUtility.UnloadPrefabContents(go);
+            }
+            Register(path, KeremData + "Delivers/" + delivery + ".asset", "zonePrefab");
+        }
+
+        /// <summary>Makes it a network prefab and sets it on the skill's delivery.</summary>
+        private static void Register(string prefabPath, string deliveryPath, string field)
+        {
             var bolt = AssetDatabase.LoadAssetAtPath<GameObject>(prefabPath);
             var list = AssetDatabase.LoadAssetAtPath<NetworkPrefabsList>(NetworkPrefabsPath);
             if (!list.Contains(bolt)) list.Add(new NetworkPrefab { Prefab = bolt });
@@ -285,7 +380,7 @@ namespace CBuilding.EditorTools
 
             Object delivery = AssetDatabase.LoadMainAssetAtPath(deliveryPath);
             var d = new SerializedObject(delivery);
-            d.FindProperty("projectilePrefab").objectReferenceValue = bolt.GetComponent<NetworkObject>();
+            d.FindProperty(field).objectReferenceValue = bolt.GetComponent<NetworkObject>();
             d.ApplyModifiedPropertiesWithoutUndo();
             EditorUtility.SetDirty(delivery);
             AssetDatabase.SaveAssetIfDirty(delivery);

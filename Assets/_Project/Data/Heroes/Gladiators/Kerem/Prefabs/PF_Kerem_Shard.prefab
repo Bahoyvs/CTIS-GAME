@@ -35,7 +35,7 @@ Transform:
   m_LocalScale: {x: 0.2, y: 0.2, z: 0.2}
   m_ConstrainProportionsScale: 1
   m_Children:
-  - {fileID: 2407750111646623826}
+  - {fileID: 6581500182792548046}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &-4486280381636799712
@@ -162,7 +162,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CBuilding.VFX.AbilityProjectileVfx
   ShowTopMostFoldoutHeaderGroup: 1
   muzzle: {fileID: 0}
-  flightVisual: {fileID: 3294307097008323037}
+  flightVisual: {fileID: 6308310157355171649}
   hit: {fileID: 3165996677945632689, guid: 37dcb6659f245fa418dd6c68fc98b252, type: 3}
   hitVariants: []
   end: {fileID: 3165996677945632689, guid: 9a3f5bc8debcda3469ecca77b43991ed, type: 3}
@@ -184,12 +184,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f8bd3161b85bd7647b0ee568318d9347, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CBuilding.VFX.KeremShardVisual
-  visual: {fileID: 2407750111646623826}
+  visual: {fileID: 6581500182792548046}
   joinSeconds: 0.14
   searchRadius: 3
   holdSeconds: 0
   playsArcaneCast: 0
---- !u!1001 &457216438315163244
+  smokes: 0
+  flameWrap: {fileID: 3165996677945632689, guid: ce2b31e855d429047b1082b2496324cb, type: 3}
+  trace: 1
+--- !u!1001 &8963429475410811120
 PrefabInstance:
   m_ObjectHideFlags: 0
   serializedVersion: 2
@@ -258,15 +261,10 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: c1d72f37ca78748429df7c344500fa7c, type: 3}
---- !u!4 &2407750111646623826 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 2824407971191338558, guid: c1d72f37ca78748429df7c344500fa7c, type: 3}
-  m_PrefabInstance: {fileID: 457216438315163244}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &3294307097008323037 stripped
+--- !u!114 &6308310157355171649 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 3165996677945632689, guid: c1d72f37ca78748429df7c344500fa7c, type: 3}
-  m_PrefabInstance: {fileID: 457216438315163244}
+  m_PrefabInstance: {fileID: 8963429475410811120}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 0}
   m_Enabled: 1
@@ -274,3 +272,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: db357bc649e74874bbb333736113f797, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CBuilding.VFX.PixelFxSprite
+--- !u!4 &6581500182792548046 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 2824407971191338558, guid: c1d72f37ca78748429df7c344500fa7c, type: 3}
+  m_PrefabInstance: {fileID: 8963429475410811120}
+  m_PrefabAsset: {fileID: 0}

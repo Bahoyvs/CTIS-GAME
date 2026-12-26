@@ -36,10 +36,25 @@ namespace CBuilding.VFX
         private int _angle;       // which pre-drawn direction, when there are several
         private float _speed = 1f;
         private float _delay;
+        private float _below = -1f;
 
         private int FramesPerAngle => frames.Length / Mathf.Max(1, angles);
 
         public bool IsDone => _done;
+
+        /// <summary>How far the art reaches below its pivot, over all frames, unscaled.</summary>
+        public float Below
+        {
+            get
+            {
+                if (_below < 0f)
+                {
+                    _below = 0f;
+                    if (frames != null) foreach (Sprite s in frames) if (s != null) _below = Mathf.Max(_below, -s.bounds.min.y);
+                }
+                return _below;
+            }
+        }
 
         private void Awake()
         {

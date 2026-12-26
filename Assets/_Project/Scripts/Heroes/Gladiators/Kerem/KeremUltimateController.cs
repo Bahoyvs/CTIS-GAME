@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using CBuilding.Abilities;
 using CBuilding.Core;
@@ -27,6 +28,11 @@ namespace CBuilding.Heroes
         public NetworkVariable<bool> NetInMode => _netInMode;
         /// <summary>Any peer: Singularity bar 0..1.</summary>
         public NetworkVariable<float> NetBar => _netBar;
+
+        /// <summary>Any peer, for the VFX: he leaps (from, to, seconds); the explosion is coming (seconds); it went off (where).</summary>
+        public event Action<Vector3, Vector3, float> OnLeap;
+        public event Action<float> OnGather;
+        public event Action<Vector3> OnExploded;
 
         private AbilityController _abilities;
         private HeroController _hero;
@@ -72,7 +78,7 @@ namespace CBuilding.Heroes
 
             if (_netInMode.Value)
             {
-                Explode();
+                StartCoroutine(ExplodeRoutine());
                 return;
             }
             StartCoroutine(LeapRoutine(aimPoint));
@@ -89,13 +95,19 @@ namespace CBuilding.Heroes
             if (_data.originBurnAbility != null) _data.originBurnAbility.ExecuteDelivery(_abilities, origin);
             if (_data.leapRootEffect != null && TryGetComponent<StatusEffectController>(out var status))
                 status.ApplyEffect(_data.leapRootEffect, gameObject);
-            LeapRpc(destination, _data.leapDuration);
+            LeapRpc(origin, destination, _data.leapDuration);
 
             // Trail follows the replicated position (owner moves, server observes).
-            for (float t = 0f; t < _data.leapDuration; t += _data.trailDropInterval)
+            // Ends on the clock: waits are rounded up to whole frames, and summing them made the landing late.
+            float nextDrop = Time.time;
+            for (float end = Time.time + _data.leapDuration; Time.time < end;)
             {
-                if (_data.trailBurnAbility != null) _data.trailBurnAbility.ExecuteDelivery(_abilities, transform.position);
-                yield return new WaitForSeconds(_data.trailDropInterval);
+                if (Time.time >= nextDrop)
+                {
+                    nextDrop += _data.trailDropInterval;
+                    if (_data.trailBurnAbility != null) _data.trailBurnAbility.ExecuteDelivery(_abilities, transform.position);
+                }
+                yield return null;
             }
 
             if (_data.landingPushAbility != null) _data.landingPushAbility.ExecuteDelivery(_abilities, transform.position);
@@ -116,10 +128,18 @@ namespace CBuilding.Heroes
             _abilities.Cooldowns.Commit(AbilitySlot.Ultimate, _data.ultimateCooldown);
         }
 
-        private void Explode()
+        /// <summary>The press spends the bar at once; the blast follows after a short breath, wherever he is by then.</summary>
+        private IEnumerator ExplodeRoutine()
         {
-            if (_data.explosionAbility != null) _data.explosionAbility.ExecuteDelivery(_abilities, transform.position);
             _netBar.Value = 0f;
+            if (_data.explosionWindup > 0f)
+            {
+                GatherRpc(_data.explosionWindup);
+                yield return new WaitForSeconds(_data.explosionWindup);
+            }
+            ExplodedRpc(transform.position);
+            if (_data.explosionAbility != null) _data.explosionAbility.ExecuteDelivery(_abilities, transform.position);
+            _netBar.Value = 0f; // the explosion's own damage doesn't fill the next one
             CombatLogManager.LogAction(_hero != null ? _hero.DisplayName : name, "used", "Singularity_Explosion", transform.position);
         }
 
@@ -156,12 +176,19 @@ namespace CBuilding.Heroes
             if (slot == AbilitySlot.Skill1 || slot == AbilitySlot.Skill2) AddBar(_data != null ? _data.fillPerSkillUse : 0f);
         }
 
+        [Rpc(SendTo.Everyone)]
+        private void GatherRpc(float seconds) => OnGather?.Invoke(seconds);
+
+        [Rpc(SendTo.Everyone)]
+        private void ExplodedRpc(Vector3 position) => OnExploded?.Invoke(position);
+
         // ---------------------------------------------------------------- OWNER: leap motion
 
-        [Rpc(SendTo.Owner)]
-        private void LeapRpc(Vector3 destination, float duration)
+        [Rpc(SendTo.Everyone)]
+        private void LeapRpc(Vector3 origin, Vector3 destination, float duration)
         {
-            StartCoroutine(OwnerLeap(destination, duration));
+            OnLeap?.Invoke(origin, destination, duration);
+            if (IsOwner) StartCoroutine(OwnerLeap(destination, duration));
         }
 
         private IEnumerator OwnerLeap(Vector3 destination, float duration)

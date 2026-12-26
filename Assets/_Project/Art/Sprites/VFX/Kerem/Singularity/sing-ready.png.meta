@@ -1,0 +1,751 @@
+fileFormatVersion: 2
+guid: 0c97947441284b739060e8472b36451f
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 64
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: sing-ready_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 76
+        width: 140
+        height: 76
+      alignment: 9
+      pivot: {x: 0.5035714285714286, y: 0.493421052631579}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b3440229af66ffb90800000000000000
+      internalID: 876254034140405472
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-ready_1
+      rect:
+        serializedVersion: 2
+        x: 140
+        y: 76
+        width: 140
+        height: 76
+      alignment: 9
+      pivot: {x: 0.5035714285714286, y: 0.493421052631579}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dc7aa377ece158210800000000000000
+      internalID: 4087412002989104792
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-ready_2
+      rect:
+        serializedVersion: 2
+        x: 280
+        y: 76
+        width: 140
+        height: 76
+      alignment: 9
+      pivot: {x: 0.5035714285714286, y: 0.493421052631579}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a5c8aff8dbf23a340800000000000000
+      internalID: 3664980571990376944
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-ready_3
+      rect:
+        serializedVersion: 2
+        x: 420
+        y: 76
+        width: 140
+        height: 76
+      alignment: 9
+      pivot: {x: 0.5035714285714286, y: 0.493421052631579}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3a77e1e0609f46e90800000000000000
+      internalID: 963985390305316965
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-ready_4
+      rect:
+        serializedVersion: 2
+        x: 560
+        y: 76
+        width: 140
+        height: 76
+      alignment: 9
+      pivot: {x: 0.5035714285714286, y: 0.493421052631579}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 65b72eb4ab37fdf10800000000000000
+      internalID: 775459129008113131
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-ready_5
+      rect:
+        serializedVersion: 2
+        x: 700
+        y: 76
+        width: 140
+        height: 76
+      alignment: 9
+      pivot: {x: 0.5035714285714286, y: 0.493421052631579}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: abce918b5fa07de40800000000000000
+      internalID: 2765005562119603767
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-ready_6
+      rect:
+        serializedVersion: 2
+        x: 840
+        y: 76
+        width: 140
+        height: 76
+      alignment: 9
+      pivot: {x: 0.5035714285714286, y: 0.493421052631579}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3e8b83a0a632f1bf0800000000000000
+      internalID: 2407875674992405402
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-ready_7
+      rect:
+        serializedVersion: 2
+        x: 980
+        y: 76
+        width: 140
+        height: 76
+      alignment: 9
+      pivot: {x: 0.5035714285714286, y: 0.493421052631579}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cb544c9cad2da2350800000000000000
+      internalID: 415051712231081718
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-ready_8
+      rect:
+        serializedVersion: 2
+        x: 1120
+        y: 76
+        width: 140
+        height: 76
+      alignment: 9
+      pivot: {x: 0.5035714285714286, y: 0.493421052631579}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f58f38fb152942350800000000000000
+      internalID: 3341940042835373325
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-ready_9
+      rect:
+        serializedVersion: 2
+        x: 1260
+        y: 76
+        width: 140
+        height: 76
+      alignment: 9
+      pivot: {x: 0.5035714285714286, y: 0.493421052631579}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9f9e6a5eb0c3101f0800000000000000
+      internalID: 3561356289668263581
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-ready_10
+      rect:
+        serializedVersion: 2
+        x: 1400
+        y: 76
+        width: 140
+        height: 76
+      alignment: 9
+      pivot: {x: 0.5035714285714286, y: 0.493421052631579}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 399c48543f9ab22d0800000000000000
+      internalID: 2548887676916823416
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-ready_11
+      rect:
+        serializedVersion: 2
+        x: 1540
+        y: 76
+        width: 140
+        height: 76
+      alignment: 9
+      pivot: {x: 0.5035714285714286, y: 0.493421052631579}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cbc8b9323dc4da8f0800000000000000
+      internalID: 3507318473726905264
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-ready_12
+      rect:
+        serializedVersion: 2
+        x: 1680
+        y: 76
+        width: 140
+        height: 76
+      alignment: 9
+      pivot: {x: 0.5035714285714286, y: 0.493421052631579}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c206cf374e31b0140800000000000000
+      internalID: 1277912973670171199
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-ready_13
+      rect:
+        serializedVersion: 2
+        x: 1820
+        y: 76
+        width: 140
+        height: 76
+      alignment: 9
+      pivot: {x: 0.5035714285714286, y: 0.493421052631579}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0b5bc7f1f9a6d9d50800000000000000
+      internalID: 3232831969420970758
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-ready_14
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 140
+        height: 76
+      alignment: 9
+      pivot: {x: 0.5035714285714286, y: 0.493421052631579}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: db723fd000ac1ba70800000000000000
+      internalID: 4520053538455913685
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-ready_15
+      rect:
+        serializedVersion: 2
+        x: 140
+        y: 0
+        width: 140
+        height: 76
+      alignment: 9
+      pivot: {x: 0.5035714285714286, y: 0.493421052631579}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 22d8c1ae11f7b8d70800000000000000
+      internalID: 1277165735563516807
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-ready_16
+      rect:
+        serializedVersion: 2
+        x: 280
+        y: 0
+        width: 140
+        height: 76
+      alignment: 9
+      pivot: {x: 0.5035714285714286, y: 0.493421052631579}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9774dbff635c28050800000000000000
+      internalID: 4034349625737459262
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-ready_17
+      rect:
+        serializedVersion: 2
+        x: 420
+        y: 0
+        width: 140
+        height: 76
+      alignment: 9
+      pivot: {x: 0.5035714285714286, y: 0.493421052631579}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bec9351f18149a280800000000000000
+      internalID: 3191677780223265373
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-ready_18
+      rect:
+        serializedVersion: 2
+        x: 560
+        y: 0
+        width: 140
+        height: 76
+      alignment: 9
+      pivot: {x: 0.5035714285714286, y: 0.493421052631579}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a166a7b7a2bf39ec0800000000000000
+      internalID: 4302482281432942029
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-ready_19
+      rect:
+        serializedVersion: 2
+        x: 700
+        y: 0
+        width: 140
+        height: 76
+      alignment: 9
+      pivot: {x: 0.5035714285714286, y: 0.493421052631579}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 839e4b53e66684180800000000000000
+      internalID: 946890188825929852
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-ready_20
+      rect:
+        serializedVersion: 2
+        x: 840
+        y: 0
+        width: 140
+        height: 76
+      alignment: 9
+      pivot: {x: 0.5035714285714286, y: 0.493421052631579}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cb9609a20093d3580800000000000000
+      internalID: 4162819804199232000
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-ready_21
+      rect:
+        serializedVersion: 2
+        x: 980
+        y: 0
+        width: 140
+        height: 76
+      alignment: 9
+      pivot: {x: 0.5035714285714286, y: 0.493421052631579}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 11c85d44daa2a8a20800000000000000
+      internalID: 1217099302629041240
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-ready_22
+      rect:
+        serializedVersion: 2
+        x: 1120
+        y: 0
+        width: 140
+        height: 76
+      alignment: 9
+      pivot: {x: 0.5035714285714286, y: 0.493421052631579}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 00287ad27cd215010800000000000000
+      internalID: 1781972462822612880
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-ready_23
+      rect:
+        serializedVersion: 2
+        x: 1260
+        y: 0
+        width: 140
+        height: 76
+      alignment: 9
+      pivot: {x: 0.5035714285714286, y: 0.493421052631579}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5b1d2e8ffa176d170800000000000000
+      internalID: 4477405088185821805
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-ready_24
+      rect:
+        serializedVersion: 2
+        x: 1400
+        y: 0
+        width: 140
+        height: 76
+      alignment: 9
+      pivot: {x: 0.5035714285714286, y: 0.493421052631579}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5d55aecc492a17b90800000000000000
+      internalID: 2725852245498725681
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-ready_25
+      rect:
+        serializedVersion: 2
+        x: 1540
+        y: 0
+        width: 140
+        height: 76
+      alignment: 9
+      pivot: {x: 0.5035714285714286, y: 0.493421052631579}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 360be874e1d53c990800000000000000
+      internalID: 3643169911259278422
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sing-ready_26
+      rect:
+        serializedVersion: 2
+        x: 1680
+        y: 0
+        width: 140
+        height: 76
+      alignment: 9
+      pivot: {x: 0.5035714285714286, y: 0.493421052631579}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8ea631db162effe10800000000000000
+      internalID: 3205171171335542273
+      vertices: []
+      indices: []
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      sing-ready_0: 876254034140405472
+      sing-ready_1: 4087412002989104792
+      sing-ready_2: 3664980571990376944
+      sing-ready_3: 963985390305316965
+      sing-ready_4: 775459129008113131
+      sing-ready_5: 2765005562119603767
+      sing-ready_6: 2407875674992405402
+      sing-ready_7: 415051712231081718
+      sing-ready_8: 3341940042835373325
+      sing-ready_9: 3561356289668263581
+      sing-ready_10: 2548887676916823416
+      sing-ready_11: 3507318473726905264
+      sing-ready_12: 1277912973670171199
+      sing-ready_13: 3232831969420970758
+      sing-ready_14: 4520053538455913685
+      sing-ready_15: 1277165735563516807
+      sing-ready_16: 4034349625737459262
+      sing-ready_17: 3191677780223265373
+      sing-ready_18: 4302482281432942029
+      sing-ready_19: 946890188825929852
+      sing-ready_20: 4162819804199232000
+      sing-ready_21: 1217099302629041240
+      sing-ready_22: 1781972462822612880
+      sing-ready_23: 4477405088185821805
+      sing-ready_24: 2725852245498725681
+      sing-ready_25: 3643169911259278422
+      sing-ready_26: 3205171171335542273
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

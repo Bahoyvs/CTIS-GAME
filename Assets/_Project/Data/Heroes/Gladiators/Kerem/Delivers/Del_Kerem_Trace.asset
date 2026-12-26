@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f5984e56d5df9134d85cd69a7c8649d9, type: 3}
   m_Name: Del_Kerem_Trace
   m_EditorClassIdentifier: Assembly-CSharp::CBuilding.Abilities.Delivery.ZoneDeliverySO
-  zonePrefab: {fileID: 7595450592788266301, guid: 16edf7b5aa3323348b45d860fb581332, type: 3}
+  zonePrefab: {fileID: 599440699977629075, guid: da5f9c2e7ece6764ab0fadde2965a2d4, type: 3}
   castRange: 100
   radius: 1.2
   duration: 2
